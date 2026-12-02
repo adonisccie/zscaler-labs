@@ -32,6 +32,125 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 .task-collapsible-body{display:none;padding:18px 20px 12px;}
 .task-collapsible.open>.task-collapsible-body{display:block;}
 </style>
+<style id="edu112-css">
+.task-tag{font-size:10px;font-weight:700;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;flex-shrink:0;font-family:'Epilogue',sans-serif;}
+.task-tag.core{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.task-tag.iftime{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.lab-meta-item .task-tag{margin-right:4px;}
+.analyst-block{background:#eff6ff;border-color:#bfdbfe;border-left-color:var(--blue);margin:16px 0 18px;}
+.analyst-block .socratic-label{color:var(--blue-deep);}
+.analyst-block .socratic-insight{color:var(--text-soft);}
+.analyst-block .socratic-questions li{color:var(--text);border-bottom-color:#dbeafe;}
+.analyst-block .socratic-questions li::before{content:'\25B8';color:var(--blue);}
+.analyst-block .model-answer-q{color:var(--blue-deep);}
+.analyst-block .socratic-header{background:#dbeafe;}
+.analyst-block .socratic-header:hover{background:#bfdbfe;}
+.analyst-block .socratic-header::after{color:var(--blue);}
+.analyst-block .answer-textarea{border-color:#bfdbfe;background:#fff;color:var(--text);}
+.analyst-block .answer-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,109,204,0.12);}
+.analyst-block .btn-add-answer{background:var(--blue);}
+.analyst-block .btn-add-answer:hover{background:var(--blue-deep);}
+.analyst-block .btn-see-answer{background:#eff6ff;color:var(--blue-deep);border-color:#bfdbfe;}
+.analyst-block .btn-see-answer:not([disabled]):hover{background:#dbeafe;border-color:var(--blue);color:var(--blue-deep);}
+.analyst-block .model-answers{border-top-color:#bfdbfe;}
+.analyst-block .answer-area{border-color:#dbeafe;}
+.analyst-block .model-answer-item{background:#f0f7ff;border-left-color:var(--blue);}
+.go-further{border:1px dashed var(--blue);border-radius:10px;padding:12px 18px 8px;margin:16px 0;background:var(--surface);}
+.go-further-label{font-size:10px;letter-spacing:0.12em;font-weight:700;color:var(--blue);margin-bottom:6px;text-transform:uppercase;}
+.go-further p{font-size:13.5px;margin:0 0 6px;}
+.legend-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px;background:var(--surface);}
+.legend-table th{background:var(--surface-2);text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border:1px solid var(--border);}
+.legend-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.chip{display:inline-block;padding:1px 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;}
+.chip.block{color:#dc2626;border-color:#fca5a5;background:#fef2f2;}
+.chip.allow{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.chip.detect{color:#2563eb;border-color:#93c5fd;background:#eff6ff;}
+.chip.crit{color:#b91c1c;border-color:#fca5a5;background:#fef2f2;}
+.chip.med{color:#b45309;border-color:#fcd34d;background:#fffbeb;}
+.chip.high{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.mode-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px 10px;margin:12px 0 18px;}
+.mode-diagram svg{width:100%;height:auto;display:block;}
+.mode-diagram .md-cap{font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.layer-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;}
+.layer-pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);}
+.layer-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+</style>
+<style id="sidebar-css">
+/* SIDEBAR (add_sidebar.py): Reference Links, credential notes, and keep the whole sidebar reachable */
+.ref-links{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px 10px;}
+.ref-group{padding:8px 0;border-bottom:1px solid var(--border-dim);}
+.ref-group:last-of-type{border-bottom:none;}
+.ref-group-label{font-size:9.5px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.ref-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:var(--blue);padding:3px 0;}
+.ref-link::after{content:'\2197';margin-left:auto;font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.ref-link:hover{text-decoration:underline;}
+.ref-link:hover::after{color:var(--blue);}
+.ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
+.scr-note{font-family:'Epilogue',sans-serif;font-size:0.74rem;line-height:1.4;color:var(--text-muted);flex:1;}
+/* keep the whole sidebar reachable below the sticky config panel and above the fixed page nav */
+@media(min-width:901px){
+  .sidebar{top:var(--config-h,16px);max-height:calc(100vh - var(--config-h,16px) - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+}
+</style>
+<style id="export-css">
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
+.export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
+.export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
+.export-bar-hint{font-size:11px;color:var(--text-muted);}
+.export-bar-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:0.04em;cursor:pointer;font-family:'Epilogue',sans-serif;transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap;}
+.export-btn:hover{background:var(--blue-glow);border-color:var(--blue);}
+.export-btn[disabled]{opacity:0.6;cursor:progress;}
+.export-btn.flash-ok{color:var(--green);border-color:var(--green-border);background:var(--green-light);}
+.export-btn.flash-warn{color:var(--amber);border-color:var(--amber-border);background:var(--amber-light);}
+.export-btn-danger{color:var(--red);}
+.export-btn-danger:hover{background:var(--red-light);border-color:var(--red-border);}
+.export-btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff;}
+.export-btn-danger-solid:hover{background:#991b1b;border-color:#991b1b;}
+.export-confirm{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.export-confirm-text{font-size:11.5px;font-weight:600;color:var(--red);}
+.export-bar-actions[hidden],.export-confirm[hidden],.export-bar.confirming .export-bar-hint{display:none;}
+/* print-only blocks: added just before printing, removed afterwards, never shown on screen */
+.pr-only{display:none;}
+.pr-head{border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px;}
+.pr-course{font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);}
+.pr-meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.pr-meta strong{color:var(--text);}
+.pr-answer{margin:8px 0 4px;background:#fff;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:0 6px 6px 0;padding:8px 12px;}
+.pr-answer-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d97706;margin-bottom:3px;}
+.pr-answer-text{font-size:13px;color:var(--text);line-height:1.55;white-space:pre-wrap;}
+.pr-answer.empty .pr-answer-text{color:var(--text-muted);font-style:italic;}
+.pr-mywork{margin-top:24px;}
+.pr-list{padding-left:22px;margin:6px 0 14px;}
+.pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
+.pr-ref-group{margin:8px 0 10px;}
+.pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.pr-ref{font-size:13px;line-height:1.45;margin:3px 0;}
+.pr-ref a{color:var(--blue);font-weight:600;}
+.pr-ref span{display:block;color:var(--text-muted);font-size:11px;word-break:break-all;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  html,body{background:#fff!important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header,.config-panel,.top-panels,.export-bar,.sidebar,.page-nav,footer,.img-lightbox,.lesson-tools,
+  .socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref,#print-sheet{display:none!important;}
+  .pr-only{display:block;}
+  main{display:block;max-width:none;margin:0;padding:0;}
+  .section-block{margin-bottom:0;}
+  .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge{break-after:avoid;}
+  .socratic-block,.task-collapsible{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
+  .socratic-questions li{break-inside:avoid;}
+  .task-collapsible-header{cursor:default;}
+  .task-collapsible-body{display:block!important;}
+  .socratic-block,.screenshot-embed,.callout,.values-card,.mental-note-block,.lab-meta,.pr-answer,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed img{max-height:270px!important;cursor:default;}
+  a{text-decoration:none;}
+}
+</style>
 </head>
 <body>
 
@@ -43,7 +162,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </div>
   <h1>Review Enforced Policies and Explain Outcomes</h1>
   <div class="motivation-banner">
-    <p>With the AI landscape mapped in AI Protect, you now shift from visibility to enforcement. The intern's prompt that started this investigation is one example of AI activity — see how similar prompts appear as events and how policy decisions are made.</p>
+    <p>Visibility shows where AI is used. Enforcement decides what happens to each prompt and response, and you have to explain that decision to a user, an auditor and a risk owner.</p>
   </div>
 </header>
 
@@ -60,17 +179,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   <div class="config-body" id="config-body">
     <div class="config-grid">
       <div class="config-field">
-        <label for="firstname-input">First Name</label>
+        <label for="login-input">Login ID</label>
         <div class="config-field-row">
-          <input type="text" id="firstname-input" placeholder="Jane" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('firstname-input',this)" title="Copy">⎘</button>
-        </div>
-      </div>
-      <div class="config-field">
-        <label for="lastname-input">Last Name</label>
-        <div class="config-field-row">
-          <input type="text" id="lastname-input" placeholder="Doe" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('lastname-input',this)" title="Copy">⎘</button>
+          <input type="text" id="login-input" placeholder="exactly as in your lab access email" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('login-input',this)" title="Copy">⎘</button>
         </div>
       </div>
       <div class="config-field">
@@ -86,7 +198,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       </div>
     </div>
     <div class="config-derived" id="config-derived">
-      <span><strong>Login ID:</strong> <code class="d-login">&lt;firstname&gt;.&lt;lastname&gt;-ADMIN@thezerotrustexchange.com</code></span>
       <span><strong>SDC Portal:</strong> <code>https://sdc.zslogin.net/portal</code></span>
     </div>
   </div>
@@ -114,6 +225,20 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <button class="copy-all-btn" onclick="copyAllNs()" title="Copy all notes">⎘ Copy All</button>
   </div>
 </div>
+<div class="export-bar">
+  <span class="export-bar-label">EXPORT MY WORK</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
+  <div class="export-bar-actions">
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your answers, questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
+  </div>
+  <div class="export-confirm" id="export-confirm" role="alert" hidden>
+    <span class="export-confirm-text" id="export-confirm-text"></span>
+    <button type="button" class="export-btn export-btn-danger-solid" onclick="clearMyWork()">Yes, clear</button>
+    <button type="button" class="export-btn" id="export-confirm-cancel" onclick="cancelClearMyWork()">Cancel</button>
+  </div>
+</div>
 
 <main>
   <div class="content-col">
@@ -123,157 +248,319 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 2</div>
-        <p><strong>Scenario:</strong> With the AI landscape mapped in AI Protect, you now shift from visibility to enforcement. In Lab 1, you found where AI is used and how its resources are exposed. This lab covers how <strong>AI Guard</strong> inspects that usage in real time. Use AI Guard to review transaction events, confidence scores, Detector outcomes, and policy configuration — then collect evidence to hand off to auditors and risk owners showing how these controls map to the governance and compliance requirements that apply to your organization.</p>
+        <p><strong>Scenario:</strong> With the AI landscape mapped in AI Security, you now shift from visibility to enforcement. In Lab 1, you found where AI is used and how its resources are exposed. In this lab, you review how <strong>AI Guard</strong> inspects that usage in real time. The intern’s prompt that started this investigation is one example of AI activity; now you see how similar prompts appear as events and how policy decisions are made. You review transaction events, detector outcomes and policy configuration, and show auditors and risk owners how these controls map to governance and compliance requirements.</p>
+        <div class="layer-strip"><span class="layer-pill">Layer 1 · Discover (AI Security)</span><span class="layer-pill on">Layer 2 · Secure access (AI Guard)</span><span class="layer-pill">Layer 3 · Protect (AI Red Teaming)</span></div>
+        <p style="margin-top:8px;">This lab covers the second layer of AI Security: <strong>securing access</strong> to generative AI applications for users and apps.</p>
         <ul style="margin-top:10px;">
-          <li>Navigate AI Guard dashboard views for applications and users</li>
-          <li>Inspect transaction details including Detector confidence and model usage</li>
-          <li>Interpret Governance &amp; Compliance mappings and relate them to AI Guard configurations and events</li>
+          <li>Navigate AI Guard dashboard views for applications (DAS mode) and users (Proxy mode)</li>
+          <li>Inspect transaction details, including detector outcomes and model usage</li>
+          <li>Interpret Compliance &amp; Regulation mappings and relate them to AI Guard configurations and events</li>
         </ul>
         <div class="lab-meta">
+          <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Labs 0 and 1</div>
           <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
+          <div class="lab-meta-item"><strong>Roadshow sprint (15 min):</strong> <span class="task-tag core">CORE</span> Tasks 2.1–2.3, then 2.4 if time allows.</div>
         </div>
       </div>
 
-      <div class="callout callout-note"><p><strong>Note:</strong> In this lab, you track specific transactions, Detectors, and HIPAA citations across multiple tasks. Use any note-taking method you prefer — the <strong>ASK A QUESTION</strong> / <strong>ADD A NOTE</strong> boxes at the bottom of each task work well for this.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> In this lab you track specific transactions, detectors and HIPAA citations across several tasks. Record them in the <strong>Analyst questions</strong> boxes or in <strong>Add a Note</strong> at the end of the page; both are included in Export My Work.</p></div>
 
       <div class="socratic-block" id="soc-lab2">
         <div class="socratic-header">
           <span class="socratic-icon">💭</span>
-          <span class="socratic-label">THINK FIRST · READING ENFORCEMENT DECISIONS</span>
+          <span class="socratic-label">THINK FIRST · READING ENFORCEMENT</span>
         </div>
-        <p class="socratic-insight">AI Guard doesn't just say "allowed" or "blocked" — it says so separately for the prompt and the response, and it ties every decision back to a named Detector. Before you start reading transactions, think about what that separation buys you.</p>
+        <p class="socratic-insight">AI Guard makes a decision on every prompt and every response. Before you read its decisions, think about what they can tell you.</p>
         <ul class="socratic-questions">
-          <li>A transaction can show Prompt Action = Allowed and Response Action = Blocked. What does that combination tell you about where AI Guard is applying judgment?
+          <li>A transaction shows Prompt Action: Allowed and Response Action: Blocked. What does that tell you about where the risk came from?
             <div class="answer-area" data-section="lab2-q1">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — MODEL ANSWER</div>
-                  <div class="model-answer-text">It means the input passed inspection on its own — nothing suspicious in what the user asked — but the LLM's output triggered a Detector, e.g. the response leaked PII, code, or secrets that weren't visible in the prompt. This is exactly the intern's mistake pattern: an innocuous-looking request can still generate a response worth blocking.</div>
+                  <div class="model-answer-text">The user’s request was acceptable, but the model’s answer was not: for example it contained code, a malicious URL or sensitive data. Risk can come from the model as well as from the user, which is why AI Guard inspects both directions.</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>The same Detector (e.g. Secrets or PII) can appear under multiple HIPAA citations at once. Why doesn't that make the compliance mapping redundant?
+          <li>Why might the same detector (for example PII or Secrets) appear under several different HIPAA citations?
             <div class="answer-area" data-section="lab2-q2">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-                  <div class="model-answer-text">A single control can satisfy several regulatory obligations simultaneously — that's the point of enforcing it. Secrets detection serves both the "Security Management Process: Risk analysis" safeguard (finding the exposure) and "Access Control" (preventing unauthorized use of leaked credentials). One Detector, multiple compliance justifications — exactly what you'd tell an auditor.</div>
+                  <div class="model-answer-text">A detector is a capability, not a requirement. Stopping personal data or secrets from leaking supports general security standards, risk management and access control at the same time. One control can be evidence for several safeguards, depending on the context.</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>Why does this lab ask you to connect a Detector across three places — a live transaction, a Configuration, and the HIPAA Coverage page — instead of just showing you the compliance mapping directly?
+          <li>An app team wants AI Guard protection but runs a private model on-premises. Which mode fits, and why?
             <div class="answer-area" data-section="lab2-q3">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-                  <div class="model-answer-text">Because compliance mappings on paper mean nothing if they're not actually enforced. Confirming the same Detector name appears in a real blocked transaction AND in the active Configuration AND in the regulation mapping is what proves the control is live, not just documented — the difference between "we have a HIPAA policy" and "we can prove HIPAA policy fired."</div>
+                  <div class="model-answer-text">DAS/API mode. The app keeps its own connection to the model and calls AI Guard to check each prompt and response. Proxy mode puts AI Guard in the path and supports public LLM providers.</div>
                 </div>
               </div>
             </div>
           </li>
         </ul>
+      </div>
+
+      <h3>How AI Guard sees a prompt: Proxy and DAS/API modes</h3>
+
+      <p>AI Guard can work in two ways, and the dashboard has a view for each. In <strong>Proxy mode</strong>, AI Guard sits between the user or app and the model and inspects prompts and responses as they pass. In <strong>DAS/API mode</strong> (detection as a service), the application keeps its own connection to the model and asks AI Guard for a verdict on each prompt and response. You switch between the two views with <strong>Operating Mode</strong> at the bottom of AI Guard’s left navigation.</p>
+
+      <div class="mode-diagram" role="img" aria-label="Diagram of AI Guard in Proxy mode, where it sits between the user or app and the model, and in DAS or API mode, where the app asks AI Guard to check each prompt and response">
+      <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="Epilogue, Arial, sans-serif">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a6dcc"/></marker>
+          <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+        </defs>
+        <text x="0" y="16" font-size="13" font-weight="700" fill="#0f3d7a" letter-spacing="1">PROXY MODE · AI GUARD IS IN THE PATH</text>
+        <rect x="10" y="34" width="150" height="74" rx="10" fill="#fff" stroke="#5a7a9a" stroke-width="2"/>
+        <text x="85" y="66" font-size="15" font-weight="700" fill="#0d1a2e" text-anchor="middle">User or app</text>
+        <text x="85" y="88" font-size="12" fill="#5a7a9a" text-anchor="middle">sends a prompt</text>
+        <rect x="290" y="26" width="180" height="90" rx="10" fill="#7c3aed"/>
+        <text x="380" y="58" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">AI Guard</text>
+        <text x="380" y="80" font-size="12" fill="#fff" text-anchor="middle">prompt detectors →</text>
+        <text x="380" y="98" font-size="12" fill="#fff" text-anchor="middle">← response detectors</text>
+        <rect x="600" y="34" width="150" height="74" rx="10" fill="#0d1a2e"/>
+        <text x="675" y="66" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">LLM</text>
+        <text x="675" y="88" font-size="12" fill="#cbd5e1" text-anchor="middle">public provider</text>
+        <line x1="162" y1="58" x2="286" y2="58" stroke="#1a6dcc" stroke-width="2.5" marker-end="url(#ah)"/>
+        <line x1="472" y1="58" x2="596" y2="58" stroke="#1a6dcc" stroke-width="2.5" marker-end="url(#ah)"/>
+        <line x1="596" y1="88" x2="472" y2="88" stroke="#1a6dcc" stroke-width="2.5" marker-end="url(#ah)"/>
+        <line x1="286" y1="88" x2="162" y2="88" stroke="#1a6dcc" stroke-width="2.5" marker-end="url(#ah)"/>
+        <text x="224" y="50" font-size="11" fill="#1a6dcc" text-anchor="middle">prompt</text>
+        <text x="534" y="50" font-size="11" fill="#1a6dcc" text-anchor="middle">if allowed</text>
+        <text x="534" y="104" font-size="11" fill="#1a6dcc" text-anchor="middle">response</text>
+        <text x="224" y="104" font-size="11" fill="#1a6dcc" text-anchor="middle">if allowed</text>
+        <text x="380" y="140" font-size="12" fill="#5a7a9a" text-anchor="middle">Can block a prompt before the model sees it, or a response before the user sees it.</text>
+        <line x1="0" y1="160" x2="760" y2="160" stroke="#dbe3ef" stroke-width="1"/>
+        <text x="0" y="186" font-size="13" font-weight="700" fill="#0f3d7a" letter-spacing="1">DAS / API MODE · THE APP ASKS AI GUARD</text>
+        <rect x="10" y="204" width="150" height="74" rx="10" fill="#fff" stroke="#5a7a9a" stroke-width="2"/>
+        <text x="85" y="236" font-size="15" font-weight="700" fill="#0d1a2e" text-anchor="middle">AI app</text>
+        <text x="85" y="258" font-size="12" fill="#5a7a9a" text-anchor="middle">keeps its own LLM link</text>
+        <rect x="600" y="204" width="150" height="74" rx="10" fill="#0d1a2e"/>
+        <text x="675" y="236" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">LLM</text>
+        <text x="675" y="258" font-size="12" fill="#cbd5e1" text-anchor="middle">public or private</text>
+        <line x1="162" y1="226" x2="596" y2="226" stroke="#1a6dcc" stroke-width="2.5" marker-end="url(#ah)"/>
+        <line x1="596" y1="256" x2="162" y2="256" stroke="#1a6dcc" stroke-width="2.5" marker-end="url(#ah)"/>
+        <text x="380" y="220" font-size="11" fill="#1a6dcc" text-anchor="middle">prompt (direct)</text>
+        <text x="380" y="272" font-size="11" fill="#1a6dcc" text-anchor="middle">response (direct)</text>
+        <rect x="290" y="292" width="180" height="56" rx="10" fill="#7c3aed"/>
+        <text x="380" y="316" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">AI Guard API</text>
+        <text x="380" y="336" font-size="12" fill="#fff" text-anchor="middle">returns a verdict</text>
+        <path d="M200 262 C 220 300, 250 312, 286 316" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ap)"/>
+        <text x="22" y="318" font-size="11.5" fill="#7c3aed">① check prompt (IN) before the call</text>
+        <text x="22" y="338" font-size="11.5" fill="#7c3aed">② check response (OUT) after it</text>
+      </svg>
+      <div class="md-cap">Proxy mode supports public LLM providers; DAS/API mode works with public or private models, including on-premises ones. Source: Zscaler Help, <em>Architecture of AI Guard for Apps in Proxy and DAS/API Modes</em> (see Reference Links).</div>
       </div>
 
       <div class="task-collapsible open" id="tc-2-1">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 2.1</span>
-          <span class="task-collapsible-title">Inspect Application Transactions and Detector Outcomes</span>
+          <span class="task-collapsible-title">Inspect Application Transactions and Detector Outcomes (DAS mode)</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>Start at the AI Guard dashboard to see how AI activity appears as transactions for both applications and users. This connects the intern's prompt and similar activity to concrete events and policy decisions.</p>
-          <ul class="step-list">
-            <li>Open the Zidentity dashboard: in a browser, go to <code>https://sdc.zslogin.net/portal</code>.</li>
-            <li>Select the <strong>Zguard</strong> icon to open <strong>AI Guard</strong>.</li>
+      <p>In this task, you start at the AI Guard dashboard to see how AI activity appears as transactions for applications. This connects the intern’s prompt and similar activity to concrete events and policy decisions.</p>
+      <ul class="step-list">
+        <li>Open AI Guard:
+          <ul class="sub-steps">
+            <li>In a browser, go to <code>https://sdc.zslogin.net/portal</code>.</li>
+            <li>Select the <strong>Zguard</strong> tile to open AI Guard.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab2-p019-a.png" alt="Zidentity dashboard grid of tiles with the Zguard tile highlighted">
-            <div class="screenshot-caption">Open AI Guard from the Zidentity dashboard via the Zguard tile.</div>
-          </div>
-          <ul class="step-list">
-            <li>On the AI Guard dashboard, verify that the <strong>AI Applications</strong> tab is selected.</li>
-            <li>Observe the aggregates at the top: number of <strong>Apps</strong>, <strong>LLMs</strong>, <strong>Detections</strong>, and <strong>Transactions</strong>. These summary statistics help you understand AI application usage in your environment at a glance.</li>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-01.png" alt="Authentication Service dashboard with the Zguard tile" loading="lazy">
+        <div class="screenshot-caption">The Authentication Service dashboard: select <strong>Zguard</strong> to open AI Guard.</div>
+      </div>
+      <ul class="step-list">
+        <li>Under <strong>Operating Mode</strong> at the bottom of the left navigation, select <strong>DAS</strong>. The <strong>Dashboard</strong> now shows the AI applications that send their prompts and responses to AI Guard’s API.</li>
+        <li>Observe the totals at the top: <strong>Number of Apps</strong>, <strong>Number of Detections</strong> and <strong>Number of Transactions</strong>. They summarize AI application activity at a glance.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-02.png" alt="AI Guard Dashboard in DAS mode: Number of Apps, Number of Detections, Number of Transactions, and a Transactions table with App, User, Policy Name, Policy Control, Severity, Detections and Direction" loading="lazy">
+        <div class="screenshot-caption">DAS mode: totals at the top, then the Transactions table. The <strong>Direction</strong> column shows which side was checked: <strong>IN</strong> for a prompt going to the model, <strong>OUT</strong> for a response coming back.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select the date range (it may show <strong>Today</strong>) and choose <strong>Last 30 Days</strong> to see a broader set of transactions.</li>
+      </ul>
+      <div class="callout callout-troubleshoot"><p><strong>Troubleshooting:</strong> If no transactions appear, widen the date range. If the dashboard is still empty, tell your instructor: the shared tenant’s demo data may need a refresh.</p></div>
+      <ul class="step-list">
+        <li>In the <strong>Transactions</strong> table, review the transactions and identify:
+          <ul class="sub-steps">
+            <li>At least one <strong>IN</strong> transaction (a prompt check) and one <strong>OUT</strong> transaction (a response check).</li>
+            <li>The detections recorded for each, for example Language or Prompt Tags, and their severity.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab2-p020-a.png" alt="AI Guard Dashboard AI Applications tab with a transaction table showing Prompt Detections, Response Detections, LLM, Prompt Action, and Response Action columns">
-            <div class="screenshot-caption">The AI Applications table: each row is one transaction, with separate Prompt Action and Response Action outcomes plus which Detectors fired.</div>
-          </div>
-          <ul class="step-list">
-            <li>Select <strong>Today</strong> to expand the date range filter, then select <strong>Last 30 Days</strong> to see a broader set of transactions.</li>
-            <li>In the application table, select the <strong>View Details</strong> icon in the Details column of a transaction.</li>
-          </ul>
-          <div class="callout callout-note"><p><strong>Note:</strong> If no transactions are displayed for the current day, expand the date range filter to a longer search window.</p></div>
-          <ul class="step-list">
-            <li>Review the list of transactions for that application:
-              <ul class="sub-steps">
-                <li>Find at least one transaction where Prompt Actions and Response Actions are <strong>both Allowed</strong></li>
-                <li>Find at least one transaction where Prompt Actions is <strong>Allowed</strong> and Response Actions is <strong>Blocked</strong></li>
-              </ul>
-            </li>
-          </ul>
+        </li>
+        <li>Select <strong>View Details</strong> (the eye icon) in the <strong>Details</strong> column of a transaction to open its details. Scroll the table to the right if you can’t see the column.</li>
+      </ul>
+      <div class="socratic-block analyst-block soc-open" id="an-lab2-t1">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which application generated the most detections in the last 30 days?
+            <div class="answer-area" data-section="lab2-t1-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>App</strong> column of the Transactions table; use <strong>Type to filter</strong> to isolate one app and compare.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Roughly how many transactions are IN (prompt checks) compared with OUT (response checks)? What would a big difference suggest?
+            <div class="answer-area" data-section="lab2-t1-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Direction</strong> column. If an app only sends IN checks, its responses aren’t being inspected: ask the app team to check responses too.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You switched AI Guard to DAS mode, read the application totals, widened the date range and identified prompt (IN) and response (OUT) checks in the Transactions table.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-2-2">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 2.2</span>
-          <span class="task-collapsible-title">Inspect User Transactions and Detector Outcomes</span>
+          <span class="task-collapsible-title">Inspect User Transactions and Detector Outcomes (Proxy mode)</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>Building on what you saw in Task 2.1, focus on a single user transaction. Trace exactly how AI Guard evaluated one prompt and its response so you can explain the decision to stakeholders.</p>
-          <ul class="step-list">
-            <li>Go to <strong>Dashboard</strong> in AI Guard, then select the <strong>Users</strong> tab.</li>
-            <li>Select <strong>Today</strong> to expand the date range filter, then select <strong>Last 30 Days</strong> so you can see a broader set of transactions.</li>
+      <p>Building on Task 2.1, you now focus on user traffic and on a single user transaction. You trace exactly how AI Guard evaluated one prompt and its response, so you can explain the decision to stakeholders.</p>
+      <ul class="step-list">
+        <li>Under <strong>Operating Mode</strong>, select <strong>Proxy</strong>, then go to <strong>Dashboard</strong> and select the <strong>Users</strong> tab.</li>
+        <li>Select the date range (it may show <strong>Today</strong>) and choose <strong>Last 30 Days</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-03.png" alt="AI Guard Dashboard in Proxy mode, Users tab: Number of Users, Number of LLMs, Number of Detections, Number of Transactions and a transactions table" loading="lazy">
+        <div class="screenshot-caption">Proxy mode, Users tab: totals for users, LLMs, detections and transactions, then one row per user transaction. Scroll the table right for <strong>Prompt Action</strong>, <strong>Response Action</strong> and the eye icon in <strong>Details</strong>.</div>
+      </div>
+      <ul class="step-list">
+        <li>In the Users table, use the <strong>Prompt Action</strong> and <strong>Response Action</strong> columns to identify:
+          <ul class="sub-steps">
+            <li>At least one transaction where both are <strong>Allowed</strong>.</li>
+            <li>At least one transaction where the Prompt Action is <strong>Allowed</strong> and the Response Action is <strong>Blocked</strong>.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab2-p022-a.png" alt="AI Guard Dashboard with a tooltip pointing to the Users tab">
-            <div class="screenshot-caption">Switch from AI Applications to the <strong>Users</strong> tab to see transactions grouped by user identity instead of app.</div>
-          </div>
-          <ul class="step-list">
-            <li>In the Users table, select <strong>View Details</strong> (the eye icon) in the Details column of a transaction.</li>
+        </li>
+        <li>For the transaction with the blocked response, select <strong>View Details</strong> (the eye icon) in the <strong>Details</strong> column.</li>
+      </ul>
+      <ul class="step-list">
+        <li>Review the <strong>Transaction Details</strong>. They have five sections you can expand and collapse:
+          <ul class="sub-steps">
+            <li><strong>Overview</strong></li>
+            <li><strong>Detection Summary</strong></li>
+            <li><strong>Performance &amp; Network Stats</strong></li>
+            <li><strong>Custom Request Headers</strong></li>
+            <li><strong>Prompt Details</strong></li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab2-p023-a.png" alt="AI Guard Users dashboard table with a tooltip pointing to the View Details icon on a transaction row">
-            <div class="screenshot-caption">The Users table: 8 transactions across 2 users, with Prompt/Response Detections and Actions per row — click the eye icon to open one.</div>
-          </div>
-          <ul class="step-list">
-            <li>Review the list of recent transactions for that user, including: <strong>Overview</strong>, <strong>Detection Summary</strong>, <strong>Performance &amp; Network Stats</strong>, and <strong>Prompt Details</strong> (Prompt and Response).</li>
-            <li>In the Overview section of the transaction detail, review:
-              <ul class="sub-steps">
-                <li><strong>Timestamp</strong> and <strong>user identity</strong></li>
-                <li><strong>Policy name</strong> and <strong>severity</strong></li>
-                <li><strong>LLM provider</strong> and <strong>user agent</strong></li>
-                <li><strong>Prompt Action</strong> and <strong>Response Action</strong> outcomes</li>
-              </ul>
-            </li>
-            <li>Review the <strong>Detection Summary</strong> and identify:
-              <ul class="sub-steps">
-                <li>Which Detectors triggered (for example, Prompt Injection, PII, Secrets, Toxicity, MaliciousURL, Gibberish, Invisible Text)</li>
-                <li>The result for each Detector — <strong>Allowed</strong>, <strong>Detected</strong>, or <strong>Blocked</strong></li>
-              </ul>
-            </li>
-            <li>Open the <strong>Prompt Details</strong> section to read the prompt that was evaluated. Relate the content of the prompt back to the Detectors that triggered and the actions that were taken.</li>
-            <li>If available, open the <strong>Response Details</strong> section to view the LLM response that was evaluated. Consider how the response content relates to the Detector outcomes and policy actions.</li>
+        </li>
+        <li>In the <strong>Overview</strong> section, review:
+          <ul class="sub-steps">
+            <li>Date and user</li>
+            <li>User agent</li>
+            <li>LLM and LLM model</li>
+            <li>Policy and policy control</li>
+            <li>Severity</li>
           </ul>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You can explain how AI Guard evaluated application and user transactions, including which Detectors triggered, what actions were taken on the prompt and response, and how to use these tables to correlate application- and user-related event data.</p></div>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-04.png" alt="Transaction Details panel with Overview (date, user, user agent, LLM, policy, policy control, severity) and Detection Summary (prompt action, response action, prompt and response tags)" loading="lazy">
+        <div class="screenshot-caption">Transaction Details: the Overview shows who, which model and which policy; the Detection Summary shows what each side triggered and the action taken.</div>
+      </div>
+      <ul class="step-list">
+        <li>Review the <strong>Detection Summary</strong> and identify:
+          <ul class="sub-steps">
+            <li>Which detectors triggered (for example Prompt Injection, PII, Secrets, Toxicity, Malicious URL, Gibberish, Invisible Text, Code)</li>
+            <li>The result for each detector: Allowed, Detected or Blocked</li>
+          </ul>
+        </li>
+        <li>Open <strong>Prompt Details</strong> and select the displayed prompt to read it. Relate its content to the detectors that triggered and the action taken.</li>
+        <li>If it is available, read the response that was evaluated. Consider how its content relates to the detector outcomes and the policy action.</li>
+      </ul>
+      <div class="go-further">
+        <div class="go-further-label">Go further (optional) · the whole conversation</div>
+      <p>At the top of the Transaction Details, select <strong>View conversation</strong> to see the transaction in the context of the full conversation it belongs to.</p>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab2-t2">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>For the transaction with the blocked response: which detector blocked it, and was it on the prompt or the response?
+            <div class="answer-area" data-section="lab2-t2-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Detection Summary</strong>: Response Action and the response detectors or tags.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>In one or two sentences, how would you explain this block to the user who saw it?
+            <div class="answer-area" data-section="lab2-t2-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Combine the Overview (policy and policy control) with the Detection Summary (which detector, which side). Good explanations say what was detected and why it matters, not just “policy says no”.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You can explain how AI Guard evaluated application and user transactions: which detectors triggered, what action was taken on the prompt and on the response, and how the DAS and Proxy views let you correlate application and user event data.</p></div>
         </div>
       </div>
 
@@ -281,30 +568,87 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 2.3</span>
           <span class="task-collapsible-title">Explore Governance and Compliance Regulation Mapping</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>Now that you understand how individual transactions and Detectors behave, shift to the governance view. See how the same Detectors you observed in transactions are mapped to HIPAA safeguards so you can speak to compliance requirements.</p>
-          <ul class="step-list">
-            <li>Go to <strong>Security &gt; Policies &gt; Compliance &amp; Regulation</strong> from the AI Guard dashboard.</li>
+      <p>Now that you understand how individual transactions and detectors behave, you shift to the governance view. You see how the detectors you observed in transactions map to HIPAA safeguards, so you can speak to compliance requirements.</p>
+      <ul class="step-list">
+        <li>Go to <strong>Security &gt; Policies &gt; Compliance &amp; Regulation</strong> in AI Guard’s left navigation, and select the <strong>Regulatory Coverage</strong> tab.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-05.png" alt="AI Compliance and Regulation Information page, Regulatory Coverage tab, with HIPAA Coverage expanded to list its citations, then EU AI Act Coverage and NIST AI Framework Coverage" loading="lazy">
+        <div class="screenshot-caption">Regulatory Coverage: HIPAA Coverage lists its citations; EU AI Act and NIST AI Framework coverage follow below.</div>
+      </div>
+      <ul class="step-list">
+        <li>In <strong>HIPAA Coverage</strong>, expand <strong>45 CFR § 164.306 – Security standards: General rules</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-08.png" alt="HIPAA 45 CFR 164.306 expanded, with a Detector column (Gibberish, Secrets) and a Summary explaining how each detector protects ePHI" loading="lazy">
+        <div class="screenshot-caption">Each citation lists the detectors that support it, with a <strong>Summary</strong> of how the detector helps protect electronic protected health information (ePHI).</div>
+      </div>
+      <ul class="step-list">
+        <li>Review the <strong>Detector</strong> column and record three detectors you see (for example Gibberish, Secrets, PII, Prompt Injection, Toxicity, Invisible Text or Malicious URL). You use them in Task 2.4.</li>
+        <li>Read the <strong>Summary</strong> for each detector you chose and record:
+          <ul class="sub-steps">
+            <li>What type of input or behavior it is designed to detect.</li>
+            <li>How that detection helps protect ePHI from threats or from uses and disclosures that aren’t allowed.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab2-p025-a.png" alt="AI Compliance & Regulation Information page listing HIPAA Coverage, EU AI Act Coverage, and NIST AI Framework Coverage">
-            <div class="screenshot-caption">The Compliance &amp; Regulation page covers three frameworks: HIPAA, the EU AI Act, and the NIST AI Framework.</div>
-          </div>
-          <ul class="step-list">
-            <li>Locate the <strong>HIPAA Coverage</strong> section and expand <strong>45 CFR § 164.306 – Security standards: General rules</strong>.</li>
-            <li>Review the Detector column and note three Detectors to use in later tasks — for example, <strong>Gibberish</strong>, <strong>Secrets</strong>, <strong>PII</strong>, <strong>Prompt Injection</strong>, <strong>Toxicity</strong>, <strong>Invisible Text</strong>, or <strong>Malicious URL</strong>.</li>
-            <li>Read the Summary for each Detector you selected and record:
-              <ul class="sub-steps">
-                <li><strong>What</strong> type of input or behavior it is designed to detect</li>
-                <li><strong>How</strong> that detection helps protect electronic protected health information (ePHI) from threats or impermissible uses or disclosures</li>
-              </ul>
-            </li>
-            <li>Expand another HIPAA citation, such as <strong>Administrative safeguards: Security Management Process: Risk analysis</strong>, <strong>Risk management</strong>, or <strong>Technical safeguards: Access Control</strong>.</li>
-            <li>Identify at least one Detector that appears in <strong>both</strong> sections — for example, Secrets, PII, Toxicity, Prompt Injection, or MaliciousURL. Record and compare the Summary text for each.</li>
+        </li>
+        <li>Expand another HIPAA citation, such as:
+          <ul class="sub-steps">
+            <li>§ 164.308(a)(1)(ii)(A) – Administrative safeguards: Security Management Process: Risk analysis</li>
+            <li>§ 164.308(a)(1)(ii)(B) – Administrative safeguards: Security Management Process: Risk management</li>
+            <li>§ 164.312(a)(1) – Technical safeguards: Access Control</li>
           </ul>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You have opened the HIPAA Coverage section, reviewed Detector mappings under 45 CFR § 164.306 and at least one additional HIPAA citation, and identified how Detectors such as Gibberish, Secrets, PII, Prompt Injection, Toxicity, Invisible Text, and MaliciousURL support different HIPAA safeguards. You understand that the same Detector can contribute to several HIPAA requirements depending on the control context.</p></div>
+        </li>
+        <li>Identify at least one detector that appears in both citations (for example Secrets, PII, Toxicity, Prompt Injection or Malicious URL) and compare its Summary text in each.</li>
+      </ul>
+      <div class="callout callout-info"><p><strong>Australian lens:</strong> HIPAA is a US law, and the tenant maps US and EU frameworks, not Australian ones. The method still transfers: <strong>detector → event → requirement</strong>. Australia’s Privacy Act requires organisations to take reasonable steps to protect personal information from misuse, loss and unauthorised access or disclosure (APP 11), and the OAIC’s guidance on commercially available AI products recommends, as best practice, not entering personal information, particularly sensitive information, into publicly available generative AI tools. That is the intern’s incident. Detectors such as PII and Secrets are the evidence that you take those “reasonable steps”. See the <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products" target="_blank" rel="noopener noreferrer">OAIC guidance</a>.</p></div>
+      <div class="go-further">
+        <div class="go-further-label">Go further (optional) · other frameworks</div>
+      <p>Expand <strong>EU AI Act Coverage</strong> and <strong>NIST AI Framework Coverage</strong> on the same tab, and open the <strong>NIST AI RMF Coverage</strong> tab. Do the detectors you recorded appear there too? One detector set can support several frameworks.</p>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab2-t3">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which three detectors did you record under § 164.306, and what does each one detect?
+            <div class="answer-area" data-section="lab2-t3-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Detector</strong> and <strong>Summary</strong> columns of § 164.306.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which detector appeared in both citations you opened, and how did its Summary change between them?
+            <div class="answer-area" data-section="lab2-t3-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Compare the Summary text side by side. The detector is the same; the safeguard it supports (and so the wording) changes with the citation.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You opened HIPAA Coverage, reviewed the detector mappings under § 164.306 and at least one more citation, and identified how detectors such as Gibberish, Secrets, PII, Prompt Injection, Toxicity, Invisible Text and Malicious URL support different HIPAA safeguards. The same detector can support several requirements, depending on the control context.</p></div>
         </div>
       </div>
 
@@ -312,41 +656,109 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 2.4</span>
           <span class="task-collapsible-title">Map HIPAA Coverage to an AI Guard Configuration</span>
+          <span class="task-tag iftime" title="Do it if you have time">IF TIME</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>Connect everything you have seen — transactions, Detectors, and HIPAA mappings — to a specific AI Guard configuration. Interpret how the configured Detectors support HIPAA safeguards without making changes to the tenant.</p>
-          <ul class="step-list">
-            <li>Go to <strong>Security &gt; Policies &gt; Configurations</strong>.</li>
+      <p>In the final task, you connect everything you have seen (transactions, detectors and HIPAA mappings) back to a specific AI Guard configuration. The tenant is read-only, so you don’t change anything; you interpret how the configured detectors support HIPAA safeguards.</p>
+      <ul class="step-list">
+        <li>Go to <strong>Security &gt; Policies &gt; Configurations</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-06.png" alt="Configurations list with ID, Name and Description, Prompt Detectors, Response Detectors and Controls columns, and a legend for Block, Allow, Detect and severity" loading="lazy">
+        <div class="screenshot-caption">Configurations: each row lists its prompt and response detectors as coloured chips, and the number of controls. The legend at the bottom explains the colours and arrows.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>View Details</strong> (the eye icon) in the action column of the <strong>Zscaler GenAI User Inspection</strong> configuration.</li>
+        <li>Review the <strong>View Configuration Details</strong>:
+          <ul class="sub-steps">
+            <li><strong>Name</strong> and <strong>Description</strong></li>
+            <li><strong>Controls</strong>: identify all the policy controls associated with this configuration. They show how the policy is meant to manage AI usage.</li>
+            <li><strong>Prompt Detectors</strong> and <strong>Response Detectors</strong></li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab2-p027-a.png" alt="AI Guard Configurations table listing Zscaler GenAI User Inspection, Proxy mode policy, and DAS mode policy with Prompt Detectors, Response Detectors, and Controls columns">
-            <div class="screenshot-caption">Three configurations: <strong>Zscaler GenAI User Inspection</strong> (id 1168) has the broadest Detector set and 7 controls.</div>
-          </div>
-          <ul class="step-list">
-            <li>Select the <strong>View Details</strong> icon in the Action column of the Configurations table.</li>
-            <li>Review the Configuration Details, including <strong>Name</strong> and <strong>Description</strong>.</li>
-            <li>In the <strong>Controls</strong> section, identify the number of policy controls associated with this configuration. Multiple controls exist in each policy.</li>
-            <li>Review the <strong>Prompt Detectors</strong> section and look for Detectors that also appear in HIPAA Coverage from Task 2.3, such as <strong>Gibberish</strong>, <strong>Secrets</strong>, <strong>PII / Personal Data</strong>, <strong>Prompt Injection</strong>, or <strong>Toxicity</strong>.</li>
-            <li>Review the <strong>Response Detectors</strong> area (if present) and note any overlap with HIPAA Coverage from Task 2.3, such as <strong>MaliciousURL / Malicious URL</strong>, <strong>URL Reachability</strong>, <strong>Invisible Text</strong>, or <strong>Code</strong>.</li>
-            <li>Identify two Prompt Detectors that appear in <strong>both</strong> the Zscaler Gen AI User Inspection configuration and HIPAA Coverage from Task 2.3 — for example, Secrets, MaliciousURL, Prompt Injection, PII, Toxicity.</li>
-            <li>Go to <strong>Security &gt; Policies &gt; Compliance &amp; Regulation</strong> and expand <strong>HIPAA Coverage &gt; 45 CFR § 164.306 – Security standards: General rules</strong>. Use the notes you captured in Task 2.3 to confirm how these Detectors support HIPAA safeguards.</li>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab2-07.png" alt="View Configuration Details for Zscaler GenAI User Inspection: name, description, User Policy Controls, prompt detectors and response detectors as coloured chips" loading="lazy">
+        <div class="screenshot-caption">View Configuration Details: the prompt and response detectors of <strong>Zscaler GenAI User Inspection</strong>, each chip coloured by action and marked with its severity.</div>
+      </div>
+      <h4>How to read the detector chips</h4>
+      <table class="legend-table">
+        <thead><tr><th>What you see</th><th>Meaning</th><th>Example in this configuration</th></tr></thead>
+        <tbody>
+          <tr><td>Chip colour</td><td><span class="chip block">red</span> = <strong>Block</strong> · <span class="chip allow">green</span> = <strong>Allow</strong> · <span class="chip detect">blue</span> = <strong>Detect</strong> (log it, don’t stop it)</td><td>Toxicity, Prompt Injection and Malicious URL are red (blocked); Gibberish, PII and Secrets are blue (detected)</td></tr>
+          <tr><td>Arrow on the chip</td><td>Severity: ⌃⌃ Critical · ⌃ High · ⌄ Medium · ⌄⌄ Low · = Info</td><td>Toxicity ⌃⌃ (Critical), Prompt Injection ⌃ (High), Gibberish ⌄⌄ (Low)</td></tr>
+          <tr><td>Prompt vs response row</td><td>The same detector can be set differently for prompts (going to the model) and responses (coming back)</td><td>Gibberish appears in both rows</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-info"><p><strong>Tip:</strong> The legend under the Configurations table is the source of truth for colours and arrows. Check it if your tenant looks different.</p></div>
+      <ul class="step-list">
+        <li>Review the <strong>Prompt Detectors</strong> and look for detectors that also appear in HIPAA Coverage from Task 2.3, such as:
+          <ul class="sub-steps">
+            <li>Gibberish</li>
+            <li>Secrets</li>
+            <li>PII</li>
+            <li>Prompt Injection</li>
+            <li>Toxicity</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab2-p028-a.png" alt="HIPAA Coverage expanded showing Gibberish and Secrets detector summaries under 45 CFR 164.306">
-            <div class="screenshot-caption">The Gibberish and Secrets Detector summaries under 45 CFR § 164.306 — both map back to protecting ePHI from adversarial prompts and credential exposure.</div>
-          </div>
-          <ul class="step-list">
-            <li>Refer back to the transaction you analyzed in Task 2.2 and identify one Detector that:
-              <ul class="sub-steps">
-                <li>Triggered in that transaction's Detection Summary, and</li>
-                <li>Is enabled in this configuration and appears in HIPAA Coverage</li>
-              </ul>
-              Use the Detector you noted earlier, if possible, so you can follow a single Detector across the event, configuration, and HIPAA safeguard.
-            </li>
-            <li>Identify how that single Detector connects the event, the configuration, and the HIPAA safeguard. Use your notes from the earlier tasks to explain this connection clearly to an auditor or risk owner.</li>
+        </li>
+        <li>Review the <strong>Response Detectors</strong> and note any overlap with HIPAA Coverage, such as:
+          <ul class="sub-steps">
+            <li>Malicious URL</li>
+            <li>URL Reachability</li>
+            <li>Invisible Text</li>
+            <li>Code</li>
           </ul>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You have opened a relevant AI Guard configuration, reviewed its Prompt Detectors and Response Detectors, and confirmed that several Detectors (such as Secrets, PII, Prompt Injection, Toxicity, Gibberish, Invisible Text, and MaliciousURL) match those mapped under HIPAA Coverage. You can explain how the configuration's Detector set supports HIPAA safeguards and how a Detector you observed in a real transaction connects event behavior back to compliance requirements.</p></div>
+        </li>
+        <li>Identify two prompt detectors that appear both in the Zscaler GenAI User Inspection configuration and in HIPAA Coverage (for example Secrets, Prompt Injection, PII or Toxicity). Use your notes from Task 2.3, or reopen <strong>Security &gt; Policies &gt; Compliance &amp; Regulation &gt; Regulatory Coverage</strong> and expand <strong>HIPAA Coverage &gt; 45 CFR § 164.306</strong>.</li>
+        <li>Refer back to the transaction you analyzed in Task 2.2 and identify one detector that:
+          <ul class="sub-steps">
+            <li>triggered in that transaction’s Detection Summary, and</li>
+            <li>is enabled in this configuration and appears in HIPAA Coverage. Use a detector you recorded earlier if you can, so you follow a single detector across the event, the configuration and the HIPAA safeguard.</li>
+          </ul>
+        </li>
+        <li>Explain how that one detector connects the event, the configuration and the HIPAA safeguard, as you would to an auditor or risk owner.</li>
+      </ul>
+      <div class="socratic-block analyst-block soc-open" id="an-lab2-t4">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Complete this sentence for an auditor: “&lt;Detector&gt; fired on &lt;transaction&gt;; it is set to &lt;action and severity&gt; in &lt;configuration&gt;; and it supports &lt;HIPAA citation&gt; because …”
+            <div class="answer-area" data-section="lab2-t4-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Detector and transaction: Task 2.2’s Detection Summary. Action and severity: the chip colour and arrow in View Configuration Details. Citation and reason: the Summary text you recorded in Task 2.3.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which detector in this configuration is set to Detect rather than Block, and would you change that for your organization? Why?
+            <div class="answer-area" data-section="lab2-t4-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The blue chips. Detect suits detectors with more false positives or lower risk (log and coach); Block suits clear-cut risks such as prompt injection or malicious URLs.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You opened an AI Guard configuration, reviewed its prompt and response detectors and their actions and severities, and confirmed that several detectors (such as Secrets, PII, Prompt Injection, Toxicity, Gibberish, Invisible Text and Malicious URL) match those mapped under HIPAA Coverage. You can explain how one detector connects a real event, its configuration and a compliance requirement.</p></div>
         </div>
       </div>
 
@@ -354,7 +766,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">AI Guard = enforcement. Every transaction has a separate <strong>Prompt Action</strong> and <strong>Response Action</strong> — they can differ. <strong>Detectors</strong> (PII, Secrets, Toxicity, Prompt Injection, Gibberish, Invisible Text, MaliciousURL) drive both, and the same Detector can map to multiple HIPAA/EU AI Act/NIST citations. Trace one Detector across a live transaction → its Configuration → its Compliance mapping to prove a control is actually enforced, not just documented.</div>
+          <div class="mental-note-block-text">AI Guard is <strong>enforcement</strong>. It sees prompts and responses in two ways: <strong>Proxy</strong> (in the path) and <strong>DAS/API</strong> (the app asks for a verdict). Every detector has an <strong>action</strong> (chip colour: Block, Allow, Detect) and a <strong>severity</strong> (arrow). One detector can support several safeguards, so explain a decision as a chain: <strong>event → configuration → requirement</strong>.</div>
         </div>
       </div>
 
@@ -363,7 +775,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div>
             <div class="tool-label">ASK A QUESTION</div>
             <textarea class="tool-textarea" id="q-lab2" placeholder="What are you unsure about?" rows="3"></textarea>
-            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab2','Lab 2: Review Enforced Policies & Outcomes')">Add Question</button></div>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab2','Lab 2: Review Enforced Policies &amp; Outcomes')">Add Question</button></div>
           </div>
           <div>
             <div class="tool-label">ADD A NOTE</div>
@@ -380,25 +792,80 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <a href="index.html" class="hub-link">← EDU-112 Lab Hub</a>
     </div>
+    <!-- sidebar:begin top -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB TOPOLOGY</div>
+      <div class="sidebar-topology">
+        <img src="screenshots/topology.png" alt="Lab access map: your browser signs in at the SDC portal (sdc.zslogin.net/portal); the Authentication Service dashboard opens the AI Security console (Labs 1 and 3) and the Zguard tile opens AI Guard (Lab 2); the shared demo tenant is read-only" title="Click to expand">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">PORTAL CREDENTIALS</div>
+      <div class="sidebar-cred-list">
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">SDC Admin (lab access email)<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">URL</span><code class="scr-value">https://sdc.zslogin.net/portal</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value d-login">&lt;firstname&gt;.&lt;lastname&gt;-ADMIN@thezerotrustexchange.com</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value var-pass">&lt;SDC Password&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Note</span><span class="scr-note">Use the Login ID exactly as written in your lab access email.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- sidebar:end top -->
 
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab2-1" onchange="toggleDone(this)"><label for="chk-lab2-1">Task 2.1: Application transactions inspected</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab2-2" onchange="toggleDone(this)"><label for="chk-lab2-2">Task 2.2: User transaction inspected</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab2-1" onchange="toggleDone(this)"><label for="chk-lab2-1">Task 2.1: Application transactions inspected (DAS)</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab2-2" onchange="toggleDone(this)"><label for="chk-lab2-2">Task 2.2: User transaction inspected (Proxy)</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab2-3" onchange="toggleDone(this)"><label for="chk-lab2-3">Task 2.3: Compliance mapping explored</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab2-4" onchange="toggleDone(this)"><label for="chk-lab2-4">Task 2.4: HIPAA mapped to configuration</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab2-4" onchange="toggleDone(this)"><label for="chk-lab2-4">Task 2.4: HIPAA mapped to a configuration</label></li>
       </ul>
     </div>
+    <!-- sidebar:begin refs -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">REFERENCE LINKS</div>
+      <div class="ref-links">
+        <div class="ref-group">
+          <div class="ref-group-label">Before the tasks · Proxy and DAS/API modes</div>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-apps-infra/architecture-ai-guard-apps-proxy-das-api-mode" target="_blank" rel="noopener noreferrer" title="How AI Guard works in Proxy mode and in DAS/API mode: the source for this lab's diagram">Architecture of AI Guard in Proxy and DAS/API Modes</a>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-users/understanding-ai-guard-users-architecture" target="_blank" rel="noopener noreferrer" title="The general architecture of AI Guard for Users with public GenAI applications">Understanding AI Guard for Users Architecture</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 2.1 · Application transactions (DAS)</div>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-apps-infra/about-ai-guard-dashboard" target="_blank" rel="noopener noreferrer" title="The AI Guard dashboard for applications: transactions, conversations and the Transaction Details window">About AI Guard Dashboard (AI Guard for Apps)</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 2.2 · User transactions (Proxy)</div>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-users/about-ai-guard-dashboard" target="_blank" rel="noopener noreferrer" title="The dashboard columns you use in Task 2.2, including severity, prompt and response detections, and Prompt Action / Response Action">About AI Guard Dashboard (AI Guard for Users)</a>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-users/about-ai-guard-detection-summary" target="_blank" rel="noopener noreferrer" title="How to open and read a transaction's Detection Summary">About AI Guard Detection Summary</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Tasks 2.3–2.4 · Detectors and configurations</div>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-users/adding-and-managing-ai-guard-policy-configurations" target="_blank" rel="noopener noreferrer" title="Policy configurations and the View Configuration Details window you open in Task 2.4">Adding and Managing AI Guard Policy Configurations</a>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-users/managing-ai-guard-policy-control" target="_blank" rel="noopener noreferrer" title="Policy controls, the Controls section of the configuration you review in Task 2.4">Managing AI Guard Policy Control</a>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-users/best-practices-runbook-pii-detector" target="_blank" rel="noopener noreferrer" title="How the PII detector works, with example scenarios: one of the detectors you map to HIPAA">Best Practices Runbook: PII Detector</a>
+        </div>
+        <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
+      </div>
+    </div>
+    <!-- sidebar:end refs -->
 
     <div class="quick-ref" id="quick-ref">
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
-        <div class="qr-item"><div class="qr-term">Detector</div><div class="qr-def">An AI Guard inspection rule (PII, Secrets, Toxicity, Prompt Injection, Gibberish, Invisible Text, MaliciousURL) that drives an Allow/Block/Detect decision.</div></div>
-        <div class="qr-item"><div class="qr-term">Prompt Action / Response Action</div><div class="qr-def">Two separate outcomes per transaction — a prompt can be Allowed while its response is Blocked, or vice versa.</div></div>
-        <div class="qr-item"><div class="qr-term">Configuration</div><div class="qr-def">A named set of Prompt Detectors, Response Detectors, and Controls applied to traffic — e.g. "Zscaler GenAI User Inspection."</div></div>
-        <div class="qr-item"><div class="qr-term">Compliance &amp; Regulation mapping</div><div class="qr-def">AI Guard's view tying Detectors to specific safeguards under HIPAA, the EU AI Act, and the NIST AI Framework.</div></div>
-        <div class="qr-item"><div class="qr-term">45 CFR § 164.306</div><div class="qr-def">A HIPAA Security Rule citation ("Security standards: General rules") mapped to Detectors like Gibberish and Secrets.</div></div>
+        <div class="qr-item"><div class="qr-term">AI Guard</div><div class="qr-def">Inspects prompts and responses and applies detector-based policy (Block, Allow, Detect).</div></div>
+        <div class="qr-item"><div class="qr-term">Proxy mode</div><div class="qr-def">AI Guard sits in the path between the user or app and a public LLM provider.</div></div>
+        <div class="qr-item"><div class="qr-term">DAS/API mode</div><div class="qr-def">Detection as a service: the app keeps its own model connection and calls AI Guard to check each prompt and response.</div></div>
+        <div class="qr-item"><div class="qr-term">Direction IN / OUT</div><div class="qr-def">In the DAS view: IN is a prompt check, OUT is a response check.</div></div>
+        <div class="qr-item"><div class="qr-term">Detector</div><div class="qr-def">An inspection capability such as PII, Secrets, Toxicity, Prompt Injection or Malicious URL.</div></div>
+        <div class="qr-item"><div class="qr-term">Prompt / Response Action</div><div class="qr-def">What AI Guard did with each side of a transaction: Allowed or Blocked.</div></div>
+        <div class="qr-item"><div class="qr-term">Configuration</div><div class="qr-def">A named set of prompt detectors, response detectors and controls (for example Zscaler GenAI User Inspection).</div></div>
+        <div class="qr-item"><div class="qr-term">45 CFR § 164.306</div><div class="qr-def">HIPAA Security Rule general requirements for protecting ePHI.</div></div>
+        <div class="qr-item"><div class="qr-term">ePHI</div><div class="qr-def">Electronic protected health information, the data HIPAA protects.</div></div>
       </div>
     </div>
   </aside>
@@ -409,7 +876,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <span class="page-nav-label">← PREVIOUS</span>
     <span class="page-nav-title">Lab 1: Discover &amp; Analyze AI Usage</span>
   </a>
-  <div class="page-nav-message">You've proven the controls fire. Now test whether they hold up under attack.</div>
+  <div class="page-nav-message">You can explain a decision. Now test whether the apps hold up under attack.</div>
   <a class="page-nav-btn page-nav-next" href="lab3.html">
     <span class="page-nav-label">NEXT →</span>
     <span class="page-nav-title">Lab 3: Review Test Runs &amp; Harden AI Assets</span>
@@ -424,30 +891,33 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <script>
 const CONFIG_KEY='edu112-sdc-lab-config';
 const COLLAPSE_KEY='edu112-config-collapsed';
+const LOGIN_PH='<firstname>.<lastname>-ADMIN@thezerotrustexchange.com';
+const PASS_PH='<SDC Password>';
+function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
 function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
 (function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
 function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(COLLAPSE_KEY,collapsed?'1':'0');}catch(e){}}
-function updateToggleSummary(){var first=document.getElementById('firstname-input').value.trim();var last=document.getElementById('lastname-input').value.trim();var s=document.getElementById('config-toggle-summary');var bits=[first,last].filter(Boolean).join(' ');s.textContent=bits?' — '+bits:'';}
+function updateToggleSummary(){var login=document.getElementById('login-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=login?' — '+login:'';}
 function slugify(str){return str.trim().toLowerCase().replace(/\s+/g,'');}
-function loadConfig(){try{var saved=localStorage.getItem(CONFIG_KEY);if(saved){var cfg=JSON.parse(saved);document.getElementById('firstname-input').value=cfg.first||'';document.getElementById('lastname-input').value=cfg.last||'';document.getElementById('pass-input').value=cfg.pass||'';}if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
-function saveConfig(){var cfg={first:document.getElementById('firstname-input').value.trim(),last:document.getElementById('lastname-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
-function clearConfig(){['firstname-input','lastname-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
+function loadConfig(){try{var cfg=readCfg();var login=cfg.login||((cfg.first&&cfg.last)?slugify(cfg.first)+'.'+slugify(cfg.last)+'-ADMIN@thezerotrustexchange.com':'');document.getElementById('login-input').value=login;document.getElementById('pass-input').value=cfg.pass||'';if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
+function saveConfig(){var cfg={login:document.getElementById('login-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
+function clearConfig(){['login-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
 function applyConfig(){
-  var first=document.getElementById('firstname-input').value.trim();var last=document.getElementById('lastname-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
-  var login=(first&&last)?slugify(first)+'.'+slugify(last)+'-ADMIN@thezerotrustexchange.com':'<firstname>.<lastname>-ADMIN@thezerotrustexchange.com';
-  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',!!(first&&last));});
-  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent='<password>';el.classList.remove('filled');}});
+  var own=document.getElementById('login-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
+  var login=own||LOGIN_PH;var known=!!own;
+  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',known);});
+  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent=PASS_PH;el.classList.remove('filled');}});
 }
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
-['firstname-input','lastname-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
+['login-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-112-lab-lab2';
-const SECTIONS={'lab0':'Lab 0: Access the SDC','lab1':'Lab 1: Discover & Analyze AI Usage','lab2':'Lab 2: Review Enforced Policies & Outcomes','lab3':'Lab 3: Review Test Runs & Harden AI Assets'};
+const SECTIONS={'lab0': 'Lab 0: Access the SDC', 'lab1': 'Lab 1: Discover & Analyze AI Usage', 'lab2': 'Lab 2: Review Enforced Policies & Outcomes', 'lab3': 'Lab 3: Review Test Runs & Harden AI Assets'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
-function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}
-function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide Model Answer':'💡 See Model Answer';}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}
+function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide':(btn.dataset.label||'💡 See Model Answer');}
 function getQArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-questions')||'[]');}
 function saveQArr(qs){localStorage.setItem(PAGE_KEY+'-questions',JSON.stringify(qs));}
 function addQuestion(key,sectionName){var ta=document.getElementById('q-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var qs=getQArr();qs.push({id:Date.now(),section:key,sectionName:sectionName,text:text});saveQArr(qs);ta.value='';renderQPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('qpanel-body').classList.contains('open'))toggleQPanel();}
@@ -472,9 +942,85 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='1')tc.classList.add('open');else if(saved==='0')tc.classList.remove('open');});
   if(localStorage.getItem(PAGE_KEY+'-qpanel-open')==='true'){document.getElementById('qpanel-body').classList.add('open');document.getElementById('qpanel-header').classList.add('open');document.getElementById('qpanel-chevron').textContent='▴';}
   if(localStorage.getItem(PAGE_KEY+'-notes-panel-open')==='true'){document.getElementById('notes-panel-body').classList.add('open');document.getElementById('notes-panel-header').classList.add('open');document.getElementById('notes-panel-chevron').textContent='▴';}
-  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}}catch(e){}});
+  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}}catch(e){}});
   document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
 });
+/* EXPORT MY WORK: .txt = the student's own work; Print / PDF (and Ctrl+P) = the whole lab with that work included */
+var COURSE_NAME='EDU-112 · Introduction to AI Security Platform';
+function labTitle(){return document.title.replace(/\s+—\s+EDU-112\s*$/,'');}
+function escHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tenantFqdn(){try{var c=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return c&&c.fqdn?String(c.fqdn):'';}catch(e){return '';}}
+function savedAnswer(area){var s=null;try{s=localStorage.getItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}return s&&s.trim()?s.trim():'';}
+function collectMyWork(){var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var saved=savedAnswer(area);if(!saved)return;var q='',li=area.closest('li');if(li){var c=li.cloneNode(true);c.querySelectorAll('.answer-area,.pr-only').forEach(function(a){a.remove();});q=c.textContent.replace(/\s+/g,' ').trim();}ans.push({n:i+1,q:q,a:saved});});return {qs:getQArr(),ns:getNotesArr(),ans:ans};}
+function hasMyWork(w){return w.qs.length+w.ns.length+w.ans.length>0;}
+function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
+function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
+  L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
+  function list(title,items){L.push(title+' ('+items.length+')',rule);if(!items.length)L.push('None saved.');items.forEach(function(it,i){var n=(i+1)+'. ';L.push(n+ind(it.text,'   '));});L.push('');}
+  list('MY QUESTIONS',w.qs);list('MY NOTES',w.ns);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
+  w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
+  return L.join(NL);}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-112_'+PAGE_KEY.replace(/^edu-112-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
+/* print: add the student's work into the page just before printing, take it out again afterwards */
+function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}
+function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenantFqdn(),col=document.querySelector('.content-col');if(!col)return;
+  /* never print the student's tenant password: show the placeholder while printing */
+  col.querySelectorAll('.var-pass.filled').forEach(function(el){el.setAttribute('data-pr-pass',el.textContent);el.textContent='<SDC Password>';el.classList.remove('filled');});
+  var head=document.createElement('div');head.className='pr-only pr-head';
+  head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
+  col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.socratic-block .answer-area').forEach(function(area){var saved=savedAnswer(area);var d=document.createElement('div');d.className='pr-only pr-answer'+(saved?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(saved?escHTML(saved):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
+  function list(title,items){var h='<h3>'+title+' ('+items.length+')</h3>';if(!items.length)return h+'<p class="pr-empty">None saved.</p>';h+='<ol class="pr-list">';items.forEach(function(it){h+='<li>'+escHTML(it.text)+'</li>';});return h+'</ol>';}
+  var html=list('My Questions',w.qs)+list('My Notes',w.ns);
+  var groups=document.querySelectorAll('.sidebar .ref-group');
+  if(groups.length){html+='<h3>Reference Links</h3>';groups.forEach(function(g){var lab=g.querySelector('.ref-group-label');html+='<div class="pr-ref-group">'+(lab?'<div class="pr-ref-label">'+escHTML(lab.textContent)+'</div>':'');g.querySelectorAll('a.ref-link').forEach(function(a){html+='<div class="pr-ref"><a href="'+escHTML(a.href)+'">'+escHTML(a.textContent)+'</a><span>'+escHTML(a.href)+'</span></div>';});html+='</div>';});}
+  var mw=document.createElement('div');mw.className='pr-only pr-mywork';mw.innerHTML=html;
+  var tools=document.querySelector('.content-col .lesson-tools');if(tools)tools.parentNode.insertBefore(mw,tools.nextSibling);else col.appendChild(mw);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});}
+window.addEventListener('beforeprint',buildPrintBlocks);
+window.addEventListener('afterprint',removePrintBlocks);
+/* the button waits for every screenshot to load first, so none print blank */
+function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
+function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
+   The Lab Configuration values, Lab Progress ticks and other labs are not touched. */
+function plural(n,word){return n+' '+word+(n===1?'':'s');}
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.lesson-tools .tool-textarea, .answer-textarea:not([disabled])')).some(function(t){return t.value.trim();});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.qs.length)parts.push(plural(w.qs.length,'question'));if(w.ns.length)parts.push(plural(w.ns.length,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
+  if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
+  var what=parts.length?(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]):'the text you typed';
+  document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
+  document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
+function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
+function clearMyWork(){try{localStorage.removeItem(PAGE_KEY+'-questions');localStorage.removeItem(PAGE_KEY+'-notes');}catch(e){}
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}
+    var ta=area.querySelector('.answer-textarea');if(ta){ta.value='';ta.disabled=false;}
+    var ab=area.querySelector('.btn-add-answer');if(ab){ab.disabled=false;ab.textContent='+ Add My Answer';}
+    var sb=area.querySelector('.btn-see-answer');if(sb){sb.disabled=true;sb.textContent='🔒 See Model Answer';}
+    var ma=area.querySelector('.model-answers');if(ma)ma.style.display='none';});
+  document.querySelectorAll('.lesson-tools .tool-textarea').forEach(function(t){t.value='';});
+  renderQPanel();renderNotesPanel();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
+</script>
+<script id="sidebar-js">
+/* SIDEBAR (add_sidebar.py): credential accordion + copy, config-linked values, topology click-to-zoom */
+function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
+function sbFlash(btn,ok){btn.textContent=ok?'\u2713':'\u2014';btn.title=ok?'Copied':'Fill in the Lab Configuration panel first';clearTimeout(btn._sbT);btn._sbT=setTimeout(function(){btn.textContent='\u2398';btn.title='Copy';},1400);}
+function sbFallbackCopy(v){try{var ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function copySCred(btn){var code=btn.parentElement.querySelector('code');var v=code?code.textContent.trim():'';if(!v||/[<>]|##/.test(v)){sbFlash(btn,false);return;}var fb=function(){sbFlash(btn,sbFallbackCopy(v));};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){sbFlash(btn,true);},fb);}else{fb();}}
+(function(){
+  function cfgVal(id){var el=document.getElementById(id);if(el&&'value' in el)return (el.value||'').trim();try{var c=JSON.parse(localStorage.getItem(typeof CONFIG_KEY!=='undefined'?CONFIG_KEY:'')||'{}');return String(c[id.replace(/-input$/,'')]||'').trim();}catch(e){return '';}}
+  function sync(){document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){if(el.dataset.sbPh===undefined)el.dataset.sbPh=el.textContent;var v=cfgVal(el.getAttribute('data-sb-input'));el.textContent=v||el.dataset.sbPh;el.classList.toggle('filled',!!v);});document.querySelectorAll('.sidebar .scr-value').forEach(function(el){el.title=el.textContent;});}
+  window.sbSyncSidebar=sync;
+  if(typeof window.applyConfig==='function'){var orig=window.applyConfig;window.applyConfig=function(){var r=orig.apply(this,arguments);sync();return r;};}
+  var ids={};document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){ids[el.getAttribute('data-sb-input')]=1;});
+  Object.keys(ids).forEach(function(id){var inp=document.getElementById(id);if(inp)inp.addEventListener('input',sync);});
+  window.addEventListener('storage',sync);
+  sync();
+  document.querySelectorAll('.sidebar-topology img').forEach(function(img){img.addEventListener('click',function(){var lb=document.querySelector('.img-lightbox');if(!lb){window.open(img.src,'_blank','noopener');return;}var li=lb.querySelector('img');li.src=img.src;li.alt=img.alt;lb.classList.add('active');document.body.style.overflow='hidden';});});
+})();
 </script>
 </body>
 </html>

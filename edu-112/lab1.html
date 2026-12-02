@@ -32,6 +32,125 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 .task-collapsible-body{display:none;padding:18px 20px 12px;}
 .task-collapsible.open>.task-collapsible-body{display:block;}
 </style>
+<style id="edu112-css">
+.task-tag{font-size:10px;font-weight:700;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;flex-shrink:0;font-family:'Epilogue',sans-serif;}
+.task-tag.core{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.task-tag.iftime{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.lab-meta-item .task-tag{margin-right:4px;}
+.analyst-block{background:#eff6ff;border-color:#bfdbfe;border-left-color:var(--blue);margin:16px 0 18px;}
+.analyst-block .socratic-label{color:var(--blue-deep);}
+.analyst-block .socratic-insight{color:var(--text-soft);}
+.analyst-block .socratic-questions li{color:var(--text);border-bottom-color:#dbeafe;}
+.analyst-block .socratic-questions li::before{content:'\25B8';color:var(--blue);}
+.analyst-block .model-answer-q{color:var(--blue-deep);}
+.analyst-block .socratic-header{background:#dbeafe;}
+.analyst-block .socratic-header:hover{background:#bfdbfe;}
+.analyst-block .socratic-header::after{color:var(--blue);}
+.analyst-block .answer-textarea{border-color:#bfdbfe;background:#fff;color:var(--text);}
+.analyst-block .answer-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,109,204,0.12);}
+.analyst-block .btn-add-answer{background:var(--blue);}
+.analyst-block .btn-add-answer:hover{background:var(--blue-deep);}
+.analyst-block .btn-see-answer{background:#eff6ff;color:var(--blue-deep);border-color:#bfdbfe;}
+.analyst-block .btn-see-answer:not([disabled]):hover{background:#dbeafe;border-color:var(--blue);color:var(--blue-deep);}
+.analyst-block .model-answers{border-top-color:#bfdbfe;}
+.analyst-block .answer-area{border-color:#dbeafe;}
+.analyst-block .model-answer-item{background:#f0f7ff;border-left-color:var(--blue);}
+.go-further{border:1px dashed var(--blue);border-radius:10px;padding:12px 18px 8px;margin:16px 0;background:var(--surface);}
+.go-further-label{font-size:10px;letter-spacing:0.12em;font-weight:700;color:var(--blue);margin-bottom:6px;text-transform:uppercase;}
+.go-further p{font-size:13.5px;margin:0 0 6px;}
+.legend-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px;background:var(--surface);}
+.legend-table th{background:var(--surface-2);text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border:1px solid var(--border);}
+.legend-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.chip{display:inline-block;padding:1px 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;}
+.chip.block{color:#dc2626;border-color:#fca5a5;background:#fef2f2;}
+.chip.allow{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.chip.detect{color:#2563eb;border-color:#93c5fd;background:#eff6ff;}
+.chip.crit{color:#b91c1c;border-color:#fca5a5;background:#fef2f2;}
+.chip.med{color:#b45309;border-color:#fcd34d;background:#fffbeb;}
+.chip.high{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.mode-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px 10px;margin:12px 0 18px;}
+.mode-diagram svg{width:100%;height:auto;display:block;}
+.mode-diagram .md-cap{font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.layer-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;}
+.layer-pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);}
+.layer-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+</style>
+<style id="sidebar-css">
+/* SIDEBAR (add_sidebar.py): Reference Links, credential notes, and keep the whole sidebar reachable */
+.ref-links{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px 10px;}
+.ref-group{padding:8px 0;border-bottom:1px solid var(--border-dim);}
+.ref-group:last-of-type{border-bottom:none;}
+.ref-group-label{font-size:9.5px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.ref-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:var(--blue);padding:3px 0;}
+.ref-link::after{content:'\2197';margin-left:auto;font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.ref-link:hover{text-decoration:underline;}
+.ref-link:hover::after{color:var(--blue);}
+.ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
+.scr-note{font-family:'Epilogue',sans-serif;font-size:0.74rem;line-height:1.4;color:var(--text-muted);flex:1;}
+/* keep the whole sidebar reachable below the sticky config panel and above the fixed page nav */
+@media(min-width:901px){
+  .sidebar{top:var(--config-h,16px);max-height:calc(100vh - var(--config-h,16px) - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+}
+</style>
+<style id="export-css">
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
+.export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
+.export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
+.export-bar-hint{font-size:11px;color:var(--text-muted);}
+.export-bar-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:0.04em;cursor:pointer;font-family:'Epilogue',sans-serif;transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap;}
+.export-btn:hover{background:var(--blue-glow);border-color:var(--blue);}
+.export-btn[disabled]{opacity:0.6;cursor:progress;}
+.export-btn.flash-ok{color:var(--green);border-color:var(--green-border);background:var(--green-light);}
+.export-btn.flash-warn{color:var(--amber);border-color:var(--amber-border);background:var(--amber-light);}
+.export-btn-danger{color:var(--red);}
+.export-btn-danger:hover{background:var(--red-light);border-color:var(--red-border);}
+.export-btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff;}
+.export-btn-danger-solid:hover{background:#991b1b;border-color:#991b1b;}
+.export-confirm{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.export-confirm-text{font-size:11.5px;font-weight:600;color:var(--red);}
+.export-bar-actions[hidden],.export-confirm[hidden],.export-bar.confirming .export-bar-hint{display:none;}
+/* print-only blocks: added just before printing, removed afterwards, never shown on screen */
+.pr-only{display:none;}
+.pr-head{border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px;}
+.pr-course{font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);}
+.pr-meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.pr-meta strong{color:var(--text);}
+.pr-answer{margin:8px 0 4px;background:#fff;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:0 6px 6px 0;padding:8px 12px;}
+.pr-answer-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d97706;margin-bottom:3px;}
+.pr-answer-text{font-size:13px;color:var(--text);line-height:1.55;white-space:pre-wrap;}
+.pr-answer.empty .pr-answer-text{color:var(--text-muted);font-style:italic;}
+.pr-mywork{margin-top:24px;}
+.pr-list{padding-left:22px;margin:6px 0 14px;}
+.pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
+.pr-ref-group{margin:8px 0 10px;}
+.pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.pr-ref{font-size:13px;line-height:1.45;margin:3px 0;}
+.pr-ref a{color:var(--blue);font-weight:600;}
+.pr-ref span{display:block;color:var(--text-muted);font-size:11px;word-break:break-all;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  html,body{background:#fff!important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header,.config-panel,.top-panels,.export-bar,.sidebar,.page-nav,footer,.img-lightbox,.lesson-tools,
+  .socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref,#print-sheet{display:none!important;}
+  .pr-only{display:block;}
+  main{display:block;max-width:none;margin:0;padding:0;}
+  .section-block{margin-bottom:0;}
+  .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge{break-after:avoid;}
+  .socratic-block,.task-collapsible{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
+  .socratic-questions li{break-inside:avoid;}
+  .task-collapsible-header{cursor:default;}
+  .task-collapsible-body{display:block!important;}
+  .socratic-block,.screenshot-embed,.callout,.values-card,.mental-note-block,.lab-meta,.pr-answer,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed img{max-height:270px!important;cursor:default;}
+  a{text-decoration:none;}
+}
+</style>
 </head>
 <body>
 
@@ -43,7 +162,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </div>
   <h1>Discover and Analyze AI Usage</h1>
   <div class="motivation-banner">
-    <p>Leadership assumes AI usage is mostly a browser problem. AI Protect quickly shows a broader reality: public AI activity spans browser-based Gen AI apps and endpoint-based Desktop AI apps.</p>
+    <p>Leadership thinks AI is a browser problem. AI Security shows a broader reality: Gen AI in the browser, Endpoint AI on devices, and models and workloads behind them.</p>
   </div>
 </header>
 
@@ -60,17 +179,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   <div class="config-body" id="config-body">
     <div class="config-grid">
       <div class="config-field">
-        <label for="firstname-input">First Name</label>
+        <label for="login-input">Login ID</label>
         <div class="config-field-row">
-          <input type="text" id="firstname-input" placeholder="Jane" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('firstname-input',this)" title="Copy">⎘</button>
-        </div>
-      </div>
-      <div class="config-field">
-        <label for="lastname-input">Last Name</label>
-        <div class="config-field-row">
-          <input type="text" id="lastname-input" placeholder="Doe" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('lastname-input',this)" title="Copy">⎘</button>
+          <input type="text" id="login-input" placeholder="exactly as in your lab access email" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('login-input',this)" title="Copy">⎘</button>
         </div>
       </div>
       <div class="config-field">
@@ -86,7 +198,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       </div>
     </div>
     <div class="config-derived" id="config-derived">
-      <span><strong>Login ID:</strong> <code class="d-login">&lt;firstname&gt;.&lt;lastname&gt;-ADMIN@thezerotrustexchange.com</code></span>
       <span><strong>SDC Portal:</strong> <code>https://sdc.zslogin.net/portal</code></span>
     </div>
   </div>
@@ -114,25 +225,41 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <button class="copy-all-btn" onclick="copyAllNs()" title="Copy all notes">⎘ Copy All</button>
   </div>
 </div>
+<div class="export-bar">
+  <span class="export-bar-label">EXPORT MY WORK</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
+  <div class="export-bar-actions">
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your answers, questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
+  </div>
+  <div class="export-confirm" id="export-confirm" role="alert" hidden>
+    <span class="export-confirm-text" id="export-confirm-text"></span>
+    <button type="button" class="export-btn export-btn-danger-solid" onclick="clearMyWork()">Yes, clear</button>
+    <button type="button" class="export-btn" id="export-confirm-cancel" onclick="cancelClearMyWork()">Cancel</button>
+  </div>
+</div>
 
 <main>
   <div class="content-col">
 
     <div class="section-block" id="section-lab1">
-      <h2>Lab 1: Discover and Analyze AI Usage (AI Protect)</h2>
+      <h2>Lab 1: Discover and Analyze AI Usage (AI Security)</h2>
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 1</div>
-        <p><strong>Scenario:</strong> Now that you have access to the SDC, your first job is to understand the scope of AI usage across your organization. Leadership assumes this is mostly a browser problem, but the AI Security Platform quickly shows a broader reality: public AI activity spans browser-based <strong>Gen AI</strong> apps and endpoint-based <strong>Desktop AI</strong> apps. Explore <strong>AI Protect</strong> to build a baseline of where AI is being used before deciding how risk should be managed.</p>
+        <p><strong>Scenario:</strong> Now that you have access to the SDC, your first job is to understand the scope of AI usage across your organization. Leadership assumes this is mostly a browser problem, but AI Security quickly shows a broader reality: public AI activity spans browser-based <strong>Gen AI</strong> apps and <strong>Endpoint AI</strong> apps found on devices. In this lab, you explore AI Security to build a baseline of where AI is used before deciding how risk should be managed.</p>
+        <div class="layer-strip"><span class="layer-pill on">Layer 1 · Discover (AI Security)</span><span class="layer-pill">Layer 2 · Secure access (AI Guard)</span><span class="layer-pill">Layer 3 · Protect (AI Red Teaming)</span></div>
         <ul style="margin-top:10px;">
-          <li>Navigate the AI security dashboard and identify major reporting zones</li>
+          <li>Navigate the AI Dashboard and identify its major reporting zones</li>
           <li>Review the App Inventory page to evaluate risk posture for discovered AI applications</li>
-          <li>Inspect AI assets, model risk, and workload drilldowns</li>
+          <li>Inspect AI assets, model risk and workload drill-downs</li>
           <li>Use usage insights to establish an AI adoption baseline</li>
         </ul>
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Lab 0</div>
           <div class="lab-meta-item"><strong>Time:</strong> ~15 minutes</div>
+          <div class="lab-meta-item"><strong>Roadshow sprint (6 min):</strong> <span class="task-tag core">CORE</span> Tasks 1.1 and 1.2. Task 1.3 runs in the Session 3 sprint.</div>
         </div>
       </div>
 
@@ -141,49 +268,49 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="socratic-icon">💭</span>
           <span class="socratic-label">THINK FIRST · MAPPING AI USAGE</span>
         </div>
-        <p class="socratic-insight">Before you dive into dashboards, consider what "AI usage" actually means once you look past the browser — and what a risk number does and doesn't tell you.</p>
+        <p class="socratic-insight">Before you open the dashboards, consider what “AI usage” means once you look past the browser, and what a risk label does and doesn’t tell you.</p>
         <ul class="socratic-questions">
-          <li>Leadership assumes AI usage is "mostly a browser problem." What does the Desktop AI / Gen AI split in App Inventory prove wrong about that assumption?
+          <li>Leadership assumes AI usage is “mostly a browser problem.” What would the split between Gen AI apps and Endpoint AI apps prove wrong about that assumption?
             <div class="answer-area" data-section="lab1-q1">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — MODEL ANSWER</div>
-                  <div class="model-answer-text">Desktop AI apps are discovered through endpoint telemetry, not browser traffic — meaning employees are running AI tools (installed clients, OS-level assistants) that never touch a proxy log. If leadership only watched web traffic, an entire category of AI usage — and its risk — would be invisible.</div>
+                  <div class="model-answer-text">Endpoint AI apps are found through endpoint telemetry, not browser traffic: installed clients, desktop assistants and AI features built into other software. If you only watched web traffic, a whole category of AI use, and its risk, would be invisible.</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>A model's Risk bucket (Critical/High/Medium/Low) measures how likely it is to be exploited by adversarial attacks. Why is that a different question from "how sensitive is the data this model touches"?
+          <li>A model’s risk level (Critical, High, Medium, Low or No Findings) reflects how likely it is to be exploited by adversarial attacks. Why is that a different question from “how sensitive is the data this model touches”?
             <div class="answer-area" data-section="lab1-q2">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-                  <div class="model-answer-text">One measures attack surface (can this model be jailbroken or prompt-injected); the other measures blast radius (what happens if it is). A low-exploit-risk model that touches no sensitive data is a minor concern; the same exploit risk sitting on a workload full of PII or SSNs is a much bigger one — you need both numbers, not just one.</div>
+                  <div class="model-answer-text">One measures attack surface (can the model be jailbroken or prompt-injected); the other measures blast radius (what is exposed if it is). A medium-risk model on a workload full of legal documents can matter more than a high-risk model that touches nothing sensitive. You need both views.</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>Why trace a model like gpt-5-pro down to its Workloads and then to Sensitive Data, instead of stopping at "this model is Unsanctioned"?
+          <li>Why follow a workload all the way down to its matched files, instead of stopping at its “Critical” label?
             <div class="answer-area" data-section="lab1-q3">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-                  <div class="model-answer-text">"Unsanctioned" tells you a policy gap exists, but not what's at stake. Following the graph to the workload and its DLP hits (SSNs, tax IDs, CCPA-flagged files) turns an abstract inventory finding into a concrete, prioritizable risk — the same document trail an auditor or incident responder would need.</div>
+                  <div class="model-answer-text">“Critical” tells you something needs attention, not what is at stake. The matched files, their paths and the DLP engines that fired turn a label into evidence you can prioritise and hand to an owner, which is exactly what an incident responder or auditor will ask for.</div>
                 </div>
               </div>
             </div>
@@ -195,38 +322,132 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 1.1</span>
           <span class="task-collapsible-title">Explore AI Traffic Patterns and Model Risks</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>In this task, you get your first view of AI Protect. You start at the dashboard to see how Public AI usage is summarized and how AI applications are grouped into Gen AI and Desktop AI, so you can understand the overall shape of AI activity before you dive into details.</p>
-          <ul class="step-list">
-            <li>Navigate to the <strong>AI Dashboard</strong>: select the <strong>AI Security</strong> icon on the Zidentity dashboard to access AI Protect.</li>
+      <p>In this task, you get your first view of AI Security. You start at the dashboard to see how Public AI usage is summarized and how AI applications are grouped into Gen AI and Desktop AI, so you understand the overall shape of AI activity before you dive into details.</p>
+      <ul class="step-list">
+        <li>Open AI Security from the Authentication Service dashboard. The <strong>AI Dashboard</strong> opens (<strong>Dashboard</strong> in the left navigation).</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab1-01.png" alt="AI Dashboard with Public AI Traffic Overview, AI Application by Categories and AI Assets by Categories panels, and Public AI, AI Infrastructure and AI Red Teaming tabs below" loading="lazy">
+        <div class="screenshot-caption">The AI Dashboard: three summary panels at the top, each with a <strong>Details</strong> link, and the Public AI, AI Infrastructure and AI Red Teaming usage views below.</div>
+      </div>
+      <ul class="step-list">
+        <li>Review the top three panels on the AI Dashboard:
+          <ul class="sub-steps">
+            <li><strong>Public AI Traffic Overview</strong></li>
+            <li><strong>AI Application by Categories</strong></li>
+            <li><strong>AI Assets by Categories</strong></li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab1-p009-a.png" alt="AI Dashboard with Public AI Traffic Overview, AI Application by Categories, AI Assets by Categories panels, and a Public AI Usage bubble chart">
-            <div class="screenshot-caption">The AI Dashboard: three summary panels up top, then Public AI / AI Infrastructure / AI Red Teaming usage tabs below.</div>
-          </div>
-          <ul class="step-list">
-            <li>Review the top three panels on the AI Dashboard: <strong>Public AI Traffic Overview</strong>, <strong>AI Application by Categories</strong>, <strong>AI Assets by Categories</strong>.</li>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> Each panel includes a <strong>Details</strong> link that opens a more detailed view of the underlying data.</p></div>
+      <ul class="step-list">
+        <li>Explore the details of each panel to see which AI tools are in use and how AI assets are organized:
+          <ul class="sub-steps">
+            <li>Select <strong>Details</strong> on the Public AI Traffic Overview panel to see how AI traffic is summarized.</li>
+            <li>Select <strong>Dashboard</strong> in the left navigation to return to the AI Dashboard.</li>
+            <li>Select <strong>Details</strong> on the AI Application by Categories and AI Assets by Categories panels to see the data behind each category.</li>
           </ul>
-          <div class="callout callout-note"><p><strong>Note:</strong> Each panel includes a <strong>Details</strong> link that opens a more detailed view of the underlying data.</p></div>
-          <ul class="step-list">
-            <li>Explore the details of each panel to observe which AI tools are in use and how AI assets are organized:
-              <ul class="sub-steps">
-                <li>Navigate to the Public AI Traffic Overview panel's <strong>Details</strong> to see how AI traffic is summarized</li>
-                <li>Select <strong>Dashboard</strong> from the left navigation to return</li>
-                <li>Select <strong>Details</strong> for AI Application Categories and AI Assets by Categories to gain further insight</li>
-              </ul>
-            </li>
-            <li>Explore the Public AI Overview: go to <strong>Public AI &gt; Overview</strong>, and set the <strong>Date Range filter</strong> to <strong>Last 15 days</strong>.</li>
-            <li>Review high-level AI usage panels: <strong>Total Volume</strong> of AI traffic, <strong>Total Users</strong>, <strong>Sensitive Data</strong> events, and <strong>Files Uploaded</strong>.</li>
-            <li>Examine AI application inventory tiles: select <strong>See All</strong> in the Desktop AI Apps panel to view the full list.</li>
+        </li>
+        <li>Explore the Public AI overview:
+          <ul class="sub-steps">
+            <li>Go to <strong>Public AI &gt; Overview</strong> in the left navigation.</li>
+            <li>Set the <strong>Date Range</strong> filter in the top-right corner to <strong>Last 15 days</strong>.</li>
+            <li>Review the summary panels that show how widely AI is used: <strong>Total Volume</strong>, <strong>Total Users</strong>, <strong>Upload Volume</strong>, <strong>Download Volume</strong> and <strong>Files Uploaded</strong>.</li>
           </ul>
-          <div class="callout callout-note"><p><strong>Note:</strong> Notice the number of versions of Microsoft Copilot M365 detected in the inventory, so you understand how many different builds of a single AI tool may actually be in use. When you scale that across the entire organization, the numbers are staggering.</p></div>
-          <ul class="step-list">
-            <li>Analyze <strong>App Usage Trends</strong> to see which Gen AI apps are most active — change the filter on the Public AI &gt; Overview dashboard to see which apps generate the most traffic by <strong>Volume</strong>, <strong>Transactions</strong>, or <strong>Users</strong>.</li>
+        </li>
+        <li>Examine Endpoint AI apps:
+          <ul class="sub-steps">
+            <li>In the <strong>Endpoint AI Apps</strong> panel, select <strong>See All</strong> to view the full list.</li>
           </ul>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You have opened the AI Security dashboard, identified the three major panels that summarize Public AI usage, drilled into their details, and explored the Public AI overview. You now have a high-level picture of AI traffic volume, user activity, sensitive data events, and key applications that will guide deeper investigation.</p></div>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> Notice how many versions of Microsoft Copilot M365 the inventory has detected. That tells you how many different builds of a single AI tool may be in use; scaled across a whole organization, the numbers add up fast.</p></div>
+      <ul class="step-list">
+        <li>Analyze app usage trends to see which Gen AI apps are most active:
+          <ul class="sub-steps">
+            <li>On <strong>Public AI &gt; Overview</strong>, find the <strong>App Usage Trends</strong> panel.</li>
+            <li>Switch the panel between <strong>Volume</strong>, <strong>Transactions</strong> and <strong>Users</strong> to see which apps lead on each measure.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="go-further">
+        <div class="go-further-label">Go further (optional) · more usage panels</div>
+      <p>On the same <strong>Public AI &gt; Overview</strong> page, review the remaining panels: <strong>AI Usage by Department</strong>, <strong>Top Users</strong> and <strong>AI Usage by Location</strong>. They answer the analyst questions below.</p>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab1-t1">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which applications show the highest user adoption?
+            <div class="answer-area" data-section="lab1-t1-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>App Usage Trends</strong> switched to <strong>Users</strong>. Adoption (many users) and volume (much data) can point to different apps: a niche tool used by a few people can still move the most data.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which department generates the most AI traffic, and for which applications?
+            <div class="answer-area" data-section="lab1-t1-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>AI Usage by Department</strong> on Public AI &gt; Overview (also the <strong>Top 5</strong> drop-down chart on the AI Dashboard, which can show apps or departments). This is where you would start a conversation with a business owner.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Who are the main drivers of AI transactions?
+            <div class="answer-area" data-section="lab1-t1-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Top Users</strong> on Public AI &gt; Overview. A few heavy users often account for most transactions; they are good candidates for coaching or for an approved alternative.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>How many versions of Microsoft Copilot M365 were detected?
+            <div class="answer-area" data-section="lab1-t1-a4">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q4 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Endpoint AI Apps &gt; <strong>See All</strong>, then the Copilot entry. Many versions means many builds to patch, govern and support.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You opened the AI Dashboard, reviewed its three summary panels and their details, and explored Public AI &gt; Overview. You now have a baseline of AI traffic volume, users, uploads and downloads, and the key applications that will guide the next tasks.</p></div>
         </div>
       </div>
 
@@ -234,26 +455,124 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 1.2</span>
           <span class="task-collapsible-title">Explore the App Inventory Page</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>In this task, you move from the high-level overview to a granular view. Here, you shift to the endpoint perspective to see which AI applications are detected through endpoint telemetry, not just through browser traffic. This helps you understand how AI usage extends beyond chatbot usage.</p>
-          <ul class="step-list">
-            <li>Explore the <strong>Top Desktop AI Apps</strong> panel:
-              <ul class="sub-steps">
-                <li>Go to <strong>Public AI &gt; App Inventory</strong> from the left-side navigation panel</li>
-                <li>Select the <strong>Desktop AI</strong> tab</li>
-                <li>Review the list of AI applications identified through endpoint telemetry, then select an application to inspect its detected versions and inventory metadata</li>
-              </ul>
-            </li>
-            <li>Explore the Top Gen AI Apps:
-              <ul class="sub-steps">
-                <li>Select the <strong>Gen AI</strong> tab</li>
-                <li>Select a Gen AI application to inspect its <strong>General Information</strong>, <strong>Hosting Information</strong>, <strong>Security Information</strong>, and <strong>Risk Index</strong> metadata</li>
-              </ul>
-            </li>
+      <p>In this task, you move from the high-level overview to a granular view. You shift to the endpoint perspective to see which AI applications are detected through endpoint telemetry, not just through browser traffic. This shows how AI usage extends beyond chatbots.</p>
+      <ul class="step-list">
+        <li>Explore Endpoint AI apps:
+          <ul class="sub-steps">
+            <li>Go to <strong>Public AI &gt; App Inventory</strong> in the left navigation.</li>
+            <li>Select the <strong>Endpoint AI</strong> tab.</li>
+            <li>Review the list of AI applications identified through endpoint telemetry, then select an application to inspect its detected versions and inventory details.</li>
           </ul>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You have navigated to Public AI &gt; App Inventory, reviewed Desktop AI and Gen AI applications, and inspected inventory details. You now see how endpoint-based Desktop AI apps extend visibility beyond browser traffic and how application metadata supports risk assessment.</p></div>
+        </li>
+      </ul>
+      <div class="socratic-block analyst-block soc-open" id="an-lab1-t2a">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>For the application you opened, record its Application Name, Category, Company, Product Name, Operating Platform, Original Filename, Application Type and Executable Filename.
+            <div class="answer-area" data-section="lab1-t2a-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The application’s detail view in <strong>App Inventory &gt; Endpoint AI</strong>. These fields are how you would recognise the same tool in endpoint or software-inventory tools.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>How many instances exist, how many versions were detected, and what is the most recent version number?
+            <div class="answer-area" data-section="lab1-t2a-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The same detail view. Many instances on old versions is a patching and support problem as well as an AI governance one.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What Threat Type classification does it have?
+            <div class="answer-area" data-section="lab1-t2a-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The same detail view. Use it to decide whether the app needs action or just monitoring.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <ul class="step-list">
+        <li>Explore Gen AI apps:
+          <ul class="sub-steps">
+            <li>Stay on <strong>Public AI &gt; App Inventory</strong> and select the <strong>Gen AI</strong> tab.</li>
+            <li>Review the summary options: <strong>Total Apps</strong>, <strong>Total Volume</strong>, <strong>Upload Volume</strong>, <strong>Download Volume</strong> and <strong>By Risk Index</strong>.</li>
+            <li>Review the table columns: Name, Risk Index, Status, Users, Locations, Total Volume, Upload Volume and Download Volume. Sort with the arrows next to each column name, and filter by Risk Index.</li>
+            <li>Select a Gen AI application to inspect its <strong>General Information</strong>, <strong>Hosting Information</strong>, <strong>Security Information</strong> and <strong>Risk Index</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="socratic-block analyst-block soc-open" id="an-lab1-t2b">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which Gen AI app has the highest Risk Index, and how many users does it have?
+            <div class="answer-area" data-section="lab1-t2b-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Sort the Gen AI table by <strong>Risk Index</strong>, then read <strong>Users</strong>. A risky app with many users is your first conversation; a risky app with one user may be an easy block.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which app has the largest Upload Volume? Why does upload matter more than download for the intern’s incident?
+            <div class="answer-area" data-section="lab1-t2b-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Sort by <strong>Upload Volume</strong>. Uploads are data leaving the organization, which is exactly what happened when the intern pasted the strategy into a public AI tool.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You navigated to Public AI &gt; App Inventory, reviewed Endpoint AI and Gen AI applications, and inspected their inventory details. You now see how endpoint-detected AI apps extend visibility beyond browser traffic, and how application metadata supports a risk decision.</p></div>
         </div>
       </div>
 
@@ -261,79 +580,226 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 1.3</span>
           <span class="task-collapsible-title">Explore AI Assets</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>In this task, you move from applications to AI assets. You explore how AI models and workloads are organized and assessed for risk, so you can connect high-level usage back to the specific AI components that process data.</p>
-          <ul class="step-list">
-            <li>Explore AI Resources: Models:
-              <ul class="sub-steps">
-                <li>Go to <strong>AI Infrastructure &gt; AI Assets</strong> from the left-side navigation panel</li>
-                <li>Confirm that the <strong>Models</strong> tab is selected</li>
-                <li>In the <strong>Models By Risk</strong> panel, review how models are grouped into risk buckets: Critical, High, Medium, Low, Unknown</li>
-              </ul>
-            </li>
+      <p>In this task, you move from applications to AI assets. You explore how AI models and workloads are organized and assessed for risk, so you can connect high-level usage back to the specific AI components that process data.</p>
+      <div class="callout callout-info"><p><strong>Context:</strong> AI Assets and AI Resources belong to the <strong>AI asset management</strong> layer of AI Security: it identifies and maps an organization’s AI assets so you know what you have before you decide how to protect it.</p></div>
+      <ul class="step-list">
+        <li>Explore AI models:
+          <ul class="sub-steps">
+            <li>Go to <strong>AI Infrastructure &gt; AI Assets</strong> in the left navigation. Notice the resource tabs: <strong>Models</strong>, <strong>MCP Servers</strong>, <strong>Agents</strong>, <strong>Apps</strong>, <strong>Artifacts</strong>, <strong>Guardrails</strong> and <strong>Gateways</strong>.</li>
+            <li>Confirm that the <strong>Models</strong> tab is selected. Three charts summarize the models: <strong>Models By Risk Level</strong>, <strong>Models By Sanction Status</strong> and <strong>Models By Subtype</strong>.</li>
+            <li>In <strong>Models By Risk Level</strong>, review how models are grouped: Critical, High, Medium, Low and No Findings.</li>
           </ul>
-          <div class="callout callout-note"><p><strong>Note:</strong> Risk here reflects how likely a model is to be exploited by adversarial attacks (such as prompt injection, jailbreaks, and data extraction). It is distinct from the Risk Level used on other assets, where the score measures the severity of open issues rather than attack resistance.</p></div>
-          <ul class="step-list">
-            <li>In the <strong>Models By Subtype</strong> panel, review how models are classified by subtype — for example, <strong>Foundation</strong>: a pretrained base model shipped by a provider such as GPT-4.0, Claude, or Llama.</li>
-            <li>In the models table, review core identification details about the model, such as <strong>type</strong>, <strong>environment</strong>, and <strong>source</strong>.</li>
-          </ul>
-          <div class="callout callout-note"><p><strong>Note:</strong> As you review subtypes, connect them back to the kinds of AI applications you saw earlier — this helps you see which foundational models may sit behind high-traffic apps.</p></div>
-          <ul class="step-list">
-            <li>Explore the <strong>Model Details View</strong>:
-              <ul class="sub-steps">
-                <li>In the Search box, type <code>deep</code> and press Enter</li>
-                <li>Select <strong>DeepSeek-V3</strong> to open its detail view and review the General Information</li>
-                <li>Explore the <strong>Graph View</strong> toward the bottom of the Model Details View</li>
-                <li>Select the icon for <strong>Access</strong>, <strong>AI model</strong>, or <strong>Workloads</strong> to expand a card with more detail about the asset</li>
-                <li>Trace how the model connects to access paths and workloads — this prepares you to think about how a single model can affect multiple parts of your AI landscape</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab1-p014-a.png" alt="Model Details Graph View for gpt-5-pro showing Access, AI Model, and Workloads nodes with a detail panel listing region, type, source, subscription, and risk score">
-            <div class="screenshot-caption">Graph View for a model (gpt-5-pro shown as an example): select any node — Access, the model itself, or Workloads — to expand its detail panel on the right.</div>
-          </div>
-          <ul class="step-list">
-            <li>Explore AI Resources: Workloads:
-              <ul class="sub-steps">
-                <li>Go to <strong>AI Infrastructure &gt; AI Resources</strong> from the left-side navigation panel</li>
-                <li>Select the <strong>Workloads</strong> tab</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab1-p015-a.png" alt="AI Resources panel with Workloads By Risk Level, Workloads By Status, and Workloads with Public Exposure donut charts">
-            <div class="screenshot-caption">AI Resources — Workloads tab: 85 workloads total, 22 with public exposure, 20 encrypted with PMK.</div>
-          </div>
-          <ul class="step-list">
-            <li>Narrow the Workloads Table results with the <strong>Risk Level</strong> filter by selecting <strong>Critical</strong>.</li>
-            <li>Select the <code>acme-corp-dev-mcp-server-01</code> workload.</li>
-            <li>In the <strong>General information</strong> panel, note the sensitive data exposed for this workload. Consider how this exposure relates to the AI usage patterns you saw earlier.</li>
-            <li>Observe the <strong>Graph View</strong> for the workload, then select the <strong>Sensitive Data</strong> node — a details pane appears on the right.</li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab1-p016-a.png" alt="Graph View for acme-corp-dev-mcp-server-01 workload with a Sensitive Data node selected, showing 5 DLP engines and 20 total files including DPDPA, CCPA, and SSN matches">
-            <div class="screenshot-caption">Selecting the Sensitive Data node on a workload's Graph View surfaces the DLP engines that matched — here, DPDPA, CCPA-High Volume, and predefined SSN/Tax ID dictionaries.</div>
-          </div>
-          <ul class="step-list">
-            <li>Select <strong>View Data Security</strong> on the bottom right of the details pane, then observe the matched <strong>files</strong>, number of <strong>triggers</strong>, DLP engines, DLP dictionaries, document categories, document types, and the file table.</li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab1-p017-a.png" alt="Data Security detail view with 15 matched files, 5804 triggers, DLP engine and dictionary breakdowns, and a searchable file table">
-            <div class="screenshot-caption">The full Data Security view for the workload: 15 matched files and 5,804 triggers across DLP engines, dictionaries, document categories, and types — down to individual file paths.</div>
-          </div>
-          <div class="callout callout-note"><p><strong>Note:</strong> You can use this information to connect workloads to the kinds of sensitive data they handle, as well as the policies that are violated. In a production environment this is important when you evaluate controls and enforcement.</p></div>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You have explored AI assets by reviewing models grouped by risk and subtype, opened a model's details and Graph View, and examined a high-risk workload's exposure of sensitive data, including data security details. You now understand how AI Protect links abstract models and workloads to concrete data risk.</p></div>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> Model risk reflects how likely a model is to be exploited by adversarial attacks (such as prompt injection, jailbreaks and data extraction). It is different from the Risk Level used on other assets, where the score measures the severity of open issues rather than resistance to attack.</p></div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab1-t3a">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
         </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>How many models have no findings recorded?
+            <div class="answer-area" data-section="lab1-t3a-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>No Findings</strong> segment of <strong>Models By Risk Level</strong>; hover over it for the count.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Is the number of Critical models higher than the number of High models?
+            <div class="answer-area" data-section="lab1-t3a-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The same chart: compare the Critical and High segments.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>If High-risk models outnumber Critical ones, which AI assets would you remediate first, and why?
+            <div class="answer-area" data-section="lab1-t3a-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Usually Critical first, then the High-risk models that are unsanctioned, publicly exposed or touching sensitive data. Use the Sanction Status chart and the table’s Sensitive Data column to break the tie.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <ul class="step-list">
+        <li>Review subtypes and the models table:
+          <ul class="sub-steps">
+            <li>In <strong>Models By Subtype</strong>, review how models are classified, for example <strong>Foundation</strong>: a pretrained base model from a provider such as GPT-4.0, Claude or Llama.</li>
+            <li>In the models table, review the core identification details: type, environment and source. Each column (Environment, Regions, Type, Sub-Type, Accounts, Source, Risk Level, Sanction Status, Sensitive Data, Model Risk, Model Supply Chain Risk) has a drop-down to sort or filter it.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> As you review subtypes, connect them to the AI applications you saw in Task 1.1. This shows which foundation models may sit behind high-traffic apps.</p></div>
+      <ul class="step-list">
+        <li>Explore the model details view:
+          <ul class="sub-steps">
+            <li>Make sure you are on <strong>AI Infrastructure &gt; AI Assets</strong> with the <strong>Models</strong> tab selected.</li>
+            <li>In the search box above the table (near the middle of the screen), type <code>deep</code> and press Enter. The search isn’t case-sensitive.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab1-02.png" alt="AI Assets page, Models tab, with Models By Risk Level, Sanction Status and Subtype charts, column filters and search results for deep" loading="lazy">
+        <div class="screenshot-caption">AI Assets, Models tab: the three charts, the column filters and the search results for <code>deep</code>.</div>
+      </div>
+      <ul class="step-list">
+        <li>Open a model:
+          <ul class="sub-steps">
+            <li>From the results, select <strong>DeepSeek-V3</strong>.</li>
+            <li>Review its <strong>General Information</strong>: Region, Environment, Source, Type, Sub-Type, Subscription ID and Subscription Name. Its <strong>Risk Level</strong> and <strong>Lifecycle</strong> are shown next to it.</li>
+            <li>Scroll to the <strong>Graph View</strong>. Select the icon for <strong>Access</strong>, the <strong>AI model</strong>, <strong>Workloads</strong> or <strong>Guardrails</strong> to open a card on the right with more detail about that asset.</li>
+            <li>Trace how the model connects to access paths and workloads. One model can affect several parts of your AI landscape.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab1-03.png" alt="DeepSeek-V3 model details: General Information, Risk Level Medium, Lifecycle, and a Graph View linking Access, the model, Guardrails and Workloads" loading="lazy">
+        <div class="screenshot-caption">DeepSeek-V3: General Information, Risk Level and Lifecycle at the top; the Graph View links the model to its access paths, guardrails and workloads.</div>
+      </div>
+      <div class="go-further">
+        <div class="go-further-label">Go further (optional) · guardrails</div>
+      <p>In the Graph View, select the <strong>Guardrails</strong> icon and review the guardrails attached to the model and their status or results (for example Pending or Completed). Guardrails are where Lab 2’s enforcement meets the assets you map here.</p>
+      </div>
+      <ul class="step-list">
+        <li>Explore AI resources and workloads:
+          <ul class="sub-steps">
+            <li>Go to <strong>AI Infrastructure &gt; AI Resources</strong> in the left navigation. Notice the resource tabs: <strong>Data Stores</strong>, <strong>Workloads</strong>, <strong>AI Software Libraries</strong> and <strong>Code Repositories</strong>.</li>
+            <li>Select the <strong>Workloads</strong> tab.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab1-04.png" alt="AI Resources, Workloads tab: Workloads By Risk Level, Workloads By Sanction Status, Workloads with Public Exposure and Workloads Encrypted with PMK" loading="lazy">
+        <div class="screenshot-caption">AI Resources, Workloads tab: workloads by risk level and sanction status, plus how many are publicly exposed and how many are encrypted with PMK.</div>
+      </div>
+      <ul class="step-list">
+        <li>Narrow the workloads table with the <strong>Risk Level</strong> filter: select <strong>Critical</strong>.</li>
+      </ul>
+      <div class="callout callout-info"><p><strong>Tip:</strong> The filters above the table scope everything you see: Environment, Regions, Accounts, Sanction Status, Risk Level, Sensitive Data, Type, AI Workload, Source, Asset Risk and Asset Management Tags. Select <strong>Clear</strong> to remove them.</p></div>
+      <ul class="step-list">
+        <li>Select the <code>acme-corp-dev-mcp-server-01</code> workload.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab1-05.png" alt="Workloads table filtered to Risk Level Critical, showing acme-corp-dev-mcp-server-01, a Compute workload in AWS us-east-1" loading="lazy">
+        <div class="screenshot-caption">With the Critical filter on, one workload remains: <code>acme-corp-dev-mcp-server-01</code>, an MCP server workload on AWS compute. Two filters are active (Risk Level and AI Workload), so <strong>Clear (2)</strong> removes both.</div>
+      </div>
+      <ul class="step-list">
+        <li>In the <strong>General Information</strong> panel, note the sensitive data exposed for this workload. Consider how this exposure relates to the AI usage you saw earlier.</li>
+        <li>Observe the <strong>Graph View</strong> for the workload:
+          <ul class="sub-steps">
+            <li>Select the <strong>Sensitive Data</strong> icon. A panel opens on the right listing the document types found.</li>
+            <li>In that panel, select <strong>Generic Technical Document</strong>. The graph narrows to the workload, its volume and that document type.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab1-06.png" alt="Workload detail for acme-corp-dev-mcp-server-01: Risk Level Critical, Graph View with Model, MCP Servers, Access, AI Artifacts, AI Software Libraries and Sensitive Data, and a Sensitive Data panel listing document types" loading="lazy">
+        <div class="screenshot-caption">The workload’s Graph View with the <strong>Sensitive Data</strong> panel open: Generic Technical Document, Generic Legal Document and Unknown, with a file count for each.</div>
+      </div>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab1-07.png" alt="Graph View narrowed to the path workload, volume, Generic Technical Document" loading="lazy">
+        <div class="screenshot-caption">After selecting a document type, the graph shows the path from the workload through its volume to that document type.</div>
+      </div>
+      <ul class="step-list">
+        <li>Open the data security details:
+          <ul class="sub-steps">
+            <li>Select <strong>View Data Security</strong> at the bottom right of the Sensitive Data panel (or open the <strong>Data Security</strong> tab) and expand <strong>Generic Technical Document</strong>.</li>
+            <li>Observe the matched files, number of triggers, Data Loss Prevention (DLP) engines, DLP dictionaries, document categories, document types and the file table.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab1-08.png" alt="Data Security view: DLP dictionaries, document categories and types, and a file table with file name, volume, file type, size, path, DLP engines and created date" loading="lazy">
+        <div class="screenshot-caption">The Data Security view: document categories and types at the top, then every matched file with its path, size and the DLP engines that matched it.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> Use this information to connect workloads to the kinds of sensitive data they handle and to the policies they violate. In production, this is what you need when you evaluate controls and enforcement.</p></div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab1-t3b">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which file in the table would you investigate first, and why?
+            <div class="answer-area" data-section="lab1-t3b-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Look at the <strong>File Path</strong>, <strong>File Type</strong> and DLP engine columns. Configuration and prompt files inside an MCP server’s working folders are a common place for secrets and keys.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>How many files fall into each document category for this workload?
+            <div class="answer-area" data-section="lab1-t3b-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The document categories at the top of the Data Security view (and the Sensitive Data panel in the Graph View).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You reviewed models by risk level and subtype, opened a model’s details and Graph View, and examined a Critical workload’s exposure of sensitive data down to individual files. You now understand how AI Security links models and workloads to concrete data risk.</p></div>
+        </div>
+      </div>
+
+      <div class="recap-block">
+        <span class="recap-label">LAB 1 COMPLETE</span>
+        <p class="recap-item">✓ You identified the three summary panels of the AI Dashboard.</p>
+        <p class="recap-item">✓ You opened Public AI &gt; Overview and reviewed its summary panels and usage trends.</p>
+        <p class="recap-item">✓ You navigated App Inventory and inspected Endpoint AI and Gen AI applications.</p>
+        <p class="recap-item">✓ You saw how endpoint-detected AI apps extend visibility beyond browser traffic.</p>
+        <p class="recap-item">✓ You reviewed how models are grouped by risk level and subtype.</p>
+        <p class="recap-item">✓ You reviewed a model’s Graph View and a Critical workload’s exposure of sensitive data.</p>
       </div>
 
       <div class="mental-note-block">
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">AI Protect = visibility. Three reporting zones: <strong>Public AI</strong> (Gen AI + Desktop AI usage), <strong>AI Infrastructure</strong> (AI Assets — Models / Workloads / Data Stores), and <strong>AI Red Teaming</strong> (coverage). Model Risk buckets (Critical/High/Medium/Low/Unknown) measure exploitability, not sensitivity — always follow the graph from model → workload → Sensitive Data to see what's actually at stake.</div>
+          <div class="mental-note-block-text">AI Security’s first job is <strong>visibility</strong>. Start broad (AI Dashboard, Public AI), go granular (App Inventory: <strong>Gen AI</strong> and <strong>Endpoint AI</strong>), then go deep (<strong>AI Assets</strong> and <strong>AI Resources</strong>). Model risk measures <strong>exploitability</strong>, not data sensitivity, so always follow the graph from model or workload to <strong>Sensitive Data</strong> to see what is really at stake.</div>
         </div>
       </div>
 
@@ -342,7 +808,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div>
             <div class="tool-label">ASK A QUESTION</div>
             <textarea class="tool-textarea" id="q-lab1" placeholder="What are you unsure about?" rows="3"></textarea>
-            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab1','Lab 1: Discover & Analyze AI Usage')">Add Question</button></div>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab1','Lab 1: Discover &amp; Analyze AI Usage')">Add Question</button></div>
           </div>
           <div>
             <div class="tool-label">ADD A NOTE</div>
@@ -359,26 +825,77 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <a href="index.html" class="hub-link">← EDU-112 Lab Hub</a>
     </div>
+    <!-- sidebar:begin top -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB TOPOLOGY</div>
+      <div class="sidebar-topology">
+        <img src="screenshots/topology.png" alt="Lab access map: your browser signs in at the SDC portal (sdc.zslogin.net/portal); the Authentication Service dashboard opens the AI Security console (Labs 1 and 3) and the Zguard tile opens AI Guard (Lab 2); the shared demo tenant is read-only" title="Click to expand">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">PORTAL CREDENTIALS</div>
+      <div class="sidebar-cred-list">
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">SDC Admin (lab access email)<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">URL</span><code class="scr-value">https://sdc.zslogin.net/portal</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value d-login">&lt;firstname&gt;.&lt;lastname&gt;-ADMIN@thezerotrustexchange.com</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value var-pass">&lt;SDC Password&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Note</span><span class="scr-note">Use the Login ID exactly as written in your lab access email.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- sidebar:end top -->
 
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab1-1" onchange="toggleDone(this)"><label for="chk-lab1-1">Task 1.1: Traffic &amp; model risk explored</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab1-1" onchange="toggleDone(this)"><label for="chk-lab1-1">Task 1.1: AI Dashboard and usage explored</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab1-2" onchange="toggleDone(this)"><label for="chk-lab1-2">Task 1.2: App Inventory reviewed</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab1-3" onchange="toggleDone(this)"><label for="chk-lab1-3">Task 1.3: AI Assets &amp; workloads explored</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab1-3" onchange="toggleDone(this)"><label for="chk-lab1-3">Task 1.3: AI assets and workloads explored</label></li>
       </ul>
     </div>
+    <!-- sidebar:begin refs -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">REFERENCE LINKS</div>
+      <div class="ref-links">
+        <div class="ref-group">
+          <div class="ref-group-label">Task 1.1 · AI Dashboard and Public AI</div>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-ai-security-dashboard" target="_blank" rel="noopener noreferrer" title="The dashboard you open first in Task 1.1 and its summary panels">About AI Security Dashboard</a>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-public-ai-overview" target="_blank" rel="noopener noreferrer" title="The Public AI Overview page: the Gen AI and Endpoint AI usage panels you review in Task 1.1">About Public AI Overview</a>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-usage-insights" target="_blank" rel="noopener noreferrer" title="How AI applications are used across the organization, including by department: the analyst questions in Task 1.1">About Usage Insights</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 1.2 · App Inventory</div>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-public-ai-inventory-endpoint-ai" target="_blank" rel="noopener noreferrer" title="The Endpoint AI tab (formerly Desktop AI apps) you open in Task 1.2">Public AI Inventory: Endpoint AI</a>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-public-ai-inventory-gen-ai" target="_blank" rel="noopener noreferrer" title="The Gen AI tab: apps with their volume, users and risk index, and each app's details (Task 1.2)">Public AI Inventory: Gen AI</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 1.3 · AI assets and resources</div>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-ai-assets-models" target="_blank" rel="noopener noreferrer" title="The model inventory with risk and sanction status that you review on the Models tab">About AI Assets: Models</a>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-ai-assets-mcp-servers" target="_blank" rel="noopener noreferrer" title="The MCP Servers tab: discovered MCP server instances and how their risk is rated">About AI Assets: MCP Servers</a>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/about-ai-resources-data-stores" target="_blank" rel="noopener noreferrer" title="The Data Stores tab of AI Resources, next to the Workloads tab you open in Task 1.3">About AI Resources: Data Stores</a>
+          <a class="ref-link" href="https://help.zscaler.com/ai-asset-mgmt/understanding-dlp-engines-and-dictionaries" target="_blank" rel="noopener noreferrer" title="The DLP engines and dictionaries AI Security uses to find sensitive data, as in the workload's Data Security view">Understanding DLP Engines and Dictionaries</a>
+        </div>
+        <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
+      </div>
+    </div>
+    <!-- sidebar:end refs -->
 
     <div class="quick-ref" id="quick-ref">
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
-        <div class="qr-item"><div class="qr-term">Gen AI app</div><div class="qr-def">A browser-based public generative AI tool (ChatGPT, Claude, etc.) seen in Public AI traffic.</div></div>
-        <div class="qr-item"><div class="qr-term">Desktop AI app</div><div class="qr-def">An AI application detected via endpoint telemetry rather than browser traffic.</div></div>
-        <div class="qr-item"><div class="qr-term">AI Asset</div><div class="qr-def">A discovered model, agent, or app that AI Security tracks and risk-scores.</div></div>
-        <div class="qr-item"><div class="qr-term">Model Risk buckets</div><div class="qr-def">Critical / High / Medium / Low / Unknown — how likely a model is to be exploited by adversarial attacks, not how sensitive its data is.</div></div>
-        <div class="qr-item"><div class="qr-term">Foundation model</div><div class="qr-def">A pretrained base model subtype shipped by a provider, e.g. GPT-4.0, Claude, or Llama.</div></div>
-        <div class="qr-item"><div class="qr-term">Workload</div><div class="qr-def">An AI-related compute resource (e.g. an MCP server) tracked for public exposure, encryption, and sensitive-data handling.</div></div>
-        <div class="qr-item"><div class="qr-term">DLP engine / dictionary</div><div class="qr-def">Data-loss-prevention rule sets (DPDPA, CCPA, SSN, etc.) that match sensitive content inside files or workloads.</div></div>
+        <div class="qr-item"><div class="qr-term">AI Dashboard</div><div class="qr-def">AI Security’s landing page: Public AI traffic, AI applications by category and AI assets by category.</div></div>
+        <div class="qr-item"><div class="qr-term">Gen AI app</div><div class="qr-def">A browser-based public generative AI tool (ChatGPT, Claude and so on) seen in Public AI traffic.</div></div>
+        <div class="qr-item"><div class="qr-term">Endpoint AI app</div><div class="qr-def">An AI application detected through endpoint telemetry rather than browser traffic. Called Desktop AI in earlier guides.</div></div>
+        <div class="qr-item"><div class="qr-term">AI asset</div><div class="qr-def">A discovered model, MCP server, agent, app, artifact, guardrail or gateway that AI Security tracks and risk-scores.</div></div>
+        <div class="qr-item"><div class="qr-term">Model risk level</div><div class="qr-def">Critical / High / Medium / Low / No Findings: how likely a model is to be exploited, not how sensitive its data is.</div></div>
+        <div class="qr-item"><div class="qr-term">Foundation model</div><div class="qr-def">A pretrained base model from a provider, for example GPT-4.0, Claude or Llama.</div></div>
+        <div class="qr-item"><div class="qr-term">Sanction status</div><div class="qr-def">Whether an asset is sanctioned, unsanctioned or pending review.</div></div>
+        <div class="qr-item"><div class="qr-term">Workload</div><div class="qr-def">Compute that runs AI (for example an MCP server), tracked for exposure, encryption and sensitive data.</div></div>
+        <div class="qr-item"><div class="qr-term">DLP engine / dictionary</div><div class="qr-def">Data loss prevention rules that match sensitive content in files.</div></div>
       </div>
     </div>
   </aside>
@@ -389,7 +906,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <span class="page-nav-label">← PREVIOUS</span>
     <span class="page-nav-title">Lab 0: Access the SDC</span>
   </a>
-  <div class="page-nav-message">You've mapped where AI lives. Now see how it's actually enforced.</div>
+  <div class="page-nav-message">You’ve mapped where AI lives. Now see how it’s enforced.</div>
   <a class="page-nav-btn page-nav-next" href="lab2.html">
     <span class="page-nav-label">NEXT →</span>
     <span class="page-nav-title">Lab 2: Review Enforced Policies &amp; Outcomes</span>
@@ -404,30 +921,33 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <script>
 const CONFIG_KEY='edu112-sdc-lab-config';
 const COLLAPSE_KEY='edu112-config-collapsed';
+const LOGIN_PH='<firstname>.<lastname>-ADMIN@thezerotrustexchange.com';
+const PASS_PH='<SDC Password>';
+function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
 function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
 (function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
 function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(COLLAPSE_KEY,collapsed?'1':'0');}catch(e){}}
-function updateToggleSummary(){var first=document.getElementById('firstname-input').value.trim();var last=document.getElementById('lastname-input').value.trim();var s=document.getElementById('config-toggle-summary');var bits=[first,last].filter(Boolean).join(' ');s.textContent=bits?' — '+bits:'';}
+function updateToggleSummary(){var login=document.getElementById('login-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=login?' — '+login:'';}
 function slugify(str){return str.trim().toLowerCase().replace(/\s+/g,'');}
-function loadConfig(){try{var saved=localStorage.getItem(CONFIG_KEY);if(saved){var cfg=JSON.parse(saved);document.getElementById('firstname-input').value=cfg.first||'';document.getElementById('lastname-input').value=cfg.last||'';document.getElementById('pass-input').value=cfg.pass||'';}if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
-function saveConfig(){var cfg={first:document.getElementById('firstname-input').value.trim(),last:document.getElementById('lastname-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
-function clearConfig(){['firstname-input','lastname-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
+function loadConfig(){try{var cfg=readCfg();var login=cfg.login||((cfg.first&&cfg.last)?slugify(cfg.first)+'.'+slugify(cfg.last)+'-ADMIN@thezerotrustexchange.com':'');document.getElementById('login-input').value=login;document.getElementById('pass-input').value=cfg.pass||'';if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
+function saveConfig(){var cfg={login:document.getElementById('login-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
+function clearConfig(){['login-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
 function applyConfig(){
-  var first=document.getElementById('firstname-input').value.trim();var last=document.getElementById('lastname-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
-  var login=(first&&last)?slugify(first)+'.'+slugify(last)+'-ADMIN@thezerotrustexchange.com':'<firstname>.<lastname>-ADMIN@thezerotrustexchange.com';
-  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',!!(first&&last));});
-  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent='<password>';el.classList.remove('filled');}});
+  var own=document.getElementById('login-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
+  var login=own||LOGIN_PH;var known=!!own;
+  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',known);});
+  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent=PASS_PH;el.classList.remove('filled');}});
 }
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
-['firstname-input','lastname-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
+['login-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-112-lab-lab1';
-const SECTIONS={'lab0':'Lab 0: Access the SDC','lab1':'Lab 1: Discover & Analyze AI Usage','lab2':'Lab 2: Review Enforced Policies & Outcomes','lab3':'Lab 3: Review Test Runs & Harden AI Assets'};
+const SECTIONS={'lab0': 'Lab 0: Access the SDC', 'lab1': 'Lab 1: Discover & Analyze AI Usage', 'lab2': 'Lab 2: Review Enforced Policies & Outcomes', 'lab3': 'Lab 3: Review Test Runs & Harden AI Assets'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
-function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}
-function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide Model Answer':'💡 See Model Answer';}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}
+function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide':(btn.dataset.label||'💡 See Model Answer');}
 function getQArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-questions')||'[]');}
 function saveQArr(qs){localStorage.setItem(PAGE_KEY+'-questions',JSON.stringify(qs));}
 function addQuestion(key,sectionName){var ta=document.getElementById('q-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var qs=getQArr();qs.push({id:Date.now(),section:key,sectionName:sectionName,text:text});saveQArr(qs);ta.value='';renderQPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('qpanel-body').classList.contains('open'))toggleQPanel();}
@@ -452,9 +972,85 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='1')tc.classList.add('open');else if(saved==='0')tc.classList.remove('open');});
   if(localStorage.getItem(PAGE_KEY+'-qpanel-open')==='true'){document.getElementById('qpanel-body').classList.add('open');document.getElementById('qpanel-header').classList.add('open');document.getElementById('qpanel-chevron').textContent='▴';}
   if(localStorage.getItem(PAGE_KEY+'-notes-panel-open')==='true'){document.getElementById('notes-panel-body').classList.add('open');document.getElementById('notes-panel-header').classList.add('open');document.getElementById('notes-panel-chevron').textContent='▴';}
-  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}}catch(e){}});
+  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}}catch(e){}});
   document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
 });
+/* EXPORT MY WORK: .txt = the student's own work; Print / PDF (and Ctrl+P) = the whole lab with that work included */
+var COURSE_NAME='EDU-112 · Introduction to AI Security Platform';
+function labTitle(){return document.title.replace(/\s+—\s+EDU-112\s*$/,'');}
+function escHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tenantFqdn(){try{var c=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return c&&c.fqdn?String(c.fqdn):'';}catch(e){return '';}}
+function savedAnswer(area){var s=null;try{s=localStorage.getItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}return s&&s.trim()?s.trim():'';}
+function collectMyWork(){var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var saved=savedAnswer(area);if(!saved)return;var q='',li=area.closest('li');if(li){var c=li.cloneNode(true);c.querySelectorAll('.answer-area,.pr-only').forEach(function(a){a.remove();});q=c.textContent.replace(/\s+/g,' ').trim();}ans.push({n:i+1,q:q,a:saved});});return {qs:getQArr(),ns:getNotesArr(),ans:ans};}
+function hasMyWork(w){return w.qs.length+w.ns.length+w.ans.length>0;}
+function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
+function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
+  L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
+  function list(title,items){L.push(title+' ('+items.length+')',rule);if(!items.length)L.push('None saved.');items.forEach(function(it,i){var n=(i+1)+'. ';L.push(n+ind(it.text,'   '));});L.push('');}
+  list('MY QUESTIONS',w.qs);list('MY NOTES',w.ns);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
+  w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
+  return L.join(NL);}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-112_'+PAGE_KEY.replace(/^edu-112-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
+/* print: add the student's work into the page just before printing, take it out again afterwards */
+function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}
+function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenantFqdn(),col=document.querySelector('.content-col');if(!col)return;
+  /* never print the student's tenant password: show the placeholder while printing */
+  col.querySelectorAll('.var-pass.filled').forEach(function(el){el.setAttribute('data-pr-pass',el.textContent);el.textContent='<SDC Password>';el.classList.remove('filled');});
+  var head=document.createElement('div');head.className='pr-only pr-head';
+  head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
+  col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.socratic-block .answer-area').forEach(function(area){var saved=savedAnswer(area);var d=document.createElement('div');d.className='pr-only pr-answer'+(saved?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(saved?escHTML(saved):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
+  function list(title,items){var h='<h3>'+title+' ('+items.length+')</h3>';if(!items.length)return h+'<p class="pr-empty">None saved.</p>';h+='<ol class="pr-list">';items.forEach(function(it){h+='<li>'+escHTML(it.text)+'</li>';});return h+'</ol>';}
+  var html=list('My Questions',w.qs)+list('My Notes',w.ns);
+  var groups=document.querySelectorAll('.sidebar .ref-group');
+  if(groups.length){html+='<h3>Reference Links</h3>';groups.forEach(function(g){var lab=g.querySelector('.ref-group-label');html+='<div class="pr-ref-group">'+(lab?'<div class="pr-ref-label">'+escHTML(lab.textContent)+'</div>':'');g.querySelectorAll('a.ref-link').forEach(function(a){html+='<div class="pr-ref"><a href="'+escHTML(a.href)+'">'+escHTML(a.textContent)+'</a><span>'+escHTML(a.href)+'</span></div>';});html+='</div>';});}
+  var mw=document.createElement('div');mw.className='pr-only pr-mywork';mw.innerHTML=html;
+  var tools=document.querySelector('.content-col .lesson-tools');if(tools)tools.parentNode.insertBefore(mw,tools.nextSibling);else col.appendChild(mw);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});}
+window.addEventListener('beforeprint',buildPrintBlocks);
+window.addEventListener('afterprint',removePrintBlocks);
+/* the button waits for every screenshot to load first, so none print blank */
+function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
+function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
+   The Lab Configuration values, Lab Progress ticks and other labs are not touched. */
+function plural(n,word){return n+' '+word+(n===1?'':'s');}
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.lesson-tools .tool-textarea, .answer-textarea:not([disabled])')).some(function(t){return t.value.trim();});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.qs.length)parts.push(plural(w.qs.length,'question'));if(w.ns.length)parts.push(plural(w.ns.length,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
+  if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
+  var what=parts.length?(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]):'the text you typed';
+  document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
+  document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
+function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
+function clearMyWork(){try{localStorage.removeItem(PAGE_KEY+'-questions');localStorage.removeItem(PAGE_KEY+'-notes');}catch(e){}
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}
+    var ta=area.querySelector('.answer-textarea');if(ta){ta.value='';ta.disabled=false;}
+    var ab=area.querySelector('.btn-add-answer');if(ab){ab.disabled=false;ab.textContent='+ Add My Answer';}
+    var sb=area.querySelector('.btn-see-answer');if(sb){sb.disabled=true;sb.textContent='🔒 See Model Answer';}
+    var ma=area.querySelector('.model-answers');if(ma)ma.style.display='none';});
+  document.querySelectorAll('.lesson-tools .tool-textarea').forEach(function(t){t.value='';});
+  renderQPanel();renderNotesPanel();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
+</script>
+<script id="sidebar-js">
+/* SIDEBAR (add_sidebar.py): credential accordion + copy, config-linked values, topology click-to-zoom */
+function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
+function sbFlash(btn,ok){btn.textContent=ok?'\u2713':'\u2014';btn.title=ok?'Copied':'Fill in the Lab Configuration panel first';clearTimeout(btn._sbT);btn._sbT=setTimeout(function(){btn.textContent='\u2398';btn.title='Copy';},1400);}
+function sbFallbackCopy(v){try{var ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function copySCred(btn){var code=btn.parentElement.querySelector('code');var v=code?code.textContent.trim():'';if(!v||/[<>]|##/.test(v)){sbFlash(btn,false);return;}var fb=function(){sbFlash(btn,sbFallbackCopy(v));};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){sbFlash(btn,true);},fb);}else{fb();}}
+(function(){
+  function cfgVal(id){var el=document.getElementById(id);if(el&&'value' in el)return (el.value||'').trim();try{var c=JSON.parse(localStorage.getItem(typeof CONFIG_KEY!=='undefined'?CONFIG_KEY:'')||'{}');return String(c[id.replace(/-input$/,'')]||'').trim();}catch(e){return '';}}
+  function sync(){document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){if(el.dataset.sbPh===undefined)el.dataset.sbPh=el.textContent;var v=cfgVal(el.getAttribute('data-sb-input'));el.textContent=v||el.dataset.sbPh;el.classList.toggle('filled',!!v);});document.querySelectorAll('.sidebar .scr-value').forEach(function(el){el.title=el.textContent;});}
+  window.sbSyncSidebar=sync;
+  if(typeof window.applyConfig==='function'){var orig=window.applyConfig;window.applyConfig=function(){var r=orig.apply(this,arguments);sync();return r;};}
+  var ids={};document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){ids[el.getAttribute('data-sb-input')]=1;});
+  Object.keys(ids).forEach(function(id){var inp=document.getElementById(id);if(inp)inp.addEventListener('input',sync);});
+  window.addEventListener('storage',sync);
+  sync();
+  document.querySelectorAll('.sidebar-topology img').forEach(function(img){img.addEventListener('click',function(){var lb=document.querySelector('.img-lightbox');if(!lb){window.open(img.src,'_blank','noopener');return;}var li=lb.querySelector('img');li.src=img.src;li.alt=img.alt;lb.classList.add('active');document.body.style.overflow='hidden';});});
+})();
 </script>
 </body>
 </html>
