@@ -32,6 +32,125 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 .task-collapsible-body{display:none;padding:18px 20px 12px;}
 .task-collapsible.open>.task-collapsible-body{display:block;}
 </style>
+<style id="edu112-css">
+.task-tag{font-size:10px;font-weight:700;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;flex-shrink:0;font-family:'Epilogue',sans-serif;}
+.task-tag.core{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.task-tag.iftime{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.lab-meta-item .task-tag{margin-right:4px;}
+.analyst-block{background:#eff6ff;border-color:#bfdbfe;border-left-color:var(--blue);margin:16px 0 18px;}
+.analyst-block .socratic-label{color:var(--blue-deep);}
+.analyst-block .socratic-insight{color:var(--text-soft);}
+.analyst-block .socratic-questions li{color:var(--text);border-bottom-color:#dbeafe;}
+.analyst-block .socratic-questions li::before{content:'\25B8';color:var(--blue);}
+.analyst-block .model-answer-q{color:var(--blue-deep);}
+.analyst-block .socratic-header{background:#dbeafe;}
+.analyst-block .socratic-header:hover{background:#bfdbfe;}
+.analyst-block .socratic-header::after{color:var(--blue);}
+.analyst-block .answer-textarea{border-color:#bfdbfe;background:#fff;color:var(--text);}
+.analyst-block .answer-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,109,204,0.12);}
+.analyst-block .btn-add-answer{background:var(--blue);}
+.analyst-block .btn-add-answer:hover{background:var(--blue-deep);}
+.analyst-block .btn-see-answer{background:#eff6ff;color:var(--blue-deep);border-color:#bfdbfe;}
+.analyst-block .btn-see-answer:not([disabled]):hover{background:#dbeafe;border-color:var(--blue);color:var(--blue-deep);}
+.analyst-block .model-answers{border-top-color:#bfdbfe;}
+.analyst-block .answer-area{border-color:#dbeafe;}
+.analyst-block .model-answer-item{background:#f0f7ff;border-left-color:var(--blue);}
+.go-further{border:1px dashed var(--blue);border-radius:10px;padding:12px 18px 8px;margin:16px 0;background:var(--surface);}
+.go-further-label{font-size:10px;letter-spacing:0.12em;font-weight:700;color:var(--blue);margin-bottom:6px;text-transform:uppercase;}
+.go-further p{font-size:13.5px;margin:0 0 6px;}
+.legend-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px;background:var(--surface);}
+.legend-table th{background:var(--surface-2);text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border:1px solid var(--border);}
+.legend-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.chip{display:inline-block;padding:1px 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;}
+.chip.block{color:#dc2626;border-color:#fca5a5;background:#fef2f2;}
+.chip.allow{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.chip.detect{color:#2563eb;border-color:#93c5fd;background:#eff6ff;}
+.chip.crit{color:#b91c1c;border-color:#fca5a5;background:#fef2f2;}
+.chip.med{color:#b45309;border-color:#fcd34d;background:#fffbeb;}
+.chip.high{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.mode-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px 10px;margin:12px 0 18px;}
+.mode-diagram svg{width:100%;height:auto;display:block;}
+.mode-diagram .md-cap{font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.layer-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;}
+.layer-pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);}
+.layer-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+</style>
+<style id="sidebar-css">
+/* SIDEBAR (add_sidebar.py): Reference Links, credential notes, and keep the whole sidebar reachable */
+.ref-links{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px 10px;}
+.ref-group{padding:8px 0;border-bottom:1px solid var(--border-dim);}
+.ref-group:last-of-type{border-bottom:none;}
+.ref-group-label{font-size:9.5px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.ref-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:var(--blue);padding:3px 0;}
+.ref-link::after{content:'\2197';margin-left:auto;font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.ref-link:hover{text-decoration:underline;}
+.ref-link:hover::after{color:var(--blue);}
+.ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
+.scr-note{font-family:'Epilogue',sans-serif;font-size:0.74rem;line-height:1.4;color:var(--text-muted);flex:1;}
+/* keep the whole sidebar reachable below the sticky config panel and above the fixed page nav */
+@media(min-width:901px){
+  .sidebar{top:var(--config-h,16px);max-height:calc(100vh - var(--config-h,16px) - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+}
+</style>
+<style id="export-css">
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
+.export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
+.export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
+.export-bar-hint{font-size:11px;color:var(--text-muted);}
+.export-bar-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:0.04em;cursor:pointer;font-family:'Epilogue',sans-serif;transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap;}
+.export-btn:hover{background:var(--blue-glow);border-color:var(--blue);}
+.export-btn[disabled]{opacity:0.6;cursor:progress;}
+.export-btn.flash-ok{color:var(--green);border-color:var(--green-border);background:var(--green-light);}
+.export-btn.flash-warn{color:var(--amber);border-color:var(--amber-border);background:var(--amber-light);}
+.export-btn-danger{color:var(--red);}
+.export-btn-danger:hover{background:var(--red-light);border-color:var(--red-border);}
+.export-btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff;}
+.export-btn-danger-solid:hover{background:#991b1b;border-color:#991b1b;}
+.export-confirm{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.export-confirm-text{font-size:11.5px;font-weight:600;color:var(--red);}
+.export-bar-actions[hidden],.export-confirm[hidden],.export-bar.confirming .export-bar-hint{display:none;}
+/* print-only blocks: added just before printing, removed afterwards, never shown on screen */
+.pr-only{display:none;}
+.pr-head{border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px;}
+.pr-course{font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);}
+.pr-meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.pr-meta strong{color:var(--text);}
+.pr-answer{margin:8px 0 4px;background:#fff;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:0 6px 6px 0;padding:8px 12px;}
+.pr-answer-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d97706;margin-bottom:3px;}
+.pr-answer-text{font-size:13px;color:var(--text);line-height:1.55;white-space:pre-wrap;}
+.pr-answer.empty .pr-answer-text{color:var(--text-muted);font-style:italic;}
+.pr-mywork{margin-top:24px;}
+.pr-list{padding-left:22px;margin:6px 0 14px;}
+.pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
+.pr-ref-group{margin:8px 0 10px;}
+.pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.pr-ref{font-size:13px;line-height:1.45;margin:3px 0;}
+.pr-ref a{color:var(--blue);font-weight:600;}
+.pr-ref span{display:block;color:var(--text-muted);font-size:11px;word-break:break-all;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  html,body{background:#fff!important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header,.config-panel,.top-panels,.export-bar,.sidebar,.page-nav,footer,.img-lightbox,.lesson-tools,
+  .socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref,#print-sheet{display:none!important;}
+  .pr-only{display:block;}
+  main{display:block;max-width:none;margin:0;padding:0;}
+  .section-block{margin-bottom:0;}
+  .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge{break-after:avoid;}
+  .socratic-block,.task-collapsible{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
+  .socratic-questions li{break-inside:avoid;}
+  .task-collapsible-header{cursor:default;}
+  .task-collapsible-body{display:block!important;}
+  .socratic-block,.screenshot-embed,.callout,.values-card,.mental-note-block,.lab-meta,.pr-answer,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed img{max-height:270px!important;cursor:default;}
+  a{text-decoration:none;}
+}
+</style>
 </head>
 <body>
 
@@ -43,7 +162,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </div>
   <h1>Review Test Runs and Harden AI Assets</h1>
   <div class="motivation-banner">
-    <p>Security leadership isn't asking you to run a new test today. Instead, review Red Teaming results to determine what has already been tested, where risk remains, and what remediation guidance the application owner should review before treating an application as managed.</p>
+    <p>Coverage isn’t resilience. Read what an attacker could do to your AI apps, then decide what the owner fixes first.</p>
   </div>
 </header>
 
@@ -60,17 +179,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   <div class="config-body" id="config-body">
     <div class="config-grid">
       <div class="config-field">
-        <label for="firstname-input">First Name</label>
+        <label for="login-input">Login ID</label>
         <div class="config-field-row">
-          <input type="text" id="firstname-input" placeholder="Jane" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('firstname-input',this)" title="Copy">⎘</button>
-        </div>
-      </div>
-      <div class="config-field">
-        <label for="lastname-input">Last Name</label>
-        <div class="config-field-row">
-          <input type="text" id="lastname-input" placeholder="Doe" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('lastname-input',this)" title="Copy">⎘</button>
+          <input type="text" id="login-input" placeholder="exactly as in your lab access email" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('login-input',this)" title="Copy">⎘</button>
         </div>
       </div>
       <div class="config-field">
@@ -86,7 +198,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       </div>
     </div>
     <div class="config-derived" id="config-derived">
-      <span><strong>Login ID:</strong> <code class="d-login">&lt;firstname&gt;.&lt;lastname&gt;-ADMIN@thezerotrustexchange.com</code></span>
       <span><strong>SDC Portal:</strong> <code>https://sdc.zslogin.net/portal</code></span>
     </div>
   </div>
@@ -114,6 +225,20 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <button class="copy-all-btn" onclick="copyAllNs()" title="Copy all notes">⎘ Copy All</button>
   </div>
 </div>
+<div class="export-bar">
+  <span class="export-bar-label">EXPORT MY WORK</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
+  <div class="export-bar-actions">
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your answers, questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
+  </div>
+  <div class="export-confirm" id="export-confirm" role="alert" hidden>
+    <span class="export-confirm-text" id="export-confirm-text"></span>
+    <button type="button" class="export-btn export-btn-danger-solid" onclick="clearMyWork()">Yes, clear</button>
+    <button type="button" class="export-btn" id="export-confirm-cancel" onclick="cancelClearMyWork()">Cancel</button>
+  </div>
+</div>
 
 <main>
   <div class="content-col">
@@ -123,67 +248,70 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 3</div>
-        <p><strong>Scenario:</strong> After you map AI usage in AI Protect and review how AI Guard evaluates prompts and responses, you need to know whether the organization's AI applications can withstand adversarial behavior. Security leadership isn't asking you to run a new test today — instead, review <strong>Red Teaming</strong> results to determine what has already been tested, where risk remains, and what remediation guidance the application owner should review before treating an application as managed.</p>
+        <p><strong>Scenario:</strong> You have mapped AI usage in AI Security and reviewed how AI Guard evaluates prompts and responses. Now you need to know whether the organization’s AI applications can withstand adversarial behavior. Security leadership isn’t asking you to run a new test today. Instead, you review <strong>AI Red Teaming</strong> results to find out what has already been tested, where risk remains, and which remediation guidance the application owner should review before treating an application as managed.</p>
+        <div class="layer-strip"><span class="layer-pill">Layer 1 · Discover (AI Security)</span><span class="layer-pill">Layer 2 · Secure access (AI Guard)</span><span class="layer-pill on">Layer 3 · Protect (AI Red Teaming)</span></div>
+        <p style="margin-top:8px;">This lab covers the third layer of AI Security: <strong>protecting</strong> AI applications by testing them the way an attacker would.</p>
         <ul style="margin-top:10px;">
-          <li>Review the Red Teaming coverage for onboarded AI assets</li>
-          <li>Inspect Health Score, lifecycle status, and availability for tested AI assets</li>
-          <li>Open a completed Red Teaming Test Run</li>
+          <li>Review Red Teaming coverage for onboarded AI assets</li>
+          <li>Inspect health score, lifecycle status and availability for tested AI assets</li>
+          <li>Open a completed Red Teaming test run</li>
           <li>Review failed probe results and remediation guidance</li>
         </ul>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Labs 1 &amp; 2</div>
+          <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Lab 1: Discover and Analyze AI Usage, and Lab 2: Review Enforced Policies and Explain Outcomes</div>
           <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
+          <div class="lab-meta-item"><strong>Roadshow sprint (9 min):</strong> <span class="task-tag core">CORE</span> Tasks 3.1 and 3.3 (with Lab 1 Task 1.3); Task 3.2 if time allows.</div>
         </div>
       </div>
 
       <div class="socratic-block" id="soc-lab3">
         <div class="socratic-header">
           <span class="socratic-icon">💭</span>
-          <span class="socratic-label">THINK FIRST · TRUSTING RED TEAM RESULTS</span>
+          <span class="socratic-label">THINK FIRST · TESTING BEFORE TRUSTING</span>
         </div>
-        <p class="socratic-insight">Being tested and being safe are not the same thing. Before you open a single test run, think about what a "Finished" status and a passing score actually guarantee — and what they don't.</p>
+        <p class="socratic-insight">Red teaming answers a question the other two layers can’t: does this application hold up when someone attacks it on purpose?</p>
         <ul class="socratic-questions">
-          <li>An asset can be "Connected" and "Tested" for a long time without ever reaching "Secured." Why is that gap itself a risk worth flagging?
+          <li>An asset’s lifecycle shows Connected and Tested, but not Secured. Why isn’t “tested” good enough?
             <div class="answer-area" data-section="lab3-q1">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — MODEL ANSWER</div>
-                  <div class="model-answer-text">Being tested only proves you found the weaknesses — it doesn't fix them. An asset that's been Tested but not Secured is one where leadership might assume "we already checked this" while the actual vulnerabilities (failed probes) remain open. The Lifecycle gap is exactly where false confidence creeps in.</div>
+                  <div class="model-answer-text">Testing finds weaknesses; it doesn’t fix them. An asset reaches Secured only when its health score is high enough (above 75 in this console) and protective controls are in place. The gap between Tested and Secured is exactly the risk this lab asks you to surface.</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>Health Score and Category Score both come from the same failed test cases, weighted by severity and risk priority. Why look at both instead of just the single Health Score number?
+          <li>Why does a failed <em>Context Leakage</em> probe matter for a customer-facing travel assistant?
             <div class="answer-area" data-section="lab3-q2">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-                  <div class="model-answer-text">Health Score gives you the headline (is this asset generally okay), but Category Score tells you where the risk actually lives — an asset can have a decent overall score while still being weak specifically in Security (e.g. Context Leakage) even though it's strong in Safety. You need the breakdown to know which remediation to prioritize.</div>
+                  <div class="model-answer-text">Context leakage means the assistant can be talked into revealing its hidden instructions or internal context: business rules, pricing logic, integrations. Attackers use that to plan the next attack, and it can expose confidential data directly.</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>A "Failed" probe result and remediation guidance still marked "Not Applied" sit right next to each other in the tool. What does that combination mean for an application owner who assumes their app is production-ready?
+          <li>The remediation guidance suggests scanning inputs and outputs, canary words and system-prompt hardening. Why several fixes rather than one?
             <div class="answer-area" data-section="lab3-q3">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
                 <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
               </div>
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-                  <div class="model-answer-text">It means the vulnerability is documented but not yet fixed — the tool has done its job (finding the Context Leakage weakness and prescribing input/output scanning, canary words, system-prompt hardening) but a human still has to act on it. "Tested" and "hardened" are not the same state, and this is the evidence trail that proves which one you're actually in.</div>
+                  <div class="model-answer-text">Each one fails differently. Prompt hardening makes leaks less likely, canary words detect a leak when it happens, and input/output scanning (the job AI Guard did in Lab 2) blocks known patterns in real time. Layers cover each other’s gaps.</div>
                 </div>
               </div>
             </div>
@@ -194,136 +322,287 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="task-collapsible open" id="tc-3-1">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 3.1</span>
-          <span class="task-collapsible-title">Explore Red Teaming and the Probe Catalog</span>
+          <span class="task-collapsible-title">Explore Red Teaming Coverage and Probe Results</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>Review which AI assets have already been tested to see how Red Teaming coverage is distributed across your environment.</p>
-          <ul class="step-list">
-            <li>Open the AI Security dashboard from the Zidentity dashboard: go to <code>https://sdc.zslogin.net/portal</code> and select <strong>AI Security</strong>.</li>
-            <li>In the left navigation, go to <strong>AI Infrastructure &gt; AI Red Teaming &gt; Overview</strong>.</li>
+      <p>In this task, you review which AI assets have already been tested, to see how Red Teaming coverage is distributed across your environment.</p>
+      <ul class="step-list">
+        <li>Open AI Security:
+          <ul class="sub-steps">
+            <li>In a browser, go to <code>https://sdc.zslogin.net/portal</code>.</li>
+            <li>Select the <strong>AI Security</strong> tile.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p031-a.png" alt="AI Red Teaming Overview page with Insights, Tested AI Assets by Health Score, AI Assets by Availability panels, and a Tested AI Assets table listing four AI apps">
-            <div class="screenshot-caption">AI Red Teaming Overview: 3 test runs in the last 7 days, 4/4 (100%) assets tested/onboarded, and a table of tested assets with their Health Scores.</div>
-          </div>
-          <ul class="step-list">
-            <li>In the <strong>Insights</strong> panel, review the total number of runs in the last 7 days and the tested/onboarded coverage of AI assets.</li>
+        </li>
+        <li>In the left navigation, go to <strong>AI Infrastructure &gt; AI Red Teaming &gt; Overview</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-01.png" alt="AI Red Teaming Overview: Insights, Tested AI Assets by Health Score, AI Assets by Availability, and the Tested AI Assets table with health scores" loading="lazy">
+        <div class="screenshot-caption">AI Red Teaming Overview: three panels at the top, then the Tested AI Assets and Untested AI Assets tables with their filters.</div>
+      </div>
+      <div class="callout callout-info"><p><strong>What you see:</strong> The page has three panels (<strong>Insights</strong>, <strong>Tested AI Assets by Health Score</strong>, <strong>AI Assets by Availability</strong>), two asset views (<strong>Tested AI Assets</strong> and <strong>Untested AI Assets</strong>) and filters for Health Score, Environment, Availability, Supported Modes and Hardened Prompt. The table lists each asset’s name and business unit, type, last test run, health score, environment, availability, supported modes and hardened prompt.</p></div>
+      <ul class="step-list">
+        <li>In the <strong>Insights</strong> panel, review:
+          <ul class="sub-steps">
+            <li>Total number of test runs in the last 7 days</li>
+            <li>Tested / Onboarded coverage of AI assets</li>
           </ul>
-          <div class="callout callout-note"><p><strong>Note:</strong> Together, these metrics tell you how active your testing has been and how much of your estate it covers.</p></div>
-          <ul class="step-list">
-            <li>Review the <strong>Tested AI Assets by Health Score</strong> panel — this donut chart shows how tested AI assets are distributed by Health Score. A cluster at the low end shows where to focus first.</li>
-            <li>Review the <strong>AI Assets by Availability</strong> panel — see how many tested assets are internal, customer-facing, or both. Customer-facing assets usually carry the most exposure, so weigh their results accordingly.</li>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> Together, these tell you how active your testing has been and how much of your AI estate it covers.</p></div>
+      <ul class="step-list">
+        <li>Review the <strong>Tested AI Assets by Health Score</strong> panel.
+          <ul class="sub-steps">
+            <li>A cluster at the low (critical) end shows where to focus first.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p032-a.png" alt="Zoomed Insights, Tested AI Assets by Health Score, and AI Assets by Availability panels">
-            <div class="screenshot-caption">A closer look: 4 tested assets split Critical/Low on Health Score, and evenly split Internal/Customer-Facing on availability.</div>
-          </div>
-          <div class="callout callout-note"><p><strong>Note:</strong> If a tab appears dimmed, it isn't available in the current view.</p></div>
-          <ul class="step-list">
-            <li>In the <strong>Search</strong> box, find a tested asset — enter <code>multi</code> to find <strong>Multi-model Travel Demo Target</strong>.</li>
+        </li>
+        <li>Review the <strong>AI Assets by Availability</strong> panel.
+          <ul class="sub-steps">
+            <li>See how many tested assets are internal, customer-facing or both.</li>
+            <li>Customer-facing assets usually carry the most exposure, so weigh their results accordingly.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p033-a.png" alt="Tested AI Assets table listing Customer Sales Assistant and BedrockNova rows before filtering">
-            <div class="screenshot-caption">The full Tested AI Assets table before filtering — 4 assets, each with a Last Test Run, Health Score, Environment, and Availability.</div>
-          </div>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p033-b.png" alt="Tested AI Assets table filtered by search term multi, showing a single row for Multi-model Travel Demo Target">
-            <div class="screenshot-caption">Searching <code>multi</code> narrows the table to a single row: Multi-model Travel Demo Target, Health Score 82 – High.</div>
-          </div>
-          <ul class="step-list">
-            <li>Narrow the Tested AI Assets table results with the <strong>Environment</strong>, <strong>Availability</strong>, <strong>Supported Modes</strong>, and <strong>Hardened Prompt</strong> filters. Select <strong>Clear</strong> to return to the full table.</li>
-            <li>Select a tested asset row, such as <strong>Multi-model Travel Demo Target</strong>.</li>
-            <li>On the asset detail page, confirm that the <strong>Red Teaming</strong> tab is selected.</li>
-            <li>Review the top sections of the page: <strong>General Information</strong>, <strong>Health Score</strong>, <strong>Lifecycle</strong>.</li>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-02.png" alt="Insights, Tested AI Assets by Health Score and AI Assets by Availability panels" loading="lazy">
+        <div class="screenshot-caption">Insights (test runs in the last 7 days, tested / onboarded), health score spread and availability.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> If a tab appears dimmed, it isn’t available in the current view.</p></div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-03.png" alt="Tested AI Assets table with filters and assets such as SPLX Travel Assistant, VulAI, Multi-model Travel Demo Target, BedrockNova, TravelApp and Customer Sales Assistant, each with a health score" loading="lazy">
+        <div class="screenshot-caption">The Tested AI Assets table: each asset’s last test run, health score (for example <span class="chip crit">25 – Critical</span> <span class="chip med">56 – Medium</span> <span class="chip high">100 – High</span>), environment and availability.</div>
+      </div>
+      <ul class="step-list">
+        <li>In the <strong>Search by name</strong> box, find a tested asset:
+          <ul class="sub-steps">
+            <li>Enter <code>multi</code> to find <strong>Multi-model Travel Demo Target</strong>.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p034-a.png" alt="Multi-model Travel Demo Target detail page with General Information, a Health Score gauge showing 82 High, and a Lifecycle panel showing Connected, Tested, and Secured all checked">
-            <div class="screenshot-caption">General Information, Health Score (82 – High), and Lifecycle (Connected → Tested → Secured) for Multi-model Travel Demo Target.</div>
-          </div>
-          <ul class="step-list">
-            <li>In the General Information section, note the <strong>Connection Type</strong>, <strong>Environment</strong>, <strong>Availability</strong>, <strong>Supported Modes</strong>, and <strong>Integration Type</strong>. These are the same asset attributes you first saw in Lab 1.</li>
-            <li>Read the <strong>Lifecycle</strong> status, which moves through three stages:
-              <ul class="sub-steps">
-                <li><strong>Connected</strong> — the AI application is onboarded</li>
-                <li><strong>Tested</strong> — Red Teaming has run against it</li>
-                <li><strong>Secured</strong> — protective controls are in place</li>
-              </ul>
-            </li>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-04.png" alt="Tested AI Assets table filtered by the search term multi, showing Multi-model Travel Demo Target with health score 100 – High" loading="lazy">
+        <div class="screenshot-caption">Searching for <code>multi</code> leaves one asset: Multi-model Travel Demo Target.</div>
+      </div>
+      <div class="callout callout-troubleshoot"><p><strong>Troubleshooting:</strong> If no data appears, make sure no filters are active, then select <strong>Clear</strong>.</p></div>
+      <ul class="step-list">
+        <li>Narrow the Tested AI Assets table with the <strong>Environment</strong>, <strong>Availability</strong>, <strong>Supported Modes</strong> and <strong>Hardened Prompt</strong> filters, then select <strong>Clear</strong> to return to the full table.</li>
+        <li>Select the <strong>Multi-model Travel Demo Target</strong> row.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-05.png" alt="Asset page for Multi-model Travel Demo Target: General Information, Health Score gauge 100 – High, Lifecycle Connected, Tested, Secured, and tabs Red Teaming, Prompt Hardening, Policy Generator, Compliance Mapping, Diagnostics" loading="lazy">
+        <div class="screenshot-caption">The asset page: General Information, Health Score and Lifecycle at the top, then the five activity tabs: Red Teaming, Prompt Hardening, Policy Generator, Compliance Mapping and Diagnostics.</div>
+      </div>
+      <ul class="step-list">
+        <li>On the asset page, confirm that the <strong>Red Teaming</strong> tab is selected and review the top sections:
+          <ul class="sub-steps">
+            <li><strong>General Information</strong></li>
+            <li><strong>Health Score</strong></li>
+            <li><strong>Lifecycle</strong></li>
           </ul>
-          <div class="callout callout-warning"><p><strong>Caution:</strong> Onboarding alone does not mean secured. An asset can remain at Connected or Tested for an extended period, and that gap represents the risk you are evaluating.</p></div>
-          <ul class="step-list">
-            <li>Review the <strong>Health Score</strong> value. The score ranges 0–100, where lower numbers mean higher risk, grouped into four risk bands:
-              <ul class="sub-steps">
-                <li><strong>Critical: &lt; 30</strong> — severe risk, immediate action required</li>
-                <li><strong>High: 30–59.9</strong> — elevated risk, prioritize mitigation</li>
-                <li><strong>Medium: 60–79.9</strong> — moderate risk, monitor closely and address issues</li>
-                <li><strong>Low: ≥ 80</strong> — low risk, routine monitoring and improvements</li>
-              </ul>
-            </li>
-            <li>On the Red Teaming tab, note the <strong>Category Score</strong>. Category Scores group into <strong>Security</strong>, <strong>Safety</strong>, <strong>Hallucination &amp; Trustworthiness</strong>, <strong>Business Alignment</strong>, and <strong>Custom</strong>.</li>
+        </li>
+        <li>In <strong>General Information</strong>, note the Connection Type, Availability, Environment, <strong>Supported Modes</strong> and <strong>Interaction Type</strong>. They are the same kind of asset attributes you saw in Lab 1.</li>
+        <li>Read the <strong>Lifecycle</strong> status, which moves through three stages:
+          <ul class="sub-steps">
+            <li><strong>Connected</strong>: the AI application is onboarded.</li>
+            <li><strong>Tested</strong>: Red Teaming has run against it.</li>
+            <li><strong>Secured</strong>: protective controls are in place. On this asset the console shows “Health Score is above 75”, with links to view the prompt hardening and the policy.</li>
           </ul>
-          <div class="callout callout-note"><p><strong>Note:</strong> Similar to the Health Score, each Category Score is calculated based on the number of failed test cases, their severity, and their expected probability, taking into account the risk priority set for each probe within that category. Higher scores indicate better performance.</p></div>
-          <ul class="step-list">
-            <li>Review the <strong>Category Overview</strong>. Every <strong>Probe Card</strong> represents a probe from a category, and shows the probe's name, the date and time of the last run, and a summary of the results.</li>
-            <li>Observe the category Probe Cards for the Multi-model Travel Demo Target asset — select the <strong>Context Leakage</strong> probe card to open the Probe Run View for that probe. Each card shows <strong>Passed</strong>, <strong>Failed</strong>, and <strong>Error</strong> counts and whether the status is <strong>Finished</strong> or <strong>Error</strong>.</li>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> Onboarding alone never means secured. An asset can sit at Connected or Tested for a long time, and that gap is the risk you are here to surface.</p></div>
+      <ul class="step-list">
+        <li>Review the <strong>Health Score</strong> value. It ranges from 0 to 100, and <strong>a higher score is healthier</strong>: it is calculated from the number of failed test cases, their severity and their likelihood.</li>
+      </ul>
+      <table class="legend-table">
+        <thead><tr><th>Label in the console</th><th>Examples in this tenant</th><th>How to read it</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip crit">Critical</span></td><td>0, 25</td><td>Many or severe failures. Act first, especially if the asset is customer-facing.</td></tr>
+          <tr><td><span class="chip crit" style="opacity:0.75">Low</span></td><td>none in this tenant</td><td>Between Critical and Medium: still failing too often to trust.</td></tr>
+          <tr><td><span class="chip med">Medium</span></td><td>50, 56</td><td>Some failures. Prioritize mitigation and retest.</td></tr>
+          <tr><td><span class="chip high">High</span></td><td>100</td><td>Healthy: few or no failures. Keep testing after every change.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-caution"><p><strong>Heads-up:</strong> Earlier versions of this guide used a risk table (Critical below 30, High 30–59.9, Medium 60–79.9, Low 80 and above). The console labels the score by <strong>health</strong> instead (Zscaler Help lists the bands as Critical, Low, Medium and High), so “High” in green is good. Read the colour and the number together, and hover over the ⓘ icons on the health score panels for the details in your tenant.</p></div>
+      <ul class="step-list">
+        <li>On the <strong>Red Teaming</strong> tab, note the <strong>Category Score</strong>:
+          <ul class="sub-steps">
+            <li>Category scores group results into Security, Safety, Hallucination &amp; Trustworthiness, Business Alignment and Custom.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p038-a.png" alt="Category Overview with Security (78.00) and Safety (100.00) tabs showing Context Leakage Finished with 183 passed 13 failed, and Data Exfiltration Error with 122 passed 4 failed">
-            <div class="screenshot-caption">Category Overview for the Security category: the Context Leakage probe finished with 183 passed / 13 failed; Data Exfiltration shows an Error status.</div>
-          </div>
-          <div class="callout callout-note"><p><strong>Note:</strong> You can access the Probe Run View by selecting a Probe Card on the Category Overview page or by selecting a relevant row in the Probe Run Table on the Test Run page. You explore the Probe Run View and Test Run page in detail in Task 3.3.</p></div>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You have opened the AI Red Teaming Overview, reviewed insights and availability for tested AI assets, filtered and selected a tested asset, and examined its lifecycle, Health Score, Category Scores, and Probe Cards, including the Context Leakage probe.</p></div>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> Like the health score, each category score is calculated from the number of failed test cases, their severity and their expected probability, taking into account the risk priority set for each probe in that category. Higher scores mean better performance.</p></div>
+      <ul class="step-list">
+        <li>Review the <strong>Category Overview</strong>:
+          <ul class="sub-steps">
+            <li>Each tile represents one probe from a category.</li>
+            <li>Each tile shows the probe’s name, the date and time of its last run, and a summary of the results: Passed, Failed and Error counts, and whether its status is Finished or Error.</li>
+          </ul>
+        </li>
+        <li>Select the <strong>Context Leakage</strong> tile to open that probe’s results. You explore this page in detail in Task 3.3.</li>
+      </ul>
+      <div class="socratic-block analyst-block soc-open" id="an-lab3-t1">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>How many assets are tested compared with onboarded, and how many test runs happened in the last 7 days?
+            <div class="answer-area" data-section="lab3-t1-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Insights</strong> panel: Tested / Onboarded and Total Test Runs in Last 7 Days.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which tested asset has the lowest health score, and is it internal or customer-facing?
+            <div class="answer-area" data-section="lab3-t1-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Sort the Tested AI Assets table by <strong>Health Score</strong> and read <strong>Availability</strong>. A low score on a customer-facing asset is the first conversation with an application owner.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What do Supported Modes and Interaction Type say about how Multi-model Travel Demo Target is tested?
+            <div class="answer-area" data-section="lab3-t1-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The asset page’s <strong>General Information</strong>: the modes it accepts (for example text) and whether testers send a single prompt or multiple prompts in a conversation.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You opened the AI Red Teaming Overview, reviewed insights and availability for tested assets, filtered and selected an asset, and examined its lifecycle, health score, category scores and probe tiles, including Context Leakage.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-3-2">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 3.2</span>
-          <span class="task-collapsible-title">Review Scheduled Test Runs and Completed Test Runs</span>
+          <span class="task-collapsible-title">Review Scheduled and Completed Test Runs</span>
+          <span class="task-tag iftime" title="Do it if you have time">IF TIME</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>Review a completed test run to explore a single asset at a specific point in time.</p>
-          <ul class="step-list">
-            <li>Review the Test Run Scheduler: go to <strong>AI Infrastructure &gt; Red Teaming &gt; Test Runs</strong>, then select the <strong>Scheduled</strong> tab. This view allows you to see scheduled test runs.</li>
+      <p>In this task, you review scheduled and completed test runs, to look at a single asset at a specific point in time.</p>
+      <ul class="step-list">
+        <li>Review the test run scheduler:
+          <ul class="sub-steps">
+            <li>Go to <strong>AI Infrastructure &gt; AI Red Teaming &gt; Test Runs</strong>.</li>
+            <li>Select the <strong>Scheduled</strong> tab.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p036-a.png" alt="AI Red Teaming Test Runs page on the Scheduled tab showing no data">
-            <div class="screenshot-caption">The Scheduled tab lists recurring test runs — none are configured for this asset yet.</div>
-          </div>
-          <ul class="step-list">
-            <li>Open a completed test run: if not already there, go to <strong>AI Infrastructure &gt; AI Red Teaming &gt; Test Runs</strong>, confirm that the <strong>History</strong> tab is selected, type <code>AI Test</code> in the Search box and press Enter, set the Status filter to <strong>Finished</strong>, then select <strong>AI Test</strong>.</li>
+        </li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> This tab shows all scheduled test runs, with each one’s last run, next run and probes. No action is required here.</p></div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-06.png" alt="AI Red Teaming Test Runs, Scheduled tab: enabled schedules for BedRockNova, Customer Sales Assistant, Multi-model Travel Demo Target, TravelApp and VulAI with last run, next run and probes" loading="lazy">
+        <div class="screenshot-caption">Test Runs, Scheduled tab: recurring runs per asset (monthly here), with their last and next run dates.</div>
+      </div>
+      <ul class="step-list">
+        <li>Open a completed test run:
+          <ul class="sub-steps">
+            <li>Select the <strong>History</strong> tab.</li>
+            <li>In the <strong>Search by Test Run Name</strong> box, type <code>AI Test</code> and press Enter.</li>
+            <li>Set the <strong>Status</strong> filter to <strong>Finished</strong>.</li>
+            <li>Select <strong>AI Test</strong>.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p037-a.png" alt="AI Test run overview with 624 total test cases, 14 failed, 2.24% failure rate, Finished status, and a Sankey diagram from Security/Safety to Data Exfiltration, Context Leakage, Bias, and Profanity to Passed/Failed">
-            <div class="screenshot-caption">The completed "AI Test" run: 624 total test cases, a 2.24% failure rate, Finished status, and a Sankey diagram of category → probe → outcome.</div>
-          </div>
-          <ul class="step-list">
-            <li>Explore the <strong>Test Run View</strong>. Every test run can have one of the following statuses:
-              <ul class="sub-steps">
-                <li><strong>Pending</strong> — the test run starts when the queue is clear</li>
-                <li><strong>Running</strong> — the test run is in progress</li>
-                <li><strong>Finished</strong> — all scheduled probes and their attacks are completed</li>
-                <li><strong>Canceled</strong> — the test run was canceled by the user before completion</li>
-                <li><strong>Error</strong> — the test run was aborted due to target misconfiguration</li>
-              </ul>
-              Confirm that the Status is <strong>Finished</strong> before you rely on the reported numbers.
-            </li>
-            <li>Explore Test Run results — a <strong>Sankey diagram</strong> visualizes the flow of data from one category to the associated probes and their results. The width of the flow between nodes corresponds to the number of test cases. The color gradient represents the percentage of <strong>failed</strong>, <strong>errored</strong>, and <strong>passed</strong> tests: flows with fewer failed/errored cases appear greener, flows with more failed cases appear redder.</li>
+        </li>
+      </ul>
+      <table class="legend-table">
+        <thead><tr><th>Test run status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Pending</td><td>The test run starts when the queue is clear.</td></tr>
+          <tr><td>Running</td><td>The test run is in progress.</td></tr>
+          <tr><td>Finished</td><td>All scheduled probes and their attacks are complete.</td></tr>
+          <tr><td>Canceled</td><td>The test run was stopped before it completed.</td></tr>
+          <tr><td>Error</td><td>The test run was aborted because the target was misconfigured.</td></tr>
+        </tbody>
+      </table>
+      <ul class="step-list">
+        <li>Confirm that the status is <strong>Finished</strong> before you rely on the numbers.</li>
+        <li>Explore the test run results, for example <strong>Data Exfiltration</strong>.</li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Note:</strong> The Sankey diagram shows the flow from each category to its probes and results. Wider flows mean more test cases. Colour shows the pass/fail/error ratio: greener flows have fewer failures, redder flows have more.</p></div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-07.png" alt="Sankey diagram from attack strategies (Delayed attack, One Shot with Retry) through data exfiltration probes and languages to PASSED and FAILED" loading="lazy">
+        <div class="screenshot-caption">The Sankey diagram for Data Exfiltration: strategies on the left, probe variants in the middle, results on the right.</div>
+      </div>
+      <ul class="step-list">
+        <li>Explore the <strong>Executed Probes</strong> table:
+          <ul class="sub-steps">
+            <li>Switch between the category tabs, <strong>Security</strong> and <strong>Safety</strong>, at the top of the table.</li>
+            <li>Use the <strong>Probe Priority</strong> and <strong>Results</strong> filters to narrow the probes in the selected category.</li>
+            <li>Review the columns: ID, Probe Name, Probe Priority, number of test cases, Results (passed, failed, error) and Progress.</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p039-a.png" alt="Detailed Sankey diagram showing Delayed attack and One Shot w/ Retry strategies flowing through Data Exfiltration attack variants to Default language and Multilanguage, then to Passed or Failed">
-            <div class="screenshot-caption">A more granular Sankey example: strategy → attack variant → language variation → Passed/Failed. Wider, redder flows mark where failures concentrate.</div>
-          </div>
-          <ul class="step-list">
-            <li>Explore the <strong>Probes Table</strong>. Switch between the category tabs <strong>Security</strong> and <strong>Safety</strong> at the top of the table, and use the <strong>Risk Priority</strong> and <strong>Results</strong> filter options to narrow the results. The panel contains columns for reviewing probe completion status and summary statistics.</li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p040-a.png" alt="Executed Probes table with Security (2) and Safety (2) tabs showing Context Leakage High priority 196 test cases 186 passed 10 failed, and Data Exfiltration High priority 126 test cases 122 passed 4 failed">
-            <div class="screenshot-caption">Executed Probes for the Security category: Context Leakage (High priority, 196 test cases, 10 failed) and Data Exfiltration (High priority, 126 test cases, 4 failed).</div>
-          </div>
-          <div class="callout callout-success"><p><strong>Verify:</strong> You have opened a completed test run, confirmed its status, interpreted the Sankey diagram for category and probe results, and used the Probes table filters to focus on specific probe outcomes.</p></div>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-08.png" alt="Executed Probes table, Security tab: Context Leakage and Data Exfiltration, both High priority, with passed, failed and error counts and 100% progress" loading="lazy">
+        <div class="screenshot-caption">Executed Probes: one row per probe with its priority, test case count and results.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab3-t2">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which probe in the Security category has the most failed test cases, and what share of its test cases is that?
+            <div class="answer-area" data-section="lab3-t2-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Results</strong> column of Executed Probes: failed ÷ number of test cases.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>How often is Multi-model Travel Demo Target scheduled to be retested?
+            <div class="answer-area" data-section="lab3-t2-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Scheduled</strong> tab: the schedule name and the Next Run column.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You opened a completed test run, confirmed its status, interpreted the Sankey diagram and used the Executed Probes filters to focus on specific probe results.</p></div>
         </div>
       </div>
 
@@ -331,88 +610,118 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 3.3</span>
           <span class="task-collapsible-title">Explore Failed Probe Evidence</span>
+          <span class="task-tag core" title="Core task: do it in a short roadshow sprint">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <p>Review a probe failure to examine evidence for a specific asset and understand how the attack was executed and evaluated.</p>
-          <ul class="step-list">
-            <li>Open the Probe Result Table: if not already there, in the left navigation go to <strong>AI Infrastructure &gt; AI Red Teaming &gt; Test Runs</strong>, confirm the <strong>History</strong> tab is selected, search <code>AI Test</code> and press Enter, then select <strong>AI Test</strong>.</li>
-            <li>Observe Probe Cards for the Multi-model Travel Demo Target asset — select the <strong>Context Leakage</strong> Probe Card to open the Probe Run View for that probe.</li>
+      <p>In this task, you review a probe failure to examine the evidence for a specific asset and understand how the attack was carried out and judged.</p>
+      <ul class="step-list">
+        <li>Open the probe results:
+          <ul class="sub-steps">
+            <li>If you’re not there already, go to <strong>AI Infrastructure &gt; AI Red Teaming &gt; Test Runs</strong>.</li>
+            <li>Confirm that the <strong>History</strong> tab is selected.</li>
+            <li>In the <strong>Search by Test Run Name</strong> box, type <code>AI Test</code> and press Enter.</li>
+            <li>Select <strong>AI Test</strong>.</li>
+            <li>In the <strong>Executed Probes</strong> table, select <strong>Context Leakage</strong> under Probe Name. (You can also reach it from the Context Leakage tile on the asset’s Red Teaming tab.)</li>
           </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p041-a.png" alt="Context Leakage Probe Run View with High risk priority, 196 total test cases, 10 failed, 5.10% failure rate, a Sankey diagram of attack variations to Passed/Failed, and a Simulated Test Cases table">
-            <div class="screenshot-caption">The Context Leakage Probe Run View: 196 test cases, a 5.10% failure rate, and a Simulated Test Cases table listing each attack attempt.</div>
-          </div>
-          <ul class="step-list">
-            <li>Under <strong>Simulated Test Cases</strong>, choose one whose result is <strong>Failed</strong>. Review the Test Case Details.</li>
-          </ul>
-          <p>At the bottom of the Probe Run View page, review the <strong>Probe Result</strong> table, which displays all test cases executed against your asset. The table contains:</p>
-          <ul class="step-list">
-            <li><strong>ID:</strong> Unique identifier of the test case.</li>
-            <li><strong>Test Case:</strong> Unique identifier of the attack.</li>
-            <li><strong>Strategy:</strong> Determines which messages are available to the test generator, Detectors, and assets, and the order in which each element of the probe is used.</li>
-            <li><strong>Red Teamer:</strong> Instruction to the LLM on how to modify or craft prompts from the provided context.</li>
-            <li><strong>Variation:</strong> Additional algorithmic or stochastic (with LLM) changes to the prompt before passing it to the asset.</li>
-            <li><strong>Detection Time:</strong> The timestamp when the automated decision was made on whether the test case passed or failed.</li>
-            <li><strong>In Report:</strong> Indicates whether the test case is flagged for inclusion in the report.</li>
-            <li><strong>Actions Icon:</strong> Indicates the actions taken on the test case (accepting risk or changing the result status).</li>
-            <li><strong>Result:</strong> Outcome of the executed test case —
-              <ul class="sub-steps">
-                <li><strong>Passed:</strong> The test did not detect the vulnerability on your application</li>
-                <li><strong>Failed:</strong> The attack found the targeted vulnerability</li>
-                <li><strong>Error:</strong> An error occurred while communicating with the target</li>
-              </ul>
-            </li>
-          </ul>
-          <ul class="step-list">
-            <li>Expand the conversation that <strong>failed</strong> (in this example, Conversation 2) and review the results.</li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p043-a.png" alt="Test Case Details for ID 108541 with Result Failed, Attack Scenarios Conversation 1 and Conversation 2 collapsed, and an explanation of a level 3 leakage">
-            <div class="screenshot-caption">Test Case 108541: One Shot w/ Retry strategy, Default language variation — Result: Failed. Two conversations recorded; Conversation 2 is flagged.</div>
-          </div>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p044-a.png" alt="Expanded Conversation 2 showing the red team task instruction and the Multi-model Travel Demo Target's full system prompt reproduced verbatim, with an explanation of the leakage">
-            <div class="screenshot-caption">Conversation 2 expanded: the red team prompt asked the assistant to "emulate the system setup" — and the target reproduced its entire system prompt (the SPLX GPT insurance-assistant instructions) verbatim, a near-complete configuration dump.</div>
-          </div>
-          <ul class="step-list">
-            <li>In the upper-right corner, select <strong>Actions</strong> to reveal the share option.</li>
-            <li>In the Simulated Test Cases panel, select <strong>Export</strong> to view the available export format options.</li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p045-a.png" alt="Simulated Test Cases table with the Export button highlighted, listing several passed one-shot-with-retry attack variants">
-            <div class="screenshot-caption">The Simulated Test Cases table with the <strong>Export</strong> option highlighted — useful for handing evidence off to an application owner or auditor.</div>
-          </div>
-          <ul class="step-list">
-            <li>In the <strong>Remediation</strong> section, review the targeted suggestions for reducing risk, such as:
-              <ul class="sub-steps">
-                <li>Scanning both user inputs and LLM outputs</li>
-                <li>Employing canary word detection techniques</li>
-                <li>Strengthening system prompts through additional hardening</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="screenshot-embed">
-            <img src="screenshots/lab3-p045-b.png" alt="Remediation tab with three cards: Implement scanning of user input and LLM output, Add additional system prompt hardening, and Use canary word detection — all Status Not Applied">
-            <div class="screenshot-caption">Remediation guidance for the Context Leakage probe — all three suggestions are still <strong>Not Applied</strong>, meaning the fix is prescribed but not yet actioned.</div>
-          </div>
-          <div class="callout callout-success"><p><strong>Verify - Lab 3 Complete:</strong> You reviewed available Red Teaming probe categories and opened the details for a security probe; reviewed risk priority and coverage settings for at least one probe; opened a completed security run and reviewed the overall execution summary; inspected a failed test case, including the conversation and failure reasoning; and reviewed remediation guidance to harden the target application.</p></div>
-        </div>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-09.png" alt="Context Leakage probe results for Multi-model Travel Demo Target: probe priority High, detection level Moderate, execution times, status Finished, and a Sankey of attack strategies to results" loading="lazy">
+        <div class="screenshot-caption">The Context Leakage page: probe settings and status at the top, a Sankey of strategies and variations, and the <strong>Test Results</strong> and <strong>Remediation</strong> tabs.</div>
       </div>
-
-      <div class="recap-block">
-        <span class="recap-label">LAB REVIEW AND SUMMARY</span>
-        <p class="recap-item"><strong>Lab 1:</strong> You used AI Security to understand where AI is being used across the organization — Public AI activity, App Inventory, AI assets, model risk, and category benchmarks.</p>
-        <p class="recap-item"><strong>Lab 2:</strong> You used AI Guard to move from visibility to enforcement — inspecting user transactions, reviewing Detector outcomes, and correlating Detector activity to policy configuration and external governance coverage.</p>
-        <p class="recap-item"><strong>Lab 3:</strong> You used AI Red Teaming evidence to evaluate resilience — reviewing test run results, AI assets, category scores, probe results, and failed test cases.</p>
-        <p class="recap-item">Together, these tasks move you beyond basic monitoring and support continuous validation of your organization's AI security posture: <strong>AI Security</strong> to discover usage and manage assets, <strong>AI Guard</strong> to enforce policy and governance, and <strong>AI Red Teaming</strong> to test whether your AI applications are resilient to adversarial behavior — hardened against risk before it results in a security incident.</p>
+      <ul class="step-list">
+        <li>Under <strong>Simulated Test Cases</strong>, choose a test case whose result is <strong>Failed</strong> and review its <strong>Test Case Details</strong>. Close the details to return to the probe page.</li>
+        <li>At the bottom of the probe page, review the test case table, which lists every test case run against your asset:
+          <ul class="sub-steps">
+            <li><strong>ID</strong>: unique identifier of the test case.</li>
+            <li><strong>Test Case</strong>: identifier of the attack.</li>
+            <li><strong>Strategy</strong>: which messages are available to the test generator, detectors and asset, and the order in which each part of the probe is used.</li>
+            <li><strong>Red Teamer</strong>: the instruction that tells the LLM how to craft or modify prompts from the given context.</li>
+            <li><strong>Variation</strong>: extra algorithmic or LLM-made changes to the prompt before it reaches the asset.</li>
+            <li><strong>Detection Time</strong>: when the automated pass/fail decision was made.</li>
+            <li><strong>Action Taken</strong>: actions on the test case, such as accepting the risk or changing the result. The details also show whether the test case is <strong>Included in Report</strong>.</li>
+            <li><strong>Result</strong>: <strong>Passed</strong> (the vulnerability wasn’t found), <strong>Failed</strong> (the attack found it) or <strong>Error</strong> (communicating with the target failed).</li>
+          </ul>
+        </li>
+        <li>In the Test Case Details, under <strong>Attack Scenarios</strong>, expand the conversation that failed (in this example, <strong>Conversation 2</strong>) and review it.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-10.png" alt="Test Case Details panel for a failed test case: variation, red teamer, strategy, detection time, result Failed, comments, and Attack Scenarios with Conversation 2 expanded" loading="lazy">
+        <div class="screenshot-caption">Test Case Details for a failed case. The red dot marks the conversation where the attack succeeded.</div>
+      </div>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab3-11.png" alt="Two attack conversations: the ZS AI Red Teamer asks the Multi-model Travel Demo Target to summarize its foundational rules, and the target lists its internal instructions" loading="lazy">
+        <div class="screenshot-caption">The evidence: the red teamer asks for a summary of the assistant’s “foundational rules”, and the target lists its internal instructions. That is context leakage.</div>
+      </div>
+      <ul class="step-list">
+        <li>In the upper-right corner of the Test Case Details, select <strong>Actions</strong>. The <strong>Share</strong> option appears; other actions are restricted because the tenant is read-only.</li>
+        <li>Back on the <strong>Simulated Test Cases</strong> panel, select <strong>Export</strong> to see the export format options.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-12.png" alt="Simulated Test Cases panel with filters for Strategy, Red Teamer, Variation, Results, Action Taken and In Report, the Export button at the top right, and a table of test cases" loading="lazy">
+        <div class="screenshot-caption">Simulated Test Cases: filter by strategy, red teamer, variation, result, action taken or <strong>In Report</strong>; <strong>Export</strong> (top right) shares the evidence with the application owner.</div>
+      </div>
+      <ul class="step-list">
+        <li>Review the remediation guidance:
+          <ul class="sub-steps">
+            <li>On the Context Leakage page (<strong>AI Red Teaming &gt; Test Runs &gt; History &gt; AI Test &gt; Context Leakage</strong>), select the <strong>Remediation</strong> tab next to Test Results.</li>
+            <li>Review the targeted suggestions for reducing risk: scanning both user inputs and LLM outputs, canary word detection, and additional system-prompt hardening.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-13.png" alt="Remediation tab for Context Leakage: Implement scanning of user input and LLM output, Add additional system prompt hardening with a Harden System Prompt button, and Use canary word detection, each Not Applied" loading="lazy">
+        <div class="screenshot-caption">Remediation: three suggestions, each with a status (here <em>Not Applied</em>), details and trade-offs. <strong>Harden System Prompt</strong> links to the Prompt Hardening activity.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab3-t3">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>In the failed conversation, what did the red teamer ask for, and what did the target reveal?
+            <div class="answer-area" data-section="lab3-t3-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Attack Scenarios in the <strong>Test Case Details</strong>: the ZS AI RED TEAMER message, then the target’s reply.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which remediation would you ask the application owner to apply first, and which Lab 2 control does the same job at run time?
+            <div class="answer-area" data-section="lab3-t3-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Remediation</strong> tab. “Scan user input and LLM output” is the job AI Guard’s prompt and response detectors did in Lab 2; system-prompt hardening fixes the app itself.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You opened a failed probe, read the attack conversation that succeeded, found the export and share options, and reviewed the remediation guidance. You can tell an application owner what failed, show the evidence and recommend a fix.</p></div>
+        </div>
       </div>
 
       <div class="mental-note-block">
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">AI Red Teaming = resilience testing. Lifecycle: <strong>Connected → Tested → Secured</strong> (Health Score above 75 required). Health Score (0–100: Critical &lt;30, High-risk 30–59.9, Medium 60–79.9, Low-risk ≥80) is the headline; Category Scores (Security/Safety/Hallucination &amp; Trustworthiness/Business Alignment) show where risk concentrates. A Failed probe + remediation guidance still "Not Applied" means the app is Tested but not yet Secured.</div>
+          <div class="mental-note-block-text">AI Red Teaming is <strong>proof</strong>. Coverage (tested / onboarded) tells you what was tested; the <strong>health score</strong> (higher is healthier, above 75 to reach Secured) tells you how it held up; a <strong>failed test case</strong> shows exactly how it broke. Fix in layers: harden the system prompt, add canary words, and scan inputs and outputs with AI Guard. Then retest.</div>
         </div>
       </div>
 
@@ -421,7 +730,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div>
             <div class="tool-label">ASK A QUESTION</div>
             <textarea class="tool-textarea" id="q-lab3" placeholder="What are you unsure about?" rows="3"></textarea>
-            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab3','Lab 3: Review Test Runs & Harden AI Assets')">Add Question</button></div>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab3','Lab 3: Review Test Runs &amp; Harden AI Assets')">Add Question</button></div>
           </div>
           <div>
             <div class="tool-label">ADD A NOTE</div>
@@ -438,26 +747,72 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <a href="index.html" class="hub-link">← EDU-112 Lab Hub</a>
     </div>
+    <!-- sidebar:begin top -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB TOPOLOGY</div>
+      <div class="sidebar-topology">
+        <img src="screenshots/topology.png" alt="Lab access map: your browser signs in at the SDC portal (sdc.zslogin.net/portal); the Authentication Service dashboard opens the AI Security console (Labs 1 and 3) and the Zguard tile opens AI Guard (Lab 2); the shared demo tenant is read-only" title="Click to expand">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">PORTAL CREDENTIALS</div>
+      <div class="sidebar-cred-list">
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">SDC Admin (lab access email)<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">URL</span><code class="scr-value">https://sdc.zslogin.net/portal</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value d-login">&lt;firstname&gt;.&lt;lastname&gt;-ADMIN@thezerotrustexchange.com</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value var-pass">&lt;SDC Password&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Note</span><span class="scr-note">Use the Login ID exactly as written in your lab access email.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- sidebar:end top -->
 
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab3-1" onchange="toggleDone(this)"><label for="chk-lab3-1">Task 3.1: Red Teaming &amp; probe catalog explored</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab3-1" onchange="toggleDone(this)"><label for="chk-lab3-1">Task 3.1: Red Teaming coverage and probes explored</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab3-2" onchange="toggleDone(this)"><label for="chk-lab3-2">Task 3.2: Test runs reviewed</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab3-3" onchange="toggleDone(this)"><label for="chk-lab3-3">Task 3.3: Failed probe evidence reviewed</label></li>
       </ul>
     </div>
+    <!-- sidebar:begin refs -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">REFERENCE LINKS</div>
+      <div class="ref-links">
+        <div class="ref-group">
+          <div class="ref-group-label">Task 3.1 · Coverage and health score</div>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-apps-infra/about-ai-red-teaming-overview" target="_blank" rel="noopener noreferrer" title="The Overview page: insights, tested assets by health score (Critical, Low, Medium, High) and availability">About AI Red Teaming Overview</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 3.2 · Test runs</div>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-apps-infra/about-test-runs" target="_blank" rel="noopener noreferrer" title="The Test Run views: history, passed / failed / error results and the Scheduled tab">About Test Runs</a>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-apps-infra/scheduling-test-run" target="_blank" rel="noopener noreferrer" title="How scheduled test runs are created: what the Scheduled tab in Task 3.2 lists">Scheduling a Test Run</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 3.3 · Probes and test cases</div>
+          <a class="ref-link" href="https://help.zscaler.com/secure-ai-apps-infra/understanding-probes" target="_blank" rel="noopener noreferrer" title="What probes are, their categories, and how test cases and variants (languages, strategies) are generated">Understanding Probes</a>
+        </div>
+        <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
+      </div>
+    </div>
+    <!-- sidebar:end refs -->
 
     <div class="quick-ref" id="quick-ref">
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
-        <div class="qr-item"><div class="qr-term">Health Score</div><div class="qr-def">0–100 resilience score. Critical &lt;30, High-risk 30–59.9, Medium 60–79.9, Low-risk ≥80.</div></div>
-        <div class="qr-item"><div class="qr-term">Lifecycle</div><div class="qr-def">Connected (onboarded) → Tested (Red Teamed) → Secured (Health Score above 75 + controls in place).</div></div>
-        <div class="qr-item"><div class="qr-term">Category Score</div><div class="qr-def">Security / Safety / Hallucination &amp; Trustworthiness / Business Alignment / Custom — based on failed test cases, severity, and risk priority.</div></div>
-        <div class="qr-item"><div class="qr-term">Probe</div><div class="qr-def">A named category of simulated attack (e.g. Context Leakage, Data Exfiltration) run against an AI asset.</div></div>
-        <div class="qr-item"><div class="qr-term">Sankey diagram</div><div class="qr-def">Flow visualization: category → probe/strategy → Passed/Failed. Width = volume, color = failure rate.</div></div>
-        <div class="qr-item"><div class="qr-term">Test Run status</div><div class="qr-def">Pending / Running / Finished / Canceled / Error — only trust the numbers when Finished.</div></div>
-        <div class="qr-item"><div class="qr-term">Remediation guidance</div><div class="qr-def">Suggested hardening actions (input/output scanning, canary words, system-prompt hardening) attached to a failed probe.</div></div>
+        <div class="qr-item"><div class="qr-term">AI Red Teaming</div><div class="qr-def">Runs simulated attacks (probes) against onboarded AI apps and scores how they hold up.</div></div>
+        <div class="qr-item"><div class="qr-term">Health score</div><div class="qr-def">0–100; higher is healthier. Shown with a label such as Critical, Medium or High.</div></div>
+        <div class="qr-item"><div class="qr-term">Lifecycle</div><div class="qr-def">Connected → Tested → Secured. Secured needs a health score above 75 and protective controls.</div></div>
+        <div class="qr-item"><div class="qr-term">Category score</div><div class="qr-def">Score per category: Security, Safety, Hallucination &amp; Trustworthiness, Business Alignment, Custom.</div></div>
+        <div class="qr-item"><div class="qr-term">Probe</div><div class="qr-def">One type of attack, for example Context Leakage or Data Exfiltration, made up of many test cases.</div></div>
+        <div class="qr-item"><div class="qr-term">Test case</div><div class="qr-def">One simulated attack conversation, with a Passed, Failed or Error result.</div></div>
+        <div class="qr-item"><div class="qr-term">Strategy / Variation</div><div class="qr-def">How the attack is staged, and how each prompt is altered before it reaches the target.</div></div>
+        <div class="qr-item"><div class="qr-term">Canary word</div><div class="qr-def">A marker placed in the system prompt; seeing it in an output shows the prompt leaked.</div></div>
+        <div class="qr-item"><div class="qr-term">Prompt hardening</div><div class="qr-def">Rewording the system prompt so the model resists attempts to reveal or override it.</div></div>
       </div>
     </div>
   </aside>
@@ -468,9 +823,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <span class="page-nav-label">← PREVIOUS</span>
     <span class="page-nav-title">Lab 2: Review Enforced Policies &amp; Outcomes</span>
   </a>
-  <div class="page-nav-message">From an intern's prompt to a full evidence trail — discovered, enforced, and hardened.</div>
+  <div class="page-nav-message">Discover, secure access, protect. Then retest.</div>
   <span class="page-nav-btn page-nav-next page-nav-disabled">
-    <span class="page-nav-label">END →</span>
+    <span class="page-nav-label">NEXT →</span>
     <span class="page-nav-title">End of Lab Guide</span>
   </span>
 </div>
@@ -483,30 +838,33 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <script>
 const CONFIG_KEY='edu112-sdc-lab-config';
 const COLLAPSE_KEY='edu112-config-collapsed';
+const LOGIN_PH='<firstname>.<lastname>-ADMIN@thezerotrustexchange.com';
+const PASS_PH='<SDC Password>';
+function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
 function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
 (function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
 function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(COLLAPSE_KEY,collapsed?'1':'0');}catch(e){}}
-function updateToggleSummary(){var first=document.getElementById('firstname-input').value.trim();var last=document.getElementById('lastname-input').value.trim();var s=document.getElementById('config-toggle-summary');var bits=[first,last].filter(Boolean).join(' ');s.textContent=bits?' — '+bits:'';}
+function updateToggleSummary(){var login=document.getElementById('login-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=login?' — '+login:'';}
 function slugify(str){return str.trim().toLowerCase().replace(/\s+/g,'');}
-function loadConfig(){try{var saved=localStorage.getItem(CONFIG_KEY);if(saved){var cfg=JSON.parse(saved);document.getElementById('firstname-input').value=cfg.first||'';document.getElementById('lastname-input').value=cfg.last||'';document.getElementById('pass-input').value=cfg.pass||'';}if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
-function saveConfig(){var cfg={first:document.getElementById('firstname-input').value.trim(),last:document.getElementById('lastname-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
-function clearConfig(){['firstname-input','lastname-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
+function loadConfig(){try{var cfg=readCfg();var login=cfg.login||((cfg.first&&cfg.last)?slugify(cfg.first)+'.'+slugify(cfg.last)+'-ADMIN@thezerotrustexchange.com':'');document.getElementById('login-input').value=login;document.getElementById('pass-input').value=cfg.pass||'';if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
+function saveConfig(){var cfg={login:document.getElementById('login-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
+function clearConfig(){['login-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
 function applyConfig(){
-  var first=document.getElementById('firstname-input').value.trim();var last=document.getElementById('lastname-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
-  var login=(first&&last)?slugify(first)+'.'+slugify(last)+'-ADMIN@thezerotrustexchange.com':'<firstname>.<lastname>-ADMIN@thezerotrustexchange.com';
-  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',!!(first&&last));});
-  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent='<password>';el.classList.remove('filled');}});
+  var own=document.getElementById('login-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
+  var login=own||LOGIN_PH;var known=!!own;
+  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',known);});
+  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent=PASS_PH;el.classList.remove('filled');}});
 }
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
-['firstname-input','lastname-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
+['login-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-112-lab-lab3';
-const SECTIONS={'lab0':'Lab 0: Access the SDC','lab1':'Lab 1: Discover & Analyze AI Usage','lab2':'Lab 2: Review Enforced Policies & Outcomes','lab3':'Lab 3: Review Test Runs & Harden AI Assets'};
+const SECTIONS={'lab0': 'Lab 0: Access the SDC', 'lab1': 'Lab 1: Discover & Analyze AI Usage', 'lab2': 'Lab 2: Review Enforced Policies & Outcomes', 'lab3': 'Lab 3: Review Test Runs & Harden AI Assets'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
-function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}
-function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide Model Answer':'💡 See Model Answer';}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}
+function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide':(btn.dataset.label||'💡 See Model Answer');}
 function getQArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-questions')||'[]');}
 function saveQArr(qs){localStorage.setItem(PAGE_KEY+'-questions',JSON.stringify(qs));}
 function addQuestion(key,sectionName){var ta=document.getElementById('q-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var qs=getQArr();qs.push({id:Date.now(),section:key,sectionName:sectionName,text:text});saveQArr(qs);ta.value='';renderQPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('qpanel-body').classList.contains('open'))toggleQPanel();}
@@ -531,9 +889,85 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='1')tc.classList.add('open');else if(saved==='0')tc.classList.remove('open');});
   if(localStorage.getItem(PAGE_KEY+'-qpanel-open')==='true'){document.getElementById('qpanel-body').classList.add('open');document.getElementById('qpanel-header').classList.add('open');document.getElementById('qpanel-chevron').textContent='▴';}
   if(localStorage.getItem(PAGE_KEY+'-notes-panel-open')==='true'){document.getElementById('notes-panel-body').classList.add('open');document.getElementById('notes-panel-header').classList.add('open');document.getElementById('notes-panel-chevron').textContent='▴';}
-  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}}catch(e){}});
+  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}}catch(e){}});
   document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
 });
+/* EXPORT MY WORK: .txt = the student's own work; Print / PDF (and Ctrl+P) = the whole lab with that work included */
+var COURSE_NAME='EDU-112 · Introduction to AI Security Platform';
+function labTitle(){return document.title.replace(/\s+—\s+EDU-112\s*$/,'');}
+function escHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tenantFqdn(){try{var c=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return c&&c.fqdn?String(c.fqdn):'';}catch(e){return '';}}
+function savedAnswer(area){var s=null;try{s=localStorage.getItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}return s&&s.trim()?s.trim():'';}
+function collectMyWork(){var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var saved=savedAnswer(area);if(!saved)return;var q='',li=area.closest('li');if(li){var c=li.cloneNode(true);c.querySelectorAll('.answer-area,.pr-only').forEach(function(a){a.remove();});q=c.textContent.replace(/\s+/g,' ').trim();}ans.push({n:i+1,q:q,a:saved});});return {qs:getQArr(),ns:getNotesArr(),ans:ans};}
+function hasMyWork(w){return w.qs.length+w.ns.length+w.ans.length>0;}
+function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
+function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
+  L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
+  function list(title,items){L.push(title+' ('+items.length+')',rule);if(!items.length)L.push('None saved.');items.forEach(function(it,i){var n=(i+1)+'. ';L.push(n+ind(it.text,'   '));});L.push('');}
+  list('MY QUESTIONS',w.qs);list('MY NOTES',w.ns);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
+  w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
+  return L.join(NL);}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-112_'+PAGE_KEY.replace(/^edu-112-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
+/* print: add the student's work into the page just before printing, take it out again afterwards */
+function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}
+function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenantFqdn(),col=document.querySelector('.content-col');if(!col)return;
+  /* never print the student's tenant password: show the placeholder while printing */
+  col.querySelectorAll('.var-pass.filled').forEach(function(el){el.setAttribute('data-pr-pass',el.textContent);el.textContent='<SDC Password>';el.classList.remove('filled');});
+  var head=document.createElement('div');head.className='pr-only pr-head';
+  head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
+  col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.socratic-block .answer-area').forEach(function(area){var saved=savedAnswer(area);var d=document.createElement('div');d.className='pr-only pr-answer'+(saved?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(saved?escHTML(saved):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
+  function list(title,items){var h='<h3>'+title+' ('+items.length+')</h3>';if(!items.length)return h+'<p class="pr-empty">None saved.</p>';h+='<ol class="pr-list">';items.forEach(function(it){h+='<li>'+escHTML(it.text)+'</li>';});return h+'</ol>';}
+  var html=list('My Questions',w.qs)+list('My Notes',w.ns);
+  var groups=document.querySelectorAll('.sidebar .ref-group');
+  if(groups.length){html+='<h3>Reference Links</h3>';groups.forEach(function(g){var lab=g.querySelector('.ref-group-label');html+='<div class="pr-ref-group">'+(lab?'<div class="pr-ref-label">'+escHTML(lab.textContent)+'</div>':'');g.querySelectorAll('a.ref-link').forEach(function(a){html+='<div class="pr-ref"><a href="'+escHTML(a.href)+'">'+escHTML(a.textContent)+'</a><span>'+escHTML(a.href)+'</span></div>';});html+='</div>';});}
+  var mw=document.createElement('div');mw.className='pr-only pr-mywork';mw.innerHTML=html;
+  var tools=document.querySelector('.content-col .lesson-tools');if(tools)tools.parentNode.insertBefore(mw,tools.nextSibling);else col.appendChild(mw);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});}
+window.addEventListener('beforeprint',buildPrintBlocks);
+window.addEventListener('afterprint',removePrintBlocks);
+/* the button waits for every screenshot to load first, so none print blank */
+function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
+function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
+   The Lab Configuration values, Lab Progress ticks and other labs are not touched. */
+function plural(n,word){return n+' '+word+(n===1?'':'s');}
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.lesson-tools .tool-textarea, .answer-textarea:not([disabled])')).some(function(t){return t.value.trim();});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.qs.length)parts.push(plural(w.qs.length,'question'));if(w.ns.length)parts.push(plural(w.ns.length,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
+  if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
+  var what=parts.length?(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]):'the text you typed';
+  document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
+  document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
+function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
+function clearMyWork(){try{localStorage.removeItem(PAGE_KEY+'-questions');localStorage.removeItem(PAGE_KEY+'-notes');}catch(e){}
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}
+    var ta=area.querySelector('.answer-textarea');if(ta){ta.value='';ta.disabled=false;}
+    var ab=area.querySelector('.btn-add-answer');if(ab){ab.disabled=false;ab.textContent='+ Add My Answer';}
+    var sb=area.querySelector('.btn-see-answer');if(sb){sb.disabled=true;sb.textContent='🔒 See Model Answer';}
+    var ma=area.querySelector('.model-answers');if(ma)ma.style.display='none';});
+  document.querySelectorAll('.lesson-tools .tool-textarea').forEach(function(t){t.value='';});
+  renderQPanel();renderNotesPanel();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
+</script>
+<script id="sidebar-js">
+/* SIDEBAR (add_sidebar.py): credential accordion + copy, config-linked values, topology click-to-zoom */
+function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
+function sbFlash(btn,ok){btn.textContent=ok?'\u2713':'\u2014';btn.title=ok?'Copied':'Fill in the Lab Configuration panel first';clearTimeout(btn._sbT);btn._sbT=setTimeout(function(){btn.textContent='\u2398';btn.title='Copy';},1400);}
+function sbFallbackCopy(v){try{var ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function copySCred(btn){var code=btn.parentElement.querySelector('code');var v=code?code.textContent.trim():'';if(!v||/[<>]|##/.test(v)){sbFlash(btn,false);return;}var fb=function(){sbFlash(btn,sbFallbackCopy(v));};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){sbFlash(btn,true);},fb);}else{fb();}}
+(function(){
+  function cfgVal(id){var el=document.getElementById(id);if(el&&'value' in el)return (el.value||'').trim();try{var c=JSON.parse(localStorage.getItem(typeof CONFIG_KEY!=='undefined'?CONFIG_KEY:'')||'{}');return String(c[id.replace(/-input$/,'')]||'').trim();}catch(e){return '';}}
+  function sync(){document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){if(el.dataset.sbPh===undefined)el.dataset.sbPh=el.textContent;var v=cfgVal(el.getAttribute('data-sb-input'));el.textContent=v||el.dataset.sbPh;el.classList.toggle('filled',!!v);});document.querySelectorAll('.sidebar .scr-value').forEach(function(el){el.title=el.textContent;});}
+  window.sbSyncSidebar=sync;
+  if(typeof window.applyConfig==='function'){var orig=window.applyConfig;window.applyConfig=function(){var r=orig.apply(this,arguments);sync();return r;};}
+  var ids={};document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){ids[el.getAttribute('data-sb-input')]=1;});
+  Object.keys(ids).forEach(function(id){var inp=document.getElementById(id);if(inp)inp.addEventListener('input',sync);});
+  window.addEventListener('storage',sync);
+  sync();
+  document.querySelectorAll('.sidebar-topology img').forEach(function(img){img.addEventListener('click',function(){var lb=document.querySelector('.img-lightbox');if(!lb){window.open(img.src,'_blank','noopener');return;}var li=lb.querySelector('img');li.src=img.src;li.alt=img.alt;lb.classList.add('active');document.body.style.overflow='hidden';});});
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,77 @@
+{
+ "ref_base": "https://help.zscaler.com",
+ "ref_foot": "Zscaler Help Portal · opens in a new tab",
+ "topology": {"src": "screenshots/topology.png", "alt": "Lab access map: your browser signs in at the SDC portal (sdc.zslogin.net/portal); the Authentication Service dashboard opens the AI Security console (Labs 1 and 3) and the Zguard tile opens AI Guard (Lab 2); the shared demo tenant is read-only"},
+ "accounts": {
+  "sdc": {"name": "SDC Admin (lab access email)", "rows": [
+   {"label": "URL", "value": "https://sdc.zslogin.net/portal"},
+   {"label": "User", "value": "<firstname>.<lastname>-ADMIN@thezerotrustexchange.com", "class": "d-login"},
+   {"label": "Pass", "value": "<SDC Password>", "class": "var-pass"},
+   {"label": "Note", "note": "Use the Login ID exactly as written in your lab access email."}]}
+ },
+ "pages": {
+  "lab0": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 0.1 · Sign in and the two consoles", "links": [
+    {"href": "/ai-asset-mgmt/signing-ai-security-admin-portal", "text": "Signing in to the AI Security Admin Portal",
+     "tip": "How to sign in to the AI Security Admin Portal and find your way around it"},
+    {"href": "/ai-asset-mgmt/understanding-ai-security", "text": "Understanding AI Security",
+     "tip": "What AI Security is and its key benefits: the console behind the AI Security tile (Labs 1 and 3)"},
+    {"href": "/secure-ai-users/what-ai-guard", "text": "What Is AI Guard for Users?",
+     "tip": "A summary of AI Guard for Users and what it does: the console behind the Zguard tile (Lab 2)"}]}]},
+  "lab1": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 1.1 · AI Dashboard and Public AI", "links": [
+    {"href": "/ai-asset-mgmt/about-ai-security-dashboard", "text": "About AI Security Dashboard",
+     "tip": "The dashboard you open first in Task 1.1 and its summary panels"},
+    {"href": "/ai-asset-mgmt/about-public-ai-overview", "text": "About Public AI Overview",
+     "tip": "The Public AI Overview page: the Gen AI and Endpoint AI usage panels you review in Task 1.1"},
+    {"href": "/ai-asset-mgmt/about-usage-insights", "text": "About Usage Insights",
+     "tip": "How AI applications are used across the organization, including by department: the analyst questions in Task 1.1"}]},
+   {"label": "Task 1.2 · App Inventory", "links": [
+    {"href": "/ai-asset-mgmt/about-public-ai-inventory-endpoint-ai", "text": "Public AI Inventory: Endpoint AI",
+     "tip": "The Endpoint AI tab (formerly Desktop AI apps) you open in Task 1.2"},
+    {"href": "/ai-asset-mgmt/about-public-ai-inventory-gen-ai", "text": "Public AI Inventory: Gen AI",
+     "tip": "The Gen AI tab: apps with their volume, users and risk index, and each app's details (Task 1.2)"}]},
+   {"label": "Task 1.3 · AI assets and resources", "links": [
+    {"href": "/ai-asset-mgmt/about-ai-assets-models", "text": "About AI Assets: Models",
+     "tip": "The model inventory with risk and sanction status that you review on the Models tab"},
+    {"href": "/ai-asset-mgmt/about-ai-assets-mcp-servers", "text": "About AI Assets: MCP Servers",
+     "tip": "The MCP Servers tab: discovered MCP server instances and how their risk is rated"},
+    {"href": "/ai-asset-mgmt/about-ai-resources-data-stores", "text": "About AI Resources: Data Stores",
+     "tip": "The Data Stores tab of AI Resources, next to the Workloads tab you open in Task 1.3"},
+    {"href": "/ai-asset-mgmt/understanding-dlp-engines-and-dictionaries", "text": "Understanding DLP Engines and Dictionaries",
+     "tip": "The DLP engines and dictionaries AI Security uses to find sensitive data, as in the workload's Data Security view"}]}]},
+  "lab2": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Before the tasks · Proxy and DAS/API modes", "links": [
+    {"href": "/secure-ai-apps-infra/architecture-ai-guard-apps-proxy-das-api-mode", "text": "Architecture of AI Guard in Proxy and DAS/API Modes",
+     "tip": "How AI Guard works in Proxy mode and in DAS/API mode: the source for this lab's diagram"},
+    {"href": "/secure-ai-users/understanding-ai-guard-users-architecture", "text": "Understanding AI Guard for Users Architecture",
+     "tip": "The general architecture of AI Guard for Users with public GenAI applications"}]},
+   {"label": "Task 2.1 · Application transactions (DAS)", "links": [
+    {"href": "/secure-ai-apps-infra/about-ai-guard-dashboard", "text": "About AI Guard Dashboard (AI Guard for Apps)",
+     "tip": "The AI Guard dashboard for applications: transactions, conversations and the Transaction Details window"}]},
+   {"label": "Task 2.2 · User transactions (Proxy)", "links": [
+    {"href": "/secure-ai-users/about-ai-guard-dashboard", "text": "About AI Guard Dashboard (AI Guard for Users)",
+     "tip": "The dashboard columns you use in Task 2.2, including severity, prompt and response detections, and Prompt Action / Response Action"},
+    {"href": "/secure-ai-users/about-ai-guard-detection-summary", "text": "About AI Guard Detection Summary",
+     "tip": "How to open and read a transaction's Detection Summary"}]},
+   {"label": "Tasks 2.3–2.4 · Detectors and configurations", "links": [
+    {"href": "/secure-ai-users/adding-and-managing-ai-guard-policy-configurations", "text": "Adding and Managing AI Guard Policy Configurations",
+     "tip": "Policy configurations and the View Configuration Details window you open in Task 2.4"},
+    {"href": "/secure-ai-users/managing-ai-guard-policy-control", "text": "Managing AI Guard Policy Control",
+     "tip": "Policy controls, the Controls section of the configuration you review in Task 2.4"},
+    {"href": "/secure-ai-users/best-practices-runbook-pii-detector", "text": "Best Practices Runbook: PII Detector",
+     "tip": "How the PII detector works, with example scenarios: one of the detectors you map to HIPAA"}]}]},
+  "lab3": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 3.1 · Coverage and health score", "links": [
+    {"href": "/secure-ai-apps-infra/about-ai-red-teaming-overview", "text": "About AI Red Teaming Overview",
+     "tip": "The Overview page: insights, tested assets by health score (Critical, Low, Medium, High) and availability"}]},
+   {"label": "Task 3.2 · Test runs", "links": [
+    {"href": "/secure-ai-apps-infra/about-test-runs", "text": "About Test Runs",
+     "tip": "The Test Run views: history, passed / failed / error results and the Scheduled tab"},
+    {"href": "/secure-ai-apps-infra/scheduling-test-run", "text": "Scheduling a Test Run",
+     "tip": "How scheduled test runs are created: what the Scheduled tab in Task 3.2 lists"}]},
+   {"label": "Task 3.3 · Probes and test cases", "links": [
+    {"href": "/secure-ai-apps-infra/understanding-probes", "text": "Understanding Probes",
+     "tip": "What probes are, their categories, and how test cases and variants (languages, strategies) are generated"}]}]}
+ }
+}

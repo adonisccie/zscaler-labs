@@ -10,6 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
+<style>
+.sprint-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+.sprint-table th{text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border-bottom:1px solid var(--border);}
+.sprint-table td{padding:8px 10px;border-bottom:1px solid var(--border-dim,#e5edf7);vertical-align:top;line-height:1.5;}
+</style>
 </head>
 <body>
 
@@ -21,7 +26,7 @@
   </div>
   <h1>Introduction to <em>AI Security Platform</em></h1>
   <div class="motivation-banner">
-    <p>An intern's one prompt to a public AI tool becomes a full investigation — no malware, no stolen password, just a data-handling event that only shows up in prompts and responses. Trace it through AI Protect, AI Guard, and AI Red Teaming to see how Zscaler discovers, enforces, and hardens against AI risk.</p>
+    <p>An intern’s one prompt to a public AI tool becomes a full investigation: no malware, no stolen password, just data that shows up only in prompts and responses. Follow it through the three layers of Zscaler AI Security: discover with <strong>AI Security</strong>, secure access with <strong>AI Guard</strong>, and protect with <strong>AI Red Teaming</strong>.</p>
   </div>
 </header>
 
@@ -30,11 +35,12 @@
   <details class="zscaler-one-min">
     <summary>&#9432; AI Security Platform in one minute — key terms</summary>
     <div class="zom-body">
-      <div class="zom-term"><strong>AI Protect</strong><span>Discovery &amp; visibility: Public AI usage, App Inventory, and AI Assets (models, agents, workloads).</span></div>
-      <div class="zom-term"><strong>AI Guard</strong><span>Real-time enforcement: inspects prompts and responses, applies Detector-based policy, maps to compliance.</span></div>
-      <div class="zom-term"><strong>AI Red Teaming</strong><span>Adversarial testing: runs simulated attacks (probes) against AI assets and scores their resilience.</span></div>
-      <div class="zom-term"><strong>Detector</strong><span>An inspection rule (PII, Secrets, Toxicity, Prompt Injection, etc.) that drives an Allow/Block/Detect decision.</span></div>
-      <div class="zom-term"><strong>Health Score</strong><span>0–100 resilience score for a Red-Teamed AI asset; below 75 keeps it out of "Secured" status.</span></div>
+      <div class="zom-term"><strong>AI Security</strong><span>Discovery and visibility: Public AI usage (Gen AI and Endpoint AI apps), App Inventory, and AI assets and resources (models, MCP servers, agents, workloads).</span></div>
+      <div class="zom-term"><strong>AI Guard</strong><span>Enforcement: inspects prompts and responses, applies detector-based policy (Block, Allow, Detect) and maps detectors to compliance frameworks.</span></div>
+      <div class="zom-term"><strong>Proxy · DAS/API</strong><span>AI Guard’s two modes: in the path between user or app and the model (Proxy), or called by the app for a verdict (DAS/API).</span></div>
+      <div class="zom-term"><strong>Detector</strong><span>An inspection capability such as PII, Secrets, Toxicity, Prompt Injection or Malicious URL.</span></div>
+      <div class="zom-term"><strong>AI Red Teaming</strong><span>Protection through testing: runs simulated attacks (probes) against AI apps and scores how they hold up.</span></div>
+      <div class="zom-term"><strong>Health Score</strong><span>0–100 for a red-teamed asset; higher is healthier. An asset reaches Secured with a score above 75 and controls in place.</span></div>
     </div>
   </details>
 
@@ -42,7 +48,7 @@
     <div class="phase-header">
       <span class="phase-label">SETUP</span>
       <div class="phase-title">Get Into the Environment</div>
-      <div class="phase-range">Lab 0 · Reach the Solutions Demo Center and open both consoles you'll live in</div>
+      <div class="phase-range">Lab 0 · Sign in to the Solutions Demo Center and open both consoles</div>
     </div>
     <div class="lab-grid">
       <a class="lab-card" href="lab0.html">
@@ -52,7 +58,7 @@
           <span class="lab-card-time">~10 min</span>
         </div>
         <div class="lab-card-title">Access the Solutions Demo Center</div>
-        <div class="lab-card-desc">Log into the SDC via Zidentity and open both AI Security (AI Protect) and Zguard (AI Guard) from the same launcher.</div>
+        <div class="lab-card-desc">Sign in at the SDC portal and open AI Security and AI Guard (Zguard) from the Authentication Service dashboard.</div>
         <div class="lab-card-cta">Start Lab →</div>
       </a>
     </div>
@@ -60,9 +66,9 @@
 
   <div class="phase-section">
     <div class="phase-header">
-      <span class="phase-label amber">DISCOVER</span>
+      <span class="phase-label amber">LAYER 1 · DISCOVER</span>
       <div class="phase-title">Map Where AI Is Actually Used</div>
-      <div class="phase-range">Lab 1 · AI Protect — Public AI usage, App Inventory, AI Assets and model risk</div>
+      <div class="phase-range">Lab 1 · AI Security: AI Dashboard, Public AI, App Inventory, AI assets and model risk</div>
     </div>
     <div class="lab-grid">
       <a class="lab-card" href="lab1.html">
@@ -71,7 +77,7 @@
           <span class="lab-card-time">~15 min</span>
         </div>
         <div class="lab-card-title">Discover and Analyze AI Usage</div>
-        <div class="lab-card-desc">Build a baseline of Gen AI and Desktop AI usage, then trace a model's risk down to its workloads and the sensitive data they touch.</div>
+        <div class="lab-card-desc">Build a baseline of Gen AI and Endpoint AI usage, then trace a model and a Critical workload down to the sensitive files they expose.</div>
         <div class="lab-card-cta">Start Lab →</div>
       </a>
     </div>
@@ -79,9 +85,9 @@
 
   <div class="phase-section">
     <div class="phase-header">
-      <span class="phase-label green">ENFORCE</span>
+      <span class="phase-label green">LAYER 2 · SECURE ACCESS</span>
       <div class="phase-title">Read the Enforcement Decisions</div>
-      <div class="phase-range">Lab 2 · AI Guard — transactions, Detector outcomes, and compliance mapping</div>
+      <div class="phase-range">Lab 2 · AI Guard: Proxy and DAS views, transactions, detector outcomes and compliance mapping</div>
     </div>
     <div class="lab-grid">
       <a class="lab-card" href="lab2.html">
@@ -90,7 +96,7 @@
           <span class="lab-card-time">~20 min</span>
         </div>
         <div class="lab-card-title">Review Enforced Policies and Explain Outcomes</div>
-        <div class="lab-card-desc">Inspect application and user transactions, understand Detector outcomes, and connect a single Detector across a live event, its configuration, and HIPAA coverage.</div>
+        <div class="lab-card-desc">Inspect application and user transactions, read detector actions and severities, and follow one detector from a real event to its configuration and a HIPAA safeguard.</div>
         <div class="lab-card-cta">Start Lab →</div>
       </a>
     </div>
@@ -98,9 +104,9 @@
 
   <div class="phase-section">
     <div class="phase-header">
-      <span class="phase-label purple">HARDEN</span>
+      <span class="phase-label purple">LAYER 3 · PROTECT</span>
       <div class="phase-title">Prove Resilience, Not Just Coverage</div>
-      <div class="phase-range">Lab 3 · AI Red Teaming — test runs, failed probes, and remediation guidance</div>
+      <div class="phase-range">Lab 3 · AI Red Teaming: coverage, health scores, failed probes and remediation guidance</div>
     </div>
     <div class="lab-grid">
       <a class="lab-card" href="lab3.html">
@@ -109,11 +115,26 @@
           <span class="lab-card-time">~20 min</span>
         </div>
         <div class="lab-card-title">Review Test Runs and Harden AI Assets</div>
-        <div class="lab-card-desc">Review Red Teaming coverage and Health Scores, open a completed test run, and use a failed probe's evidence to apply remediation guidance.</div>
+        <div class="lab-card-desc">Review red-teaming coverage and health scores, open a finished test run, read a failed Context Leakage attack and choose the fix.</div>
         <div class="lab-card-cta">Start Lab →</div>
       </a>
     </div>
   </div>
+
+  <details class="zscaler-one-min">
+    <summary>&#9201; Running the 2-hour EDU-112 roadshow? Sprint plan</summary>
+    <div class="zom-body">
+      <p style="font-size:13.5px;margin:0 0 6px;">The full labs take about 65 minutes. In the 2-hour roadshow, each session ends with a short sprint: do the tasks marked <strong>CORE</strong> and leave <strong>IF TIME</strong> tasks for later.</p>
+      <table class="sprint-table">
+        <thead><tr><th>Roadshow session</th><th>Sprint</th><th>Do these tasks</th></tr></thead>
+        <tbody>
+          <tr><td>Session 1 · AI threat landscape and Shadow AI</td><td>6 min</td><td>Lab 0 (sign in), Lab 1 Tasks 1.1 and 1.2</td></tr>
+          <tr><td>Session 2 · Secure enablement</td><td>15 min</td><td>Lab 2 Tasks 2.1–2.3; 2.4 if time</td></tr>
+          <tr><td>Session 3 · AI apps and infrastructure</td><td>9 min</td><td>Lab 1 Task 1.3, Lab 3 Tasks 3.1 and 3.3; 3.2 if time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
 
 </div>
 
