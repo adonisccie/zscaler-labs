@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-init')}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPAI: Zscaler Endpoint AI Security — Hands-On Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html.pt-init body{opacity:0;}</style>
+<link rel="stylesheet" href="../lab-style.css">
+<style>
+.hub-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+.hub-table th{text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border-bottom:1px solid var(--border);}
+.hub-table td{padding:8px 10px;border-bottom:1px solid var(--border-dim,#e5edf7);vertical-align:top;line-height:1.5;}
+.hub-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 2px;font-size:13px;}
+.hub-flow span{padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:600;color:var(--text-soft);}
+.hub-flow b{color:var(--text-muted);font-weight:400;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › EPAI</div>
+  <div class="header-top">
+    <span class="eyebrow-chip">EPAI · Hands-On Lab</span>
+    <span class="header-dot"></span>
+  </div>
+  <h1>Experience <em>Endpoint AI Security</em></h1>
+  <div class="motivation-banner">
+    <p>Your developers are already installing AI coding tools, MCP servers, skills and local models. Put the <strong>Zscaler AI Protect</strong> agent on a device, create some real AI sprawl, watch the risk surface as it happens, then block it.</p>
+  </div>
+</header>
+
+<div class="hub-main">
+
+  <details class="zscaler-one-min" open>
+    <summary>&#9432; Endpoint AI Security in one minute — key terms</summary>
+    <div class="zom-body">
+      <div class="zom-term"><strong>Zscaler AI Protect</strong><span>The agent on the device. It discovers the AI tools, skills, MCP servers, subagents and local models there, streams their activity to the console and enforces policy, using outbound HTTPS only.</span></div>
+      <div class="zom-term"><strong>Inventory · Events</strong><span>Analytics shows what is installed (updated every Scan Interval, 15 minutes by default). Events › Live shows what is happening, as it happens.</span></div>
+      <div class="zom-term"><strong>MCP server · Skill</strong><span>Ways to extend an AI agent: an MCP server gives it new tools and data (remote ones send data off the device); a skill packages instructions and scripts it can run.</span></div>
+      <div class="zom-term"><strong>Local model · UMI</strong><span>Models that run on the device (Ollama, LM Studio …), identified by a fingerprint of their weights, not their name.</span></div>
+      <div class="zom-term"><strong>Pattern · Verdict</strong><span>What a prompt or tool call matched (PHI, a card number, an AWS key …) and what policy decided: Allow, Audit (recorded, not stopped) or Block.</span></div>
+      <div class="zom-term"><strong>AI Runtime Policy</strong><span>Rules enforced on the device in real time, picked up at the next heartbeat (10 minutes by default) or at once with Refresh policy.</span></div>
+    </div>
+  </details>
+
+  <div class="before-start-block">
+    <h3>Before you start</h3>
+    <ul>
+      <li><strong>A Windows device:</strong> the lab VM provided, or your own Windows 10/11 machine, with local administrator rights and internet access over HTTPS.</li>
+      <li><strong>From your instructor:</strong> your <strong>Organization</strong> (tenant ID), a temporary <strong>Login ID</strong> and password for the admin console at <code>https://endpoint-ai.zscaler.com/</code>, and the <strong>MCP bearer token</strong> for Lab 1. Type them into the Lab Configuration panel on any lab page once; every page then uses them.</li>
+      <li><strong>For the AI tool:</strong> an Anthropic account to sign in to Claude Code (or another AI coding tool you already use), and <strong>Python 3</strong> for Lab 2, Task 2.4.</li>
+      <li><strong>Timing:</strong> Events › Live is immediate; inventory pages wait for the next discovery scan (15 minutes by default), and new policies reach the device at the next heartbeat (10 minutes) unless you refresh. The labs tell you when to wait.</li>
+    </ul>
+  </div>
+
+  <div class="hub-flow"><span>Onboard</span><b>→</b><span>Create AI sprawl</span><b>→</b><span>Surface the risk</span><b>→</b><span>Enforce and block</span></div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label">SETUP</span>
+      <div class="phase-title">Put the Sensor on the Device</div>
+      <div class="phase-range">Lab 0 · Sign in to the console, install Zscaler AI Protect and enroll the device</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab0.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 0</span>
+          <span class="lab-card-time">~10 min</span>
+        </div>
+        <div class="lab-card-title">Onboard the Device</div>
+        <div class="lab-card-desc">Sign in to the admin console, install the agent on Windows, sign it in to your Organization and find the device under Administration › Devices.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label amber">DISCOVER</span>
+      <div class="phase-title">Create Some AI Sprawl</div>
+      <div class="phase-range">Lab 1 · An AI coding app, a remote MCP server, a skill and a local model</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab1.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 1</span>
+          <span class="lab-card-time">~25 min</span>
+        </div>
+        <div class="lab-card-title">Create Some AI Sprawl</div>
+        <div class="lab-card-desc">Install Claude Code, connect a remote MCP server, add a skill and run an Ollama model, then watch each one show up live and in the inventory.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label green">DETECT</span>
+      <div class="phase-title">Surface the Risk</div>
+      <div class="phase-range">Lab 2 · Sensitive prompts, secrets, a spoofed model and a tampered skill</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab2.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 2</span>
+          <span class="lab-card-time">~25 min</span>
+        </div>
+        <div class="lab-card-title">Surface the Risk</div>
+        <div class="lab-card-desc">Paste a patient record and AWS keys, rename a model to impersonate another, and swap a skill’s script for a malicious one. Watch the platform flag every one.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label purple">ENFORCE</span>
+      <div class="phase-title">Enforce and Block</div>
+      <div class="phase-range">Lab 3 · An AI Runtime Policy that stops regulated data before it reaches the model</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab3.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 3</span>
+          <span class="lab-card-time">~10 min</span>
+        </div>
+        <div class="lab-card-title">Enforce and Block</div>
+        <div class="lab-card-desc">Create a Block Sensitive Data policy (in the form or as JSON), assign it to your own user, refresh it on the device, re-run the leak and find the Block verdict.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>EPAI · Zscaler Endpoint AI Security · Hands-On Lab Guide</span>
+  <span>Labs 0–3</span>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
+});
+</script>
+</body>
+</html>

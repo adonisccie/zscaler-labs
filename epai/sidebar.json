@@ -1,0 +1,89 @@
+{
+ "ref_base": "https://endpoint-ai.zscaler.com",
+ "ref_foot": "Endpoint AI Security docs · sign in to the console first · opens in a new tab",
+ "labels": {"topology": "LAB TOPOLOGY", "environment": "LAB ENVIRONMENT", "credentials": "PORTAL CREDENTIALS", "refs": "REFERENCE LINKS"},
+ "topology": {"src": "screenshots/topology.png", "alt": "One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, MCP and skill config and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote weather MCP server; you use the console as admin in a browser."},
+ "environment": [
+  {"id": "device", "name": "Your Windows device", "rows": [
+   {"label": "OS", "value": "Windows 10/11 · lab VM or your own", "copy": false},
+   {"label": "Rights", "value": "Local administrator", "copy": false},
+   {"label": "Agent", "value": "Zscaler AI Protect · system tray", "copy": false},
+   {"label": "Network", "value": "Outbound HTTPS (TCP 443) only", "copy": false}]}
+ ],
+ "accounts": {
+  "console": {"name": "Endpoint AI admin console", "rows": [
+   {"label": "URL", "value": "https://endpoint-ai.zscaler.com/"},
+   {"label": "User", "value": "<Login ID>", "class": "d-login"},
+   {"label": "Pass", "value": "<Password>", "class": "var-pass"},
+   {"label": "Note", "note": "Temporary login from your instructor"}]},
+  "agent": {"name": "AI Protect agent sign-in", "rows": [
+   {"label": "Org", "value": "<Organization>", "class": "var-org"},
+   {"label": "User", "value": "<Login ID>", "class": "d-login"},
+   {"label": "Pass", "value": "<Password>", "class": "var-pass"},
+   {"label": "Note", "note": "Or SSO, if your instructor set it up"}]},
+  "mcp": {"name": "Weather MCP server (Lab 1)", "rows": [
+   {"label": "URL", "value": "https://weather.labs.befearless.online/"},
+   {"label": "Token", "value": "<MCP bearer token>", "class": "var-token"},
+   {"label": "Note", "note": "Class use only: treat it like a password"}]}
+ },
+ "pages": {
+  "lab0": {"topology": true, "accounts": ["console", "agent"], "refs": [
+   {"label": "Task 0.1 · Sign in to the console", "links": [
+    {"href": "/docs/getting-started/accessing-the-dashboard/", "text": "Accessing the Dashboard",
+     "tip": "How admins sign in to the console: email, Continue, then password or SSO"}]},
+   {"label": "Task 0.2 · Install the agent", "links": [
+    {"href": "/docs/deployment/prerequisites/", "text": "Deployment Prerequisites",
+     "tip": "Supported Windows versions, local admin rights, outbound HTTPS (TCP 443) and the WebView2 runtime the agent window needs"},
+    {"href": "/docs/deployment/install-windows/", "text": "Install on Windows",
+     "tip": "The Windows MSI, which runs as a Windows Service, and how users sign in"},
+    {"href": "/docs/deployment/overview/", "text": "Deployment Overview",
+     "tip": "Rolling the agent out through an MDM (Intune, Jamf and others) and the Silent Login option"},
+    {"href": "/docs/deployment/enrollment-tokens/", "text": "Enrollment Tokens",
+     "tip": "The ZTK-… token that enrolls devices with no user interaction"}]},
+   {"label": "Task 0.3 · Confirm the device", "links": [
+    {"href": "/docs/administration/devices/", "text": "Devices",
+     "tip": "The Devices list: OS, agent version, users, identity method and the Last seen heartbeat"},
+    {"href": "/docs/deployment/verify-troubleshoot/", "text": "Verify & Troubleshoot",
+     "tip": "What a healthy enrollment looks like (Active, recent Last seen) and fixes when it doesn't"}]}]},
+  "lab1": {"topology": true, "accounts": ["console", "mcp"], "refs": [
+   {"label": "Task 1.1 · AI app activity", "links": [
+    {"href": "/docs/dashboard/live-events/", "text": "Live Events",
+     "tip": "Real-time events from AI agents: each one with its verdict and the patterns it matched"},
+    {"href": "/docs/dashboard/sessions/", "text": "Sessions",
+     "tip": "Agent sessions from the first prompt to the last tool call, as in this task's screenshot"},
+    {"href": "/docs/dashboard/applications/", "text": "Applications",
+     "tip": "The AI app inventory and its categories, including AI Coding Assistant"}]},
+   {"label": "Tasks 1.2–1.3 · MCP servers and skills", "links": [
+    {"href": "/docs/dashboard/ai-agents/", "text": "AI Agents",
+     "tip": "MCP server transports (HTTP/SSE remote, stdio local) and how skills are classified across the four pillars"}]},
+   {"label": "Task 1.4 · Local models", "links": [
+    {"href": "/docs/dashboard/local-ai-models/", "text": "Local AI Models",
+     "tip": "Local model discovery (Ollama, LM Studio, Hugging Face …) and UMI fingerprinting"},
+    {"href": "/docs/policies/setting-profiles/", "text": "Setting Profiles",
+     "tip": "Where the Scan Interval is set (default every 15 minutes)"}]}]},
+  "lab2": {"topology": true, "accounts": ["console"], "refs": [
+   {"label": "Tasks 2.1–2.2 · Sensitive prompts", "links": [
+    {"href": "/docs/dashboard/live-events/", "text": "Live Events",
+     "tip": "Each event's verdict, matched patterns and OWASP / MITRE ATLAS classifications"},
+    {"href": "/docs/reference/glossary/", "text": "Glossary",
+     "tip": "Verdicts (Allow, Audit, Block), UMI, skills and other terms used in this lab"}]},
+   {"label": "Task 2.3 · Spoofed model", "links": [
+    {"href": "/docs/dashboard/local-ai-models/", "text": "Local AI Models",
+     "tip": "UMI fingerprinting and the Spoofed Identity finding"}]},
+   {"label": "Task 2.4 · Tampered skill", "links": [
+    {"href": "/docs/dashboard/ai-agents/", "text": "AI Agents",
+     "tip": "The skill detail: version selector across content versions, four pillars and the scanner verdict"}]}]},
+  "lab3": {"topology": true, "accounts": ["console"], "refs": [
+   {"label": "Task 3.1 · Create the policy", "links": [
+    {"href": "/docs/policies/runtime-policies/", "text": "AI Runtime Policies",
+     "tip": "The policy builder: Assignments (Apply to all users or individual users), condition categories (Data Protection, Compliance …), When, verdicts, and the AI Agent and End-User messages"}]},
+   {"label": "Task 3.2 · Arm the policy", "links": [
+    {"href": "/docs/policies/overview/", "text": "Policies & Settings Overview",
+     "tip": "How policies reach devices: at the next heartbeat, or at once with Refresh policy in the agent"},
+    {"href": "/docs/policies/setting-profiles/", "text": "Setting Profiles",
+     "tip": "Where the Heartbeat Interval is set (default 10 minutes)"}]},
+   {"label": "Task 3.3 · Find the Block", "links": [
+    {"href": "/docs/dashboard/live-events/", "text": "Live Events",
+     "tip": "Filter events by verdict to find your Block"}]}]}
+ }
+}
