@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-init')}
+function copyAllQs(){try{var qs=getQArr();navigator.clipboard.writeText(qs.map(function(q){return q.text;}).join('\n'));}catch(e){}}
+function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.map(function(n){return n.text;}).join('\n'));}catch(e){}}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 5: Log Search — EDU-250</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html.pt-init body{opacity:0;}</style>
+<link rel="stylesheet" href="../lab-style.css">
+<style>
+.screenshot-embed img{max-height:200px!important;width:auto!important;cursor:zoom-in;transition:opacity 0.15s;}
+.screenshot-embed img:hover{opacity:0.8;}
+.img-lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.88);align-items:center;justify-content:center;cursor:zoom-out;padding:24px;}
+.img-lightbox.active{display:flex;}
+.img-lightbox img{max-width:90vw;max-height:88vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 60px rgba(0,0,0,0.7);cursor:default;animation:lb-in 0.18s ease;}
+.img-lightbox-close{position:fixed;top:16px;right:20px;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.img-lightbox-close:hover{background:rgba(255,255,255,0.3);}
+@keyframes lb-in{from{opacity:0;transform:scale(0.94);}to{opacity:1;transform:scale(1);}}
+.task-collapsible{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:var(--surface);border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
+.task-collapsible.open>.task-collapsible-header{border-bottom-color:var(--border);background:var(--surface-2);}
+.task-collapsible-header:hover{background:var(--surface-2);}
+.task-collapsible-title{font-size:0.97rem;font-weight:600;color:var(--text);flex:1;margin:0;font-family:'Fraunces',serif;}
+.task-collapsible-chevron{font-size:0.9rem;color:var(--text-muted);transition:transform 0.2s;flex-shrink:0;}
+.task-collapsible.open>.task-collapsible-header .task-collapsible-chevron{transform:rotate(180deg);}
+.task-collapsible-body{display:none;padding:18px 20px 12px;}
+.task-collapsible.open>.task-collapsible-body{display:block;}
+</style>
+<style id="edu250-css">
+.ui-icon{display:inline-block;height:1.5em;width:auto;vertical-align:middle;margin:0 2px;border-radius:3px;}
+.ui-icon.dark{background:#0d1626;padding:2px;}
+.screenshot-embed.narrow img{max-height:260px!important;}
+.screenshot-embed.strip img{max-height:none!important;width:100%!important;}
+.task-tag{font-size:10px;font-weight:700;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;flex-shrink:0;font-family:'Epilogue',sans-serif;}
+.task-tag.core{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.task-tag.iftime{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.lab-meta-item .task-tag{margin-right:4px;}
+.analyst-block{background:#eff6ff;border-color:#bfdbfe;border-left-color:var(--blue);margin:16px 0 18px;}
+.analyst-block .socratic-label{color:var(--blue-deep);}
+.analyst-block .socratic-insight{color:var(--text-soft);}
+.analyst-block .socratic-questions li{color:var(--text);border-bottom-color:#dbeafe;}
+.analyst-block .socratic-questions li::before{content:'\25B8';color:var(--blue);}
+.analyst-block .model-answer-q{color:var(--blue-deep);}
+.analyst-block .socratic-header{background:#dbeafe;}
+.analyst-block .socratic-header:hover{background:#bfdbfe;}
+.analyst-block .socratic-header::after{color:var(--blue);}
+.analyst-block .answer-textarea{border-color:#bfdbfe;background:#fff;color:var(--text);}
+.analyst-block .answer-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,109,204,0.12);}
+.analyst-block .btn-add-answer{background:var(--blue);}
+.analyst-block .btn-add-answer:hover{background:var(--blue-deep);}
+.analyst-block .btn-see-answer{background:#eff6ff;color:var(--blue-deep);border-color:#bfdbfe;}
+.analyst-block .btn-see-answer:not([disabled]):hover{background:#dbeafe;border-color:var(--blue);color:var(--blue-deep);}
+.analyst-block .model-answers{border-top-color:#bfdbfe;}
+.analyst-block .answer-area{border-color:#dbeafe;}
+.analyst-block .model-answer-item{background:#f0f7ff;border-left-color:var(--blue);}
+.go-further{border:1px dashed var(--blue);border-radius:10px;padding:12px 18px 8px;margin:16px 0;background:var(--surface);}
+.go-further-label{font-size:10px;letter-spacing:0.12em;font-weight:700;color:var(--blue);margin-bottom:6px;text-transform:uppercase;}
+.go-further p{font-size:13.5px;margin:0 0 6px;}
+.legend-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px;background:var(--surface);}
+.legend-table th{background:var(--surface-2);text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border:1px solid var(--border);}
+.legend-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.chip{display:inline-block;padding:1px 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;}
+.chip.block{color:#dc2626;border-color:#fca5a5;background:#fef2f2;}
+.chip.allow{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.chip.detect{color:#2563eb;border-color:#93c5fd;background:#eff6ff;}
+.chip.crit{color:#b91c1c;border-color:#fca5a5;background:#fef2f2;}
+.chip.med{color:#b45309;border-color:#fcd34d;background:#fffbeb;}
+.chip.high{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.mode-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px 10px;margin:12px 0 18px;}
+.mode-diagram svg{width:100%;height:auto;display:block;}
+.mode-diagram .md-cap{font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.layer-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;}
+.layer-pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);}
+.layer-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+</style>
+<style id="sidebar-css">
+/* SIDEBAR (add_sidebar.py): Reference Links, credential notes, and keep the whole sidebar reachable */
+.ref-links{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px 10px;}
+.ref-group{padding:8px 0;border-bottom:1px solid var(--border-dim);}
+.ref-group:last-of-type{border-bottom:none;}
+.ref-group-label{font-size:9.5px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.ref-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:var(--blue);padding:3px 0;}
+.ref-link::after{content:'\2197';margin-left:auto;font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.ref-link:hover{text-decoration:underline;}
+.ref-link:hover::after{color:var(--blue);}
+.ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
+.scr-note{font-family:'Epilogue',sans-serif;font-size:0.74rem;line-height:1.4;color:var(--text-muted);flex:1;}
+/* keep the whole sidebar reachable below the sticky config panel and above the fixed page nav */
+@media(min-width:901px){
+  .sidebar{top:var(--config-h,16px);max-height:calc(100vh - var(--config-h,16px) - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+}
+</style>
+<style id="export-css">
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
+.export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
+.export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
+.export-bar-hint{font-size:11px;color:var(--text-muted);}
+.export-bar-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:0.04em;cursor:pointer;font-family:'Epilogue',sans-serif;transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap;}
+.export-btn:hover{background:var(--blue-glow);border-color:var(--blue);}
+.export-btn[disabled]{opacity:0.6;cursor:progress;}
+.export-btn.flash-ok{color:var(--green);border-color:var(--green-border);background:var(--green-light);}
+.export-btn.flash-warn{color:var(--amber);border-color:var(--amber-border);background:var(--amber-light);}
+.export-btn-danger{color:var(--red);}
+.export-btn-danger:hover{background:var(--red-light);border-color:var(--red-border);}
+.export-btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff;}
+.export-btn-danger-solid:hover{background:#991b1b;border-color:#991b1b;}
+.export-confirm{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.export-confirm-text{font-size:11.5px;font-weight:600;color:var(--red);}
+.export-bar-actions[hidden],.export-confirm[hidden],.export-bar.confirming .export-bar-hint{display:none;}
+/* print-only blocks: added just before printing, removed afterwards, never shown on screen */
+.pr-only{display:none;}
+.pr-head{border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px;}
+.pr-course{font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);}
+.pr-meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.pr-meta strong{color:var(--text);}
+.pr-answer{margin:8px 0 4px;background:#fff;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:0 6px 6px 0;padding:8px 12px;}
+.pr-answer-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d97706;margin-bottom:3px;}
+.pr-answer-text{font-size:13px;color:var(--text);line-height:1.55;white-space:pre-wrap;}
+.pr-answer.empty .pr-answer-text{color:var(--text-muted);font-style:italic;}
+.pr-mywork{margin-top:24px;}
+.pr-list{padding-left:22px;margin:6px 0 14px;}
+.pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
+.pr-ref-group{margin:8px 0 10px;}
+.pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.pr-ref{font-size:13px;line-height:1.45;margin:3px 0;}
+.pr-ref a{color:var(--blue);font-weight:600;}
+.pr-ref span{display:block;color:var(--text-muted);font-size:11px;word-break:break-all;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  html,body{background:#fff!important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header,.config-panel,.top-panels,.export-bar,.sidebar,.page-nav,footer,.img-lightbox,.lesson-tools,
+  .socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref,#print-sheet{display:none!important;}
+  .pr-only{display:block;}
+  main{display:block;max-width:none;margin:0;padding:0;}
+  .section-block{margin-bottom:0;}
+  .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge{break-after:avoid;}
+  .socratic-block,.task-collapsible{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
+  .socratic-questions li{break-inside:avoid;}
+  .task-collapsible-header{cursor:default;}
+  .task-collapsible-body{display:block!important;}
+  .socratic-block,.screenshot-embed,.callout,.values-card,.mental-note-block,.lab-meta,.pr-answer,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed img{max-height:270px!important;cursor:default;}
+  a{text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › <a href="index.html">EDU-250</a> › Lab 5</div>
+  <div class="header-top">
+    <span class="eyebrow-chip">Lab 5 · EDU-250</span>
+    <span class="header-dot"></span>
+  </div>
+  <h1>Log Search</h1>
+  <div class="motivation-banner">
+    <p>When the summary isn’t enough, go to the logs. Search everything the platform collects, then narrow it down to the answer.</p>
+  </div>
+</header>
+
+<div class="config-panel" id="config-panel">
+  <div class="config-toggle-row" onclick="toggleConfig()">
+    <div style="display:flex;align-items:center;gap:0;">
+      <span class="config-toggle-title">⚙ Lab Configuration</span>
+      <span class="config-toggle-summary" id="config-toggle-summary"></span>
+    </div>
+    <button class="config-toggle-btn" id="config-toggle-btn" onclick="event.stopPropagation();toggleConfig()">
+      <span class="chevron">▲</span> Collapse
+    </button>
+  </div>
+  <div class="config-body" id="config-body">
+    <div class="config-grid">
+      <div class="config-field">
+        <label for="login-input">Username</label>
+        <div class="config-field-row">
+          <input type="text" id="login-input" placeholder="exactly as in your lab access email" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('login-input',this)" title="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="config-field">
+        <label for="pass-input">Password</label>
+        <div class="config-field-row">
+          <input type="text" id="pass-input" placeholder="(from lab access email)" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('pass-input',this)" title="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="config-actions">
+        <button class="config-btn" onclick="saveConfig()">Save</button>
+        <button class="config-btn secondary" onclick="clearConfig()">Clear</button>
+      </div>
+    </div>
+    <div class="config-derived" id="config-derived">
+      <span><strong>Solutions Demo Center:</strong> <code>https://sdc.zslogin.net</code></span>
+    </div>
+  </div>
+</div>
+
+<div class="top-panels">
+  <div class="qpanel" id="qpanel">
+    <button class="qpanel-header" onclick="toggleQPanel()" id="qpanel-header">
+      <span class="qpanel-title">MY QUESTIONS</span>
+      <span class="qpanel-count" id="qpanel-count">0</span>
+      <span class="qpanel-hint">— click to expand</span>
+      <span class="qpanel-chevron" id="qpanel-chevron">▾</span>
+    </button>
+    <div class="qpanel-body" id="qpanel-body"></div>
+    <button class="copy-all-btn" onclick="copyAllQs()" title="Copy all questions">⎘ Copy All</button>
+  </div>
+  <div class="notes-panel" id="notes-panel">
+    <button class="notes-panel-header" onclick="toggleNotesPanel()" id="notes-panel-header">
+      <span class="notes-panel-title">MY NOTES</span>
+      <span class="notes-panel-count" id="notes-panel-count">0</span>
+      <span class="notes-panel-hint">— click to expand</span>
+      <span class="notes-panel-chevron" id="notes-panel-chevron">▾</span>
+    </button>
+    <div class="notes-panel-body" id="notes-panel-body"></div>
+    <button class="copy-all-btn" onclick="copyAllNs()" title="Copy all notes">⎘ Copy All</button>
+  </div>
+</div>
+<div class="export-bar">
+  <span class="export-bar-label">EXPORT MY WORK</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
+  <div class="export-bar-actions">
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your answers, questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
+  </div>
+  <div class="export-confirm" id="export-confirm" role="alert" hidden>
+    <span class="export-confirm-text" id="export-confirm-text"></span>
+    <button type="button" class="export-btn export-btn-danger-solid" onclick="clearMyWork()">Yes, clear</button>
+    <button type="button" class="export-btn" id="export-confirm-cancel" onclick="cancelClearMyWork()">Cancel</button>
+  </div>
+</div>
+
+<main>
+  <div class="content-col">
+
+    <div class="section-block" id="section-lab5">
+      <h2>Lab 5: Log Search</h2>
+
+      <div class="lab-header-card">
+        <div class="lab-badge">LAB 5</div>
+        <p><strong>Scenario:</strong> Incidents and AI summaries are built from raw data. When you need to check a detail, answer a question no dashboard was built for, or prove what happened, you go to the logs. Log Search lets you search the data the Agentic SecOps platform collects from every connected source, Zscaler and third-party, before it is processed into the data model: all your logs in one place.</p>
+        <div class="layer-strip"><span class="layer-pill">Deception · Labs 1–3</span><span class="layer-pill on">Agentic SOC · Labs 4–5</span><span class="layer-pill">Exposure &amp; Identity · Labs 6–8</span><span class="layer-pill">Capstone · Lab 9</span></div>
+        <ul style="margin-top:10px;">
+          <li>Search the logs over a time range</li>
+          <li>Open a raw log and use its field actions</li>
+          <li>Break results down by field and over time</li>
+          <li>Build a query with the query builder</li>
+        </ul>
+        <div class="lab-meta">
+          <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Lab 0</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~10 minutes</div>
+          <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › Explore › Logs</div>
+        </div>
+      </div>
+
+      <div class="socratic-block" id="soc-lab5">
+        <div class="socratic-header">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · WHY RAW LOGS</span>
+        </div>
+        <p class="socratic-insight">Lab 4 gave you AI-written summaries. Think about when they are not enough.</p>
+        <ul class="socratic-questions">
+          <li>You have an AI incident summary. Why would you still open the raw logs?
+            <div class="answer-area" data-section="lab5-q1">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">To verify: summaries can be incomplete or wrong. To find detail the summary left out, such as exact times, fields and other hosts. And to cite evidence in a report or a legal process. The raw logs are the ground truth the summary was built from.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>A month of data returns about 28 million logs. How do you get from there to the handful that matter?
+            <div class="answer-area" data-section="lab5-q2">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Narrow step by step: time range first, then source, then field filters (Add to Search, Exclude), then break the results down by a field to see the distribution and spot the outlier. Each step should answer a question.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Field actions let you add a value to the search or exclude it in one click. When is Exclude more useful than Add to Search?
+            <div class="answer-area" data-section="lab5-q3">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">When you are removing known noise to see what is left, for example a chatty source or a known-good value. That is the “stack and exclude” style of hunting. Add to Search is for pivoting on an indicator you already have.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="task-collapsible open" id="tc-5-1">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 5.1</span>
+          <span class="task-collapsible-title">Search the Logs</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Run a search, open a raw log and learn the field actions.</p>
+      <ul class="step-list">
+        <li>In the SecOps Platform (SDC › <strong>SecOps Platform</strong> tile), select <strong>Explore</strong> in the top bar, then <strong>Logs</strong> in the left menu.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-01.png" alt="Explore › Logs page with the date range, Basic query bar, Select Source list (AnySource, Zscaler Attack Paths, Zscaler Internet Access, Freshservice CMDB, Deception, Threat Intel, EASM, ITDR Datasets) and Queries to get started with" loading="lazy">
+        <div class="screenshot-caption">The Logs page: <strong>Select Source</strong> lists the connected sources and <strong>Queries to get started with</strong> gives ready-made examples.</div>
+      </div>
+      <ul class="step-list">
+        <li>Open the date picker, select <strong>Custom</strong>, choose a range and select <strong>Apply</strong>. The screenshots use Apr 1 – May 4, 2026; choose any range that has data in your tenant.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-02.png" alt="Date picker with Custom selected, April 1 to May 4, 2026 highlighted and the Apply button" loading="lazy">
+        <div class="screenshot-caption">A custom range. If your search returns no logs, widen it.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>Search</strong>. The results show a chart and a table with the time, source and log of each entry.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-03.png" alt="Search results: Time Series chart, 27,791,128 logs found, and a table of ITDR Change Detection Entra logs" loading="lazy">
+        <div class="screenshot-caption">About 27.8 million logs in the screenshot’s range.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select a log entry, for example one from <strong>ITDR Change Detection Entra</strong>, to open its details: every field of the raw event.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab5-04.png" alt="Logs table with one ITDR Change Detection Entra entry highlighted" loading="lazy">
+        <div class="screenshot-caption">Select an entry…</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-05.png" alt="Log detail: source ITDR Change Detection Entra, tenant_id, state updated, identity_type User, raw_event properties activityDisplayName Add user, operationType Add, result success, user agent Go-http-client/1.1, target userPrincipalName" loading="lazy">
+        <div class="screenshot-caption">…to see the raw event, field by field.</div>
+      </div>
+      <ul class="step-list">
+        <li>Use the <strong>Search logs</strong> box at the top left of the detail to find a field in this log, and the copy icon at the top right to copy the whole log.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-06.png" alt="Log detail with the Search logs box and the copy icon highlighted" loading="lazy">
+        <div class="screenshot-caption">Search inside one log, or copy it.</div>
+      </div>
+      <ul class="step-list">
+        <li>Hover over a field to show its actions.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab5-07.png" alt="A field row with five action icons shown on hover" loading="lazy">
+        <div class="screenshot-caption">The five field actions.</div>
+      </div>
+      <table class="legend-table">
+        <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Breakdown by Field</strong></td><td>Uses this field as the breakdown field in the pie chart.</td></tr>
+          <tr><td><strong>Exclude</strong></td><td>Adds a <em>not equal</em> filter: returns logs where this field has any other value.</td></tr>
+          <tr><td><strong>Add to Search</strong></td><td>Adds an <em>equals</em> filter: returns logs where this field has the same value.</td></tr>
+          <tr><td><strong>Add/Remove Column</strong></td><td>Shows or hides this field as a column in the log table.</td></tr>
+          <tr><td><strong>Copy Value</strong></td><td>Copies the field’s value.</td></tr>
+        </tbody>
+      </table>
+      <div class="socratic-block analyst-block soc-open" id="an-lab5-t1">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>How many logs did your search return, and which source appears most in the table?
+            <div class="answer-area" data-section="lab5-t1-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The count above the table (27,791,128 in the screenshot) and the <strong>Source</strong> column.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>In the log you opened, what operation does it record, and on which account?
+            <div class="answer-area" data-section="lab5-t1-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><code>raw_event.properties.activityDisplayName</code> and <code>operationType</code> (in the screenshot: <em>Add user</em>), and <code>targetResources[0].userPrincipalName</code> for the account.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which field tells you whether the operation succeeded?
+            <div class="answer-area" data-section="lab5-t1-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><code>raw_event.properties.result</code> (<em>success</em> in the screenshot).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You searched the logs over a time range, opened a raw log and reviewed the field actions.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-5-2">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 5.2</span>
+          <span class="task-collapsible-title">Break Down and Refine the Results</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Turn 28 million logs into an answer: break them down, then narrow them with a query.</p>
+      <ul class="step-list">
+        <li>In a log’s detail, hover over a field such as <strong>identity_type</strong> and select <strong>Breakdown by Field</strong>. The pie chart shows how the logs that match your query split across that field’s values. Use <strong>Breakdown by</strong> to change the field and <strong>Top</strong> to set how many values the legend lists.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-08.png" alt="Pie chart of 27.8M logs broken down by identity_type: null 80.5%, User 19.5%, ServicePrincipal 0%" loading="lazy">
+        <div class="screenshot-caption">Breakdown by <strong>identity_type</strong>.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>Time Series</strong> to switch back to the number of matching logs over time.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-09.png" alt="Time Series and Pie Chart toggle highlighted above the chart" loading="lazy">
+        <div class="screenshot-caption">Switch between the two views.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>+</strong> next to <strong>Query 1</strong> to open a new query tab.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab5-10.png" alt="The + button next to Query 1" loading="lazy">
+        <div class="screenshot-caption">A new query tab.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select the <strong>Search Logs</strong> box to open the query builder. Choose a field, an operator (for example <strong>Equals</strong>) and a value; add more conditions with <strong>+ AND</strong> or <strong>+ OR</strong>, and pick sources from the list on the right. Select <strong>Search</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-11.png" alt="Query builder: field created_date_time, operator Equals, a value, + AND and + OR buttons, Sources list, recent searches and queries to get started with" loading="lazy">
+        <div class="screenshot-caption">The query builder.</div>
+      </div>
+      <div class="callout callout-info"><p><strong>Tip:</strong> The quickest way to build a query is from a log you already have: open it, hover over a field and select <strong>Add to Search</strong> (or <strong>Exclude</strong>), then select <strong>Search</strong>.</p></div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab5-12.png" alt="Query created_date_time = &quot;2024-08-16T14:16:56.000Z&quot; returning 248 logs from ITDR Identity Entra Identity" loading="lazy">
+        <div class="screenshot-caption">One condition takes 27.8 million logs down to 248.</div>
+      </div>
+      <div class="go-further">
+        <div class="go-further-label">Go further (optional) · a starter query</div>
+      <p>Open <strong>Queries to get started with</strong> under the query builder and run one, for example <code>`source` = "Okta" AND `outcome.result` = "FAILURE"</code> for failed Okta sign-ins. Then break the results down by user.</p>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab5-t2">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>What share of the logs has <code>identity_type</code> User?
+            <div class="answer-area" data-section="lab5-t2-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The pie chart legend (19.5% in the screenshot; most logs have no identity type).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What query did you build, and how many logs did it return?
+            <div class="answer-area" data-section="lab5-t2-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The query bar and the count above the table. In the screenshot, one <code>created_date_time</code> condition returned 248 logs.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What happened to the count when you used Exclude instead of Add to Search on the same value?
+            <div class="answer-area" data-section="lab5-t2-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Exclude returns everything <em>except</em> that value, so the count goes up toward the total; Add to Search narrows it.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You broke results down by a field, switched to the time series and built a query.</p></div>
+        </div>
+      </div>
+
+      <div class="recap-block">
+        <span class="recap-label">LAB 5 COMPLETE</span>
+        <p class="recap-item">✓ You searched the logs from every connected source over a time range.</p>
+        <p class="recap-item">✓ You opened a raw log and used its field actions.</p>
+        <p class="recap-item">✓ You broke the results down by a field and over time.</p>
+        <p class="recap-item">✓ You built a query with the builder and with Add to Search.</p>
+      </div>
+
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text"><strong>Explore › Logs</strong> is the ground truth under every incident. Set the <strong>time range</strong>, <strong>Search</strong>, open a log, then use field actions: <strong>Add to Search</strong> to pivot on a value, <strong>Exclude</strong> to strip noise and <strong>Breakdown by Field</strong> to see the distribution. Each step should answer a question.</div>
+        </div>
+      </div>
+
+      <div class="lesson-tools">
+        <div class="lesson-tools-grid">
+          <div>
+            <div class="tool-label">ASK A QUESTION</div>
+            <textarea class="tool-textarea" id="q-lab5" placeholder="What are you unsure about?" rows="3"></textarea>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab5','Lab 5: Log Search')">Add Question</button></div>
+          </div>
+          <div>
+            <div class="tool-label">ADD A NOTE</div>
+            <textarea class="tool-textarea" id="note-lab5" placeholder="Write a note for this section..." rows="3"></textarea>
+            <div class="tool-row"><button class="btn-add-q" onclick="addNote('lab5')">+ Add Note</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-col -->
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a href="index.html" class="hub-link">← EDU-250 Lab Hub</a>
+    </div>
+    <!-- sidebar:begin top -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB TOPOLOGY</div>
+      <div class="sidebar-topology">
+        <img src="screenshots/topology.png" alt="Lab topology: the Corp: Client PC runs Zscaler Client Connector and reaches the Internet through the Zscaler cloud; sign-in goes through ZIdentity; the admin portals are reached from a browser" title="Click to expand">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">PORTAL CREDENTIALS</div>
+      <div class="sidebar-cred-list">
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Solutions Demo Center<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value d-login">&lt;Username&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value var-pass">&lt;Password&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- sidebar:end top -->
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB PROGRESS</div>
+      <ul class="progress-list">
+        <li class="progress-item"><input type="checkbox" id="chk-lab5-1" onchange="toggleDone(this)"><label for="chk-lab5-1">Task 5.1: Logs searched, raw log opened</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab5-2" onchange="toggleDone(this)"><label for="chk-lab5-2">Task 5.2: Breakdown and query built</label></li>
+      </ul>
+    </div>
+    <!-- sidebar:begin refs -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">REFERENCE LINKS</div>
+      <div class="ref-links">
+        <div class="ref-group">
+          <div class="ref-group-label">Tasks 5.1–5.2 · Log Search</div>
+          <a class="ref-link" href="https://help.zscaler.com/unified/building-queries-and-searching-logs" target="_blank" rel="noopener noreferrer" title="Explore › Logs: the basic query builder, field actions, Time Series and the Breakdown by pie chart">Building Queries and Searching Logs</a>
+          <a class="ref-link" href="https://help.zscaler.com/unified/using-queries-library" target="_blank" rel="noopener noreferrer" title="The Library button on the Logs page: saved and ready-made queries">Using the Queries Library</a>
+        </div>
+        <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
+      </div>
+    </div>
+    <!-- sidebar:end refs -->
+
+    <div class="quick-ref" id="quick-ref">
+      <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
+      <div class="qr-body">
+        <div class="qr-item"><div class="qr-term">Log Search</div><div class="qr-def">Explore › Logs: search the raw data from every connected source before it is processed.</div></div>
+        <div class="qr-item"><div class="qr-term">Source</div><div class="qr-def">Where a log came from, for example ITDR Change Detection Entra or Zscaler Internet Access.</div></div>
+        <div class="qr-item"><div class="qr-term">Breakdown by Field</div><div class="qr-def">A pie chart of how matching logs split across one field’s values.</div></div>
+        <div class="qr-item"><div class="qr-term">Time Series</div><div class="qr-def">The number of matching logs over time.</div></div>
+        <div class="qr-item"><div class="qr-term">Add to Search</div><div class="qr-def">Adds an equals filter for a field’s value.</div></div>
+        <div class="qr-item"><div class="qr-term">Exclude</div><div class="qr-def">Adds a not-equal filter for a field’s value.</div></div>
+        <div class="qr-item"><div class="qr-term">Query builder</div><div class="qr-def">Field, operator and value conditions combined with AND and OR.</div></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="page-nav">
+  <a class="page-nav-btn page-nav-prev" href="lab4.html">
+    <span class="page-nav-label">← PREVIOUS</span>
+    <span class="page-nav-title">Lab 4: Agentic SecOps Core</span>
+  </a>
+  <div class="page-nav-message">You can find any log. Next, find the assets attackers aim for.</div>
+  <a class="page-nav-btn page-nav-next" href="lab6.html">
+    <span class="page-nav-label">NEXT →</span>
+    <span class="page-nav-title">Lab 6: Exposure Management: Assets</span>
+  </a>
+</div>
+
+<footer>
+  <span>EDU-250 · Security Operations · Hands-On Lab Guide</span>
+  <span>Lab 5: Log Search</span>
+</footer>
+
+<script>
+const CONFIG_KEY='edu250-sdc-lab-config';
+const COLLAPSE_KEY='edu250-config-collapsed';
+const LOGIN_PH='<Username>';
+const PASS_PH='<Password>';
+function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
+function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
+(function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
+function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(COLLAPSE_KEY,collapsed?'1':'0');}catch(e){}}
+function updateToggleSummary(){var login=document.getElementById('login-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=login?' — '+login:'';}
+function loadConfig(){try{var cfg=readCfg();document.getElementById('login-input').value=cfg.login||'';document.getElementById('pass-input').value=cfg.pass||'';if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
+function saveConfig(){var cfg={login:document.getElementById('login-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
+function clearConfig(){['login-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
+function applyConfig(){
+  var own=document.getElementById('login-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
+  var login=own||LOGIN_PH;var known=!!own;
+  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',known);});
+  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent=PASS_PH;el.classList.remove('filled');}});
+  var rid=own?own.split('@')[0].replace(/[^A-Za-z0-9]/g,'').toLowerCase():'';
+  document.querySelectorAll('.d-recon').forEach(function(el){el.textContent=rid?'sdcuser_'+rid:'sdcuser_<your-id>';el.classList.toggle('filled',!!rid);});
+}
+function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
+['login-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
+
+const PAGE_KEY='edu-250-lab-lab5';
+const SECTIONS={'lab0': 'Lab 0: Get Started', 'lab1': 'Lab 1: Navigating the Deception Portal', 'lab2': 'Lab 2: Deception-Based Active Defense', 'lab3': 'Lab 3: AI Attack Simulation', 'lab4': 'Lab 4: Agentic SecOps Core', 'lab5': 'Lab 5: Log Search', 'lab6': 'Lab 6: Exposure Management: Assets', 'lab7': 'Lab 7: Exposure Management: Vulnerabilities', 'lab8': 'Lab 8: Identity Protection', 'lab9': 'Lab 9: SOC Capstone'};
+
+function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
+document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
+function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}
+function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide':(btn.dataset.label||'💡 See Model Answer');}
+function getQArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-questions')||'[]');}
+function saveQArr(qs){localStorage.setItem(PAGE_KEY+'-questions',JSON.stringify(qs));}
+function addQuestion(key,sectionName){var ta=document.getElementById('q-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var qs=getQArr();qs.push({id:Date.now(),section:key,sectionName:sectionName,text:text});saveQArr(qs);ta.value='';renderQPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('qpanel-body').classList.contains('open'))toggleQPanel();}
+function deleteQuestion(id){saveQArr(getQArr().filter(function(q){return q.id!==id;}));renderQPanel();}
+function toggleQPanel(){var body=document.getElementById('qpanel-body');var header=document.getElementById('qpanel-header');var chevron=document.getElementById('qpanel-chevron');var open=body.classList.toggle('open');header.classList.toggle('open',open);chevron.textContent=open?'▴':'▾';localStorage.setItem(PAGE_KEY+'-qpanel-open',open);}
+function renderQPanel(){var qs=getQArr();var count=document.getElementById('qpanel-count');if(count){count.textContent=qs.length;count.style.display=qs.length?'inline':'none';}var hint=document.querySelector('.qpanel-hint');if(hint)hint.textContent=qs.length?'— '+qs.length+' question'+(qs.length>1?'s':'')+', click to expand':'— click to expand';var body=document.getElementById('qpanel-body');if(!body)return;if(!qs.length){body.innerHTML='<p class="panel-empty">No questions yet. Add one below each section.</p>';return;}var groups={};Object.keys(SECTIONS).forEach(function(k){groups[k]=[];});qs.forEach(function(q){if(groups[q.section])groups[q.section].push(q);});var html='';var num=0;Object.entries(groups).forEach(function(e){var key=e[0];var items=e[1];if(!items.length)return;html+='<div class="q-group"><div class="q-group-label">'+SECTIONS[key]+'</div>';items.forEach(function(q){num++;html+='<div class="q-item"><div class="q-num">'+num+'</div><div class="q-text">'+q.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><button class="q-del" onclick="deleteQuestion('+q.id+')" title="Remove">−</button></div>';});html+='</div>';});body.innerHTML=html;}
+function getNotesArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-notes')||'[]');}
+function saveNotesArr(ns){localStorage.setItem(PAGE_KEY+'-notes',JSON.stringify(ns));}
+function addNote(key){var ta=document.getElementById('note-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var ns=getNotesArr();var name=SECTIONS[key]||key;ns.push({id:Date.now(),section:key,sectionName:name,text:text});saveNotesArr(ns);ta.value='';renderNotesPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('notes-panel-body').classList.contains('open'))toggleNotesPanel();}
+function deleteNote(id){saveNotesArr(getNotesArr().filter(function(n){return n.id!==id;}));renderNotesPanel();}
+function toggleNotesPanel(){var body=document.getElementById('notes-panel-body');var header=document.getElementById('notes-panel-header');var chevron=document.getElementById('notes-panel-chevron');var open=body.classList.toggle('open');header.classList.toggle('open',open);chevron.textContent=open?'▴':'▾';localStorage.setItem(PAGE_KEY+'-notes-panel-open',open);}
+function renderNotesPanel(){var ns=getNotesArr();var count=document.getElementById('notes-panel-count');if(count){count.textContent=ns.length;count.style.display=ns.length?'inline':'none';}var hint=document.querySelector('.notes-panel-hint');if(hint)hint.textContent=ns.length?'— '+ns.length+' note'+(ns.length>1?'s':'')+', click to expand':'— click to expand';var body=document.getElementById('notes-panel-body');if(!body)return;if(!ns.length){body.innerHTML='<p class="panel-empty">No notes yet. Add one below each section.</p>';return;}var groups={};Object.keys(SECTIONS).forEach(function(k){groups[k]=[];});ns.forEach(function(n){if(groups[n.section])groups[n.section].push(n);});var html='';var num=0;Object.entries(groups).forEach(function(e){var key=e[0];var items=e[1];if(!items.length)return;html+='<div class="q-group"><div class="q-group-label">'+SECTIONS[key]+'</div>';items.forEach(function(n){num++;html+='<div class="q-item"><div class="q-num">'+num+'</div><div class="q-text">'+n.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><button class="q-del" onclick="deleteNote('+n.id+')" title="Remove">−</button></div>';});html+='</div>';});body.innerHTML=html;}
+function toggleDone(cb){localStorage.setItem(PAGE_KEY+'-chk-'+cb.id, cb.checked);cb.closest('.progress-item').classList.toggle('done',cb.checked);}
+function initChecks(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){var saved=localStorage.getItem(PAGE_KEY+'-chk-'+cb.id);if(saved==='true'){cb.checked=true;cb.closest('.progress-item').classList.add('done');}});}
+function copyToClipboard(text,btn){navigator.clipboard.writeText(text).then(function(){btn.classList.add('copied');btn.textContent='✓';setTimeout(function(){btn.classList.remove('copied');btn.textContent='⎘';},1500);}).catch(function(){});}
+function injectCopyButtons(){var selectors=['.step-list > li code','.sub-steps li code','.task-block code','.config-derived code'];document.querySelectorAll(selectors.join(',')).forEach(function(code){if(code.closest('.callout'))return;if(code.nextElementSibling&&code.nextElementSibling.classList.contains('copy-inline'))return;var text=code.textContent.trim();if(text.length<2)return;if(/^(Ctrl|Cmd|Alt)\+/.test(text))return;var btn=document.createElement('button');btn.className='copy-inline';btn.title='Copy';btn.textContent='⎘';btn.addEventListener('click',function(e){e.stopPropagation();copyToClipboard(code.textContent.trim(),btn);});code.after(btn);});}
+function initLightbox(){var lb=document.createElement('div');lb.className='img-lightbox';lb.innerHTML='<button class="img-lightbox-close" title="Close (Esc)">✕</button><img src="" alt="">';document.body.appendChild(lb);var lbImg=lb.querySelector('img');function open(src,alt){lbImg.src=src;lbImg.alt=alt||'';lb.classList.add('active');document.body.style.overflow='hidden';}function close(){lb.classList.remove('active');document.body.style.overflow='';}lb.addEventListener('click',function(e){if(e.target===lb||e.target===lb.querySelector('.img-lightbox-close'))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){open(img.src,img.alt);});});}
+document.addEventListener('DOMContentLoaded',function(){
+  loadConfig();updateToggleSummary();updateSidebarOffset();
+  renderQPanel();renderNotesPanel();initChecks();
+  injectCopyButtons();initLightbox();
+  document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='1')tc.classList.add('open');else if(saved==='0')tc.classList.remove('open');});
+  if(localStorage.getItem(PAGE_KEY+'-qpanel-open')==='true'){document.getElementById('qpanel-body').classList.add('open');document.getElementById('qpanel-header').classList.add('open');document.getElementById('qpanel-chevron').textContent='▴';}
+  if(localStorage.getItem(PAGE_KEY+'-notes-panel-open')==='true'){document.getElementById('notes-panel-body').classList.add('open');document.getElementById('notes-panel-header').classList.add('open');document.getElementById('notes-panel-chevron').textContent='▴';}
+  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}}catch(e){}});
+  document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
+});
+/* EXPORT MY WORK: .txt = the student's own work; Print / PDF (and Ctrl+P) = the whole lab with that work included */
+var COURSE_NAME='EDU-250 · Security Operations';
+function labTitle(){return document.title.replace(/\s+—\s+EDU-250\s*$/,'');}
+function escHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tenantFqdn(){try{var c=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return c&&c.fqdn?String(c.fqdn):'';}catch(e){return '';}}
+function savedAnswer(area){var s=null;try{s=localStorage.getItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}return s&&s.trim()?s.trim():'';}
+function collectMyWork(){var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var saved=savedAnswer(area);if(!saved)return;var q='',li=area.closest('li');if(li){var c=li.cloneNode(true);c.querySelectorAll('.answer-area,.pr-only').forEach(function(a){a.remove();});q=c.textContent.replace(/\s+/g,' ').trim();}ans.push({n:i+1,q:q,a:saved});});return {qs:getQArr(),ns:getNotesArr(),ans:ans};}
+function hasMyWork(w){return w.qs.length+w.ns.length+w.ans.length>0;}
+function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
+function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
+  L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
+  function list(title,items){L.push(title+' ('+items.length+')',rule);if(!items.length)L.push('None saved.');items.forEach(function(it,i){var n=(i+1)+'. ';L.push(n+ind(it.text,'   '));});L.push('');}
+  list('MY QUESTIONS',w.qs);list('MY NOTES',w.ns);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
+  w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
+  return L.join(NL);}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-250_'+PAGE_KEY.replace(/^edu-250-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
+/* print: add the student's work into the page just before printing, take it out again afterwards */
+function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}
+function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenantFqdn(),col=document.querySelector('.content-col');if(!col)return;
+  /* never print the student's tenant password: show the placeholder while printing */
+  col.querySelectorAll('.var-pass.filled').forEach(function(el){el.setAttribute('data-pr-pass',el.textContent);el.textContent='<Password>';el.classList.remove('filled');});
+  var head=document.createElement('div');head.className='pr-only pr-head';
+  head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
+  col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.socratic-block .answer-area').forEach(function(area){var saved=savedAnswer(area);var d=document.createElement('div');d.className='pr-only pr-answer'+(saved?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(saved?escHTML(saved):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
+  function list(title,items){var h='<h3>'+title+' ('+items.length+')</h3>';if(!items.length)return h+'<p class="pr-empty">None saved.</p>';h+='<ol class="pr-list">';items.forEach(function(it){h+='<li>'+escHTML(it.text)+'</li>';});return h+'</ol>';}
+  var html=list('My Questions',w.qs)+list('My Notes',w.ns);
+  var groups=document.querySelectorAll('.sidebar .ref-group');
+  if(groups.length){html+='<h3>Reference Links</h3>';groups.forEach(function(g){var lab=g.querySelector('.ref-group-label');html+='<div class="pr-ref-group">'+(lab?'<div class="pr-ref-label">'+escHTML(lab.textContent)+'</div>':'');g.querySelectorAll('a.ref-link').forEach(function(a){html+='<div class="pr-ref"><a href="'+escHTML(a.href)+'">'+escHTML(a.textContent)+'</a><span>'+escHTML(a.href)+'</span></div>';});html+='</div>';});}
+  var mw=document.createElement('div');mw.className='pr-only pr-mywork';mw.innerHTML=html;
+  var tools=document.querySelector('.content-col .lesson-tools');if(tools)tools.parentNode.insertBefore(mw,tools.nextSibling);else col.appendChild(mw);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});}
+window.addEventListener('beforeprint',buildPrintBlocks);
+window.addEventListener('afterprint',removePrintBlocks);
+/* the button waits for every screenshot to load first, so none print blank */
+function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
+function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
+   The Lab Configuration values, Lab Progress ticks and other labs are not touched. */
+function plural(n,word){return n+' '+word+(n===1?'':'s');}
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.lesson-tools .tool-textarea, .answer-textarea:not([disabled])')).some(function(t){return t.value.trim();});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.qs.length)parts.push(plural(w.qs.length,'question'));if(w.ns.length)parts.push(plural(w.ns.length,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
+  if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
+  var what=parts.length?(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]):'the text you typed';
+  document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
+  document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
+function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
+function clearMyWork(){try{localStorage.removeItem(PAGE_KEY+'-questions');localStorage.removeItem(PAGE_KEY+'-notes');}catch(e){}
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}
+    var ta=area.querySelector('.answer-textarea');if(ta){ta.value='';ta.disabled=false;}
+    var ab=area.querySelector('.btn-add-answer');if(ab){ab.disabled=false;ab.textContent='+ Add My Answer';}
+    var sb=area.querySelector('.btn-see-answer');if(sb){sb.disabled=true;sb.textContent='🔒 See Model Answer';}
+    var ma=area.querySelector('.model-answers');if(ma)ma.style.display='none';});
+  document.querySelectorAll('.lesson-tools .tool-textarea').forEach(function(t){t.value='';});
+  renderQPanel();renderNotesPanel();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
+</script>
+<script id="sidebar-js">
+/* SIDEBAR (add_sidebar.py): credential accordion + copy, config-linked values, topology click-to-zoom */
+function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
+function sbFlash(btn,ok){btn.textContent=ok?'\u2713':'\u2014';btn.title=ok?'Copied':'Fill in the Lab Configuration panel first';clearTimeout(btn._sbT);btn._sbT=setTimeout(function(){btn.textContent='\u2398';btn.title='Copy';},1400);}
+function sbFallbackCopy(v){try{var ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function copySCred(btn){var code=btn.parentElement.querySelector('code');var v=code?code.textContent.trim():'';if(!v||/[<>]|##/.test(v)){sbFlash(btn,false);return;}var fb=function(){sbFlash(btn,sbFallbackCopy(v));};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){sbFlash(btn,true);},fb);}else{fb();}}
+(function(){
+  function cfgVal(id){var el=document.getElementById(id);if(el&&'value' in el)return (el.value||'').trim();try{var c=JSON.parse(localStorage.getItem(typeof CONFIG_KEY!=='undefined'?CONFIG_KEY:'')||'{}');return String(c[id.replace(/-input$/,'')]||'').trim();}catch(e){return '';}}
+  function sync(){document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){if(el.dataset.sbPh===undefined)el.dataset.sbPh=el.textContent;var v=cfgVal(el.getAttribute('data-sb-input'));el.textContent=v||el.dataset.sbPh;el.classList.toggle('filled',!!v);});document.querySelectorAll('.sidebar .scr-value').forEach(function(el){el.title=el.textContent;});}
+  window.sbSyncSidebar=sync;
+  if(typeof window.applyConfig==='function'){var orig=window.applyConfig;window.applyConfig=function(){var r=orig.apply(this,arguments);sync();return r;};}
+  var ids={};document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){ids[el.getAttribute('data-sb-input')]=1;});
+  Object.keys(ids).forEach(function(id){var inp=document.getElementById(id);if(inp)inp.addEventListener('input',sync);});
+  window.addEventListener('storage',sync);
+  sync();
+  document.querySelectorAll('.sidebar-topology img').forEach(function(img){img.addEventListener('click',function(){var lb=document.querySelector('.img-lightbox');if(!lb){window.open(img.src,'_blank','noopener');return;}var li=lb.querySelector('img');li.src=img.src;li.alt=img.alt;lb.classList.add('active');document.body.style.overflow='hidden';});});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-init')}
+function copyAllQs(){try{var qs=getQArr();navigator.clipboard.writeText(qs.map(function(q){return q.text;}).join('\n'));}catch(e){}}
+function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.map(function(n){return n.text;}).join('\n'));}catch(e){}}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 4: Agentic SecOps Core — EDU-250</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html.pt-init body{opacity:0;}</style>
+<link rel="stylesheet" href="../lab-style.css">
+<style>
+.screenshot-embed img{max-height:200px!important;width:auto!important;cursor:zoom-in;transition:opacity 0.15s;}
+.screenshot-embed img:hover{opacity:0.8;}
+.img-lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.88);align-items:center;justify-content:center;cursor:zoom-out;padding:24px;}
+.img-lightbox.active{display:flex;}
+.img-lightbox img{max-width:90vw;max-height:88vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 60px rgba(0,0,0,0.7);cursor:default;animation:lb-in 0.18s ease;}
+.img-lightbox-close{position:fixed;top:16px;right:20px;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.img-lightbox-close:hover{background:rgba(255,255,255,0.3);}
+@keyframes lb-in{from{opacity:0;transform:scale(0.94);}to{opacity:1;transform:scale(1);}}
+.task-collapsible{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:var(--surface);border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
+.task-collapsible.open>.task-collapsible-header{border-bottom-color:var(--border);background:var(--surface-2);}
+.task-collapsible-header:hover{background:var(--surface-2);}
+.task-collapsible-title{font-size:0.97rem;font-weight:600;color:var(--text);flex:1;margin:0;font-family:'Fraunces',serif;}
+.task-collapsible-chevron{font-size:0.9rem;color:var(--text-muted);transition:transform 0.2s;flex-shrink:0;}
+.task-collapsible.open>.task-collapsible-header .task-collapsible-chevron{transform:rotate(180deg);}
+.task-collapsible-body{display:none;padding:18px 20px 12px;}
+.task-collapsible.open>.task-collapsible-body{display:block;}
+</style>
+<style id="edu250-css">
+.ui-icon{display:inline-block;height:1.5em;width:auto;vertical-align:middle;margin:0 2px;border-radius:3px;}
+.ui-icon.dark{background:#0d1626;padding:2px;}
+.screenshot-embed.narrow img{max-height:260px!important;}
+.screenshot-embed.strip img{max-height:none!important;width:100%!important;}
+.task-tag{font-size:10px;font-weight:700;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;flex-shrink:0;font-family:'Epilogue',sans-serif;}
+.task-tag.core{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.task-tag.iftime{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.lab-meta-item .task-tag{margin-right:4px;}
+.analyst-block{background:#eff6ff;border-color:#bfdbfe;border-left-color:var(--blue);margin:16px 0 18px;}
+.analyst-block .socratic-label{color:var(--blue-deep);}
+.analyst-block .socratic-insight{color:var(--text-soft);}
+.analyst-block .socratic-questions li{color:var(--text);border-bottom-color:#dbeafe;}
+.analyst-block .socratic-questions li::before{content:'\25B8';color:var(--blue);}
+.analyst-block .model-answer-q{color:var(--blue-deep);}
+.analyst-block .socratic-header{background:#dbeafe;}
+.analyst-block .socratic-header:hover{background:#bfdbfe;}
+.analyst-block .socratic-header::after{color:var(--blue);}
+.analyst-block .answer-textarea{border-color:#bfdbfe;background:#fff;color:var(--text);}
+.analyst-block .answer-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,109,204,0.12);}
+.analyst-block .btn-add-answer{background:var(--blue);}
+.analyst-block .btn-add-answer:hover{background:var(--blue-deep);}
+.analyst-block .btn-see-answer{background:#eff6ff;color:var(--blue-deep);border-color:#bfdbfe;}
+.analyst-block .btn-see-answer:not([disabled]):hover{background:#dbeafe;border-color:var(--blue);color:var(--blue-deep);}
+.analyst-block .model-answers{border-top-color:#bfdbfe;}
+.analyst-block .answer-area{border-color:#dbeafe;}
+.analyst-block .model-answer-item{background:#f0f7ff;border-left-color:var(--blue);}
+.go-further{border:1px dashed var(--blue);border-radius:10px;padding:12px 18px 8px;margin:16px 0;background:var(--surface);}
+.go-further-label{font-size:10px;letter-spacing:0.12em;font-weight:700;color:var(--blue);margin-bottom:6px;text-transform:uppercase;}
+.go-further p{font-size:13.5px;margin:0 0 6px;}
+.legend-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px;background:var(--surface);}
+.legend-table th{background:var(--surface-2);text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border:1px solid var(--border);}
+.legend-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.chip{display:inline-block;padding:1px 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;}
+.chip.block{color:#dc2626;border-color:#fca5a5;background:#fef2f2;}
+.chip.allow{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.chip.detect{color:#2563eb;border-color:#93c5fd;background:#eff6ff;}
+.chip.crit{color:#b91c1c;border-color:#fca5a5;background:#fef2f2;}
+.chip.med{color:#b45309;border-color:#fcd34d;background:#fffbeb;}
+.chip.high{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.mode-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px 10px;margin:12px 0 18px;}
+.mode-diagram svg{width:100%;height:auto;display:block;}
+.mode-diagram .md-cap{font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.layer-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;}
+.layer-pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);}
+.layer-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+</style>
+<style id="sidebar-css">
+/* SIDEBAR (add_sidebar.py): Reference Links, credential notes, and keep the whole sidebar reachable */
+.ref-links{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px 10px;}
+.ref-group{padding:8px 0;border-bottom:1px solid var(--border-dim);}
+.ref-group:last-of-type{border-bottom:none;}
+.ref-group-label{font-size:9.5px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.ref-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:var(--blue);padding:3px 0;}
+.ref-link::after{content:'\2197';margin-left:auto;font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.ref-link:hover{text-decoration:underline;}
+.ref-link:hover::after{color:var(--blue);}
+.ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
+.scr-note{font-family:'Epilogue',sans-serif;font-size:0.74rem;line-height:1.4;color:var(--text-muted);flex:1;}
+/* keep the whole sidebar reachable below the sticky config panel and above the fixed page nav */
+@media(min-width:901px){
+  .sidebar{top:var(--config-h,16px);max-height:calc(100vh - var(--config-h,16px) - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+}
+</style>
+<style id="export-css">
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
+.export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
+.export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
+.export-bar-hint{font-size:11px;color:var(--text-muted);}
+.export-bar-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:0.04em;cursor:pointer;font-family:'Epilogue',sans-serif;transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap;}
+.export-btn:hover{background:var(--blue-glow);border-color:var(--blue);}
+.export-btn[disabled]{opacity:0.6;cursor:progress;}
+.export-btn.flash-ok{color:var(--green);border-color:var(--green-border);background:var(--green-light);}
+.export-btn.flash-warn{color:var(--amber);border-color:var(--amber-border);background:var(--amber-light);}
+.export-btn-danger{color:var(--red);}
+.export-btn-danger:hover{background:var(--red-light);border-color:var(--red-border);}
+.export-btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff;}
+.export-btn-danger-solid:hover{background:#991b1b;border-color:#991b1b;}
+.export-confirm{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.export-confirm-text{font-size:11.5px;font-weight:600;color:var(--red);}
+.export-bar-actions[hidden],.export-confirm[hidden],.export-bar.confirming .export-bar-hint{display:none;}
+/* print-only blocks: added just before printing, removed afterwards, never shown on screen */
+.pr-only{display:none;}
+.pr-head{border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px;}
+.pr-course{font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);}
+.pr-meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.pr-meta strong{color:var(--text);}
+.pr-answer{margin:8px 0 4px;background:#fff;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:0 6px 6px 0;padding:8px 12px;}
+.pr-answer-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d97706;margin-bottom:3px;}
+.pr-answer-text{font-size:13px;color:var(--text);line-height:1.55;white-space:pre-wrap;}
+.pr-answer.empty .pr-answer-text{color:var(--text-muted);font-style:italic;}
+.pr-mywork{margin-top:24px;}
+.pr-list{padding-left:22px;margin:6px 0 14px;}
+.pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
+.pr-ref-group{margin:8px 0 10px;}
+.pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.pr-ref{font-size:13px;line-height:1.45;margin:3px 0;}
+.pr-ref a{color:var(--blue);font-weight:600;}
+.pr-ref span{display:block;color:var(--text-muted);font-size:11px;word-break:break-all;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  html,body{background:#fff!important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header,.config-panel,.top-panels,.export-bar,.sidebar,.page-nav,footer,.img-lightbox,.lesson-tools,
+  .socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref,#print-sheet{display:none!important;}
+  .pr-only{display:block;}
+  main{display:block;max-width:none;margin:0;padding:0;}
+  .section-block{margin-bottom:0;}
+  .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge{break-after:avoid;}
+  .socratic-block,.task-collapsible{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
+  .socratic-questions li{break-inside:avoid;}
+  .task-collapsible-header{cursor:default;}
+  .task-collapsible-body{display:block!important;}
+  .socratic-block,.screenshot-embed,.callout,.values-card,.mental-note-block,.lab-meta,.pr-answer,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed img{max-height:270px!important;cursor:default;}
+  a{text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › <a href="index.html">EDU-250</a> › Lab 4</div>
+  <div class="header-top">
+    <span class="eyebrow-chip">Lab 4 · EDU-250</span>
+    <span class="header-dot"></span>
+  </div>
+  <h1>Agentic SecOps Core</h1>
+  <div class="motivation-banner">
+    <p>Thousands of alerts, a handful of real attacks. Let AI agents correlate and triage, then check their work like an analyst.</p>
+  </div>
+</header>
+
+<div class="config-panel" id="config-panel">
+  <div class="config-toggle-row" onclick="toggleConfig()">
+    <div style="display:flex;align-items:center;gap:0;">
+      <span class="config-toggle-title">⚙ Lab Configuration</span>
+      <span class="config-toggle-summary" id="config-toggle-summary"></span>
+    </div>
+    <button class="config-toggle-btn" id="config-toggle-btn" onclick="event.stopPropagation();toggleConfig()">
+      <span class="chevron">▲</span> Collapse
+    </button>
+  </div>
+  <div class="config-body" id="config-body">
+    <div class="config-grid">
+      <div class="config-field">
+        <label for="login-input">Username</label>
+        <div class="config-field-row">
+          <input type="text" id="login-input" placeholder="exactly as in your lab access email" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('login-input',this)" title="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="config-field">
+        <label for="pass-input">Password</label>
+        <div class="config-field-row">
+          <input type="text" id="pass-input" placeholder="(from lab access email)" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('pass-input',this)" title="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="config-actions">
+        <button class="config-btn" onclick="saveConfig()">Save</button>
+        <button class="config-btn secondary" onclick="clearConfig()">Clear</button>
+      </div>
+    </div>
+    <div class="config-derived" id="config-derived">
+      <span><strong>Solutions Demo Center:</strong> <code>https://sdc.zslogin.net</code></span>
+    </div>
+  </div>
+</div>
+
+<div class="top-panels">
+  <div class="qpanel" id="qpanel">
+    <button class="qpanel-header" onclick="toggleQPanel()" id="qpanel-header">
+      <span class="qpanel-title">MY QUESTIONS</span>
+      <span class="qpanel-count" id="qpanel-count">0</span>
+      <span class="qpanel-hint">— click to expand</span>
+      <span class="qpanel-chevron" id="qpanel-chevron">▾</span>
+    </button>
+    <div class="qpanel-body" id="qpanel-body"></div>
+    <button class="copy-all-btn" onclick="copyAllQs()" title="Copy all questions">⎘ Copy All</button>
+  </div>
+  <div class="notes-panel" id="notes-panel">
+    <button class="notes-panel-header" onclick="toggleNotesPanel()" id="notes-panel-header">
+      <span class="notes-panel-title">MY NOTES</span>
+      <span class="notes-panel-count" id="notes-panel-count">0</span>
+      <span class="notes-panel-hint">— click to expand</span>
+      <span class="notes-panel-chevron" id="notes-panel-chevron">▾</span>
+    </button>
+    <div class="notes-panel-body" id="notes-panel-body"></div>
+    <button class="copy-all-btn" onclick="copyAllNs()" title="Copy all notes">⎘ Copy All</button>
+  </div>
+</div>
+<div class="export-bar">
+  <span class="export-bar-label">EXPORT MY WORK</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
+  <div class="export-bar-actions">
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your answers, questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
+  </div>
+  <div class="export-confirm" id="export-confirm" role="alert" hidden>
+    <span class="export-confirm-text" id="export-confirm-text"></span>
+    <button type="button" class="export-btn export-btn-danger-solid" onclick="clearMyWork()">Yes, clear</button>
+    <button type="button" class="export-btn" id="export-confirm-cancel" onclick="cancelClearMyWork()">Cancel</button>
+  </div>
+</div>
+
+<main>
+  <div class="content-col">
+
+    <div class="section-block" id="section-lab4">
+      <h2>Lab 4: Agentic SecOps Core</h2>
+
+      <div class="lab-header-card">
+        <div class="lab-badge">LAB 4</div>
+        <p><strong>Scenario:</strong> SOC teams fight a daily flood of alerts from disconnected tools: network, endpoint, cloud, email and identity. Stitching them into the full attack story is slow and error-prone, so real threats wait while analysts chase false positives. Agentic SecOps Core uses AI agents to enrich every alert with context, correlate related alerts into incidents and triage each incident with a verdict and evidence, prioritized by business risk. In this lab, you investigate two incidents: an insider data-theft attempt that only Zscaler saw, and a phishing-led compromise seen by Zscaler, third-party tools and Deception.</p>
+        <div class="layer-strip"><span class="layer-pill">Deception · Labs 1–3</span><span class="layer-pill on">Agentic SOC · Labs 4–5</span><span class="layer-pill">Exposure &amp; Identity · Labs 6–8</span><span class="layer-pill">Capstone · Lab 9</span></div>
+        <ul style="margin-top:10px;">
+          <li>Read the Agentic SOC overview: from thousands of alerts to a handful of incidents</li>
+          <li>Investigate an incident: AI summary, Risk Mass, response recommendations and affected entities</li>
+          <li>Check the Triage Agent’s verdicts, the Attack Path and how an alert’s risk score is calculated</li>
+          <li>Explore a multi-source incident with supporting and contradicting evidence and Visual Explorer</li>
+        </ul>
+        <div class="lab-meta">
+          <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Lab 0</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
+          <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › SOC Workbench</div>
+        </div>
+      </div>
+
+      <div class="socratic-block" id="soc-lab4">
+        <div class="socratic-header">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · ALERTS VERSUS INCIDENTS</span>
+        </div>
+        <p class="socratic-insight">You will see about 5,000 alerts become 7 incidents. Think about what that gives an analyst, and what it asks of them.</p>
+        <ul class="socratic-questions">
+          <li>About 5,000 alerts become 7 incidents. What does that do for an analyst, and what new risk does it create?
+            <div class="answer-area" data-section="lab4-q1">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">It turns a queue nobody can finish into a handful of stories that can be investigated end to end and prioritized by business risk. The risk moves to the grouping: alerts merged wrongly can hide a second attack, and alerts left out leave an incident incomplete. That is why the Correlation Agent explains its grouping and why you still read the Alerts tab.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>An AI Triage Agent marks an incident Malicious. What would you want to see before you act on that verdict?
+            <div class="answer-area" data-section="lab4-q2">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">The evidence behind it, both supporting and contradicting; the raw alerts and their sources; the affected user and asset; and whether the sequence and timing make sense. A verdict is a recommendation with reasons. Your job is to check the reasons, especially the contradicting ones.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Every exfiltration attempt in the insider-threat incident was blocked. Why might it still be rated Critical?
+            <div class="answer-area" data-section="lab4-q3">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Severity reflects risk, not only outcome: very sensitive data (financial forecasts, card and bank details), repeated attempts across several channels that show intent, and a user who may try again in a way the controls miss. The controls worked this time; the person and the data still need action.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="task-collapsible open" id="tc-4-1">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 4.1</span>
+          <span class="task-collapsible-title">Read the Agentic SOC Overview</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>The <strong>Agentic SOC</strong> overview is incident-focused, not alert-focused. It shows how alerts from every source flow through the AI agents into incidents with a verdict and a severity. Select any chart element to drill into it.</p>
+      <ul class="step-list">
+        <li>Sign in to the Solutions Demo Center (<code>https://sdc.zslogin.net</code>) as in Lab 0 and select the <strong>SecOps Platform</strong> tile on the ZIdentity dashboard.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-01.png" alt="ZIdentity dashboard with the SecOps Platform tile highlighted" loading="lazy">
+        <div class="screenshot-caption">The <strong>SecOps Platform</strong> tile opens the Agentic SecOps platform.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select the app switcher <img class="ui-icon" src="screenshots/icon-menu.png" alt="app switcher (grid) icon"> at the top left and select <strong>SOC Workbench</strong> (Agentic SOC).</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-02.png" alt="App switcher listing Vulnerabilities (Unified Vulnerability Management), Assets (Asset Exposure Management), SOC Workbench (Agentic SOC, highlighted) and Identities (Identities App)" loading="lazy">
+        <div class="screenshot-caption">The app switcher. You use <strong>SOC Workbench</strong> here, <strong>Assets</strong> in Lab 6, <strong>Vulnerabilities</strong> in Lab 7 and <strong>Identities</strong> in Lab 8.</div>
+      </div>
+      <ul class="step-list">
+        <li>Read the overview from left to right: alerts from each source (here CrowdStrike, Google and Zscaler), the <strong>Enrichment Agents</strong>, the total alerts, the <strong>Correlation Agents</strong> and the incidents they built, then the <strong>Triage Agents</strong> and the verdicts and severities on the right.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-03.png" alt="Agentic SOC overview: CrowdStrike 82, Google 128 and Zscaler 4.81k alerts; Enrichment Agents; 5,020 alerts; Correlation Agents; 7 incidents; Triage Agents; Malicious 6, Benign 1; Critical 3 open, High 2 open, Low 1 open, High 1 closed" loading="lazy">
+        <div class="screenshot-caption">From 5,020 alerts to 7 incidents: 6 malicious and 1 benign, by severity and status.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Alerts</strong> are individual detections from Zscaler and third-party tools. <strong>Incidents</strong> group related alerts, often about the same user or asset within a short time, into one case to investigate. Incidents are built in two ways: the <strong>Correlation Agent</strong> groups alerts by user, asset, artifacts, IOCs and other factors and explains its grouping, or your own <strong>grouping rules</strong> create custom incidents that match your organization’s priorities. Analysts work incidents, not alerts.</p></div>
+      <div class="callout callout-info"><p><strong>The agents:</strong> <strong>Enrichment Agents</strong> add context to every alert: host, user, asset and MITRE ATT&amp;CK. <strong>Correlation Agents</strong> group alerts into incidents. <strong>Triage Agents</strong> summarize each incident and give a verdict (benign, suspicious or malicious) with supporting and contradicting evidence.</p></div>
+      <ul class="step-list">
+        <li>Select <strong>Critical 3 (Open)</strong> on the right of the chart. The list of those incidents opens.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab4-04.png" alt="Agentic SOC overview with Critical 3 (Open) highlighted" loading="lazy">
+        <div class="screenshot-caption">Drill in from the chart.</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-05.png" alt="Incidents CRITICAL (Open 3) list: Insider Threat - Data Exfiltration Attempt - jessica.park, HijackLoader Attack on tlindley via SharePoint, Fake Chrome Update Campaign" loading="lazy">
+        <div class="screenshot-caption">The three open critical incidents, each with its score, sources, entities, alert count and assignee.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab4-t1">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>How many alerts and incidents does the overview show, and what is the reduction?
+            <div class="answer-area" data-section="lab4-t1-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The centre of the chart: <strong>5,020 alerts</strong> become <strong>7 incidents</strong>, a reduction of more than 99%.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which source sent the most alerts?
+            <div class="answer-area" data-section="lab4-t1-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The source labels on the left: <strong>Zscaler</strong> (4.81k), against CrowdStrike (82) and Google (128).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>How many incidents did the Triage Agents call benign?
+            <div class="answer-area" data-section="lab4-t1-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The verdict bars on the right: <strong>Benign 1</strong>, against Malicious 6.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You read the overview and opened the open critical incidents.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-4-2">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 4.2</span>
+          <span class="task-collapsible-title">Investigate an Insider-Threat Incident</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Start with an incident built only from Zscaler alerts: an employee trying to take financial data out of the company.</p>
+      <ul class="step-list">
+        <li>In the list, find <strong>Insider Threat - Data Exfiltration Attempt - jessica.park@company.com</strong>: ID 41, 100.0 Critical, verdict Malicious, 1 user, 1 asset, 4 alerts.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab4-06.png" alt="Incident card: Insider Threat - Data Exfiltration Attempt - jessica.park@company.com, Malicious, ID 41, 100.0 Critical, User 1, Asset 1, Alerts 4, assigned to Andy S" loading="lazy">
+        <div class="screenshot-caption">The incident card.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select the incident title. The title tells you what kind of threat it is, what was attempted and who it involves.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-07.png" alt="Incident Detail page with the title highlighted and the Details, Affected Entities, Triage, Attack Path, Alerts, Activity and Comments tabs" loading="lazy">
+        <div class="screenshot-caption">The incident page and its tabs.</div>
+      </div>
+      <ul class="step-list">
+        <li>On the <strong>Details</strong> tab, read the <strong>AI Incident Summary</strong> (created by the Summary Agent). In the left panel, note the <strong>Details</strong> (type, sources, alerts, entities) and the <strong>Risk Mass</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-08.png" alt="Details panel (type Custom, sources, 4 alerts, 1 user, 1 asset), Risk Mass (4 alerts in the 18 to 57 band) and the AI Incident Summary" loading="lazy">
+        <div class="screenshot-caption">The AI summary and, on the left, the incident’s details and Risk Mass.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Risk Mass</strong> sums the severity scores of all the active findings associated with an entity. Here the panel shows the incident’s alerts by score band.</p></div>
+      <ul class="step-list">
+        <li>Note <strong>Type: Custom</strong>: a custom grouping rule built this incident, not the AI. Hover over the source icons and the alerts to see the two alert types: <strong>Zscaler Internet Access DLP Alerts</strong> and <strong>Zscaler Security Alerts</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-09.png" alt="Sources tooltip: Zscaler Internet Access DLP Alerts" loading="lazy">
+        <div class="screenshot-caption">One source: ZIA DLP alerts…</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-10.png" alt="Alerts tooltip: Zscaler Security Alerts" loading="lazy">
+        <div class="screenshot-caption">…and the other: Zscaler security alerts.</div>
+      </div>
+      <ul class="step-list">
+        <li>Scroll down to <strong>AI Response Recommendation</strong> (created by the Response Agent). Select <strong>Block Upload - Personal Cloud Storage</strong> to see the response action, the affected entities and step-by-step configuration.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-11.png" alt="AI Response Recommendation table: Block Upload - Personal Cloud Storage on FIN-LT-044, and Block Upload - Personal Cloud Storage for Finance on jessica.park and FIN-LT-044, both Proposed" loading="lazy">
+        <div class="screenshot-caption">Two recommendations, both <strong>Proposed</strong>.</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-12.png" alt="Recommendation detail: create an Endpoint DLP rule that blocks uploading to Personal Cloud Storage Accounts, enable SSL inspection, and an exception for finance partner sites" loading="lazy">
+        <div class="screenshot-caption">The recommendation as configuration steps: an endpoint DLP rule, SSL inspection and an exception for approved partner sites.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Proposed</strong> means a human decides. Reading a recommendation changes nothing.</p></div>
+      <ul class="step-list">
+        <li>Scroll up and select the <strong>Affected Entities</strong> tab. The asset card shows the type, operating system, criticality and the numbers of alerts, tickets and findings. Select <img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon"> on the card to open the asset.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-13.png" alt="Affected Entities tab: asset FIN-LT-044, Windows workstation, criticality 8.8 High, 4 alerts, 6 tickets, 6 findings" loading="lazy">
+        <div class="screenshot-caption">The affected asset, <strong>FIN-LT-044</strong>.</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-14.png" alt="Asset FIN-LT-044 details: 8.8 High, sources, Windows workstation, has PII True, has EDR True, Findings (6), Policy Violations (4), Tickets (6)" loading="lazy">
+        <div class="screenshot-caption">The asset record: the same one you will meet in Lab 6.</div>
+      </div>
+      <ul class="step-list">
+        <li>Close the asset panel. Scroll down to <strong>Users</strong> and select <img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon"> on Jessica Park’s card.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-15.png" alt="User jessica.park details: department Finance, user type Internal, is admin False, MFA enabled True, Identity findings (1), Alerts (4)" loading="lazy">
+        <div class="screenshot-caption">The user record: department, admin status, MFA and identity findings.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab4-t2">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>What did Jessica try to send out, through which channel, and was it stopped?
+            <div class="answer-area" data-section="lab4-t2-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>AI Incident Summary</strong>: a file from workstation FIN-LT-044 emailed to her personal Yahoo webmail, containing card details, bank account information and financial keywords, matching the FIN-EDM-FORECAST fingerprint. Zscaler Internet Access DLP contained it.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Why does this incident show Type: Custom?
+            <div class="answer-area" data-section="lab4-t2-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">A custom grouping rule built it, not the Correlation Agent. You saw both kinds in the incident list: <em>Custom</em> and <em>AI</em>.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What does Jessica’s user record tell you that matters for the response?
+            <div class="answer-area" data-section="lab4-t2-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">Finance department, not an admin, MFA enabled. That points to a real insider rather than a hijacked account, so the response is about DLP, HR and legal rather than a password reset.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You read the incident summary, Risk Mass, response recommendations and the affected asset and user.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-4-3">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 4.3</span>
+          <span class="task-collapsible-title">Check the Triage, Attack Path and Alerts</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Check the AI’s work: the verdict for each alert, how far along the attack chain the incident got, and how each alert was scored.</p>
+      <ul class="step-list">
+        <li>Select the <strong>Triage</strong> tab. Each alert shows its time, the Triage Agent’s verdict, the source and the affected entities.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-16.png" alt="Triage tab: DLP Policy Violation - Email to Personal Webmail (Malicious), Personal Webmail Upload Blocked (Benign), DLP Policy Violation - Financial Data Protection" loading="lazy">
+        <div class="screenshot-caption">Per-alert verdicts: most are Malicious, but <em>Personal Webmail Upload Blocked</em> is Benign.</div>
+      </div>
+      <ul class="step-list">
+        <li>Expand <strong>DLP Policy Violation - Email to Personal Webmail</strong> and select <strong>Triage ›</strong> next to the evidence (the file). Read why the Triage Agent says Malicious.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-17.png" alt="Evidence for Q4_Forecast_Final_v7.xlsx: verdict Malicious, confidence High, reasons: data exfiltration weapon, 97% EDM match, multiple exfiltration attempts, coordinated pattern, material non-public information" loading="lazy">
+        <div class="screenshot-caption">The reasoning: a 97% exact data match to a protected repository, three attempts across channels in four minutes and material non-public information.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select the <strong>Attack Path</strong> tab. The columns are the MITRE ATT&amp;CK tactics from Reconnaissance to Impact. Scroll right to <strong>Exfiltration</strong>: every technique in this incident is there.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-18.png" alt="Attack Path with the MITRE ATT&amp;CK tactic columns; only the Exfiltration column has techniques: to cloud storage, over web service, over an alternative protocol" loading="lazy">
+        <div class="screenshot-caption">All in one column: <strong>Exfiltration</strong>. The legend marks techniques as predicted, observed or possible.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> In other incidents, such as the one in Task 4.4, the attack path spans several tactics.</p></div>
+      <ul class="step-list">
+        <li>Select the <strong>Alerts</strong> tab: the individual alerts that make up the incident, with score, name, MITRE tactic and technique, action and source.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-19.png" alt="Alerts tab: 4 alerts scored 50, 50, 50 and 47, all Exfiltration, all Blocked" loading="lazy">
+        <div class="screenshot-caption">Four alerts, all exfiltration, all blocked.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>DLP Policy Violation - Financial Data Protection</strong> (or its <img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon"> icon). The alert page shows its risk score, tactic, technique, entities and description.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-20.png" alt="Alert DLP Policy Violation - Financial Data Protection: 50.0 risk score, tactic Exfiltration, technique Exfiltration to Cloud Storage, description with the DLP matches" loading="lazy">
+        <div class="screenshot-caption">The alert: risk score <strong>50</strong>.</div>
+      </div>
+      <ul class="step-list">
+        <li>Scroll down to <strong>Score Calculation</strong>: how alert, user and asset factors added up to the final score.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-21.png" alt="Score Calculation: user factors total +4; asset factors (has EDR −5, crown jewel +10, has PII +5, business criticality Critical +10, behind firewall false +8) total +28; final score 50" loading="lazy">
+        <div class="screenshot-caption">Every factor that raised or lowered the score. You can change these weights to match what risk means in your organization.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab4-t3">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which alert did the Triage Agent call Benign, and why might it still belong in this incident?
+            <div class="answer-area" data-section="lab4-t3-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Triage</strong> tab: <em>Personal Webmail Upload Blocked</em> (Zscaler Security Alerts). On its own, a blocked upload is benign, but it involves the same user and asset within the same minutes, so it is part of the pattern.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which asset factors raised the alert’s score, and which one lowered it?
+            <div class="answer-area" data-section="lab4-t3-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Score Calculation › Asset</strong>: crown jewel +10, business criticality Critical +10, not behind a firewall +8, has PII +5; <strong>has EDR −5</strong> lowered it.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which MITRE ATT&amp;CK tactic do all four alerts share?
+            <div class="answer-area" data-section="lab4-t3-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Exfiltration</strong>, in the Alerts tab’s MITRE TACTIC column and the Attack Path.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You checked the Triage verdicts and evidence, the Attack Path and an alert’s score calculation.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-4-4">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 4.4</span>
+          <span class="task-collapsible-title">Investigate a Phishing-Led Incident</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>This incident combines Zscaler and third-party alerts with Deception. You write it up in the Lab 9 capstone, so take notes as you go.</p>
+      <ul class="step-list">
+        <li>Select <strong>Incidents</strong> in the left menu. The list shows every incident with its severity, Risk Mass, type (Custom or AI), title and alert count.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-22.png" alt="Incidents list: 7 incidents with ID, severity, Risk Mass, type, title, created date and alert count" loading="lazy">
+        <div class="screenshot-caption">All seven incidents.</div>
+      </div>
+      <ul class="step-list">
+        <li>In <strong>Search Incident</strong>, enter <code>Phishing-led compromise with deception confirmation</code> and select the incident: <em>Phishing-led compromise with deception confirmation and exfil attempt (24h)</em>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-23.png" alt="Incidents search returning incident 43: High, Risk Mass 63.75, type AI, 7 alerts" loading="lazy">
+        <div class="screenshot-caption">Incident 43: High, built by the AI, 7 alerts.</div>
+      </div>
+      <ul class="step-list">
+        <li>On <strong>Details</strong>, read the sources, the 7 alerts, the <strong>AI Incident Summary</strong> and the <strong>Incident Flow</strong>. Scroll down for the AI Response Recommendation.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-24.png" alt="Incident 43 details: sources, 7 alerts, AI Incident Summary of the DocuSign phishing, credential harvesting, Cobalt Strike, C2 to 185.199.110.153 and Dropbox exfiltration; Incident Flow from Initial Access to Exfiltration" loading="lazy">
+        <div class="screenshot-caption">The AI summary tells the story; the Incident Flow runs from Initial Access to Exfiltration.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select the <strong>Triage</strong> tab. Expand <strong>Phishing email detected</strong> and select <strong>Triage ›</strong> next to the evidence (the sender domain).</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-25.png" alt="Triage tab with Phishing email detected expanded; evidence docusign-notify@docus1gn-secure.com, verdict Malicious, confidence High, reasons: typosquatting, DKIM failure, newly registered domain, credential harvesting, user behavior" loading="lazy">
+        <div class="screenshot-caption">The phishing evidence: a typosquatted DocuSign domain.</div>
+      </div>
+      <ul class="step-list">
+        <li>In the evidence pane, scroll to the <strong>Supporting Evidence</strong> and <strong>Contradicting Evidence</strong> tabs and read both.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-26.png" alt="Supporting Evidence and Contradicting Evidence tabs: typosquatting pattern, email authentication failure, phishing email characteristics" loading="lazy">
+        <div class="screenshot-caption">The Triage Agent shows the evidence against its own verdict too.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> Always read the contradicting evidence. An analyst who reads only the supporting side can be confidently wrong.</p></div>
+      <ul class="step-list">
+        <li>Go back to <strong>Incidents</strong> (the search is still applied) and select the <strong>Visual Explorer</strong> icon at the right end of the row.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-27.png" alt="Incidents row for incident 43 with the Visual Explorer icon highlighted" loading="lazy">
+        <div class="screenshot-caption">Visual Explorer opens from the incident row.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Visual Explorer</strong> (Beta) shows an incident as a graph of related entities: alerts, applications, assets, IOCs, MITRE ATT&amp;CK techniques and users. Use it to explore relationships and spot patterns.</p></div>
+      <ul class="step-list">
+        <li>Select the <strong>Alerts</strong> node to expand it into alert types (malware, upload, phishing), then select a type to see its alerts. Expand <strong>Asset</strong>, <strong>IOCs</strong> and <strong>MITRE ATT&amp;CKs</strong> the same way.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-28.png" alt="Visual Explorer: the incident node linked to Alerts (expanded to malware 1, upload 2, phishing 4), Application, Asset, IOCs and MITRE ATT&amp;CKs" loading="lazy">
+        <div class="screenshot-caption">Alerts expanded by type.</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-29.png" alt="Visual Explorer with the upload alerts expanded to Large upload to external storage and DLP Policy Violation" loading="lazy">
+        <div class="screenshot-caption">One level deeper: the two upload alerts.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab4-t4">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>What makes <code>docus1gn-secure.com</code> suspicious? Give three signs.
+            <div class="answer-area" data-section="lab4-t4-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The Triage evidence: typosquatting (“1” for “i” in docusign), DKIM failed while SPF passed, a newly registered domain, credentials posted within two minutes of the click, and the user went past a ZIA warning page.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which stages does the Incident Flow show?
+            <div class="answer-area" data-section="lab4-t4-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The <strong>Details</strong> tab: Initial Access → Execution → Defense Evasion → Credential Access → Command and Control → Exfiltration.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which C2 address and which exfiltration does the AI summary report, and what stopped them?
+            <div class="answer-area" data-section="lab4-t4-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The AI Incident Summary: C2 beaconing to <strong>185.199.110.153</strong> and about 1.5 GB uploaded to Dropbox (customer PII and financial files). EDR quarantined the malware and DLP blocked the exfiltration attempts.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You investigated a multi-source incident: AI summary, Incident Flow, Triage evidence for and against, and Visual Explorer.</p></div>
+        </div>
+      </div>
+
+      <div class="recap-block">
+        <span class="recap-label">LAB 4 COMPLETE</span>
+        <p class="recap-item">✓ You read the funnel from 5,020 alerts to 7 incidents.</p>
+        <p class="recap-item">✓ You investigated an insider-threat incident: AI summary, Risk Mass, recommendations, asset and user.</p>
+        <p class="recap-item">✓ You checked the Triage verdicts, the Attack Path and an alert’s score calculation.</p>
+        <p class="recap-item">✓ You explored a phishing-led incident with evidence for and against, and Visual Explorer.</p>
+      </div>
+
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text"><strong>Alerts</strong> are signals; <strong>incidents</strong> are stories. Enrichment Agents add context, Correlation Agents (or your rules) group alerts into incidents, and Triage Agents give a verdict with evidence <em>for and against</em>. Work an incident tab by tab: <strong>Details</strong> (summary, Risk Mass, recommendations), <strong>Affected Entities</strong>, <strong>Triage</strong>, <strong>Attack Path</strong>, <strong>Alerts</strong> (and each alert’s score calculation), then <strong>Visual Explorer</strong> for the relationships.</div>
+        </div>
+      </div>
+
+      <div class="lesson-tools">
+        <div class="lesson-tools-grid">
+          <div>
+            <div class="tool-label">ASK A QUESTION</div>
+            <textarea class="tool-textarea" id="q-lab4" placeholder="What are you unsure about?" rows="3"></textarea>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab4','Lab 4: Agentic SecOps Core')">Add Question</button></div>
+          </div>
+          <div>
+            <div class="tool-label">ADD A NOTE</div>
+            <textarea class="tool-textarea" id="note-lab4" placeholder="Write a note for this section..." rows="3"></textarea>
+            <div class="tool-row"><button class="btn-add-q" onclick="addNote('lab4')">+ Add Note</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-col -->
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a href="index.html" class="hub-link">← EDU-250 Lab Hub</a>
+    </div>
+    <!-- sidebar:begin top -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB TOPOLOGY</div>
+      <div class="sidebar-topology">
+        <img src="screenshots/topology.png" alt="Lab topology: the Corp: Client PC runs Zscaler Client Connector and reaches the Internet through the Zscaler cloud; sign-in goes through ZIdentity; the admin portals are reached from a browser" title="Click to expand">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">PORTAL CREDENTIALS</div>
+      <div class="sidebar-cred-list">
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Solutions Demo Center<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value d-login">&lt;Username&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value var-pass">&lt;Password&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- sidebar:end top -->
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB PROGRESS</div>
+      <ul class="progress-list">
+        <li class="progress-item"><input type="checkbox" id="chk-lab4-1" onchange="toggleDone(this)"><label for="chk-lab4-1">Task 4.1: Agentic SOC overview read</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab4-2" onchange="toggleDone(this)"><label for="chk-lab4-2">Task 4.2: Insider-threat incident investigated</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab4-3" onchange="toggleDone(this)"><label for="chk-lab4-3">Task 4.3: Triage, Attack Path and alert scoring checked</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab4-4" onchange="toggleDone(this)"><label for="chk-lab4-4">Task 4.4: Phishing-led incident explored</label></li>
+      </ul>
+    </div>
+    <!-- sidebar:begin refs -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">REFERENCE LINKS</div>
+      <div class="ref-links">
+        <div class="ref-group">
+          <div class="ref-group-label">Task 4.1 · Agentic SOC overview</div>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/what-zscaler-agentic-soc" target="_blank" rel="noopener noreferrer" title="Agentic SOC in brief, including automated correlation of alerts into incidents">What Is Zscaler Agentic SOC?</a>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/about-soc-workbench-dashboard" target="_blank" rel="noopener noreferrer" title="The overview you read in Task 4.1">About the SOC Workbench Dashboard</a>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/about-agents" target="_blank" rel="noopener noreferrer" title="The agent categories, including Correlation (linking alerts into incidents) and Triage (risk-scored verdicts)">About Agents</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 4.2 · Incidents</div>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/about-incidents" target="_blank" rel="noopener noreferrer" title="What incidents are and how they give you context and a pivot to asset details">About Incidents</a>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/viewing-incident-details" target="_blank" rel="noopener noreferrer" title="The tabs of an incident page and what each shows">Viewing Incident Details</a>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/creating-custom-incident" target="_blank" rel="noopener noreferrer" title="How custom incidents, like the insider-threat one (Type: Custom), are made from selected alerts">Creating a Custom Incident</a>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/about-assets-agentic-soc" target="_blank" rel="noopener noreferrer" title="The asset record behind Affected Entities, including Risk Mass">About Assets in Agentic SOC</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 4.3 · Alerts and scores</div>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/about-alerts" target="_blank" rel="noopener noreferrer" title="The alerts that make up an incident">About Alerts</a>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/understanding-severity-scores" target="_blank" rel="noopener noreferrer" title="How alert and incident severity scores work">Understanding Severity Scores</a>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/configuring-alert-scores" target="_blank" rel="noopener noreferrer" title="Where the Score Calculation factors you read in Task 4.3 are configured">Configuring Alert Scores</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 4.4 · Act on an incident</div>
+          <a class="ref-link" href="https://help.zscaler.com/agentic-soc/taking-action-incidents" target="_blank" rel="noopener noreferrer" title="Setting verdicts and status and moving from investigation to resolution">Taking Action on Incidents</a>
+        </div>
+        <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
+      </div>
+    </div>
+    <!-- sidebar:end refs -->
+
+    <div class="quick-ref" id="quick-ref">
+      <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
+      <div class="qr-body">
+        <div class="qr-item"><div class="qr-term">Alert</div><div class="qr-def">One detection from a Zscaler or third-party tool.</div></div>
+        <div class="qr-item"><div class="qr-term">Incident</div><div class="qr-def">A group of related alerts, built by the Correlation Agent or a custom grouping rule, investigated as one case.</div></div>
+        <div class="qr-item"><div class="qr-term">Enrichment Agent</div><div class="qr-def">Adds host, user, asset and MITRE ATT&amp;CK context to each alert.</div></div>
+        <div class="qr-item"><div class="qr-term">Correlation Agent</div><div class="qr-def">Groups related alerts into incidents and explains why.</div></div>
+        <div class="qr-item"><div class="qr-term">Triage Agent</div><div class="qr-def">Summarizes an incident and gives a verdict (benign, suspicious, malicious) with evidence for and against.</div></div>
+        <div class="qr-item"><div class="qr-term">Response Agent</div><div class="qr-def">Proposes response actions with step-by-step configuration.</div></div>
+        <div class="qr-item"><div class="qr-term">Risk Mass</div><div class="qr-def">The sum of the severity scores of the active findings associated with an entity.</div></div>
+        <div class="qr-item"><div class="qr-term">Custom incident</div><div class="qr-def">An incident built by your own grouping rule rather than by the AI.</div></div>
+        <div class="qr-item"><div class="qr-term">Attack Path</div><div class="qr-def">The incident’s techniques laid out by MITRE ATT&amp;CK tactic.</div></div>
+        <div class="qr-item"><div class="qr-term">Visual Explorer</div><div class="qr-def">A graph view of an incident’s alerts, assets, users, IOCs and techniques.</div></div>
+        <div class="qr-item"><div class="qr-term">EDM</div><div class="qr-def">Exact Data Match: DLP that fingerprints real records (such as a forecast file) to detect them in traffic.</div></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="page-nav">
+  <a class="page-nav-btn page-nav-prev" href="lab3.html">
+    <span class="page-nav-label">← PREVIOUS</span>
+    <span class="page-nav-title">Lab 3: AI Attack Simulation</span>
+  </a>
+  <div class="page-nav-message">You have worked two incidents. Next, go to the raw logs underneath them.</div>
+  <a class="page-nav-btn page-nav-next" href="lab5.html">
+    <span class="page-nav-label">NEXT →</span>
+    <span class="page-nav-title">Lab 5: Log Search</span>
+  </a>
+</div>
+
+<footer>
+  <span>EDU-250 · Security Operations · Hands-On Lab Guide</span>
+  <span>Lab 4: Agentic SecOps Core</span>
+</footer>
+
+<script>
+const CONFIG_KEY='edu250-sdc-lab-config';
+const COLLAPSE_KEY='edu250-config-collapsed';
+const LOGIN_PH='<Username>';
+const PASS_PH='<Password>';
+function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
+function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
+(function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
+function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(COLLAPSE_KEY,collapsed?'1':'0');}catch(e){}}
+function updateToggleSummary(){var login=document.getElementById('login-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=login?' — '+login:'';}
+function loadConfig(){try{var cfg=readCfg();document.getElementById('login-input').value=cfg.login||'';document.getElementById('pass-input').value=cfg.pass||'';if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
+function saveConfig(){var cfg={login:document.getElementById('login-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
+function clearConfig(){['login-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
+function applyConfig(){
+  var own=document.getElementById('login-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
+  var login=own||LOGIN_PH;var known=!!own;
+  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',known);});
+  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent=PASS_PH;el.classList.remove('filled');}});
+  var rid=own?own.split('@')[0].replace(/[^A-Za-z0-9]/g,'').toLowerCase():'';
+  document.querySelectorAll('.d-recon').forEach(function(el){el.textContent=rid?'sdcuser_'+rid:'sdcuser_<your-id>';el.classList.toggle('filled',!!rid);});
+}
+function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
+['login-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
+
+const PAGE_KEY='edu-250-lab-lab4';
+const SECTIONS={'lab0': 'Lab 0: Get Started', 'lab1': 'Lab 1: Navigating the Deception Portal', 'lab2': 'Lab 2: Deception-Based Active Defense', 'lab3': 'Lab 3: AI Attack Simulation', 'lab4': 'Lab 4: Agentic SecOps Core', 'lab5': 'Lab 5: Log Search', 'lab6': 'Lab 6: Exposure Management: Assets', 'lab7': 'Lab 7: Exposure Management: Vulnerabilities', 'lab8': 'Lab 8: Identity Protection', 'lab9': 'Lab 9: SOC Capstone'};
+
+function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
+document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
+function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}
+function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide':(btn.dataset.label||'💡 See Model Answer');}
+function getQArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-questions')||'[]');}
+function saveQArr(qs){localStorage.setItem(PAGE_KEY+'-questions',JSON.stringify(qs));}
+function addQuestion(key,sectionName){var ta=document.getElementById('q-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var qs=getQArr();qs.push({id:Date.now(),section:key,sectionName:sectionName,text:text});saveQArr(qs);ta.value='';renderQPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('qpanel-body').classList.contains('open'))toggleQPanel();}
+function deleteQuestion(id){saveQArr(getQArr().filter(function(q){return q.id!==id;}));renderQPanel();}
+function toggleQPanel(){var body=document.getElementById('qpanel-body');var header=document.getElementById('qpanel-header');var chevron=document.getElementById('qpanel-chevron');var open=body.classList.toggle('open');header.classList.toggle('open',open);chevron.textContent=open?'▴':'▾';localStorage.setItem(PAGE_KEY+'-qpanel-open',open);}
+function renderQPanel(){var qs=getQArr();var count=document.getElementById('qpanel-count');if(count){count.textContent=qs.length;count.style.display=qs.length?'inline':'none';}var hint=document.querySelector('.qpanel-hint');if(hint)hint.textContent=qs.length?'— '+qs.length+' question'+(qs.length>1?'s':'')+', click to expand':'— click to expand';var body=document.getElementById('qpanel-body');if(!body)return;if(!qs.length){body.innerHTML='<p class="panel-empty">No questions yet. Add one below each section.</p>';return;}var groups={};Object.keys(SECTIONS).forEach(function(k){groups[k]=[];});qs.forEach(function(q){if(groups[q.section])groups[q.section].push(q);});var html='';var num=0;Object.entries(groups).forEach(function(e){var key=e[0];var items=e[1];if(!items.length)return;html+='<div class="q-group"><div class="q-group-label">'+SECTIONS[key]+'</div>';items.forEach(function(q){num++;html+='<div class="q-item"><div class="q-num">'+num+'</div><div class="q-text">'+q.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><button class="q-del" onclick="deleteQuestion('+q.id+')" title="Remove">−</button></div>';});html+='</div>';});body.innerHTML=html;}
+function getNotesArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-notes')||'[]');}
+function saveNotesArr(ns){localStorage.setItem(PAGE_KEY+'-notes',JSON.stringify(ns));}
+function addNote(key){var ta=document.getElementById('note-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var ns=getNotesArr();var name=SECTIONS[key]||key;ns.push({id:Date.now(),section:key,sectionName:name,text:text});saveNotesArr(ns);ta.value='';renderNotesPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('notes-panel-body').classList.contains('open'))toggleNotesPanel();}
+function deleteNote(id){saveNotesArr(getNotesArr().filter(function(n){return n.id!==id;}));renderNotesPanel();}
+function toggleNotesPanel(){var body=document.getElementById('notes-panel-body');var header=document.getElementById('notes-panel-header');var chevron=document.getElementById('notes-panel-chevron');var open=body.classList.toggle('open');header.classList.toggle('open',open);chevron.textContent=open?'▴':'▾';localStorage.setItem(PAGE_KEY+'-notes-panel-open',open);}
+function renderNotesPanel(){var ns=getNotesArr();var count=document.getElementById('notes-panel-count');if(count){count.textContent=ns.length;count.style.display=ns.length?'inline':'none';}var hint=document.querySelector('.notes-panel-hint');if(hint)hint.textContent=ns.length?'— '+ns.length+' note'+(ns.length>1?'s':'')+', click to expand':'— click to expand';var body=document.getElementById('notes-panel-body');if(!body)return;if(!ns.length){body.innerHTML='<p class="panel-empty">No notes yet. Add one below each section.</p>';return;}var groups={};Object.keys(SECTIONS).forEach(function(k){groups[k]=[];});ns.forEach(function(n){if(groups[n.section])groups[n.section].push(n);});var html='';var num=0;Object.entries(groups).forEach(function(e){var key=e[0];var items=e[1];if(!items.length)return;html+='<div class="q-group"><div class="q-group-label">'+SECTIONS[key]+'</div>';items.forEach(function(n){num++;html+='<div class="q-item"><div class="q-num">'+num+'</div><div class="q-text">'+n.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><button class="q-del" onclick="deleteNote('+n.id+')" title="Remove">−</button></div>';});html+='</div>';});body.innerHTML=html;}
+function toggleDone(cb){localStorage.setItem(PAGE_KEY+'-chk-'+cb.id, cb.checked);cb.closest('.progress-item').classList.toggle('done',cb.checked);}
+function initChecks(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){var saved=localStorage.getItem(PAGE_KEY+'-chk-'+cb.id);if(saved==='true'){cb.checked=true;cb.closest('.progress-item').classList.add('done');}});}
+function copyToClipboard(text,btn){navigator.clipboard.writeText(text).then(function(){btn.classList.add('copied');btn.textContent='✓';setTimeout(function(){btn.classList.remove('copied');btn.textContent='⎘';},1500);}).catch(function(){});}
+function injectCopyButtons(){var selectors=['.step-list > li code','.sub-steps li code','.task-block code','.config-derived code'];document.querySelectorAll(selectors.join(',')).forEach(function(code){if(code.closest('.callout'))return;if(code.nextElementSibling&&code.nextElementSibling.classList.contains('copy-inline'))return;var text=code.textContent.trim();if(text.length<2)return;if(/^(Ctrl|Cmd|Alt)\+/.test(text))return;var btn=document.createElement('button');btn.className='copy-inline';btn.title='Copy';btn.textContent='⎘';btn.addEventListener('click',function(e){e.stopPropagation();copyToClipboard(code.textContent.trim(),btn);});code.after(btn);});}
+function initLightbox(){var lb=document.createElement('div');lb.className='img-lightbox';lb.innerHTML='<button class="img-lightbox-close" title="Close (Esc)">✕</button><img src="" alt="">';document.body.appendChild(lb);var lbImg=lb.querySelector('img');function open(src,alt){lbImg.src=src;lbImg.alt=alt||'';lb.classList.add('active');document.body.style.overflow='hidden';}function close(){lb.classList.remove('active');document.body.style.overflow='';}lb.addEventListener('click',function(e){if(e.target===lb||e.target===lb.querySelector('.img-lightbox-close'))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){open(img.src,img.alt);});});}
+document.addEventListener('DOMContentLoaded',function(){
+  loadConfig();updateToggleSummary();updateSidebarOffset();
+  renderQPanel();renderNotesPanel();initChecks();
+  injectCopyButtons();initLightbox();
+  document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='1')tc.classList.add('open');else if(saved==='0')tc.classList.remove('open');});
+  if(localStorage.getItem(PAGE_KEY+'-qpanel-open')==='true'){document.getElementById('qpanel-body').classList.add('open');document.getElementById('qpanel-header').classList.add('open');document.getElementById('qpanel-chevron').textContent='▴';}
+  if(localStorage.getItem(PAGE_KEY+'-notes-panel-open')==='true'){document.getElementById('notes-panel-body').classList.add('open');document.getElementById('notes-panel-header').classList.add('open');document.getElementById('notes-panel-chevron').textContent='▴';}
+  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}}catch(e){}});
+  document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
+});
+/* EXPORT MY WORK: .txt = the student's own work; Print / PDF (and Ctrl+P) = the whole lab with that work included */
+var COURSE_NAME='EDU-250 · Security Operations';
+function labTitle(){return document.title.replace(/\s+—\s+EDU-250\s*$/,'');}
+function escHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tenantFqdn(){try{var c=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return c&&c.fqdn?String(c.fqdn):'';}catch(e){return '';}}
+function savedAnswer(area){var s=null;try{s=localStorage.getItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}return s&&s.trim()?s.trim():'';}
+function collectMyWork(){var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var saved=savedAnswer(area);if(!saved)return;var q='',li=area.closest('li');if(li){var c=li.cloneNode(true);c.querySelectorAll('.answer-area,.pr-only').forEach(function(a){a.remove();});q=c.textContent.replace(/\s+/g,' ').trim();}ans.push({n:i+1,q:q,a:saved});});return {qs:getQArr(),ns:getNotesArr(),ans:ans};}
+function hasMyWork(w){return w.qs.length+w.ns.length+w.ans.length>0;}
+function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
+function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
+  L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
+  function list(title,items){L.push(title+' ('+items.length+')',rule);if(!items.length)L.push('None saved.');items.forEach(function(it,i){var n=(i+1)+'. ';L.push(n+ind(it.text,'   '));});L.push('');}
+  list('MY QUESTIONS',w.qs);list('MY NOTES',w.ns);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
+  w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
+  return L.join(NL);}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-250_'+PAGE_KEY.replace(/^edu-250-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
+/* print: add the student's work into the page just before printing, take it out again afterwards */
+function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}
+function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenantFqdn(),col=document.querySelector('.content-col');if(!col)return;
+  /* never print the student's tenant password: show the placeholder while printing */
+  col.querySelectorAll('.var-pass.filled').forEach(function(el){el.setAttribute('data-pr-pass',el.textContent);el.textContent='<Password>';el.classList.remove('filled');});
+  var head=document.createElement('div');head.className='pr-only pr-head';
+  head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
+  col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.socratic-block .answer-area').forEach(function(area){var saved=savedAnswer(area);var d=document.createElement('div');d.className='pr-only pr-answer'+(saved?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(saved?escHTML(saved):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
+  function list(title,items){var h='<h3>'+title+' ('+items.length+')</h3>';if(!items.length)return h+'<p class="pr-empty">None saved.</p>';h+='<ol class="pr-list">';items.forEach(function(it){h+='<li>'+escHTML(it.text)+'</li>';});return h+'</ol>';}
+  var html=list('My Questions',w.qs)+list('My Notes',w.ns);
+  var groups=document.querySelectorAll('.sidebar .ref-group');
+  if(groups.length){html+='<h3>Reference Links</h3>';groups.forEach(function(g){var lab=g.querySelector('.ref-group-label');html+='<div class="pr-ref-group">'+(lab?'<div class="pr-ref-label">'+escHTML(lab.textContent)+'</div>':'');g.querySelectorAll('a.ref-link').forEach(function(a){html+='<div class="pr-ref"><a href="'+escHTML(a.href)+'">'+escHTML(a.textContent)+'</a><span>'+escHTML(a.href)+'</span></div>';});html+='</div>';});}
+  var mw=document.createElement('div');mw.className='pr-only pr-mywork';mw.innerHTML=html;
+  var tools=document.querySelector('.content-col .lesson-tools');if(tools)tools.parentNode.insertBefore(mw,tools.nextSibling);else col.appendChild(mw);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});}
+window.addEventListener('beforeprint',buildPrintBlocks);
+window.addEventListener('afterprint',removePrintBlocks);
+/* the button waits for every screenshot to load first, so none print blank */
+function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
+function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
+   The Lab Configuration values, Lab Progress ticks and other labs are not touched. */
+function plural(n,word){return n+' '+word+(n===1?'':'s');}
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.lesson-tools .tool-textarea, .answer-textarea:not([disabled])')).some(function(t){return t.value.trim();});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.qs.length)parts.push(plural(w.qs.length,'question'));if(w.ns.length)parts.push(plural(w.ns.length,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
+  if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
+  var what=parts.length?(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]):'the text you typed';
+  document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
+  document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
+function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
+function clearMyWork(){try{localStorage.removeItem(PAGE_KEY+'-questions');localStorage.removeItem(PAGE_KEY+'-notes');}catch(e){}
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}
+    var ta=area.querySelector('.answer-textarea');if(ta){ta.value='';ta.disabled=false;}
+    var ab=area.querySelector('.btn-add-answer');if(ab){ab.disabled=false;ab.textContent='+ Add My Answer';}
+    var sb=area.querySelector('.btn-see-answer');if(sb){sb.disabled=true;sb.textContent='🔒 See Model Answer';}
+    var ma=area.querySelector('.model-answers');if(ma)ma.style.display='none';});
+  document.querySelectorAll('.lesson-tools .tool-textarea').forEach(function(t){t.value='';});
+  renderQPanel();renderNotesPanel();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
+</script>
+<script id="sidebar-js">
+/* SIDEBAR (add_sidebar.py): credential accordion + copy, config-linked values, topology click-to-zoom */
+function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
+function sbFlash(btn,ok){btn.textContent=ok?'\u2713':'\u2014';btn.title=ok?'Copied':'Fill in the Lab Configuration panel first';clearTimeout(btn._sbT);btn._sbT=setTimeout(function(){btn.textContent='\u2398';btn.title='Copy';},1400);}
+function sbFallbackCopy(v){try{var ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function copySCred(btn){var code=btn.parentElement.querySelector('code');var v=code?code.textContent.trim():'';if(!v||/[<>]|##/.test(v)){sbFlash(btn,false);return;}var fb=function(){sbFlash(btn,sbFallbackCopy(v));};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){sbFlash(btn,true);},fb);}else{fb();}}
+(function(){
+  function cfgVal(id){var el=document.getElementById(id);if(el&&'value' in el)return (el.value||'').trim();try{var c=JSON.parse(localStorage.getItem(typeof CONFIG_KEY!=='undefined'?CONFIG_KEY:'')||'{}');return String(c[id.replace(/-input$/,'')]||'').trim();}catch(e){return '';}}
+  function sync(){document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){if(el.dataset.sbPh===undefined)el.dataset.sbPh=el.textContent;var v=cfgVal(el.getAttribute('data-sb-input'));el.textContent=v||el.dataset.sbPh;el.classList.toggle('filled',!!v);});document.querySelectorAll('.sidebar .scr-value').forEach(function(el){el.title=el.textContent;});}
+  window.sbSyncSidebar=sync;
+  if(typeof window.applyConfig==='function'){var orig=window.applyConfig;window.applyConfig=function(){var r=orig.apply(this,arguments);sync();return r;};}
+  var ids={};document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){ids[el.getAttribute('data-sb-input')]=1;});
+  Object.keys(ids).forEach(function(id){var inp=document.getElementById(id);if(inp)inp.addEventListener('input',sync);});
+  window.addEventListener('storage',sync);
+  sync();
+  document.querySelectorAll('.sidebar-topology img').forEach(function(img){img.addEventListener('click',function(){var lb=document.querySelector('.img-lightbox');if(!lb){window.open(img.src,'_blank','noopener');return;}var li=lb.querySelector('img');li.src=img.src;li.alt=img.alt;lb.classList.add('active');document.body.style.overflow='hidden';});});
+})();
+</script>
+</body>
+</html>

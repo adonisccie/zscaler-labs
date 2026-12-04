@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-init')}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDU-250: Security Operations — Hands-On Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html.pt-init body{opacity:0;}</style>
+<link rel="stylesheet" href="../lab-style.css">
+<style>
+.lab-card.soon{opacity:0.62;cursor:default;}
+.lab-card.soon:hover{transform:none;box-shadow:none;border-color:var(--border);}
+.lab-card.soon .lab-card-cta{background:var(--surface-2);color:var(--text-muted);border:1px dashed var(--border);}
+.lab-card.soon:hover .lab-card-cta{background:var(--surface-2);color:var(--text-muted);box-shadow:none;transform:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › EDU-250</div>
+  <div class="header-top">
+    <span class="eyebrow-chip">EDU-250 · Hands-On Lab</span>
+    <span class="header-dot"></span>
+  </div>
+  <h1>Security <em>Operations</em></h1>
+  <div class="motivation-banner">
+    <p>Attackers now move at machine speed; a SOC buried in alerts from dozens of tools does not. Work through the <strong>Zscaler Agentic SecOps</strong> platform the way an analyst would: catch attackers with <strong>Deception</strong> decoys, investigate incidents that AI agents have already correlated, and close the <strong>exposures</strong> and <strong>identity</strong> gaps that let attacks succeed.</p>
+  </div>
+</header>
+
+<div class="hub-main">
+
+  <details class="zscaler-one-min">
+    <summary>&#9432; Agentic SecOps in one minute — key terms</summary>
+    <div class="zom-body">
+      <div class="zom-term"><strong>Deception</strong><span>Decoys and lures that no legitimate user touches, so any interaction is a high-confidence alert. Labs 1–3.</span></div>
+      <div class="zom-term"><strong>ThreatParse</strong><span>Deception’s plain-English reconstruction of an attack, linked to MITRE ATT&amp;CK, with a risk score for the attacker.</span></div>
+      <div class="zom-term"><strong>Agentic SecOps Core</strong><span>The SOC Workbench: alerts from Zscaler and third-party tools, enriched and correlated into incidents. Labs 4–5.</span></div>
+      <div class="zom-term"><strong>Correlation · Triage agents</strong><span>AI agents that group related alerts into incidents and give each a verdict (benign, suspicious or malicious) with supporting and contradicting evidence.</span></div>
+      <div class="zom-term"><strong>Exposure Management</strong><span>Unified assets, vulnerabilities, policies and remediation tickets, scored by context and not just CVSS. Labs 6–7.</span></div>
+      <div class="zom-term"><strong>Identity Protection</strong><span>Identity findings across Active Directory, Entra ID and Okta tenants, ranked by severity and ease of remediation. Lab 8.</span></div>
+    </div>
+  </details>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label">SETUP</span>
+      <div class="phase-title">Get Into the Environment</div>
+      <div class="phase-range">Lab 0 · Skytap lab machine and the Solutions Demo Center</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab0.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 0</span>
+          <span class="lab-card-badge sdc">SDC</span>
+          <span class="lab-card-time">~10 min</span>
+        </div>
+        <div class="lab-card-title">Get Started</div>
+        <div class="lab-card-desc">Start your Skytap lab machine, sign in to the Solutions Demo Center and open the Deception and SecOps Platform consoles.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label amber">PHASE 1 · DECEPTION</span>
+      <div class="phase-title">Catch the Attacker</div>
+      <div class="phase-range">Labs 1–3 · Decoys, attacker evidence and an AI-driven attack</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab1.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 1</span>
+          <span class="lab-card-time">~15 min</span>
+        </div>
+        <div class="lab-card-title">Navigating the Deception Portal</div>
+        <div class="lab-card-desc">Read the evidence decoys record: the Investigate dashboard, ThreatParse, Event Logs and Chronology, then the Orchestrate menu that turns detection into response.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+      <a class="lab-card" href="lab2.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 2</span>
+          <span class="lab-card-time">~20 min</span>
+        </div>
+        <div class="lab-card-title">Deception-Based Active Defense</div>
+        <div class="lab-card-desc">Play the attacker: sign in to a public decoy, then find your own recon event in ThreatParse and the event logs.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+      <a class="lab-card" href="lab3.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 3</span>
+          <span class="lab-card-time">~20 min</span>
+        </div>
+        <div class="lab-card-title">AI Attack Simulation</div>
+        <div class="lab-card-desc">Run an AI-driven attack from reconnaissance to a 3 TB exfiltration and watch the decoys catch it at every stage.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label green">PHASE 2 · AGENTIC SOC</span>
+      <div class="phase-title">Investigate at Machine Speed</div>
+      <div class="phase-range">Labs 4–5 · Correlated incidents, AI triage and log search</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab4.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 4</span>
+          <span class="lab-card-time">~20 min</span>
+        </div>
+        <div class="lab-card-title">Agentic SecOps Core</div>
+        <div class="lab-card-desc">Investigate correlated incidents in the SOC Workbench: AI summaries, Risk Mass, Triage verdicts, Attack Path and Visual Explorer.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+      <a class="lab-card" href="lab5.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 5</span>
+          <span class="lab-card-time">~10 min</span>
+        </div>
+        <div class="lab-card-title">Log Search</div>
+        <div class="lab-card-desc">Search the raw logs behind every alert, add filters and break results down by field.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label purple">PHASE 3 · EXPOSURE &amp; IDENTITY</span>
+      <div class="phase-title">Close the Gaps</div>
+      <div class="phase-range">Labs 6–8 · Assets, vulnerabilities and identity risk</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab6.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 6</span>
+          <span class="lab-card-time">~20 min</span>
+        </div>
+        <div class="lab-card-title">Exposure Management: Assets</div>
+        <div class="lab-card-desc">Explore the unified asset inventory, coverage overlaps and gaps, policies, compliance and violation tickets.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+      <a class="lab-card" href="lab7.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 7</span>
+          <span class="lab-card-time">~15 min</span>
+        </div>
+        <div class="lab-card-title">Exposure Management: Vulnerabilities</div>
+        <div class="lab-card-desc">See how findings are scored (CVSS, EPSS, risk factors), grouped into remediation tickets and tracked on dashboards.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+      <a class="lab-card" href="lab8.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 8</span>
+          <span class="lab-card-time">~20 min</span>
+        </div>
+        <div class="lab-card-title">Identity Protection</div>
+        <div class="lab-card-desc">Find the riskiest identity tenants and quick wins such as admins without MFA, then look a user up by SID.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phase-section">
+    <div class="phase-header">
+      <span class="phase-label">CAPSTONE</span>
+      <div class="phase-title">Put It All Together</div>
+      <div class="phase-range">Lab 9 · One incident, end to end</div>
+    </div>
+    <div class="lab-grid">
+      <a class="lab-card" href="lab9.html">
+        <div class="lab-card-header">
+          <span class="lab-card-num">LAB 9</span>
+          <span class="lab-card-time">~20 min</span>
+        </div>
+        <div class="lab-card-title">SOC Capstone</div>
+        <div class="lab-card-desc">Trace one phishing-led incident across the consoles and write it up as an incident summary.</div>
+        <div class="lab-card-cta">Start Lab →</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>EDU-250 · Security Operations · Hands-On Lab Guide</span>
+  <span>Labs 0–9</span>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
+});
+</script>
+</body>
+</html>

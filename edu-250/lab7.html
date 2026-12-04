@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-init')}
+function copyAllQs(){try{var qs=getQArr();navigator.clipboard.writeText(qs.map(function(q){return q.text;}).join('\n'));}catch(e){}}
+function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.map(function(n){return n.text;}).join('\n'));}catch(e){}}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 7: Exposure Management: Vulnerabilities — EDU-250</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html.pt-init body{opacity:0;}</style>
+<link rel="stylesheet" href="../lab-style.css">
+<style>
+.screenshot-embed img{max-height:200px!important;width:auto!important;cursor:zoom-in;transition:opacity 0.15s;}
+.screenshot-embed img:hover{opacity:0.8;}
+.img-lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.88);align-items:center;justify-content:center;cursor:zoom-out;padding:24px;}
+.img-lightbox.active{display:flex;}
+.img-lightbox img{max-width:90vw;max-height:88vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 60px rgba(0,0,0,0.7);cursor:default;animation:lb-in 0.18s ease;}
+.img-lightbox-close{position:fixed;top:16px;right:20px;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.img-lightbox-close:hover{background:rgba(255,255,255,0.3);}
+@keyframes lb-in{from{opacity:0;transform:scale(0.94);}to{opacity:1;transform:scale(1);}}
+.task-collapsible{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:var(--surface);border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
+.task-collapsible.open>.task-collapsible-header{border-bottom-color:var(--border);background:var(--surface-2);}
+.task-collapsible-header:hover{background:var(--surface-2);}
+.task-collapsible-title{font-size:0.97rem;font-weight:600;color:var(--text);flex:1;margin:0;font-family:'Fraunces',serif;}
+.task-collapsible-chevron{font-size:0.9rem;color:var(--text-muted);transition:transform 0.2s;flex-shrink:0;}
+.task-collapsible.open>.task-collapsible-header .task-collapsible-chevron{transform:rotate(180deg);}
+.task-collapsible-body{display:none;padding:18px 20px 12px;}
+.task-collapsible.open>.task-collapsible-body{display:block;}
+</style>
+<style id="edu250-css">
+.ui-icon{display:inline-block;height:1.5em;width:auto;vertical-align:middle;margin:0 2px;border-radius:3px;}
+.ui-icon.dark{background:#0d1626;padding:2px;}
+.screenshot-embed.narrow img{max-height:260px!important;}
+.screenshot-embed.strip img{max-height:none!important;width:100%!important;}
+.task-tag{font-size:10px;font-weight:700;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;flex-shrink:0;font-family:'Epilogue',sans-serif;}
+.task-tag.core{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.task-tag.iftime{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.lab-meta-item .task-tag{margin-right:4px;}
+.analyst-block{background:#eff6ff;border-color:#bfdbfe;border-left-color:var(--blue);margin:16px 0 18px;}
+.analyst-block .socratic-label{color:var(--blue-deep);}
+.analyst-block .socratic-insight{color:var(--text-soft);}
+.analyst-block .socratic-questions li{color:var(--text);border-bottom-color:#dbeafe;}
+.analyst-block .socratic-questions li::before{content:'\25B8';color:var(--blue);}
+.analyst-block .model-answer-q{color:var(--blue-deep);}
+.analyst-block .socratic-header{background:#dbeafe;}
+.analyst-block .socratic-header:hover{background:#bfdbfe;}
+.analyst-block .socratic-header::after{color:var(--blue);}
+.analyst-block .answer-textarea{border-color:#bfdbfe;background:#fff;color:var(--text);}
+.analyst-block .answer-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,109,204,0.12);}
+.analyst-block .btn-add-answer{background:var(--blue);}
+.analyst-block .btn-add-answer:hover{background:var(--blue-deep);}
+.analyst-block .btn-see-answer{background:#eff6ff;color:var(--blue-deep);border-color:#bfdbfe;}
+.analyst-block .btn-see-answer:not([disabled]):hover{background:#dbeafe;border-color:var(--blue);color:var(--blue-deep);}
+.analyst-block .model-answers{border-top-color:#bfdbfe;}
+.analyst-block .answer-area{border-color:#dbeafe;}
+.analyst-block .model-answer-item{background:#f0f7ff;border-left-color:var(--blue);}
+.go-further{border:1px dashed var(--blue);border-radius:10px;padding:12px 18px 8px;margin:16px 0;background:var(--surface);}
+.go-further-label{font-size:10px;letter-spacing:0.12em;font-weight:700;color:var(--blue);margin-bottom:6px;text-transform:uppercase;}
+.go-further p{font-size:13.5px;margin:0 0 6px;}
+.legend-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px;background:var(--surface);}
+.legend-table th{background:var(--surface-2);text-align:left;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border:1px solid var(--border);}
+.legend-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.chip{display:inline-block;padding:1px 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;}
+.chip.block{color:#dc2626;border-color:#fca5a5;background:#fef2f2;}
+.chip.allow{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.chip.detect{color:#2563eb;border-color:#93c5fd;background:#eff6ff;}
+.chip.crit{color:#b91c1c;border-color:#fca5a5;background:#fef2f2;}
+.chip.med{color:#b45309;border-color:#fcd34d;background:#fffbeb;}
+.chip.high{color:#15803d;border-color:#86efac;background:#f0fdf4;}
+.mode-diagram{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px 10px;margin:12px 0 18px;}
+.mode-diagram svg{width:100%;height:auto;display:block;}
+.mode-diagram .md-cap{font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.layer-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;}
+.layer-pill{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);}
+.layer-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+</style>
+<style id="sidebar-css">
+/* SIDEBAR (add_sidebar.py): Reference Links, credential notes, and keep the whole sidebar reachable */
+.ref-links{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px 10px;}
+.ref-group{padding:8px 0;border-bottom:1px solid var(--border-dim);}
+.ref-group:last-of-type{border-bottom:none;}
+.ref-group-label{font-size:9.5px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.ref-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:var(--blue);padding:3px 0;}
+.ref-link::after{content:'\2197';margin-left:auto;font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.ref-link:hover{text-decoration:underline;}
+.ref-link:hover::after{color:var(--blue);}
+.ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
+.scr-note{font-family:'Epilogue',sans-serif;font-size:0.74rem;line-height:1.4;color:var(--text-muted);flex:1;}
+/* keep the whole sidebar reachable below the sticky config panel and above the fixed page nav */
+@media(min-width:901px){
+  .sidebar{top:var(--config-h,16px);max-height:calc(100vh - var(--config-h,16px) - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+}
+</style>
+<style id="export-css">
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
+.export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
+.export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
+.export-bar-hint{font-size:11px;color:var(--text-muted);}
+.export-bar-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:0.04em;cursor:pointer;font-family:'Epilogue',sans-serif;transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap;}
+.export-btn:hover{background:var(--blue-glow);border-color:var(--blue);}
+.export-btn[disabled]{opacity:0.6;cursor:progress;}
+.export-btn.flash-ok{color:var(--green);border-color:var(--green-border);background:var(--green-light);}
+.export-btn.flash-warn{color:var(--amber);border-color:var(--amber-border);background:var(--amber-light);}
+.export-btn-danger{color:var(--red);}
+.export-btn-danger:hover{background:var(--red-light);border-color:var(--red-border);}
+.export-btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff;}
+.export-btn-danger-solid:hover{background:#991b1b;border-color:#991b1b;}
+.export-confirm{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.export-confirm-text{font-size:11.5px;font-weight:600;color:var(--red);}
+.export-bar-actions[hidden],.export-confirm[hidden],.export-bar.confirming .export-bar-hint{display:none;}
+/* print-only blocks: added just before printing, removed afterwards, never shown on screen */
+.pr-only{display:none;}
+.pr-head{border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px;}
+.pr-course{font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);}
+.pr-meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.pr-meta strong{color:var(--text);}
+.pr-answer{margin:8px 0 4px;background:#fff;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:0 6px 6px 0;padding:8px 12px;}
+.pr-answer-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d97706;margin-bottom:3px;}
+.pr-answer-text{font-size:13px;color:var(--text);line-height:1.55;white-space:pre-wrap;}
+.pr-answer.empty .pr-answer-text{color:var(--text-muted);font-style:italic;}
+.pr-mywork{margin-top:24px;}
+.pr-list{padding-left:22px;margin:6px 0 14px;}
+.pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
+.pr-ref-group{margin:8px 0 10px;}
+.pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.pr-ref{font-size:13px;line-height:1.45;margin:3px 0;}
+.pr-ref a{color:var(--blue);font-weight:600;}
+.pr-ref span{display:block;color:var(--text-muted);font-size:11px;word-break:break-all;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  html,body{background:#fff!important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header,.config-panel,.top-panels,.export-bar,.sidebar,.page-nav,footer,.img-lightbox,.lesson-tools,
+  .socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref,#print-sheet{display:none!important;}
+  .pr-only{display:block;}
+  main{display:block;max-width:none;margin:0;padding:0;}
+  .section-block{margin-bottom:0;}
+  .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge{break-after:avoid;}
+  .socratic-block,.task-collapsible{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
+  .socratic-questions li{break-inside:avoid;}
+  .task-collapsible-header{cursor:default;}
+  .task-collapsible-body{display:block!important;}
+  .socratic-block,.screenshot-embed,.callout,.values-card,.mental-note-block,.lab-meta,.pr-answer,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed img{max-height:270px!important;cursor:default;}
+  a{text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › <a href="index.html">EDU-250</a> › Lab 7</div>
+  <div class="header-top">
+    <span class="eyebrow-chip">Lab 7 · EDU-250</span>
+    <span class="header-dot"></span>
+  </div>
+  <h1>Exposure Management: Vulnerabilities</h1>
+  <div class="motivation-banner">
+    <p>Too many vulnerabilities to fix them all. Score them in context, group them into real work and track it.</p>
+  </div>
+</header>
+
+<div class="config-panel" id="config-panel">
+  <div class="config-toggle-row" onclick="toggleConfig()">
+    <div style="display:flex;align-items:center;gap:0;">
+      <span class="config-toggle-title">⚙ Lab Configuration</span>
+      <span class="config-toggle-summary" id="config-toggle-summary"></span>
+    </div>
+    <button class="config-toggle-btn" id="config-toggle-btn" onclick="event.stopPropagation();toggleConfig()">
+      <span class="chevron">▲</span> Collapse
+    </button>
+  </div>
+  <div class="config-body" id="config-body">
+    <div class="config-grid">
+      <div class="config-field">
+        <label for="login-input">Username</label>
+        <div class="config-field-row">
+          <input type="text" id="login-input" placeholder="exactly as in your lab access email" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('login-input',this)" title="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="config-field">
+        <label for="pass-input">Password</label>
+        <div class="config-field-row">
+          <input type="text" id="pass-input" placeholder="(from lab access email)" autocomplete="off">
+          <button class="config-copy-btn" onclick="copyConfigField('pass-input',this)" title="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="config-actions">
+        <button class="config-btn" onclick="saveConfig()">Save</button>
+        <button class="config-btn secondary" onclick="clearConfig()">Clear</button>
+      </div>
+    </div>
+    <div class="config-derived" id="config-derived">
+      <span><strong>Solutions Demo Center:</strong> <code>https://sdc.zslogin.net</code></span>
+    </div>
+  </div>
+</div>
+
+<div class="top-panels">
+  <div class="qpanel" id="qpanel">
+    <button class="qpanel-header" onclick="toggleQPanel()" id="qpanel-header">
+      <span class="qpanel-title">MY QUESTIONS</span>
+      <span class="qpanel-count" id="qpanel-count">0</span>
+      <span class="qpanel-hint">— click to expand</span>
+      <span class="qpanel-chevron" id="qpanel-chevron">▾</span>
+    </button>
+    <div class="qpanel-body" id="qpanel-body"></div>
+    <button class="copy-all-btn" onclick="copyAllQs()" title="Copy all questions">⎘ Copy All</button>
+  </div>
+  <div class="notes-panel" id="notes-panel">
+    <button class="notes-panel-header" onclick="toggleNotesPanel()" id="notes-panel-header">
+      <span class="notes-panel-title">MY NOTES</span>
+      <span class="notes-panel-count" id="notes-panel-count">0</span>
+      <span class="notes-panel-hint">— click to expand</span>
+      <span class="notes-panel-chevron" id="notes-panel-chevron">▾</span>
+    </button>
+    <div class="notes-panel-body" id="notes-panel-body"></div>
+    <button class="copy-all-btn" onclick="copyAllNs()" title="Copy all notes">⎘ Copy All</button>
+  </div>
+</div>
+<div class="export-bar">
+  <span class="export-bar-label">EXPORT MY WORK</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
+  <div class="export-bar-actions">
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your answers, questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
+  </div>
+  <div class="export-confirm" id="export-confirm" role="alert" hidden>
+    <span class="export-confirm-text" id="export-confirm-text"></span>
+    <button type="button" class="export-btn export-btn-danger-solid" onclick="clearMyWork()">Yes, clear</button>
+    <button type="button" class="export-btn" id="export-confirm-cancel" onclick="cancelClearMyWork()">Cancel</button>
+  </div>
+</div>
+
+<main>
+  <div class="content-col">
+
+    <div class="section-block" id="section-lab7">
+      <h2>Lab 7: Exposure Management: Vulnerabilities</h2>
+
+      <div class="lab-header-card">
+        <div class="lab-badge">LAB 7</div>
+        <p><strong>Scenario:</strong> A scanner can report a hundred thousand vulnerabilities, and no team can fix them in CVSS order. Unified Vulnerability Management turns raw findings into risk management: it scores each finding in context (exploitability, exposure, business criticality, mitigations), groups findings into tickets that one team can fix in one change, and tracks remediation against SLAs.</p>
+        <div class="layer-strip"><span class="layer-pill">Deception · Labs 1–3</span><span class="layer-pill">Agentic SOC · Labs 4–5</span><span class="layer-pill on">Exposure &amp; Identity · Labs 6–8</span><span class="layer-pill">Capstone · Lab 9</span></div>
+        <ul style="margin-top:10px;">
+          <li>See how a finding’s score combines CVSS, EPSS and risk and mitigating factors</li>
+          <li>Filter findings and read one finding’s score explanation</li>
+          <li>Work with remediation tickets: grouping rules, findings, assets and exceptions</li>
+          <li>Track remediation on the Overview, Remediation History, Risk and Pivot pages</li>
+        </ul>
+        <div class="lab-meta">
+          <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Lab 0</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~15 minutes</div>
+          <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › Vulnerabilities</div>
+        </div>
+      </div>
+
+      <div class="socratic-block" id="soc-lab7">
+        <div class="socratic-header">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · BEYOND CVSS</span>
+        </div>
+        <p class="socratic-insight">Before you look at the scores, decide what “most important” should mean.</p>
+        <ul class="socratic-questions">
+          <li>Finding A: CVSS 9.8 on an isolated lab server behind a firewall with EDR. Finding B: CVSS 7.5 on a public-facing payment server with a known exploit. Which do you fix first, and what does that say about CVSS on its own?
+            <div class="answer-area" data-section="lab7-q1">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">B: it is exploited in the wild, internet-facing and in PCI scope. CVSS measures technical severity, not your risk. That is why the score here blends CVSS and EPSS with risk factors (Is PCI, Known Exploited, Public Facing Asset) and mitigating factors (Behind Firewall, Has EDR).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Why group tens of thousands of findings into tickets?
+            <div class="answer-area" data-section="lab7-q2">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Remediation teams work in changes, not findings: one Firefox update fixes the same CVEs on a hundred machines. Grouping by component and owner makes one ticket one fix for one owner, with an SLA, and shrinks the queue by more than an order of magnitude.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What would make you trust a dashboard that says “SLA compliance improved”?
+            <div class="answer-area" data-section="lab7-q3">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Being able to drill down: tickets by status and severity over time, MTTR, which teams are over SLA, and evidence that findings aren’t simply being excluded. A trend you can drill into beats a single number.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="task-collapsible open" id="tc-7-1">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 7.1</span>
+          <span class="task-collapsible-title">Review Scoring and Findings</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Every finding gets a severity score. Start with how that score is built, then look at the findings.</p>
+      <ul class="step-list">
+        <li>Sign in to the Solutions Demo Center (<code>https://sdc.zslogin.net</code>) as in Lab 0 and select the <strong>SecOps Platform</strong> tile on the ZIdentity dashboard.</li>
+        <li>Select the app switcher <img class="ui-icon" src="screenshots/icon-menu.png" alt="app switcher (grid) icon"> at the top left and select <strong>Vulnerabilities</strong> (Unified Vulnerability Management).</li>
+      </ul>
+      <ul class="step-list">
+        <li>In the left panel, select <strong>Settings › Score</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-01.png" alt="Score Settings: Base Score 55% (CVSS 40, EPSS 15, Original Severity Score 0), Risk &amp; Mitigating Factors (Is PCI, Known Exploited, Public Facing Asset; Behind Firewall, Has EDR), Score Components donut and Score Simulator" loading="lazy">
+        <div class="screenshot-caption">Score settings: the base score, the risk and mitigating factors, their share of the final score, and a simulator.</div>
+      </div>
+      <ul class="step-list">
+        <li>Read the <strong>Score Components</strong>: CVSS 40%, EPSS 15% and Original Severity Score 0% make up the <strong>Base Score</strong>; <strong>Risk &amp; Mitigating Factors</strong> make up the rest. Risk factors include <em>Is PCI</em>, <em>Known Exploited</em> and <em>Public Facing Asset</em>; mitigating factors include <em>Behind Firewall</em> and <em>Has EDR</em>.</li>
+      </ul>
+      <table class="legend-table">
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CVSS</strong></td><td>Common Vulnerability Scoring System: the potential severity of a vulnerability (0–10) from its technical characteristics.</td></tr>
+          <tr><td><strong>EPSS</strong></td><td>Exploit Prediction Scoring System: the probability (0–1) that a vulnerability is exploited in the next 30 days.</td></tr>
+          <tr><td><strong>Base Score</strong></td><td>The starting value from a finding’s own inputs; it carries most of the weight.</td></tr>
+          <tr><td><strong>Risk and mitigating factors</strong></td><td>Your organization’s context. Risks such as public access raise the score; mitigations such as a firewall lower it. More weight means more influence on the final score.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-warning"><p><strong>Look, don’t click:</strong> Don’t change the weights or select <strong>Add Factor</strong>. You can try values in the <strong>Score Simulator</strong> on the right.</p></div>
+      <ul class="step-list">
+        <li>In the left panel, select <strong>Findings</strong>. Findings are the vulnerabilities and misconfigurations detected on assets, each linked to its source.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-02.png" alt="Findings page: filters Severity HIGH, CRITICAL +1 and State Active, 92,150 findings found, overview widgets and the findings table" loading="lazy">
+        <div class="screenshot-caption">92,150 findings with the default filters, at the time of writing.</div>
+      </div>
+      <ul class="step-list">
+        <li>Read the <strong>Overview</strong> widgets: <strong>Findings by severity</strong>, <strong>Findings Count by Source Name</strong> and <strong>Finding Duplication</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-03.png" alt="Findings by severity: Critical 25.7k » 5.84k, High 64.4k » 86.3k; Findings Count by Source Name; Finding Duplication 92.2k findings, 6.38k tickets (14:1)" loading="lazy">
+        <div class="screenshot-caption">Each severity pair shows the count by the source’s original severity, then by the platform’s score. 92.2k findings collapse into 6.38k tickets, about 14 to 1.</div>
+      </div>
+      <ul class="step-list">
+        <li>Open the <strong>Severity</strong> filter and select <strong>CRITICAL</strong> and <strong>HIGH</strong>.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab7-04.png" alt="Severity filter with CRITICAL and HIGH selected" loading="lazy">
+        <div class="screenshot-caption">Filter by severity.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select a finding, for example <strong>Eol/Obsolete Operating System: VMware ESXi 6.7 Detected</strong>. Read its asset, ticket, SLA, description and fixes, and the <strong>Score Explanation</strong>.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab7-05.png" alt="Findings table with the VMware ESXi 6.7 finding highlighted: 10.0 Critical, hypervisor" loading="lazy">
+        <div class="screenshot-caption">Select a finding…</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-06.png" alt="Finding detail: VMware ESXi 6.7 end of life, asset vmware0, SLA Nov 26 2025, description, fixes, Score Explanation: original severity 10 (+7.0), CVSS and EPSS 0, Is PCI True (+1.0)" loading="lazy">
+        <div class="screenshot-caption">…and read why it scores what it scores.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab7-t1">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>What weights does this tenant give CVSS and EPSS?
+            <div class="answer-area" data-section="lab7-t1-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Settings › Score</strong>, Score Components (CVSS 40%, EPSS 15% in the screenshot).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>How many critical findings are there by original severity, and how many after the platform’s scoring?
+            <div class="answer-area" data-section="lab7-t1-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Findings by severity</strong>: the first number of each pair is the original severity, the second the platform’s (25.7k and 5.84k in the screenshot).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>In the finding you opened, which factors changed the score?
+            <div class="answer-area" data-section="lab7-t1-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The finding’s <strong>Score Explanation</strong>: base score inputs and score adjustments such as <em>Is PCI</em> (+1.0 in the screenshot).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You reviewed how scores are built, filtered the findings and read one finding’s score explanation.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-7-2">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 7.2</span>
+          <span class="task-collapsible-title">Work with Remediation Tickets</span>
+          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>The <strong>Tickets</strong> page is the central view of remediation work. Each ticket aggregates related findings into one work item that can be fixed as one task. You can explore ticket details and status, assign owners, review exceptions and dispatch tickets to external ticketing systems.</p>
+      <ul class="step-list">
+        <li>In the left panel, select <strong>Tickets</strong>. The tickets are grouped by assignee.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-07.png" alt="Tickets page: 114,172 tickets grouped by ticket assignee, for example Desktop Administration (307)" loading="lazy">
+        <div class="screenshot-caption">Tickets grouped by the team that owns them.</div>
+      </div>
+      <ul class="step-list">
+        <li>Open the <strong>Severity</strong> filter and select <strong>Critical</strong>.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab7-08.png" alt="Severity filter on Tickets with Critical selected; 943 tickets found" loading="lazy">
+        <div class="screenshot-caption">Only critical tickets.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select a ticket, for example <strong>Vulnerabilities found on firefox on Windows Workstation assets</strong>. The <strong>Details</strong> tab shows the component, sources, SLA, assignee, Risk Mass, grouping details and exception requests.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-09.png" alt="Ticket 105: 10.0 Critical, component firefox, SLA May 31 2026, assignee Desktop Administration, Risk Mass 237,982, grouping details, an exception request" loading="lazy">
+        <div class="screenshot-caption">One ticket, one fix: update Firefox.</div>
+      </div>
+      <ul class="step-list">
+        <li>Under <strong>Grouping Details</strong>, select the grouping rule (<em>CVE - Vulnerable Component, Asset Ownership type combo</em>, part of the Default Rule Set) to see how it builds tickets.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab7-10.png" alt="Grouping Details with the rule link highlighted" loading="lazy">
+        <div class="screenshot-caption">The rule that built this ticket.</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-11.png" alt="View Rule: If component name is not empty and asset owner ID is not empty and finding type equals CVE, then group by asset type, component name and more; title Vulnerabilities found on {{component.name}} on {{asset.type}} assets" loading="lazy">
+        <div class="screenshot-caption">If a finding is a CVE with a component and an owner, group it by asset type and component, and name the ticket from them.</div>
+      </div>
+      <div class="callout callout-warning"><p><strong>Look, don’t click:</strong> The rule opens read-only (<em>View Only</em>). Close it with <strong>Cancel</strong> or <strong>✕</strong>.</p></div>
+      <ul class="step-list">
+        <li>Select the ticket’s <strong>Findings</strong> tab and expand a finding to read it. Then select <strong>Assets</strong> to see every asset in the ticket and its remediation status.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-12.png" alt="Ticket Findings tab: 39,001 findings, one expanded with the Firefox CVE descriptions" loading="lazy">
+        <div class="screenshot-caption">The findings one ticket fixes.</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-13.png" alt="Ticket Assets tab: 109 assets with remediation status, findings, name, type, OS and hostname" loading="lazy">
+        <div class="screenshot-caption">The assets it touches.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab7-t2">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>How many findings and assets does the ticket cover, and who owns it?
+            <div class="answer-area" data-section="lab7-t2-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The ticket’s <strong>Findings</strong> and <strong>Assets</strong> tab counts and <strong>Assignee</strong> (39,001 findings, 109 assets, Desktop Administration in the screenshots).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Which conditions put a finding into this ticket?
+            <div class="answer-area" data-section="lab7-t2-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The grouping rule’s <strong>If</strong>: component name not empty, asset owner ID not empty, finding type equals CVE. <strong>Then</strong> groups by asset type, component name and more.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Is anyone asking for more time on this ticket?
+            <div class="answer-area" data-section="lab7-t2-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Exception Requests</strong> on Details: in the screenshot, one request for an SLA of May 31, 2026, status Requested.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You filtered tickets, opened one and traced it to its grouping rule, findings and assets.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-7-3">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 7.3</span>
+          <span class="task-collapsible-title">Track Remediation on the Dashboards</span>
+    
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Dashboards show whether remediation is keeping up: volumes, SLAs, team performance and overall risk.</p>
+      <ul class="step-list">
+        <li>In the left panel, select <strong>Overview</strong>: all findings, the tickets they collapse into, tickets by severity, vulnerable assets, unique CVEs and assigned and third-party tickets.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-14.png" alt="Vulnerabilities Overview: findings and assets per source, 3.2M findings to 114k tickets (28.03:1), critical, high, medium and low tickets" loading="lazy">
+        <div class="screenshot-caption">3.2 million findings become 114 thousand tickets, about 28 to 1. (The Findings page counted fewer because of its default filters.)</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>Remediation History</strong>. It shows remediation efficiency, SLA compliance and the count and trend of tickets across statuses, teams and severities. The top row gives open tickets and active findings per severity.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-15.png" alt="Remediation History dashboard with open tickets per severity, Key Metrics Over Time, Active Tickets Progress Over Time and Open Tickets by Current Status" loading="lazy">
+        <div class="screenshot-caption">Remediation History.</div>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-16.png" alt="943 critical, 5,441 high, 19,740 medium and 87,302 low open tickets with their active findings" loading="lazy">
+        <div class="screenshot-caption">Open tickets and active findings per severity.</div>
+      </div>
+      <ul class="step-list">
+        <li>Scroll down to <strong>Key Metrics Over Time</strong>, <strong>Active Tickets Progress Over Time</strong> and <strong>Open Tickets by Current Status</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-17.png" alt="Key Metrics Over Time (total open tickets, active tickets, tickets over SLA), Active Tickets Progress Over Time by severity, Open Tickets by Current Status" loading="lazy">
+        <div class="screenshot-caption">Trends: are tickets over SLA going down, and are remediations keeping up with discoveries?</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Key Metrics Over Time</strong> tracks measures such as MTTR and open tickets over SLA, to show where the remediation process needs work. <strong>Active Tickets Progress Over Time</strong> compares discovered and remediated findings by severity, to show whether remediation keeps up with new vulnerabilities.</p></div>
+      <ul class="step-list">
+        <li>Scroll to the bottom: <strong>Analyze Remediation Work</strong> compares teams by efficiency and SLA compliance.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-18.png" alt="Analyze Remediation Work: per ticket assignee, % total tickets over SLA, total tickets over SLA and total open tickets for March and April 2026" loading="lazy">
+        <div class="screenshot-caption">Team by team: who is meeting SLAs?</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>Risk</strong> for a bird’s-eye view of risk across the organization.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-19.png" alt="Risk page: overall risk 4.35 (up 0.9% from last month), key metrics over time, findings by source names and by asset type with average risk" loading="lazy">
+        <div class="screenshot-caption">Overall risk and where it comes from.</div>
+      </div>
+      <ul class="step-list">
+        <li>Select <strong>Pivot</strong> to pivot across data points, for example active findings and tickets by assignee.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7-20.png" alt="Explore Vulnerabilities pivot: active findings and open tickets by severity, and per ticket assignee active findings, active tickets and new tickets in the last 7 days" loading="lazy">
+        <div class="screenshot-caption">A pivot of findings and tickets by team.</div>
+      </div>
+      <div class="socratic-block analyst-block soc-open" id="an-lab7-t3">
+        <div class="socratic-header">
+          <span class="socratic-icon">🔎</span>
+          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
+        </div>
+        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
+        <ul class="socratic-questions">
+          <li>Which team has the highest share of tickets over SLA?
+            <div class="answer-area" data-section="lab7-t3-a1">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Analyze Remediation Work</strong>: % Total Tickets Over SLA per assignee (Desktop Administration, 52.88% in March and 58.36% in April in the screenshot).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What is the ratio of findings to tickets on the Overview page?
+            <div class="answer-area" data-section="lab7-t3-a2">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
+                  <div class="model-answer-text">The link between the two circles (28.03 : 1 in the screenshot).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>What is the overall risk, and is it going up or down?
+            <div class="answer-area" data-section="lab7-t3-a3">
+              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
+                  <div class="model-answer-text"><strong>Risk › Overall Risk</strong> (4.35, up 0.9% from last month in the screenshot).</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You read the Overview, Remediation History, Risk and Pivot pages.</p></div>
+        </div>
+      </div>
+
+      <div class="recap-block">
+        <span class="recap-label">LAB 7 COMPLETE</span>
+        <p class="recap-item">✓ You saw how CVSS, EPSS and your context combine into one score.</p>
+        <p class="recap-item">✓ You filtered findings and read a score explanation.</p>
+        <p class="recap-item">✓ You traced a ticket to its grouping rule, findings, assets and exception.</p>
+        <p class="recap-item">✓ You tracked remediation, SLAs and risk on the dashboards.</p>
+      </div>
+
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text">Fix by <strong>risk</strong>, not by CVSS: the score blends CVSS and EPSS with your context (PCI, exploited, public-facing; firewall, EDR). <strong>Grouping rules</strong> turn findings into <strong>tickets</strong> (one fix, one owner, one SLA), and <strong>Remediation History</strong>, <strong>Risk</strong> and <strong>Pivot</strong> show whether the work is keeping up.</div>
+        </div>
+      </div>
+
+      <div class="lesson-tools">
+        <div class="lesson-tools-grid">
+          <div>
+            <div class="tool-label">ASK A QUESTION</div>
+            <textarea class="tool-textarea" id="q-lab7" placeholder="What are you unsure about?" rows="3"></textarea>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab7','Lab 7: Exposure Management: Vulnerabilities')">Add Question</button></div>
+          </div>
+          <div>
+            <div class="tool-label">ADD A NOTE</div>
+            <textarea class="tool-textarea" id="note-lab7" placeholder="Write a note for this section..." rows="3"></textarea>
+            <div class="tool-row"><button class="btn-add-q" onclick="addNote('lab7')">+ Add Note</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-col -->
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a href="index.html" class="hub-link">← EDU-250 Lab Hub</a>
+    </div>
+    <!-- sidebar:begin top -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB TOPOLOGY</div>
+      <div class="sidebar-topology">
+        <img src="screenshots/topology.png" alt="Lab topology: the Corp: Client PC runs Zscaler Client Connector and reaches the Internet through the Zscaler cloud; sign-in goes through ZIdentity; the admin portals are reached from a browser" title="Click to expand">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">PORTAL CREDENTIALS</div>
+      <div class="sidebar-cred-list">
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Solutions Demo Center<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value d-login">&lt;Username&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value var-pass">&lt;Password&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- sidebar:end top -->
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB PROGRESS</div>
+      <ul class="progress-list">
+        <li class="progress-item"><input type="checkbox" id="chk-lab7-1" onchange="toggleDone(this)"><label for="chk-lab7-1">Task 7.1: Scoring and findings reviewed</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab7-2" onchange="toggleDone(this)"><label for="chk-lab7-2">Task 7.2: Ticket traced to its rule</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab7-3" onchange="toggleDone(this)"><label for="chk-lab7-3">Task 7.3: Dashboards read</label></li>
+      </ul>
+    </div>
+    <!-- sidebar:begin refs -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">REFERENCE LINKS</div>
+      <div class="ref-links">
+        <div class="ref-group">
+          <div class="ref-group-label">Task 7.1 · Scoring and findings</div>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/understanding-severity-scores" target="_blank" rel="noopener noreferrer" title="Why CVSS and EPSS alone fall short, and how the base score and risk and mitigating factors combine">Understanding Severity Scores</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/configuring-severity-scores" target="_blank" rel="noopener noreferrer" title="The Settings › Score page you read in Task 7.1">Configuring Severity Scores</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/about-findings" target="_blank" rel="noopener noreferrer" title="The Findings page and how to prioritize with risk-driven insights">About Findings</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/viewing-findings-uvm" target="_blank" rel="noopener noreferrer" title="A finding’s details, including the Score Explanation">Viewing Findings in UVM</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 7.2 · Tickets</div>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/about-tickets" target="_blank" rel="noopener noreferrer" title="Tickets as single work items that group findings, and their fields, including Risk Mass">About Tickets</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/viewing-managing-tickets-uvm" target="_blank" rel="noopener noreferrer" title="The ticket drawer’s tabs: details, findings, assets and exceptions">Viewing &amp; Managing Tickets in UVM</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/configuring-grouping-rules" target="_blank" rel="noopener noreferrer" title="The If/Then grouping rules that build tickets, like the one you open in Task 7.2">Configuring Grouping Rules</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/understanding-exception-requests" target="_blank" rel="noopener noreferrer" title="Why and how teams ask for more time or accept the risk on a ticket">Understanding Exception Requests</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 7.3 · Dashboards</div>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/viewing-overview-dashboard" target="_blank" rel="noopener noreferrer" title="The Overview page: findings, tickets and assets at a glance">Viewing the Overview Dashboard</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/viewing-remediation-history-dashboard" target="_blank" rel="noopener noreferrer" title="Remediation History widgets, including how “over SLA” is counted">Viewing the Remediation History Dashboard</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/viewing-risk-dashboard" target="_blank" rel="noopener noreferrer" title="The Risk page: overall risk and its trend">Viewing the Risk Dashboard</a>
+          <a class="ref-link" href="https://help.zscaler.com/uvm/understanding-uvm-measurement-terminology" target="_blank" rel="noopener noreferrer" title="Definitions of the measures on the dashboards, such as Risk Mass and over SLA">Understanding UVM Measurement Terminology</a>
+        </div>
+        <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
+      </div>
+    </div>
+    <!-- sidebar:end refs -->
+
+    <div class="quick-ref" id="quick-ref">
+      <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
+      <div class="qr-body">
+        <div class="qr-item"><div class="qr-term">CVSS</div><div class="qr-def">Common Vulnerability Scoring System: technical severity from 0 to 10.</div></div>
+        <div class="qr-item"><div class="qr-term">EPSS</div><div class="qr-def">Exploit Prediction Scoring System: the probability of exploitation in the next 30 days.</div></div>
+        <div class="qr-item"><div class="qr-term">Base score</div><div class="qr-def">The part of a finding’s score from its own inputs (CVSS, EPSS, original severity).</div></div>
+        <div class="qr-item"><div class="qr-term">Risk / mitigating factor</div><div class="qr-def">Context that raises (Is PCI, Known Exploited) or lowers (Behind Firewall, Has EDR) a score.</div></div>
+        <div class="qr-item"><div class="qr-term">Ticket</div><div class="qr-def">A work item that groups related findings so one team can fix them in one change.</div></div>
+        <div class="qr-item"><div class="qr-term">Grouping rule</div><div class="qr-def">The If/Then rule that decides which findings go into which ticket.</div></div>
+        <div class="qr-item"><div class="qr-term">SLA</div><div class="qr-def">Service level agreement: the date by which a ticket should be fixed.</div></div>
+        <div class="qr-item"><div class="qr-term">Exception request</div><div class="qr-def">A request to extend a ticket’s SLA or accept its risk.</div></div>
+        <div class="qr-item"><div class="qr-term">MTTR</div><div class="qr-def">Mean time to remediate.</div></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="page-nav">
+  <a class="page-nav-btn page-nav-prev" href="lab6.html">
+    <span class="page-nav-label">← PREVIOUS</span>
+    <span class="page-nav-title">Lab 6: Exposure Management: Assets</span>
+  </a>
+  <div class="page-nav-message">Machines are covered. Next, the identities attackers log in with.</div>
+  <a class="page-nav-btn page-nav-next" href="lab8.html">
+    <span class="page-nav-label">NEXT →</span>
+    <span class="page-nav-title">Lab 8: Identity Protection</span>
+  </a>
+</div>
+
+<footer>
+  <span>EDU-250 · Security Operations · Hands-On Lab Guide</span>
+  <span>Lab 7: Exposure Management: Vulnerabilities</span>
+</footer>
+
+<script>
+const CONFIG_KEY='edu250-sdc-lab-config';
+const COLLAPSE_KEY='edu250-config-collapsed';
+const LOGIN_PH='<Username>';
+const PASS_PH='<Password>';
+function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
+function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
+(function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
+function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(COLLAPSE_KEY,collapsed?'1':'0');}catch(e){}}
+function updateToggleSummary(){var login=document.getElementById('login-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=login?' — '+login:'';}
+function loadConfig(){try{var cfg=readCfg();document.getElementById('login-input').value=cfg.login||'';document.getElementById('pass-input').value=cfg.pass||'';if(localStorage.getItem(COLLAPSE_KEY)==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');panel.classList.add('collapsed');btn.innerHTML='<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand';}}catch(e){}applyConfig();}
+function saveConfig(){var cfg={login:document.getElementById('login-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
+function clearConfig(){['login-input','pass-input'].forEach(function(id){document.getElementById(id).value='';});try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
+function applyConfig(){
+  var own=document.getElementById('login-input').value.trim();var pass=document.getElementById('pass-input').value.trim();
+  var login=own||LOGIN_PH;var known=!!own;
+  document.querySelectorAll('.d-login').forEach(function(el){el.textContent=login;el.classList.toggle('filled',known);});
+  document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent=PASS_PH;el.classList.remove('filled');}});
+  var rid=own?own.split('@')[0].replace(/[^A-Za-z0-9]/g,'').toLowerCase():'';
+  document.querySelectorAll('.d-recon').forEach(function(el){el.textContent=rid?'sdcuser_'+rid:'sdcuser_<your-id>';el.classList.toggle('filled',!!rid);});
+}
+function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
+['login-input','pass-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
+
+const PAGE_KEY='edu-250-lab-lab7';
+const SECTIONS={'lab0': 'Lab 0: Get Started', 'lab1': 'Lab 1: Navigating the Deception Portal', 'lab2': 'Lab 2: Deception-Based Active Defense', 'lab3': 'Lab 3: AI Attack Simulation', 'lab4': 'Lab 4: Agentic SecOps Core', 'lab5': 'Lab 5: Log Search', 'lab6': 'Lab 6: Exposure Management: Assets', 'lab7': 'Lab 7: Exposure Management: Vulnerabilities', 'lab8': 'Lab 8: Identity Protection', 'lab9': 'Lab 9: SOC Capstone'};
+
+function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
+document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
+function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}
+function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide':(btn.dataset.label||'💡 See Model Answer');}
+function getQArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-questions')||'[]');}
+function saveQArr(qs){localStorage.setItem(PAGE_KEY+'-questions',JSON.stringify(qs));}
+function addQuestion(key,sectionName){var ta=document.getElementById('q-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var qs=getQArr();qs.push({id:Date.now(),section:key,sectionName:sectionName,text:text});saveQArr(qs);ta.value='';renderQPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('qpanel-body').classList.contains('open'))toggleQPanel();}
+function deleteQuestion(id){saveQArr(getQArr().filter(function(q){return q.id!==id;}));renderQPanel();}
+function toggleQPanel(){var body=document.getElementById('qpanel-body');var header=document.getElementById('qpanel-header');var chevron=document.getElementById('qpanel-chevron');var open=body.classList.toggle('open');header.classList.toggle('open',open);chevron.textContent=open?'▴':'▾';localStorage.setItem(PAGE_KEY+'-qpanel-open',open);}
+function renderQPanel(){var qs=getQArr();var count=document.getElementById('qpanel-count');if(count){count.textContent=qs.length;count.style.display=qs.length?'inline':'none';}var hint=document.querySelector('.qpanel-hint');if(hint)hint.textContent=qs.length?'— '+qs.length+' question'+(qs.length>1?'s':'')+', click to expand':'— click to expand';var body=document.getElementById('qpanel-body');if(!body)return;if(!qs.length){body.innerHTML='<p class="panel-empty">No questions yet. Add one below each section.</p>';return;}var groups={};Object.keys(SECTIONS).forEach(function(k){groups[k]=[];});qs.forEach(function(q){if(groups[q.section])groups[q.section].push(q);});var html='';var num=0;Object.entries(groups).forEach(function(e){var key=e[0];var items=e[1];if(!items.length)return;html+='<div class="q-group"><div class="q-group-label">'+SECTIONS[key]+'</div>';items.forEach(function(q){num++;html+='<div class="q-item"><div class="q-num">'+num+'</div><div class="q-text">'+q.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><button class="q-del" onclick="deleteQuestion('+q.id+')" title="Remove">−</button></div>';});html+='</div>';});body.innerHTML=html;}
+function getNotesArr(){return JSON.parse(localStorage.getItem(PAGE_KEY+'-notes')||'[]');}
+function saveNotesArr(ns){localStorage.setItem(PAGE_KEY+'-notes',JSON.stringify(ns));}
+function addNote(key){var ta=document.getElementById('note-'+key);var text=ta.value.trim();if(!text){ta.focus();return;}var ns=getNotesArr();var name=SECTIONS[key]||key;ns.push({id:Date.now(),section:key,sectionName:name,text:text});saveNotesArr(ns);ta.value='';renderNotesPanel();window.scrollTo({top:0,behavior:'smooth'});if(!document.getElementById('notes-panel-body').classList.contains('open'))toggleNotesPanel();}
+function deleteNote(id){saveNotesArr(getNotesArr().filter(function(n){return n.id!==id;}));renderNotesPanel();}
+function toggleNotesPanel(){var body=document.getElementById('notes-panel-body');var header=document.getElementById('notes-panel-header');var chevron=document.getElementById('notes-panel-chevron');var open=body.classList.toggle('open');header.classList.toggle('open',open);chevron.textContent=open?'▴':'▾';localStorage.setItem(PAGE_KEY+'-notes-panel-open',open);}
+function renderNotesPanel(){var ns=getNotesArr();var count=document.getElementById('notes-panel-count');if(count){count.textContent=ns.length;count.style.display=ns.length?'inline':'none';}var hint=document.querySelector('.notes-panel-hint');if(hint)hint.textContent=ns.length?'— '+ns.length+' note'+(ns.length>1?'s':'')+', click to expand':'— click to expand';var body=document.getElementById('notes-panel-body');if(!body)return;if(!ns.length){body.innerHTML='<p class="panel-empty">No notes yet. Add one below each section.</p>';return;}var groups={};Object.keys(SECTIONS).forEach(function(k){groups[k]=[];});ns.forEach(function(n){if(groups[n.section])groups[n.section].push(n);});var html='';var num=0;Object.entries(groups).forEach(function(e){var key=e[0];var items=e[1];if(!items.length)return;html+='<div class="q-group"><div class="q-group-label">'+SECTIONS[key]+'</div>';items.forEach(function(n){num++;html+='<div class="q-item"><div class="q-num">'+num+'</div><div class="q-text">'+n.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><button class="q-del" onclick="deleteNote('+n.id+')" title="Remove">−</button></div>';});html+='</div>';});body.innerHTML=html;}
+function toggleDone(cb){localStorage.setItem(PAGE_KEY+'-chk-'+cb.id, cb.checked);cb.closest('.progress-item').classList.toggle('done',cb.checked);}
+function initChecks(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){var saved=localStorage.getItem(PAGE_KEY+'-chk-'+cb.id);if(saved==='true'){cb.checked=true;cb.closest('.progress-item').classList.add('done');}});}
+function copyToClipboard(text,btn){navigator.clipboard.writeText(text).then(function(){btn.classList.add('copied');btn.textContent='✓';setTimeout(function(){btn.classList.remove('copied');btn.textContent='⎘';},1500);}).catch(function(){});}
+function injectCopyButtons(){var selectors=['.step-list > li code','.sub-steps li code','.task-block code','.config-derived code'];document.querySelectorAll(selectors.join(',')).forEach(function(code){if(code.closest('.callout'))return;if(code.nextElementSibling&&code.nextElementSibling.classList.contains('copy-inline'))return;var text=code.textContent.trim();if(text.length<2)return;if(/^(Ctrl|Cmd|Alt)\+/.test(text))return;var btn=document.createElement('button');btn.className='copy-inline';btn.title='Copy';btn.textContent='⎘';btn.addEventListener('click',function(e){e.stopPropagation();copyToClipboard(code.textContent.trim(),btn);});code.after(btn);});}
+function initLightbox(){var lb=document.createElement('div');lb.className='img-lightbox';lb.innerHTML='<button class="img-lightbox-close" title="Close (Esc)">✕</button><img src="" alt="">';document.body.appendChild(lb);var lbImg=lb.querySelector('img');function open(src,alt){lbImg.src=src;lbImg.alt=alt||'';lb.classList.add('active');document.body.style.overflow='hidden';}function close(){lb.classList.remove('active');document.body.style.overflow='';}lb.addEventListener('click',function(e){if(e.target===lb||e.target===lb.querySelector('.img-lightbox-close'))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){open(img.src,img.alt);});});}
+document.addEventListener('DOMContentLoaded',function(){
+  loadConfig();updateToggleSummary();updateSidebarOffset();
+  renderQPanel();renderNotesPanel();initChecks();
+  injectCopyButtons();initLightbox();
+  document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='1')tc.classList.add('open');else if(saved==='0')tc.classList.remove('open');});
+  if(localStorage.getItem(PAGE_KEY+'-qpanel-open')==='true'){document.getElementById('qpanel-body').classList.add('open');document.getElementById('qpanel-header').classList.add('open');document.getElementById('qpanel-chevron').textContent='▴';}
+  if(localStorage.getItem(PAGE_KEY+'-notes-panel-open')==='true'){document.getElementById('notes-panel-body').classList.add('open');document.getElementById('notes-panel-header').classList.add('open');document.getElementById('notes-panel-chevron').textContent='▴';}
+  document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent=sb.dataset.label||'💡 See Model Answer';}}catch(e){}});
+  document.body.style.transition='opacity 0.3s ease';document.body.style.opacity='1';sessionStorage.setItem('pt','1');
+});
+/* EXPORT MY WORK: .txt = the student's own work; Print / PDF (and Ctrl+P) = the whole lab with that work included */
+var COURSE_NAME='EDU-250 · Security Operations';
+function labTitle(){return document.title.replace(/\s+—\s+EDU-250\s*$/,'');}
+function escHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tenantFqdn(){try{var c=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return c&&c.fqdn?String(c.fqdn):'';}catch(e){return '';}}
+function savedAnswer(area){var s=null;try{s=localStorage.getItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}return s&&s.trim()?s.trim():'';}
+function collectMyWork(){var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var saved=savedAnswer(area);if(!saved)return;var q='',li=area.closest('li');if(li){var c=li.cloneNode(true);c.querySelectorAll('.answer-area,.pr-only').forEach(function(a){a.remove();});q=c.textContent.replace(/\s+/g,' ').trim();}ans.push({n:i+1,q:q,a:saved});});return {qs:getQArr(),ns:getNotesArr(),ans:ans};}
+function hasMyWork(w){return w.qs.length+w.ns.length+w.ans.length>0;}
+function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
+function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
+  L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
+  function list(title,items){L.push(title+' ('+items.length+')',rule);if(!items.length)L.push('None saved.');items.forEach(function(it,i){var n=(i+1)+'. ';L.push(n+ind(it.text,'   '));});L.push('');}
+  list('MY QUESTIONS',w.qs);list('MY NOTES',w.ns);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
+  w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
+  return L.join(NL);}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-250_'+PAGE_KEY.replace(/^edu-250-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
+/* print: add the student's work into the page just before printing, take it out again afterwards */
+function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}
+function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenantFqdn(),col=document.querySelector('.content-col');if(!col)return;
+  /* never print the student's tenant password: show the placeholder while printing */
+  col.querySelectorAll('.var-pass.filled').forEach(function(el){el.setAttribute('data-pr-pass',el.textContent);el.textContent='<Password>';el.classList.remove('filled');});
+  var head=document.createElement('div');head.className='pr-only pr-head';
+  head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
+  col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.socratic-block .answer-area').forEach(function(area){var saved=savedAnswer(area);var d=document.createElement('div');d.className='pr-only pr-answer'+(saved?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(saved?escHTML(saved):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
+  function list(title,items){var h='<h3>'+title+' ('+items.length+')</h3>';if(!items.length)return h+'<p class="pr-empty">None saved.</p>';h+='<ol class="pr-list">';items.forEach(function(it){h+='<li>'+escHTML(it.text)+'</li>';});return h+'</ol>';}
+  var html=list('My Questions',w.qs)+list('My Notes',w.ns);
+  var groups=document.querySelectorAll('.sidebar .ref-group');
+  if(groups.length){html+='<h3>Reference Links</h3>';groups.forEach(function(g){var lab=g.querySelector('.ref-group-label');html+='<div class="pr-ref-group">'+(lab?'<div class="pr-ref-label">'+escHTML(lab.textContent)+'</div>':'');g.querySelectorAll('a.ref-link').forEach(function(a){html+='<div class="pr-ref"><a href="'+escHTML(a.href)+'">'+escHTML(a.textContent)+'</a><span>'+escHTML(a.href)+'</span></div>';});html+='</div>';});}
+  var mw=document.createElement('div');mw.className='pr-only pr-mywork';mw.innerHTML=html;
+  var tools=document.querySelector('.content-col .lesson-tools');if(tools)tools.parentNode.insertBefore(mw,tools.nextSibling);else col.appendChild(mw);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});}
+window.addEventListener('beforeprint',buildPrintBlocks);
+window.addEventListener('afterprint',removePrintBlocks);
+/* the button waits for every screenshot to load first, so none print blank */
+function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
+function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
+   The Lab Configuration values, Lab Progress ticks and other labs are not touched. */
+function plural(n,word){return n+' '+word+(n===1?'':'s');}
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.lesson-tools .tool-textarea, .answer-textarea:not([disabled])')).some(function(t){return t.value.trim();});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.qs.length)parts.push(plural(w.qs.length,'question'));if(w.ns.length)parts.push(plural(w.ns.length,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
+  if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
+  var what=parts.length?(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]):'the text you typed';
+  document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
+  document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
+function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
+function clearMyWork(){try{localStorage.removeItem(PAGE_KEY+'-questions');localStorage.removeItem(PAGE_KEY+'-notes');}catch(e){}
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(PAGE_KEY+'-socans-'+area.dataset.section);}catch(e){}
+    var ta=area.querySelector('.answer-textarea');if(ta){ta.value='';ta.disabled=false;}
+    var ab=area.querySelector('.btn-add-answer');if(ab){ab.disabled=false;ab.textContent='+ Add My Answer';}
+    var sb=area.querySelector('.btn-see-answer');if(sb){sb.disabled=true;sb.textContent='🔒 See Model Answer';}
+    var ma=area.querySelector('.model-answers');if(ma)ma.style.display='none';});
+  document.querySelectorAll('.lesson-tools .tool-textarea').forEach(function(t){t.value='';});
+  renderQPanel();renderNotesPanel();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
+</script>
+<script id="sidebar-js">
+/* SIDEBAR (add_sidebar.py): credential accordion + copy, config-linked values, topology click-to-zoom */
+function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
+function sbFlash(btn,ok){btn.textContent=ok?'\u2713':'\u2014';btn.title=ok?'Copied':'Fill in the Lab Configuration panel first';clearTimeout(btn._sbT);btn._sbT=setTimeout(function(){btn.textContent='\u2398';btn.title='Copy';},1400);}
+function sbFallbackCopy(v){try{var ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function copySCred(btn){var code=btn.parentElement.querySelector('code');var v=code?code.textContent.trim():'';if(!v||/[<>]|##/.test(v)){sbFlash(btn,false);return;}var fb=function(){sbFlash(btn,sbFallbackCopy(v));};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){sbFlash(btn,true);},fb);}else{fb();}}
+(function(){
+  function cfgVal(id){var el=document.getElementById(id);if(el&&'value' in el)return (el.value||'').trim();try{var c=JSON.parse(localStorage.getItem(typeof CONFIG_KEY!=='undefined'?CONFIG_KEY:'')||'{}');return String(c[id.replace(/-input$/,'')]||'').trim();}catch(e){return '';}}
+  function sync(){document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){if(el.dataset.sbPh===undefined)el.dataset.sbPh=el.textContent;var v=cfgVal(el.getAttribute('data-sb-input'));el.textContent=v||el.dataset.sbPh;el.classList.toggle('filled',!!v);});document.querySelectorAll('.sidebar .scr-value').forEach(function(el){el.title=el.textContent;});}
+  window.sbSyncSidebar=sync;
+  if(typeof window.applyConfig==='function'){var orig=window.applyConfig;window.applyConfig=function(){var r=orig.apply(this,arguments);sync();return r;};}
+  var ids={};document.querySelectorAll('.sidebar [data-sb-input]').forEach(function(el){ids[el.getAttribute('data-sb-input')]=1;});
+  Object.keys(ids).forEach(function(id){var inp=document.getElementById(id);if(inp)inp.addEventListener('input',sync);});
+  window.addEventListener('storage',sync);
+  sync();
+  document.querySelectorAll('.sidebar-topology img').forEach(function(img){img.addEventListener('click',function(){var lb=document.querySelector('.img-lightbox');if(!lb){window.open(img.src,'_blank','noopener');return;}var li=lb.querySelector('img');li.src=img.src;li.alt=img.alt;lb.classList.add('active');document.body.style.overflow='hidden';});});
+})();
+</script>
+</body>
+</html>

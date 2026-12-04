@@ -1,0 +1,198 @@
+{
+ "ref_base": "https://help.zscaler.com",
+ "ref_foot": "Zscaler Help Portal · opens in a new tab",
+ "topology": {"src": "screenshots/topology.png", "alt": "Lab topology: the Corp: Client PC runs Zscaler Client Connector and reaches the Internet through the Zscaler cloud; sign-in goes through ZIdentity; the admin portals are reached from a browser"},
+ "environment": [
+  {"id": "corp-pc", "name": "Corp: Client PC (Skytap VM)", "rows": [
+   {"label": "Where", "value": "Left frame of your Skytap lab window", "copy": false},
+   {"label": "Has", "value": "Web browser, Zscaler Client Connector", "copy": false}]},
+  {"id": "sdc", "name": "Solutions Demo Center (SDC)", "rows": [
+   {"label": "URL", "value": "https://sdc.zslogin.net"},
+   {"label": "Tiles", "value": "Deception (Labs 1–3) · SecOps Platform (Labs 4–9)", "copy": false}]}
+ ],
+ "accounts": {
+  "sdc": {"name": "Solutions Demo Center", "rows": [
+   {"label": "User", "value": "<Username>", "class": "d-login"},
+   {"label": "Pass", "value": "<Password>", "class": "var-pass"}]}
+ },
+ "pages": {
+  "lab0": {"topology": true, "environment": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 0.2 · Sign in and the consoles", "links": [
+    {"href": "/authentication-service/what-authentication-service", "text": "What Is Authentication Service?",
+     "tip": "The sign-in service behind the ZIdentity dashboard you land on in Task 0.2 (Zscaler Help now calls ZIdentity Authentication Service)"},
+    {"href": "/deception/accessing-and-navigating-zscaler-deception-admin-portal", "text": "Accessing and Navigating the Deception Admin Portal",
+     "tip": "Opening Deception from its tile and finding your way around its menus, including Investigate and Orchestrate"},
+    {"href": "/deception/what-zscaler-deception", "text": "What Is Zscaler Deception?",
+     "tip": "What Deception is and why decoys catch attackers: the console you use in Labs 1–3"},
+    {"href": "/unified/what-agentic-security-operations-platform", "text": "What Is the Agentic Security Operations Platform?",
+     "tip": "The platform behind the SecOps Platform tile: SOC Workbench, assets, vulnerabilities and identities (Labs 4–9)"}]}]},
+  "lab1": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 1.1 · Investigate dashboard", "links": [
+    {"href": "/deception/viewing-investigate-dashboard", "text": "Viewing the Investigate Dashboard",
+     "tip": "The dashboard you explore in Task 1.1: built-in and saved queries, the query builder and the chronology slider along the bottom"},
+    {"href": "/deception/understanding-and-building-queries", "text": "Understanding and Building Queries",
+     "tip": "The query language behind the Filters bar; you use it in Lab 2 to find your own decoy event"}]},
+   {"label": "Task 1.1 · Attacker details and actions", "links": [
+    {"href": "/deception/viewing-extended-details", "text": "Viewing Extended Details",
+     "tip": "What View Extended Details opens: the ThreatParse, Chronology, Network and Event Logs tabs, plus evidence downloads"},
+    {"href": "/deception/viewing-threatparse-details", "text": "Viewing ThreatParse Details",
+     "tip": "How ThreatParse summarizes an attacker's activity in plain English and what it shows for each threat"},
+    {"href": "/deception/viewing-managing-event-logs", "text": "Viewing and Managing Event Logs",
+     "tip": "The Event Logs tab: its columns, searching and exporting events, and actions such as Mark as safe"},
+    {"href": "/deception/viewing-attack-chronology-details", "text": "Viewing Attack Chronology Details",
+     "tip": "The Chronology tab's temporal overview and heatmap of an attacker's activity"},
+    {"href": "/deception/controlling-threat-events", "text": "Controlling Threat Events",
+     "tip": "The Actions menu in the attacker details pane: contain, mark as safe, blocklist or delete"}]},
+   {"label": "Task 1.2 · Orchestrate", "links": [
+    {"href": "/deception/about-orchestrate", "text": "About Orchestrate",
+     "tip": "The Orchestrate menu as a whole: rules, integrations, API tokens, event templates and more"},
+    {"href": "/deception/about-orchestration-rules", "text": "About Orchestration Rules",
+     "tip": "The Rules page: what each column shows and what Pause orchestration means"},
+    {"href": "/deception/about-siem-integrations", "text": "About SIEM Integrations",
+     "tip": "The SIEM Integrations page you open in Task 1.2"},
+    {"href": "/deception/about-deception-api-token-management", "text": "About Deception API Token Management",
+     "tip": "API tokens for programmatic access, for example to deploy decoys or manage event logs and evidence"},
+    {"href": "/deception/about-containment-integration", "text": "About Containment Integration",
+     "tip": "The Containment page: the Zscaler and third-party tools Deception can use to contain attackers"},
+    {"href": "/deception/about-service-connectors", "text": "About Service Connectors",
+     "tip": "The Service Connectors page you open in Task 1.2"}]}]},
+  "lab2": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 2.2 · Find your recon event", "links": [
+    {"href": "/deception/about-investigate", "text": "About Investigate",
+     "tip": "The Investigate module and an attacker’s summary pane, with the ThreatParse rules the attacker triggered"},
+    {"href": "/deception/understanding-and-building-queries", "text": "Understanding and Building Queries",
+     "tip": "The query language behind decoy.name is \"…\": fields, operators and examples"},
+    {"href": "/deception/viewing-threatparse-details", "text": "Viewing ThreatParse Details",
+     "tip": "Reading a ThreatParse item: description, MITRE ATT&CK mapping, summary and important fields"},
+    {"href": "/deception/viewing-managing-event-logs", "text": "Viewing and Managing Event Logs",
+     "tip": "The Event Logs tab: columns, searching and the event details where recon.post_data appears"}]}]},
+  "lab3": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 3.3 · Read the detections", "links": [
+    {"href": "/deception/viewing-threatparse-details", "text": "Viewing ThreatParse Details",
+     "tip": "What each detection in the Admin Portal’s ThreatParse list shows when you open it"},
+    {"href": "/deception/about-threatparse-rules", "text": "About ThreatParse Rules",
+     "tip": "The rules that turn decoy events into ThreatParse detections such as Kerberoasting or a GenAI prompt"}]},
+   {"label": "Task 3.3 · Automated response", "links": [
+    {"href": "/deception/about-orchestration-rules", "text": "About Orchestration Rules",
+     "tip": "The Rules page you review at the end of the task: conditions and the tasks they run"},
+    {"href": "/deception/containment-configuration-guide-private-access", "text": "Containment Configuration Guide for Private Access",
+     "tip": "How the ZPA containment used by the “ZPA containment rule” is set up"}]}]},
+  "lab4": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 4.1 · Agentic SOC overview", "links": [
+    {"href": "/agentic-soc/what-zscaler-agentic-soc", "text": "What Is Zscaler Agentic SOC?",
+     "tip": "Agentic SOC in brief, including automated correlation of alerts into incidents"},
+    {"href": "/agentic-soc/about-soc-workbench-dashboard", "text": "About the SOC Workbench Dashboard",
+     "tip": "The overview you read in Task 4.1"},
+    {"href": "/agentic-soc/about-agents", "text": "About Agents",
+     "tip": "The agent categories, including Correlation (linking alerts into incidents) and Triage (risk-scored verdicts)"}]},
+   {"label": "Task 4.2 · Incidents", "links": [
+    {"href": "/agentic-soc/about-incidents", "text": "About Incidents",
+     "tip": "What incidents are and how they give you context and a pivot to asset details"},
+    {"href": "/agentic-soc/viewing-incident-details", "text": "Viewing Incident Details",
+     "tip": "The tabs of an incident page and what each shows"},
+    {"href": "/agentic-soc/creating-custom-incident", "text": "Creating a Custom Incident",
+     "tip": "How custom incidents, like the insider-threat one (Type: Custom), are made from selected alerts"},
+    {"href": "/agentic-soc/about-assets-agentic-soc", "text": "About Assets in Agentic SOC",
+     "tip": "The asset record behind Affected Entities, including Risk Mass"}]},
+   {"label": "Task 4.3 · Alerts and scores", "links": [
+    {"href": "/agentic-soc/about-alerts", "text": "About Alerts",
+     "tip": "The alerts that make up an incident"},
+    {"href": "/agentic-soc/understanding-severity-scores", "text": "Understanding Severity Scores",
+     "tip": "How alert and incident severity scores work"},
+    {"href": "/agentic-soc/configuring-alert-scores", "text": "Configuring Alert Scores",
+     "tip": "Where the Score Calculation factors you read in Task 4.3 are configured"}]},
+   {"label": "Task 4.4 · Act on an incident", "links": [
+    {"href": "/agentic-soc/taking-action-incidents", "text": "Taking Action on Incidents",
+     "tip": "Setting verdicts and status and moving from investigation to resolution"}]}]},
+  "lab5": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Tasks 5.1–5.2 · Log Search", "links": [
+    {"href": "/unified/building-queries-and-searching-logs", "text": "Building Queries and Searching Logs",
+     "tip": "Explore › Logs: the basic query builder, field actions, Time Series and the Breakdown by pie chart"},
+    {"href": "/unified/using-queries-library", "text": "Using the Queries Library",
+     "tip": "The Library button on the Logs page: saved and ready-made queries"}]}]},
+  "lab6": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 6.1 · Assets", "links": [
+    {"href": "/aem/about-assets-aem", "text": "About Assets in AEM",
+     "tip": "The Assets page: unified, enriched assets and their fields, including Risk Mass"},
+    {"href": "/aem/viewing-managing-assets-aem", "text": "Viewing & Managing Assets in AEM",
+     "tip": "The asset panel’s tabs, including Asset Merging (the source records) and Findings"},
+    {"href": "/unified/what-data-unification", "text": "What Is Data Unification?",
+     "tip": "How records from many sources are merged into one asset"}]},
+   {"label": "Task 6.3 · Coverage and gaps", "links": [
+    {"href": "/aem/viewing-tool-coverage-and-gap-dashboard", "text": "Viewing the Tool Coverage and Gap Dashboard",
+     "tip": "Find Coverage Gap and Explore Coverage Overlaps, the two tiles you use in Task 6.3"},
+    {"href": "/aem/using-tool-coverage-policy", "text": "Using the Tool Coverage Policy",
+     "tip": "Policies that flag assets not covered by a critical tool, such as “CrowdStrike not Scanning Asset”"}]},
+   {"label": "Task 6.4 · Policies and tickets", "links": [
+    {"href": "/aem/configuring-asset-compliance-policies", "text": "Configuring Asset Compliance Policies",
+     "tip": "How policies create violations for out-of-compliance assets"},
+    {"href": "/aem/using-cmdb-hygiene-policy", "text": "Using the CMDB Hygiene Policy",
+     "tip": "The policy type behind “Mac Workstations Missing from CMDB”"},
+    {"href": "/aem/using-os-end-life-policy", "text": "Using the OS End of Life Policy",
+     "tip": "When an asset violates the End of Life Assets policy"},
+    {"href": "/aem/about-policy-violations", "text": "About Policy Violations",
+     "tip": "Policy violations by severity and policy name"},
+    {"href": "/aem/about-violation-tickets", "text": "About Violation Tickets",
+     "tip": "The Violation Tickets page: details, status, assignment and dispatch to tools such as Jira"}]}]},
+  "lab7": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 7.1 · Scoring and findings", "links": [
+    {"href": "/uvm/understanding-severity-scores", "text": "Understanding Severity Scores",
+     "tip": "Why CVSS and EPSS alone fall short, and how the base score and risk and mitigating factors combine"},
+    {"href": "/uvm/configuring-severity-scores", "text": "Configuring Severity Scores",
+     "tip": "The Settings › Score page you read in Task 7.1"},
+    {"href": "/uvm/about-findings", "text": "About Findings",
+     "tip": "The Findings page and how to prioritize with risk-driven insights"},
+    {"href": "/uvm/viewing-findings-uvm", "text": "Viewing Findings in UVM",
+     "tip": "A finding’s details, including the Score Explanation"}]},
+   {"label": "Task 7.2 · Tickets", "links": [
+    {"href": "/uvm/about-tickets", "text": "About Tickets",
+     "tip": "Tickets as single work items that group findings, and their fields, including Risk Mass"},
+    {"href": "/uvm/viewing-managing-tickets-uvm", "text": "Viewing & Managing Tickets in UVM",
+     "tip": "The ticket drawer’s tabs: details, findings, assets and exceptions"},
+    {"href": "/uvm/configuring-grouping-rules", "text": "Configuring Grouping Rules",
+     "tip": "The If/Then grouping rules that build tickets, like the one you open in Task 7.2"},
+    {"href": "/uvm/understanding-exception-requests", "text": "Understanding Exception Requests",
+     "tip": "Why and how teams ask for more time or accept the risk on a ticket"}]},
+   {"label": "Task 7.3 · Dashboards", "links": [
+    {"href": "/uvm/viewing-overview-dashboard", "text": "Viewing the Overview Dashboard",
+     "tip": "The Overview page: findings, tickets and assets at a glance"},
+    {"href": "/uvm/viewing-remediation-history-dashboard", "text": "Viewing the Remediation History Dashboard",
+     "tip": "Remediation History widgets, including how “over SLA” is counted"},
+    {"href": "/uvm/viewing-risk-dashboard", "text": "Viewing the Risk Dashboard",
+     "tip": "The Risk page: overall risk and its trend"},
+    {"href": "/uvm/understanding-uvm-measurement-terminology", "text": "Understanding UVM Measurement Terminology",
+     "tip": "Definitions of the measures on the dashboards, such as Risk Mass and over SLA"}]}]},
+  "lab8": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Task 8.1 · Identity risk", "links": [
+    {"href": "/identity-protection/what-identity-protection", "text": "What Is Identity Protection?",
+     "tip": "Identity Protection and how it works alongside UVM, AEM and the SOC Workbench"},
+    {"href": "/identity-protection/viewing-overview-dashboard", "text": "Viewing the Findings Overview Dashboard",
+     "tip": "The Findings Overview you read first, including exploitability and remediation ease"},
+    {"href": "/identity-protection/about-tenants", "text": "About Tenants",
+     "tip": "The Tenants page you use to find the riskiest tenant"},
+    {"href": "/identity-protection/viewing-tenant-details", "text": "Viewing Tenant Details",
+     "tip": "The tenant panel: details, identities and identity findings"},
+    {"href": "/identity-protection/about-identity-findings", "text": "About Identity Findings",
+     "tip": "The Identity Findings page and its filters"}]},
+   {"label": "Task 8.2 · Quick wins", "links": [
+    {"href": "/identity-protection/about-remediation-dashboard", "text": "About the Remediation Dashboard",
+     "tip": "The Remediation dashboard: critical findings by exploitability and remediation ease"},
+    {"href": "/identity-protection/viewing-identity-finding-details", "text": "Viewing Identity Finding Details",
+     "tip": "A finding’s details, affected identities and tenants, and remediation"}]},
+   {"label": "Task 8.3 · Users", "links": [
+    {"href": "/unified/about-users-agentic-security-operations-platform", "text": "About Users in the Agentic Security Operations Platform",
+     "tip": "The Users page you filter by SID"},
+    {"href": "/unified/viewing-user-details", "text": "Viewing User Details",
+     "tip": "The user panel you open at the end of Task 8.3"}]}]},
+  "lab9": {"topology": true, "accounts": ["sdc"], "refs": [
+   {"label": "Tasks 9.1–9.4 · Work the incident", "links": [
+    {"href": "/agentic-soc/viewing-incident-details", "text": "Viewing Incident Details",
+     "tip": "Every tab of the incident page you work through in the capstone"},
+    {"href": "/agentic-soc/taking-action-incidents", "text": "Taking Action on Incidents",
+     "tip": "Verdicts, status and the move from investigation to resolution"},
+    {"href": "/unified/building-queries-and-searching-logs", "text": "Building Queries and Searching Logs",
+     "tip": "For the optional log check on the C2 address"},
+    {"href": "/unified/about-playbooks", "text": "About Playbooks",
+     "tip": "Playbooks that automate response actions in the Agentic Security Operations Platform"}]}]}
+ }
+}
