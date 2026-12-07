@@ -2,7 +2,7 @@
  "ref_base": "https://endpoint-ai.zscaler.com",
  "ref_foot": "Endpoint AI Security docs · sign in to the console first · opens in a new tab",
  "labels": {"topology": "LAB TOPOLOGY", "environment": "LAB ENVIRONMENT", "credentials": "PORTAL CREDENTIALS", "refs": "REFERENCE LINKS"},
- "topology": {"src": "screenshots/topology.png", "alt": "One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, MCP and skill config and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote weather MCP server; you use the console as admin in a browser."},
+ "topology": {"src": "screenshots/topology.png", "alt": "One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser."},
  "environment": [
   {"id": "device", "name": "Your Windows device", "rows": [
    {"label": "OS", "value": "Windows 10/11 · lab VM or your own", "copy": false},
@@ -20,11 +20,7 @@
    {"label": "Org", "value": "<Organization>", "class": "var-org"},
    {"label": "User", "value": "<Login ID>", "class": "d-login"},
    {"label": "Pass", "value": "<Password>", "class": "var-pass"},
-   {"label": "Note", "note": "Or SSO, if your instructor set it up"}]},
-  "mcp": {"name": "Weather MCP server (Lab 1)", "rows": [
-   {"label": "URL", "value": "https://weather.labs.befearless.online/"},
-   {"label": "Token", "value": "<MCP bearer token>", "class": "var-token"},
-   {"label": "Note", "note": "Class use only: treat it like a password"}]}
+   {"label": "Note", "note": "Or SSO, if your instructor set it up"}]}
  },
  "pages": {
   "lab0": {"topology": true, "accounts": ["console", "agent"], "refs": [
@@ -45,7 +41,7 @@
      "tip": "The Devices list: OS, agent version, users, identity method and the Last seen heartbeat"},
     {"href": "/docs/deployment/verify-troubleshoot/", "text": "Verify & Troubleshoot",
      "tip": "What a healthy enrollment looks like (Active, recent Last seen) and fixes when it doesn't"}]}]},
-  "lab1": {"topology": true, "accounts": ["console", "mcp"], "refs": [
+  "lab1": {"topology": true, "accounts": ["console"], "refs": [
    {"label": "Task 1.1 · AI app activity", "links": [
     {"href": "/docs/dashboard/live-events/", "text": "Live Events",
      "tip": "Real-time events from AI agents: each one with its verdict and the patterns it matched"},
@@ -53,9 +49,12 @@
      "tip": "Agent sessions from the first prompt to the last tool call, as in this task's screenshot"},
     {"href": "/docs/dashboard/applications/", "text": "Applications",
      "tip": "The AI app inventory and its categories, including AI Coding Assistant"}]},
-   {"label": "Tasks 1.2–1.3 · MCP servers and skills", "links": [
-    {"href": "/docs/dashboard/ai-agents/", "text": "AI Agents",
-     "tip": "MCP server transports (HTTP/SSE remote, stdio local) and how skills are classified across the four pillars"}]},
+   {"label": "Task 1.2 · Remote MCP servers", "links": [
+    {"href": "/docs/dashboard/ai-agents/#mcp-servers", "text": "AI Agents › MCP Servers",
+     "tip": "Transport (HTTP/SSE remote vs stdio local), the Endpoint facet (Local/Private/External), Tools exposed and the Interface/Descriptions fingerprints"}]},
+   {"label": "Task 1.3 · Skills", "links": [
+    {"href": "/docs/dashboard/ai-agents/#skills", "text": "AI Agents › Skills",
+     "tip": "How skills are classified across the four pillars (Shape, Capability, Data sensitivity, Trust) and the scanner verdict"}]},
    {"label": "Task 1.4 · Local models", "links": [
     {"href": "/docs/dashboard/local-ai-models/", "text": "Local AI Models",
      "tip": "Local model discovery (Ollama, LM Studio, Hugging Face …) and UMI fingerprinting"},
@@ -70,20 +69,29 @@
    {"label": "Task 2.3 · Spoofed model", "links": [
     {"href": "/docs/dashboard/local-ai-models/", "text": "Local AI Models",
      "tip": "UMI fingerprinting and the Spoofed Identity finding"}]},
-   {"label": "Task 2.4 · Tampered skill", "links": [
-    {"href": "/docs/dashboard/ai-agents/", "text": "AI Agents",
-     "tip": "The skill detail: version selector across content versions, four pillars and the scanner verdict"}]}]},
+   {"label": "Tasks 2.4 & 2.6 · Malicious / tampered skills", "links": [
+    {"href": "/docs/dashboard/ai-agents/#skills", "text": "AI Agents › Skills",
+     "tip": "The four-pillar scan that flags a skill from its instructions, the version selector across content hashes, and the scanner verdict"}]},
+   {"label": "Task 2.5 · Poisoned MCP tool", "links": [
+    {"href": "/docs/dashboard/ai-agents/#mcp-servers", "text": "AI Agents › MCP Servers",
+     "tip": "A local stdio server, its Tools exposed descriptions, and the Descriptions fingerprint that catches a later rug-pull"}]}]},
   "lab3": {"topology": true, "accounts": ["console"], "refs": [
-   {"label": "Task 3.1 · Create the policy", "links": [
-    {"href": "/docs/policies/runtime-policies/", "text": "AI Runtime Policies",
-     "tip": "The policy builder: Assignments (Apply to all users or individual users), condition categories (Data Protection, Compliance …), When, verdicts, and the AI Agent and End-User messages"}]},
-   {"label": "Task 3.2 · Arm the policy", "links": [
+   {"label": "Task 3.1 · Block sensitive data", "links": [
+    {"href": "/docs/policies/runtime-policies/#creating-a-policy", "text": "AI Runtime Policies",
+     "tip": "The policy builder: Assignments (Apply to all users or individual users), condition categories, When, verdicts, and the AI Agent and End-User messages"}]},
+   {"label": "Task 3.2 · Block risky skills", "links": [
+    {"href": "/docs/policies/runtime-policies/#block-by-risk-profile", "text": "Block by Risk Profile",
+     "tip": "The Skills rule mode that blocks by what the scan found (Capability, Data handling …) instead of by name; needs agent 0.5.107+"}]},
+   {"label": "Task 3.3 · Block the MCP tool", "links": [
+    {"href": "/docs/policies/runtime-policies/#skills-and-mcp-server-rules", "text": "MCP Server rules & tool_input_text",
+     "tip": "Block a server by list or Block All, or write a Custom rule on tool_input_text / tool_output to block only the call that leaks a secret"},
     {"href": "/docs/policies/overview/", "text": "Policies & Settings Overview",
-     "tip": "How policies reach devices: at the next heartbeat, or at once with Refresh policy in the agent"},
-    {"href": "/docs/policies/setting-profiles/", "text": "Setting Profiles",
-     "tip": "Where the Heartbeat Interval is set (default 10 minutes)"}]},
-   {"label": "Task 3.3 · Find the Block", "links": [
+     "tip": "How policies reach devices: at the next heartbeat, or at once with Refresh policy in the agent"}]}]},
+  "lab4": {"topology": true, "accounts": ["console"], "refs": [
+   {"label": "Tasks 4.1–4.3 · The scorecard", "links": [
+    {"href": "/docs/dashboard/overview/", "text": "Overview",
+     "tip": "The tenant scorecard: the OWASP Top 10 for Agentic AI radar and the MITRE ATLAS Techniques card, each count clickable through to its events"},
     {"href": "/docs/dashboard/live-events/", "text": "Live Events",
-     "tip": "Filter events by verdict to find your Block"}]}]}
+     "tip": "Where a clicked scorecard category lands: the exact events behind the number"}]}]}
  }
 }

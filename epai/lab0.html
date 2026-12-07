@@ -196,13 +196,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <button class="config-copy-btn" onclick="copyConfigField('pass-input',this)" title="Copy">⎘</button>
         </div>
       </div>
-      <div class="config-field">
-        <label for="token-input">MCP bearer token</label>
-        <div class="config-field-row">
-          <input type="text" id="token-input" placeholder="weather MCP token, from your instructor" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('token-input',this)" title="Copy">⎘</button>
-        </div>
-      </div>
       <div class="config-actions">
         <button class="config-btn" onclick="saveConfig()">Save</button>
         <button class="config-btn secondary" onclick="clearConfig()">Clear</button>
@@ -337,7 +330,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
       <p>Your instructor gives you a temporary login for the admin console and the values the labs need.</p>
-      <div class="callout callout-note"><p><strong>Note:</strong> Type the values from your instructor into the <strong>Lab Configuration</strong> panel at the top of this page (Organization, Login ID, Password, MCP bearer token) and select <strong>Save</strong>. They then fill in the steps and the sidebar on every lab page.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> Type the values from your instructor into the <strong>Lab Configuration</strong> panel at the top of this page (Organization, Login ID, Password) and select <strong>Save</strong>. They then fill in the steps and the sidebar on every lab page. There is no bearer token in this version — the MCP servers in Lab 1 need none.</p></div>
       <ul class="step-list">
         <li>In a browser, go to <code>https://endpoint-ai.zscaler.com/</code>.</li>
         <li>Enter your Login ID, select <strong>Continue</strong>, then enter your password and select <strong>Sign in</strong>:
@@ -353,8 +346,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <tbody>
           <tr><td>Lab 0</td><td>Administration › Deployment, Devices</td><td>Download the installer; your device is enrolled.</td></tr>
           <tr><td>Lab 1</td><td>Events › Live · Analytics › Applications, AI Agents, Local AI Models</td><td>Every AI tool, MCP server, skill and model you add shows up.</td></tr>
-          <tr><td>Lab 2</td><td>Events › Live · Analytics › Local AI Models, AI Agents › Skills</td><td>Risky prompts are flagged; a spoofed model and a tampered skill are caught.</td></tr>
-          <tr><td>Lab 3</td><td>Policies › AI Runtime Policies · Events › Live</td><td>A policy blocks the leak; the event shows a Block verdict.</td></tr>
+          <tr><td>Lab 2</td><td>Events › Live · Analytics › Local AI Models, AI Agents › Skills, MCP Servers</td><td>Risky prompts are flagged; a spoofed model, a malicious skill, a poisoned MCP tool and a tampered skill are all caught.</td></tr>
+          <tr><td>Lab 3</td><td>Policies › AI Runtime Policies · Events › Live</td><td>Policies block the leak, the risky skills and the poisoned tool.</td></tr>
+          <tr><td>Lab 4</td><td>Analytics › Overview</td><td>Everything you did, rolled up into OWASP and MITRE ATLAS.</td></tr>
         </tbody>
       </table>
         </div>
@@ -443,7 +437,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB TOPOLOGY</div>
       <div class="sidebar-topology">
-        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, MCP and skill config and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote weather MCP server; you use the console as admin in a browser." title="Click to expand">
+        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser." title="Click to expand">
       </div>
     </div>
 
@@ -539,9 +533,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <script>
 const CONFIG_KEY='epai-lab-config';
 const COLLAPSE_KEY='epai-config-collapsed';
-const CFG_FIELDS={org:'org-input',login:'login-input',pass:'pass-input',token:'token-input'};
-const PH={org:'<Organization>',login:'<Login ID>',pass:'<Password>',token:'<MCP bearer token>'};
-const VAR_CLASS={org:'.var-org',login:'.d-login',pass:'.var-pass',token:'.var-token'};
+const CFG_FIELDS={org:'org-input',login:'login-input',pass:'pass-input'};
+const PH={org:'<Organization>',login:'<Login ID>',pass:'<Password>'};
+const VAR_CLASS={org:'.var-org',login:'.d-login',pass:'.var-pass'};
 function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
 function cfgVal(k){var el=document.getElementById(CFG_FIELDS[k]);return el?el.value.trim():'';}
 function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
@@ -556,13 +550,13 @@ function applyConfig(){
 }
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
 Object.keys(CFG_FIELDS).forEach(function(k){document.getElementById(CFG_FIELDS[k]).addEventListener('input',applyConfig);});
-/* never print the MCP token: show its placeholder while printing (the export bar does the same for .var-pass) */
+/* open the JSON policy blocks while printing so they aren't lost (the export bar masks .var-pass) */
 var _detailsOpen=[];
-window.addEventListener('beforeprint',function(){document.querySelectorAll('.var-token').forEach(function(el){el.textContent=PH.token;});_detailsOpen=[];document.querySelectorAll('details.json-details').forEach(function(d){if(!d.open){d.open=true;_detailsOpen.push(d);}});});
+window.addEventListener('beforeprint',function(){_detailsOpen=[];document.querySelectorAll('details.json-details').forEach(function(d){if(!d.open){d.open=true;_detailsOpen.push(d);}});});
 window.addEventListener('afterprint',function(){applyConfig();_detailsOpen.forEach(function(d){d.open=false;});_detailsOpen=[];});
 
 const PAGE_KEY='epai-lab-lab0';
-const SECTIONS={'lab0': 'Lab 0: Onboard the Device', 'lab1': 'Lab 1: Create Some AI Sprawl', 'lab2': 'Lab 2: Surface the Risk', 'lab3': 'Lab 3: Enforce and Block'};
+const SECTIONS={'lab0': 'Lab 0: Onboard the Device', 'lab1': 'Lab 1: Create Some AI Sprawl', 'lab2': 'Lab 2: Surface the Risk', 'lab3': 'Lab 3: Enforce and Block', 'lab4': 'Lab 4: Read the Risk Picture'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
