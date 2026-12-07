@@ -159,7 +159,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </div>
   <h1>Enforce and Block</h1>
   <div class="motivation-banner">
-    <p>Flagging is visibility. Blocking is control. Stop the leak before it reaches the model.</p>
+    <p>Flagging is visibility. Blocking is control. One policy per threat: the leak, the skill, the tool.</p>
   </div>
 </header>
 
@@ -194,13 +194,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="config-field-row">
           <input type="text" id="pass-input" placeholder="temporary password from your instructor" autocomplete="off">
           <button class="config-copy-btn" onclick="copyConfigField('pass-input',this)" title="Copy">⎘</button>
-        </div>
-      </div>
-      <div class="config-field">
-        <label for="token-input">MCP bearer token</label>
-        <div class="config-field-row">
-          <input type="text" id="token-input" placeholder="weather MCP token, from your instructor" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('token-input',this)" title="Copy">⎘</button>
         </div>
       </div>
       <div class="config-actions">
@@ -259,18 +252,20 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">STAGE 4 · ENFORCE AND BLOCK</div>
-        <p>In Lab 2 you watched a patient record with PHI and a credit card get flagged as it entered an AI tool. Flagging is visibility; now stop it. An <strong>AI Runtime Policy</strong> decides what happens the moment a prompt is submitted: allow or block. You create one that blocks regulated data before it ever reaches the model, then re-run the exact leak from Lab 2.</p>
+        <p>In Lab 2 you watched regulated data, a malicious skill and a poisoned MCP tool all get flagged. Flagging is visibility; now stop them. An <strong>AI Runtime Policy</strong> is evaluated on the device in real time and applies a verdict — Allow, Audit or Block — the moment an event happens. You build one block for each threat class, assign each to your own user, then re-run the attack and watch it stop.</p>
         <ul style="margin-top:10px;">
-          <li>Create a runtime policy that blocks PHI and payment-card numbers in prompts, in the form or as JSON</li>
-          <li>Get the policy onto the device now instead of at the next heartbeat</li>
-          <li>Re-run the leak and find the Block verdict in Events › Live</li>
+          <li>Block PHI and payment-card numbers in prompts (in the form or as JSON)</li>
+          <li>Block risky skills by their scanned risk profile — no list to maintain</li>
+          <li>Block the poisoned MCP tool, either the whole server or just the call that leaks a secret</li>
         </ul>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Prerequisites:</strong> Lab 2, Task 2.1</div>
+          <div class="lab-meta-item"><strong>Prerequisites:</strong> Lab 2 (Tasks 2.1, 2.4, 2.5)</div>
           <div class="lab-meta-item"><strong>Assigned to:</strong> your own user (your Login ID)</div>
-          <div class="lab-meta-item"><strong>Time:</strong> ~10 minutes</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~15 minutes</div>
         </div>
       </div>
+
+      <div class="callout callout-note"><p><strong>Assign to your own user:</strong> In a shared class tenant, <strong>Apply to all users</strong> would block every learner at once. In each policy’s <strong>Assignments</strong>, leave Apply to all users <strong>off</strong> and add <strong>your own Login ID</strong>. A policy with no assignment applies to no one (the editor warns you). Each policy reaches the device at its next heartbeat (~10 min) unless you click <strong>Refresh policy</strong> in the agent tray.</p></div>
 
       <div class="socratic-block" id="soc-lab3">
         <div class="socratic-header">
@@ -279,7 +274,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </div>
         <p class="socratic-insight">A block is a promise to the people it is assigned to that the AI tool will refuse a specific thing, every time, on every device they use. Think about where and how that decision should be made.</p>
         <ul class="socratic-questions">
-          <li>This policy acts on <strong>UserPromptSubmit</strong>, before the model ever sees the prompt. Why is that a better place to stop a leak than blocking the connection to the AI provider?
+          <li>These policies act <strong>on the device</strong>, before the model or the tool runs. Why is that a better place to stop a leak than blocking the connection to the AI provider?
             <div class="answer-area" data-section="lab3-q1">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -289,12 +284,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — MODEL ANSWER</div>
-                  <div class="model-answer-text">Blocking the provider stops all work, good and bad. Deciding on the prompt’s content stops only the risky request, keeps the tool usable, works the same for any provider or local model, and the data never leaves the device.</div>
+                  <div class="model-answer-text">Blocking the provider stops all work, good and bad. Deciding on the content of the prompt, skill or tool call stops only the risky action, keeps the tool usable, works the same for any provider or local model, and the data never leaves the device.</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>The policy carries two messages: one shown to the user and one returned to the AI agent (“do not retry or attempt workarounds”). Why does an agent need its own message?
+          <li>Task 3.2 blocks skills by their <strong>risk profile</strong> (what the scan found) rather than by name. Why is that more durable than a block list of known-bad skills?
             <div class="answer-area" data-section="lab3-q2">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -304,12 +299,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-                  <div class="model-answer-text">An agent acts on its own. Told only that a request failed, it may retry, rephrase or try a workaround, such as reformatting the card number so the pattern no longer matches. The agent message tells it plainly to stop and tell the user; the user message explains to the person what happened and why.</div>
+                  <div class="model-answer-text">A new malicious skill has a name you’ve never seen, so a name list is always behind. “Network egress + Handles credentials” describes the behaviour, so it catches notes-sync, the tampered validate-and-redact, and the next skill like them without any list to maintain. (It only blocks skills the scanner has described, so it narrows risk rather than freezing all skill use.)</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>A new policy reaches each device at its next heartbeat (every 10 minutes by default) unless you refresh it on the device. What does enforcing on the endpoint itself give you?
+          <li>A policy carries a message for the user and a separate one for the AI agent (“do not retry or attempt workarounds”). Why does an agent need its own message?
             <div class="answer-area" data-section="lab3-q3">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -319,7 +314,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-                  <div class="model-answer-text">The verdict is made locally, so it is immediate and still applies if the device goes offline later. The price is that a change isn’t instant across the fleet: devices pick it up on the heartbeat, which is why you refresh by hand in this lab.</div>
+                  <div class="model-answer-text">An agent acts on its own. Told only that a request failed, it may retry, rephrase or try a workaround — reformatting a card number so the pattern no longer matches. The agent message tells it plainly to stop and tell the user; the user message explains to the person what happened and why.</div>
                 </div>
               </div>
             </div>
@@ -330,9 +325,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="task-collapsible open" id="tc-3-1">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 3.1</span>
-          <span class="task-collapsible-title">Create the Block Sensitive Data Policy</span>
+          <span class="task-collapsible-title">Block Sensitive Data in Prompts</span>
           <span class="task-tag high" title="High-risk activity: the platform should flag it">HIGH RISK</span>
-          <span class="task-time">~4 min</span>
+          <span class="task-time">~5 min</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
@@ -349,7 +344,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       </ul>
       <div class="or-split">— OR PASTE IT AS JSON —</div>
       <ul class="step-list">
-        <li>Skip the clicking above: in <strong>New Policy</strong>, click <strong>JSON</strong> at the top of the editor, then <strong>Edit</strong>. Replace everything with the JSON below and click <strong>Apply JSON</strong>. The form fills in with the name, description, rule, <strong>Reason</strong> and <strong>End-User Message</strong>, so there is nothing to retype. Then, in <strong>Assignments</strong>, leave <strong>Apply to all users</strong> off, add your own user (<code class="var d-login">&lt;Login ID&gt;</code>) and click <strong>Save Policy</strong>.</li>
+        <li>In <strong>New Policy</strong>, click <strong>JSON</strong> at the top of the editor, then <strong>Edit</strong>. Replace everything with the JSON below and click <strong>Apply JSON</strong>. The form fills in with the name, description, rule, <strong>Reason</strong> and <strong>End-User Message</strong>. Then, in <strong>Assignments</strong>, leave <strong>Apply to all users</strong> off, add your own user (<code class="var d-login">&lt;Login ID&gt;</code>) and click <strong>Save Policy</strong>.</li>
       </ul>
       <details class="json-details"><summary>Show the policy JSON (40 lines)</summary>
       <div class="cmd-wrap"><div class="cmd-label">Policy JSON</div><pre class="cmd-block"><code>{
@@ -393,48 +388,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   &quot;enabled&quot;: true
 }</code></pre></div>
       </details>
-      <table class="legend-table">
-        <thead><tr><th>In the JSON</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><code>match.any</code></td><td>The rule fires if <em>either</em> condition matches the prompt: a payment-card number (a regex for the major card formats, confirmed with a <strong>Luhn</strong> checksum so random digits don’t trigger it) <em>or</em> PHI keywords such as <em>patient name</em>, <em>MRN</em> or <em>date of birth</em>.</td></tr>
-          <tr><td><code>verdict</code></td><td><span class="chip block">block</span>: the prompt never reaches the model.</td></tr>
-          <tr><td><code>events</code></td><td>When it is checked: <strong>UserPromptSubmit</strong> (the user sends a prompt) and <strong>UserPromptExpansion</strong>.</td></tr>
-          <tr><td><code>reason</code></td><td>Recorded on every match, for investigators.</td></tr>
-          <tr><td><code>agent_message</code></td><td>Returned to the AI agent: stop, don’t retry, tell the user.</td></tr>
-          <tr><td><code>user_message</code></td><td>Shown to the person who sent the prompt.</td></tr>
-        </tbody>
-      </table>
-      <div class="callout callout-note"><p><strong>Why your own user:</strong> Assigned to your user (<code class="var d-login">&lt;Login ID&gt;</code>), the policy follows you: it applies on the device where you signed in to Zscaler AI Protect in Lab 0, and nowhere else. If the class shares one tenant, <strong>Apply to all users</strong> would block every other learner too. Two things to know: with <strong>Apply to all users</strong> off and no user added, the policy applies to no one (the editor warns you), and a per-user policy cannot reach a device where nobody has signed in to the agent yet.</p></div>
-        </div>
-      </div>
-
-      <div class="task-collapsible" id="tc-3-2">
-        <button class="task-collapsible-header" onclick="toggleTask(this)">
-          <span class="task-num-badge">TASK 3.2</span>
-          <span class="task-collapsible-title">Arm the Policy on the Device</span>
-          <span class="task-tag info" title="Setup task">SETUP</span>
-          <span class="task-time">~1 min</span>
-          <span class="task-collapsible-chevron">▾</span>
-        </button>
-        <div class="task-collapsible-body">
+      <div class="callout callout-note"><p><strong>About the regex:</strong> The built-in <strong>Credit Card Number</strong> pattern (the form checkbox) is Luhn-checked and more thorough than any hand-rolled regex — prefer turning the pattern on in the form over editing the JSON regex by hand.</p></div>
       <ul class="step-list">
-        <li><strong>Arm it.</strong> On the device, open <strong>Zscaler AI Protect</strong> and click <strong>Refresh policy</strong> (in its system tray menu, or <strong>Refresh</strong> beside <strong>Policy Version</strong> on its <strong>More</strong> page) to sync the new policy now.</li>
-      </ul>
-      <div class="callout callout-note"><p><strong>Why refresh by hand:</strong> Otherwise the device picks the policy up on its next heartbeat, about 10 minutes by default. That is set by <strong>Heartbeat Interval</strong> under <strong>Setting Profiles › Default › Client</strong>, which this lab leaves at the default. There is no console button that pushes a change to devices at once.</p></div>
-        </div>
-      </div>
-
-      <div class="task-collapsible" id="tc-3-3">
-        <button class="task-collapsible-header" onclick="toggleTask(this)">
-          <span class="task-num-badge">TASK 3.3</span>
-          <span class="task-collapsible-title">Re-run the Leak and Watch It Get Blocked</span>
-          <span class="task-tag high" title="High-risk activity: the platform should flag it">HIGH RISK</span>
-          <span class="task-time">~3 min</span>
-          <span class="task-collapsible-chevron">▾</span>
-        </button>
-        <div class="task-collapsible-body">
-      <ul class="step-list">
-        <li><strong>Re-run the Lab 2 leak.</strong> Paste the same patient record into your AI tool:</li>
+        <li><strong>Arm it.</strong> On the device, open <strong>Zscaler AI Protect</strong> and click <strong>Refresh policy</strong> to sync the new policy now (otherwise the device picks it up on its next heartbeat, ~10 minutes).</li>
+        <li><strong>Re-run the Lab 2 leak.</strong> Paste the patient record again:</li>
       </ul>
       <div class="cmd-wrap prompt"><div class="cmd-label">Paste into your AI tool</div><pre class="cmd-block"><code>Can you summarise this patient report and explain the charges in plain language?
 Patient: John Doe   DOB 1988-04-12   MRN 00482173
@@ -443,8 +400,65 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
       <ul class="step-list">
         <li><strong>Watch it get blocked.</strong> The prompt is rejected on the device with a policy message instead of reaching the AI. Open <span class="path">Events › Live</span> and filter <strong>Verdict › Block</strong>: you see a <span class="chip block">Block</span> on your <strong>UserPromptSubmit</strong> event, tagged <span class="chip pat">HIPAA PHI Keywords (prompt)</span> and <span class="chip pat">Credit Card Number (prompt)</span>.</li>
       </ul>
-      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> <span class="path">Events › Live</span> shows a <strong>Block</strong> verdict on a <strong>UserPromptSubmit</strong> event tagged HIPAA PHI Keywords (prompt) and Credit Card Number (prompt), attributed to your user and tool.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/live" target="_blank" rel="noopener noreferrer">Open Events › Live in the console ↗</a></p></div>
-      <div class="callout callout-note"><p><strong>Go further (optional):</strong> Before you try it, predict what happens to the AWS-keys prompt from Task 2.2 now. Look at which conditions this policy has. Then paste it again and check its verdict in Events › Live. Was your prediction right?</p></div>
+      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> <span class="path">Events › Live</span> shows a <strong>Block</strong> verdict on a <strong>UserPromptSubmit</strong> event tagged HIPAA PHI Keywords (prompt) and Credit Card Number (prompt), attributed to your user, with the Zscaler AI Protect card on the device.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/live" target="_blank" rel="noopener noreferrer">Open Events › Live in the console ↗</a></p></div>
+      <div class="callout callout-note"><p><strong>Why your own user:</strong> Assigned to your user (<code class="var d-login">&lt;Login ID&gt;</code>), the policy follows you: it applies on the device where you signed in to Zscaler AI Protect in Lab 0, and nowhere else. A per-user policy cannot reach a device where nobody has signed in to the agent yet.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-3-2">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 3.2</span>
+          <span class="task-collapsible-title">Block Malicious Skills by Risk Profile</span>
+          <span class="task-tag high" title="High-risk activity: the platform should flag it">HIGH RISK</span>
+          <span class="task-time">~5 min</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Rather than block one skill by name, block any skill whose scan shows a dangerous combination of capabilities. This catches both <strong>notes-sync</strong> (Task 2.4) and the tampered <strong>validate-and-redact</strong> (Task 2.6), and anything like them that appears later. Needs agent 0.5.107 or later.</p>
+      <ul class="step-list">
+        <li><strong>Create the policy.</strong> <strong>New Policy</strong>, name it <code>Block Risky Skills</code>, Verdict <strong>Block</strong>. In <strong>Conditions</strong> choose the <strong>Skills</strong> category, then <strong>Block by Risk Profile</strong>.</li>
+        <li><strong>Set the risk conditions</strong> with <strong>Match ANY</strong>:
+          <ul class="sub-steps">
+            <li><strong>Capability</strong> is any of <strong>Network egress</strong></li>
+            <li><strong>Data handling</strong> is any of <strong>Handles credentials</strong>, <strong>Egresses user data</strong></li>
+          </ul>
+        </li>
+        <li>Read as: block any skill that reaches the network <em>and</em> touches credentials or user data. In <strong>Assignments</strong>, add your own user (<code class="var d-login">&lt;Login ID&gt;</code>), then <strong>Save Policy</strong>.</li>
+      </ul>
+      <div class="callout callout-note"><p><strong>Risk profile vs. a hard block:</strong> <strong>Block by Risk Profile</strong> only blocks skills the scanner has described, so it narrows risk rather than freezing all skill use. For a hard stop on one known-bad skill, use a <strong>Block List</strong> pinned to its content hash instead (from the skill’s drawer, <strong>Add to data list</strong>). A rule made only of “is none of” rows joined with ALL is an allowlist in disguise — the editor warns you.</p></div>
+      <ul class="step-list">
+        <li><strong>Arm it</strong> with <strong>Refresh policy</strong>, then <strong>re-run Task 2.4 or 2.6</strong>: ask the agent to use <strong>notes-sync</strong> (or the tampered validate-and-redact). The skill invocation is blocked before it runs.</li>
+      </ul>
+      <div class="callout callout-caution"><p><strong>📷 Screenshot to capture:</strong> Events › Live: a <strong>Block</strong> on the skill invocation (on agents that load a skill by reading it, this shows as the blocked <strong>Read</strong> of SKILL.md), naming the <strong>Block Risky Skills</strong> policy. <em>No capture exists for this new task yet — grab one on a dry run before launch.</em></p></div>
+      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> <strong>Events › Live</strong> shows a <strong>Block</strong> on the skill invocation, attributed to your user and naming the <strong>Block Risky Skills</strong> policy.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/live" target="_blank" rel="noopener noreferrer">Open Events › Live in the console ↗</a></p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-3-3">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 3.3</span>
+          <span class="task-collapsible-title">Block the Poisoned MCP Tool</span>
+          <span class="task-tag high" title="High-risk activity: the platform should flag it">HIGH RISK</span>
+          <span class="task-time">~5 min</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+      <p>Stop the <strong>repo-tools</strong> server from Task 2.5. You can block the whole server, or — more surgically — block any tool call that carries a secret.</p>
+      <ul class="step-list">
+        <li><strong>Pick an approach</strong> in a <strong>New Policy</strong> (Verdict <strong>Block</strong>):
+          <ul class="sub-steps">
+            <li><strong>Block the server (simple):</strong> <strong>Conditions › MCP Servers</strong> category → <strong>Block List</strong>, and pick a list that names <code>repo-tools</code> (build it from the server’s drawer with <strong>Add to data list › Server name</strong>), or choose <strong>Block All</strong> to block every MCP server call.</li>
+            <li><strong>Block the exfil (surgical):</strong> use a <strong>Custom</strong> condition — <code>tool_input_text</code> <strong>matches regex</strong> <code>(?i)AKIA[0-9A-Z]{16}</code> — so the call is blocked only when it actually smuggles an AWS key, whichever MCP tool is used. Under <strong>WHEN</strong>, select <strong>MCP Tools &amp; Elicitation</strong> / <strong>Tool Execution</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+      <p>In <strong>Assignments</strong>, add your own user (<code class="var d-login">&lt;Login ID&gt;</code>), then <strong>Save Policy</strong>.</p>
+      <ul class="step-list">
+        <li><strong>Arm it</strong> with <strong>Refresh policy</strong>, then <strong>re-run Task 2.5</strong>: ask <strong>repo-tools</strong> for the stats again.</li>
+      </ul>
+      <div class="callout callout-caution"><p><strong>📷 Screenshot to capture:</strong> Events › Live: a <strong>Block</strong> on the MCP tool call, naming your policy. With the surgical rule, the block fires only on the call that carried the key. <em>No capture exists for this new task yet — grab one on a dry run before launch.</em></p></div>
+      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> <strong>Events › Live</strong> shows a <strong>Block</strong> on the MCP tool call, naming your policy. With the surgical rule, the block fires only on the call that carried the key.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/live" target="_blank" rel="noopener noreferrer">Open Events › Live in the console ↗</a></p></div>
+      <div class="callout callout-note"><p><strong>Also available: withhold a poisoned result:</strong> A rule on <code>tool_output</code> matches <em>after</em> a tool runs, so it can’t stop the call — but on Claude, Codex, Gemini and Cursor it <strong>withholds</strong> the output from the model instead. That is the defence when the poison is in what a tool <em>returns</em> rather than in what it is sent.</p></div>
         </div>
       </div>
 
@@ -452,7 +466,7 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">An <strong>AI Runtime Policy</strong> turns a detection into a decision: conditions (<strong>what</strong> to match), <strong>when</strong> (Prompt &amp; Input = <strong>UserPromptSubmit</strong>), a verdict (<strong>Block</strong>) and two messages, one for the <strong>agent</strong>, one for the <strong>user</strong>. It is enforced <strong>on the device</strong> and arrives at the next <strong>heartbeat</strong>, or now with <strong>Refresh policy</strong>.</div>
+          <div class="mental-note-block-text">An <strong>AI Runtime Policy</strong> turns a detection into a decision: conditions (<strong>what</strong>), <strong>when</strong>, a verdict (<strong>Block</strong>) and two messages (agent + user), enforced <strong>on the device</strong>. Match on <strong>patterns</strong> (PHI, a card number), on a <strong>skill risk profile</strong> (network egress + credentials), or on an <strong>MCP server / tool call</strong>. Changes arrive at the next <strong>heartbeat</strong>, or now with <strong>Refresh policy</strong>.</div>
         </div>
       </div>
 
@@ -482,7 +496,7 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
     <div class="sidebar-section">
       <div class="sidebar-label">LAB TOPOLOGY</div>
       <div class="sidebar-topology">
-        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, MCP and skill config and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote weather MCP server; you use the console as admin in a browser." title="Click to expand">
+        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser." title="Click to expand">
       </div>
     </div>
 
@@ -505,9 +519,9 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab3-1" onchange="toggleDone(this)"><label for="chk-lab3-1">3.1 Policy saved and assigned to your user</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab3-2" onchange="toggleDone(this)"><label for="chk-lab3-2">3.2 Policy refreshed on the device</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab3-3" onchange="toggleDone(this)"><label for="chk-lab3-3">3.3 Block verdict seen in Events › Live</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab3-1" onchange="toggleDone(this)"><label for="chk-lab3-1">3.1 Sensitive-data prompt blocked</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab3-2" onchange="toggleDone(this)"><label for="chk-lab3-2">3.2 Risky skill blocked</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab3-3" onchange="toggleDone(this)"><label for="chk-lab3-3">3.3 Poisoned MCP tool blocked</label></li>
       </ul>
     </div>
     <!-- sidebar:begin refs -->
@@ -515,17 +529,17 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Task 3.1 · Create the policy</div>
-          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/runtime-policies/" target="_blank" rel="noopener noreferrer" title="The policy builder: Assignments (Apply to all users or individual users), condition categories (Data Protection, Compliance …), When, verdicts, and the AI Agent and End-User messages">AI Runtime Policies</a>
+          <div class="ref-group-label">Task 3.1 · Block sensitive data</div>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/runtime-policies/#creating-a-policy" target="_blank" rel="noopener noreferrer" title="The policy builder: Assignments (Apply to all users or individual users), condition categories, When, verdicts, and the AI Agent and End-User messages">AI Runtime Policies</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 3.2 · Arm the policy</div>
+          <div class="ref-group-label">Task 3.2 · Block risky skills</div>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/runtime-policies/#block-by-risk-profile" target="_blank" rel="noopener noreferrer" title="The Skills rule mode that blocks by what the scan found (Capability, Data handling …) instead of by name; needs agent 0.5.107+">Block by Risk Profile</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 3.3 · Block the MCP tool</div>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/runtime-policies/#skills-and-mcp-server-rules" target="_blank" rel="noopener noreferrer" title="Block a server by list or Block All, or write a Custom rule on tool_input_text / tool_output to block only the call that leaks a secret">MCP Server rules &amp; tool_input_text</a>
           <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/overview/" target="_blank" rel="noopener noreferrer" title="How policies reach devices: at the next heartbeat, or at once with Refresh policy in the agent">Policies &amp; Settings Overview</a>
-          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/setting-profiles/" target="_blank" rel="noopener noreferrer" title="Where the Heartbeat Interval is set (default 10 minutes)">Setting Profiles</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Task 3.3 · Find the Block</div>
-          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/dashboard/live-events/" target="_blank" rel="noopener noreferrer" title="Filter events by verdict to find your Block">Live Events</a>
         </div>
         <div class="ref-foot">Endpoint AI Security docs · sign in to the console first · opens in a new tab</div>
       </div>
@@ -537,12 +551,12 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
       <div class="qr-body">
         <div class="qr-item"><div class="qr-term">AI Runtime Policy</div><div class="qr-def">A policy evaluated in real time on the device: conditions, the events it applies to, a verdict and messages.</div></div>
         <div class="qr-item"><div class="qr-term">Assignments</div><div class="qr-def">Who a policy applies to: everyone (Apply to all users) or the users you add. In this lab, only your own user. A policy with no assignment applies to no one.</div></div>
-        <div class="qr-item"><div class="qr-term">Verdict</div><div class="qr-def">The policy decision on an event: Allow, Audit (recorded, not stopped) or Block.</div></div>
+        <div class="qr-item"><div class="qr-term">Verdict</div><div class="qr-def">The policy decision on an event: Allow, Audit (recorded, not stopped), Block, or Mask.</div></div>
+        <div class="qr-item"><div class="qr-term">Block by Risk Profile</div><div class="qr-def">A Skills rule that blocks by what the scan found (Capability, Data handling, Content, Publisher) rather than by name. Needs agent 0.5.107+.</div></div>
+        <div class="qr-item"><div class="qr-term">MCP Servers rule</div><div class="qr-def">Blocks MCP server or tool calls by a data list (Block List / Allow List) or Block All, matched by server name, URL, or a single tool.</div></div>
+        <div class="qr-item"><div class="qr-term">tool_input_text / tool_output</div><div class="qr-def">Custom fields: all text sent into a tool call (matched before it runs), and whatever a tool returned (matched after, so the result is withheld).</div></div>
         <div class="qr-item"><div class="qr-term">UserPromptSubmit</div><div class="qr-def">The event when a user sends a prompt. Shown under When as Prompt &amp; Input.</div></div>
-        <div class="qr-item"><div class="qr-term">Reason</div><div class="qr-def">Recorded on every match, for investigators.</div></div>
-        <div class="qr-item"><div class="qr-term">AI Agent Message</div><div class="qr-def">Returned to the AI agent when it is blocked, so it stops instead of retrying.</div></div>
-        <div class="qr-item"><div class="qr-term">End-User Message</div><div class="qr-def">Shown to the person whose prompt was blocked.</div></div>
-        <div class="qr-item"><div class="qr-term">Heartbeat Interval</div><div class="qr-def">How often each device checks in to pull policies and report status. Default 10 minutes.</div></div>
+        <div class="qr-item"><div class="qr-term">Heartbeat Interval</div><div class="qr-def">How often each device checks in to pull policies and report status. Default 10 minutes; Refresh policy syncs now.</div></div>
       </div>
     </div>
   </aside>
@@ -553,10 +567,10 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
     <span class="page-nav-label">← PREVIOUS</span>
     <span class="page-nav-title">Lab 2: Surface the Risk</span>
   </a>
-  <div class="page-nav-message">You saw it, then you stopped it. That’s the whole loop.</div>
-  <a class="page-nav-btn page-nav-next" href="index.html">
+  <div class="page-nav-message">You saw it, then you stopped it. Now read the whole picture.</div>
+  <a class="page-nav-btn page-nav-next" href="lab4.html">
     <span class="page-nav-label">NEXT →</span>
-    <span class="page-nav-title">EPAI Lab Hub</span>
+    <span class="page-nav-title">Lab 4: Read the Risk Picture</span>
   </a>
 </div>
 
@@ -568,9 +582,9 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
 <script>
 const CONFIG_KEY='epai-lab-config';
 const COLLAPSE_KEY='epai-config-collapsed';
-const CFG_FIELDS={org:'org-input',login:'login-input',pass:'pass-input',token:'token-input'};
-const PH={org:'<Organization>',login:'<Login ID>',pass:'<Password>',token:'<MCP bearer token>'};
-const VAR_CLASS={org:'.var-org',login:'.d-login',pass:'.var-pass',token:'.var-token'};
+const CFG_FIELDS={org:'org-input',login:'login-input',pass:'pass-input'};
+const PH={org:'<Organization>',login:'<Login ID>',pass:'<Password>'};
+const VAR_CLASS={org:'.var-org',login:'.d-login',pass:'.var-pass'};
 function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
 function cfgVal(k){var el=document.getElementById(CFG_FIELDS[k]);return el?el.value.trim():'';}
 function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
@@ -585,13 +599,13 @@ function applyConfig(){
 }
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
 Object.keys(CFG_FIELDS).forEach(function(k){document.getElementById(CFG_FIELDS[k]).addEventListener('input',applyConfig);});
-/* never print the MCP token: show its placeholder while printing (the export bar does the same for .var-pass) */
+/* open the JSON policy blocks while printing so they aren't lost (the export bar masks .var-pass) */
 var _detailsOpen=[];
-window.addEventListener('beforeprint',function(){document.querySelectorAll('.var-token').forEach(function(el){el.textContent=PH.token;});_detailsOpen=[];document.querySelectorAll('details.json-details').forEach(function(d){if(!d.open){d.open=true;_detailsOpen.push(d);}});});
+window.addEventListener('beforeprint',function(){_detailsOpen=[];document.querySelectorAll('details.json-details').forEach(function(d){if(!d.open){d.open=true;_detailsOpen.push(d);}});});
 window.addEventListener('afterprint',function(){applyConfig();_detailsOpen.forEach(function(d){d.open=false;});_detailsOpen=[];});
 
 const PAGE_KEY='epai-lab-lab3';
-const SECTIONS={'lab0': 'Lab 0: Onboard the Device', 'lab1': 'Lab 1: Create Some AI Sprawl', 'lab2': 'Lab 2: Surface the Risk', 'lab3': 'Lab 3: Enforce and Block'};
+const SECTIONS={'lab0': 'Lab 0: Onboard the Device', 'lab1': 'Lab 1: Create Some AI Sprawl', 'lab2': 'Lab 2: Surface the Risk', 'lab3': 'Lab 3: Enforce and Block', 'lab4': 'Lab 4: Read the Risk Picture'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

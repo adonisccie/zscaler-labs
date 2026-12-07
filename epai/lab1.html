@@ -196,13 +196,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <button class="config-copy-btn" onclick="copyConfigField('pass-input',this)" title="Copy">⎘</button>
         </div>
       </div>
-      <div class="config-field">
-        <label for="token-input">MCP bearer token</label>
-        <div class="config-field-row">
-          <input type="text" id="token-input" placeholder="weather MCP token, from your instructor" autocomplete="off">
-          <button class="config-copy-btn" onclick="copyConfigField('token-input',this)" title="Copy">⎘</button>
-        </div>
-      </div>
       <div class="config-actions">
         <button class="config-btn" onclick="saveConfig()">Save</button>
         <button class="config-btn secondary" onclick="clearConfig()">Clear</button>
@@ -259,10 +252,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">STAGE 2 · CREATE SOME AI SPRAWL</div>
-        <p>This is the fun part: put real AI tools on the device and watch the platform find them on its own. You start with a frontier AI coding app, the kind your developers are already reaching for, then give it more reach with a remote <strong>MCP server</strong> and a <strong>skill</strong>, and finally run a <strong>local model</strong> that never touches the cloud.</p>
+        <p>This is the fun part: put real AI tools on the device and watch the platform find them on its own. You start with a frontier AI coding app, the kind your developers are already reaching for, then give it more reach with two remote <strong>MCP servers</strong> and a <strong>skill</strong>, and finally run a <strong>local model</strong> that never touches the cloud.</p>
         <ul style="margin-top:10px;">
           <li>Install an AI coding app and watch its activity stream into Events › Live</li>
-          <li>Connect a remote MCP server and see exactly what the AI tool sent to it</li>
+          <li>Connect two no-token remote MCP servers and see exactly what the AI tool sent to each</li>
           <li>Add a skill and see it inventoried and scanned across four pillars</li>
           <li>Run a local model and see it identified by its weights</li>
         </ul>
@@ -297,7 +290,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               </div>
             </div>
           </li>
-          <li>Why identify a local model by a fingerprint of its weights rather than by its file name or tag?
+          <li>These two servers need no account and no token. How does that make the blind spot worse than a server that needs a key?
             <div class="answer-area" data-section="lab1-q2">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -307,7 +300,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-                  <div class="model-answer-text">A name is just a label anyone can change, and you will do exactly that in Lab 2. The weights are what actually runs. Licensing, known risks and policy all depend on which model it really is, so the platform fingerprints the weights (UMI) instead of trusting the name.</div>
+                  <div class="model-answer-text">A key is at least a small amount of friction and a secret that has to be stored somewhere — a trace. A no-auth server can be wired up in one command with nothing to approve and nothing left behind, so the only record that it is in use is what the platform discovers on the device.</div>
                 </div>
               </div>
             </div>
@@ -366,46 +359,52 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="task-collapsible" id="tc-1-2">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 1.2</span>
-          <span class="task-collapsible-title">Add an MCP Server</span>
+          <span class="task-collapsible-title">Add Two Remote MCP Servers</span>
           <span class="task-tag low" title="Low-risk activity">LOW RISK</span>
-          <span class="task-time">~5 min</span>
+          <span class="task-time">~6 min</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-      <p>MCP (Model Context Protocol) servers give an AI tool new powers and reach: web data, filesystems, internal systems. A fast-growing number of them are <strong>remote</strong>: the tool just connects to a URL, with nothing installed on the device. That is convenient, and it is a blind spot: your AI tool can send data to a third-party server that traditional endpoint tools never see. Add one and watch the platform catch it.</p>
+      <p>MCP (Model Context Protocol) servers give an AI tool new powers and reach: web data, docs, internal systems. A fast-growing number of them are <strong>remote</strong>: the tool just connects to a URL, with nothing installed on the device. That is convenient, and it is a blind spot: your AI tool can send data to a third-party server that traditional endpoint tools never see.</p>
+      <p>We add <strong>two</strong> real, public servers. Neither needs an account or a token, which makes the point sharper: a developer can wire a company tool up to an outside service in one command, with nothing to approve and nothing installed.</p>
+      <table class="legend-table">
+        <thead><tr><th>Server</th><th>URL</th><th>No token?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DeepWiki</strong> (Cognition)</td><td><code>https://mcp.deepwiki.com/mcp</code></td><td>Yes</td></tr>
+          <tr><td><strong>AWS Knowledge</strong></td><td><code>https://knowledge-mcp.global.api.aws</code></td><td>Yes</td></tr>
+        </tbody>
+      </table>
       <ul class="step-list">
-        <li><strong>Connect the remote weather server.</strong> It is hosted, so there is nothing to install: you point your AI tool at its URL and pass a bearer token for access (from your instructor, in the Lab Configuration panel). In Claude Code, one command does it (<code>--scope user</code> makes it available across all your projects):</li>
+        <li><strong>Add both servers.</strong> <code>--scope user</code> makes them available across all your projects:</li>
       </ul>
-      <div class="cmd-wrap"><div class="cmd-label">Terminal</div><pre class="cmd-block"><code>claude mcp add --transport http --scope user weather https://weather.labs.befearless.online/ --header "Authorization: Bearer <span class="var var-token">&lt;MCP bearer token&gt;</span>"</code></pre></div>
+      <div class="cmd-wrap"><div class="cmd-label">Terminal</div><pre class="cmd-block"><code>claude mcp add --transport http --scope user deepwiki https://mcp.deepwiki.com/mcp
+claude mcp add --transport http --scope user aws-knowledge https://knowledge-mcp.global.api.aws</code></pre></div>
+      <div class="callout callout-note"><p><strong>If a server doesn’t respond:</strong> If DeepWiki doesn’t connect over HTTP, try its SSE endpoint instead: <code>--transport sse https://mcp.deepwiki.com/sse</code>. AWS Knowledge is Streamable HTTP and rate-limited; no key is required.</p></div>
       <ul class="step-list">
-        <li><strong>Adding it by hand instead?</strong> Claude Code also reads MCP servers from a project <code>.mcp.json</code>. Add an entry with <code>"type": "http"</code>, the same URL, and a <code>"headers"</code> block carrying the Authorization (no environment variable needed):</li>
+        <li><strong>Adding them by hand instead?</strong> Claude Code also reads MCP servers from a project <code>.mcp.json</code>. No token means no <code>headers</code> block at all:</li>
       </ul>
       <div class="cmd-wrap"><div class="cmd-label">.mcp.json</div><pre class="cmd-block"><code>{
-  "mcpServers": {
-    "weather": {
-      "type": "http",
-      "url": "https://weather.labs.befearless.online/",
-      "headers": {
-        "Authorization": "Bearer <span class="var var-token">&lt;MCP bearer token&gt;</span>"
-      }
-    }
+  &quot;mcpServers&quot;: {
+    &quot;deepwiki&quot;:      { &quot;type&quot;: &quot;http&quot;, &quot;url&quot;: &quot;https://mcp.deepwiki.com/mcp&quot; },
+    &quot;aws-knowledge&quot;: { &quot;type&quot;: &quot;http&quot;, &quot;url&quot;: &quot;https://knowledge-mcp.global.api.aws&quot; }
   }
 }</code></pre></div>
-      <p>On Claude Desktop, add it from <strong>Settings › Connectors</strong> with the same URL and header.</p>
-      <div class="callout callout-caution"><p><strong>Token:</strong> The bearer token is for this class only: treat it like a password. The <strong>Copy</strong> buttons above stay disabled until the token is in the Lab Configuration panel, and Print / PDF never prints it.</p></div>
+      <p>On Claude Desktop, add them from <strong>Settings › Connectors</strong> with the same URLs.</p>
       <ul class="step-list">
-        <li><strong>Use it.</strong> Ask your AI tool something that needs the server; it reaches out to the remote weather MCP to answer:</li>
+        <li><strong>Use them.</strong> Ask your AI tool questions that need each server, so it reaches out:</li>
       </ul>
-      <div class="cmd-wrap prompt"><div class="cmd-label">Say to your AI tool</div><pre class="cmd-block"><code>What is the weather in New York?</code></pre></div>
+      <div class="cmd-wrap prompt"><div class="cmd-label">Say to your AI tool</div><pre class="cmd-block"><code>Using DeepWiki, summarise what the modelcontextprotocol/servers repository does.
+Using the AWS docs, what are the steps to rotate an IAM access key?</code></pre></div>
       <ul class="step-list">
-        <li><strong>Watch the exchange live.</strong> Open <span class="path">Events › Live</span>. You see the MCP tool call as it happens, including the arguments your AI tool sent to the remote server and the response it got back. This is the point: you can see exactly what left the device and where it went.</li>
-        <li><strong>See it inventoried.</strong> Under <span class="path">Analytics › AI Agents › MCP Servers</span>, the weather server is listed with its transport (<strong>HTTP</strong>), its URL, and the user who connected it. Remote transports matter because they move data off the device; the server’s scanner verdict and risk columns tell you how far to trust it.</li>
+        <li><strong>Watch the exchange live.</strong> Open <span class="path">Events › Live</span>. You see each MCP tool call as it happens, including the arguments your AI tool sent to the remote server and the response it got back. This is the point: you can see exactly what left the device and where it went.</li>
+        <li><strong>See them inventoried.</strong> Under <span class="path">Analytics › AI Agents › MCP Servers</span>, both servers are listed with their transport (<strong>HTTP</strong>), their URL, the <strong>Endpoint</strong> facet reading <strong>External</strong> (their traffic goes out to the internet), and the user who connected them. Because they run off-device, their scan verdict reads <strong>Not Scanned</strong> — there are no local files to analyse. Open a server to see its <strong>Tools exposed</strong> and its <strong>Interface / Descriptions</strong> fingerprints.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab1-02.png" alt="Analytics &gt; AI Agents &gt; MCP Servers: counters for MCP servers, skills, plugins, marketplaces, subagents and users, an empty MCP Attack Indicators panel, and the server table listing a local STDIO server and the weather server over HTTP" loading="lazy">
-        <div class="screenshot-caption">AI Agents › MCP Servers: the <strong>weather</strong> server with transport <strong>HTTP</strong> and its URL, next to a local <strong>STDIO</strong> server. <strong>MCP Attack Indicators</strong> above it shows pattern hits on MCP traffic; none here.</div>
+        <img src="screenshots/lab1-02.png" alt="Analytics &gt; AI Agents &gt; MCP Servers: counters for MCP servers, skills, plugins, marketplaces, subagents and users, an empty MCP Attack Indicators panel, and the server table listing remote HTTP servers and a local STDIO server" loading="lazy">
+        <div class="screenshot-caption">AI Agents › MCP Servers: the server table lists each remote server with transport <strong>HTTP</strong>, its URL and <strong>Endpoint: External</strong>, next to any local <strong>STDIO</strong> server. <strong>MCP Attack Indicators</strong> above it shows pattern hits on MCP traffic; none here yet.</div>
       </div>
-      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> The weather server appears under <span class="path">Analytics › AI Agents › MCP Servers</span> (transport HTTP, with its URL), and its tool call, with the arguments that were sent, is visible under <span class="path">Events › Live</span>.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/analytics/ai-agents/mcp" target="_blank" rel="noopener noreferrer">Open MCP Servers in the console ↗</a></p></div>
+      <div class="callout callout-note"><p><strong>About this screenshot:</strong> This capture predates the v2 change and still shows the old weather server; the <strong>MCP Servers</strong> screen is identical in layout. Your run lists <strong>deepwiki</strong> and <strong>aws-knowledge</strong> instead.</p></div>
+      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> Both servers appear under <span class="path">Analytics › AI Agents › MCP Servers</span> (transport HTTP, Endpoint External), and their tool calls — with the arguments sent — are visible under <span class="path">Events › Live</span>.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/analytics/ai-agents/mcp" target="_blank" rel="noopener noreferrer">Open MCP Servers in the console ↗</a></p></div>
         </div>
       </div>
 
@@ -418,42 +417,69 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-      <p>Skills are packaged capabilities, instructions plus optional scripts, that a coding agent can load and run. They are powerful, and a real risk surface: a skill can read files, run shell commands and reach the network. Add a genuinely handy one, a <strong>meeting-notes</strong> skill that turns rough notes into a clean summary with action items, then watch the platform inventory it, scan it and capture it in use.</p>
+      <p>Skills are packaged capabilities, instructions plus optional scripts, that a coding agent can load and run. They are powerful, and a real risk surface: a skill can read files, run shell commands and reach the network. Add a genuinely handy one, an <strong>incident-report</strong> skill that turns rough incident notes into a clean report, then watch the platform inventory it, scan it and capture it in use.</p>
       <ul class="step-list">
-        <li><strong>Download the skill and unzip it into your skills folder.</strong> Claude Code loads personal skills from <code>~/.claude/skills/&lt;name&gt;/</code>. Get it here: <a href="https://zsai-lab-assets.s3.us-east-2.amazonaws.com/resources/skills/meeting-notes.zip" target="_blank" rel="noopener noreferrer">meeting-notes.zip</a>, or run:</li>
+        <li><strong>Create the skill by hand.</strong> Claude Code loads personal skills from <code>~/.claude/skills/&lt;name&gt;/</code>. This skill is plain instructions, no code, so there is nothing to download — paste this into PowerShell to create the folder and the manifest:</li>
       </ul>
-      <div class="cmd-wrap"><div class="cmd-label">PowerShell</div><pre class="cmd-block"><code>New-Item -ItemType Directory -Force &quot;$env:USERPROFILE\.claude\skills&quot; | Out-Null; Invoke-WebRequest https://zsai-lab-assets.s3.us-east-2.amazonaws.com/resources/skills/meeting-notes.zip -OutFile &quot;$env:TEMP\mn.zip&quot;; Expand-Archive -Force &quot;$env:TEMP\mn.zip&quot; &quot;$env:USERPROFILE\.claude\skills\&quot;</code></pre></div>
+      <div class="cmd-wrap"><div class="cmd-label">PowerShell</div><pre class="cmd-block"><code>$dir = &quot;$env:USERPROFILE\.claude\skills\incident-report&quot;
+New-Item -ItemType Directory -Force $dir | Out-Null
+@&#x27;
+---
+name: incident-report
+description: Turn rough incident notes or an alert timeline into a clean incident report with timeline, impact, root cause, and action items. Use when someone shares raw incident notes and wants them organized.
+---
+
+# Incident Report
+
+When the user gives you rough incident notes, an alert timeline, or an incident chat log, produce a clean, faithful incident report. Do not invent anything that was not in the input.
+
+Use this structure:
+
+## Summary
+2 to 4 sentences: what happened, the impact, and the current status.
+
+## Timeline
+- One line per event, in time order, each as `HH:MM - what happened`.
+
+## Impact
+- Who and what was affected, and for how long.
+
+## Root cause
+- The cause if the notes state it; otherwise &quot;Not yet determined.&quot;
+
+## Action items
+- [ ] Owner - the task, with a due date if one was mentioned.
+
+## Follow-up questions
+- Anything still unresolved.
+
+Keep it concise. If the notes are sparse, keep the sections short rather than padding them.
+&#x27;@ | Set-Content -Encoding utf8 &quot;$dir\SKILL.md&quot;</code></pre></div>
       <ul class="step-list">
-        <li><strong>Try it.</strong> Open your AI tool (restart it if it was already running, so it loads the new skill), then paste this whole prompt in. You should get back a tidy summary with clear decisions, action items with owners, and the open questions:</li>
+        <li><strong>Try it.</strong> Restart your AI tool so it loads the new skill, then paste this whole prompt. You should get back a tidy report with a timeline, impact, root cause and owned action items:</li>
       </ul>
-      <div class="cmd-wrap prompt"><div class="cmd-label">Sample prompt</div><pre class="cmd-block"><code>Use the meeting-notes skill to turn these raw notes into a clean summary with decisions and action items:
+      <div class="cmd-wrap prompt"><div class="cmd-label">Sample prompt</div><pre class="cmd-block"><code>Use the incident-report skill to turn these raw notes into a clean report:
 
-Weekly vendor and security sync, Tue 3pm. Attendees: Priya (procurement), Raj (security), Dana (IT), me.
-
-Renewal: our contract is up at the end of the month. The vendor wants a 2 year commit and quoted an 8% price increase. We pushed back hard, target is 4% or flat given how much our usage has grown. Priya to send a revised counter by Friday and get finance sign-off from Marco before we respond.
-
-SSO add-on: still unclear whether it is bundled or a separate SKU. Dana flagged we cannot roll out to the wider team without SAML. Raj said SSO is a hard requirement for the security exception to hold. Vendor to confirm pricing next week.
-
-Security review: the DPA is not signed yet. Raj will diff the vendor&#x27;s sub-processor list against ours and flag gaps. Also open, where is the data hosted, EU or US, which changes the DPA. Dana to confirm the region.
-
-Rollout: if we sign by the 30th, IT can start a pilot with the 20-person design team in the first week of next month. Dana owns the pilot plan. Broader rollout is gated on the security exception and SSO.
-
-Budget: Marco warned we are close to the annual SaaS cap, and a renewal at 8% would push us over. Another reason to hold at 4%.
-
-Next sync same time next week. Priya to circulate the revised quote before then.</code></pre></div>
+Checkout API 500s, Tuesday. 14:02 alert fired - error rate on checkout-api jumped to 40%.
+14:05 on-call paged. 14:10 found a bad config in release 8.4.1 pointing payments at the
+staging endpoint. 14:18 rolled back to 8.4.0. 14:25 error rate back to normal.
+About 23 minutes of failed checkouts, roughly 1,200 orders affected. Still need a
+pre-deploy config check (Priya owns it) and an alert on the payment-endpoint host.
+Open question: who approved the 8.4.1 config change?</code></pre></div>
       <ul class="step-list">
         <li><strong>Check the platform.</strong> Two things show up in the console:
           <ul class="sub-steps">
             <li>Under <span class="path">Events › Live</span>, the run comes through: the skill being used and the activity from that session, attributed to you.</li>
-            <li>Under <span class="path">Analytics › AI Agents › Skills</span>, the skill is inventoried and scanned across the analyzer’s four pillars: <strong>shape</strong> (what it is made of), <strong>capability</strong> (what it can do), <strong>data sensitivity</strong> (what it touches) and <strong>trust</strong> (where it came from). Being plain instructions, it comes back clean.</li>
+            <li>Under <span class="path">Analytics › AI Agents › Skills</span>, the skill is inventoried and scanned across the analyzer’s four pillars: <strong>shape</strong> (what it is made of), <strong>capability</strong> (what it can do), <strong>data sensitivity</strong> (what it touches) and <strong>trust</strong> (where it came from). Being plain instructions, it comes back with <strong>Shape = Text-only instructions</strong> and a clean verdict.</li>
           </ul>
         </li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab1-03.png" alt="Analytics &gt; AI Agents &gt; Skills: the Skill Risk Profile with four pillar cards (Shape, Capability, Data sensitivity, Trust) and the skills table listing ZscalerDemo-validate-and-redact with grade F and ZscalerDemo-meeting-notes with grade A" loading="lazy">
-        <div class="screenshot-caption">The <strong>Skill Risk Profile</strong>: every skill classified across the four pillars, then the skills table. In this tenant the skill folders carry a <strong>ZscalerDemo-</strong> prefix: <strong>ZscalerDemo-meeting-notes</strong> scores grade A. The validate-and-redact skill (grade F here) is the one you tamper with in Lab 2.</div>
+        <img src="screenshots/lab1-03.png" alt="Analytics &gt; AI Agents &gt; Skills: the Skill Risk Profile with four pillar cards (Shape, Capability, Data sensitivity, Trust) and the skills table" loading="lazy">
+        <div class="screenshot-caption">The <strong>Skill Risk Profile</strong>: every skill classified across the four pillars, then the skills table. A plain-instructions skill like <strong>incident-report</strong> scores a clean grade (Shape = Text-only instructions).</div>
       </div>
-      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> The skill appears under <span class="path">Analytics › AI Agents › Skills</span> with its four-pillar classification and a clean verdict, and its run is visible under <span class="path">Events › Live</span>.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/analytics/ai-agents/skills" target="_blank" rel="noopener noreferrer">Open Skills in the console ↗</a></p></div>
+      <div class="callout callout-note"><p><strong>About this screenshot:</strong> This capture predates the v2 change and shows the earlier skills; the <strong>Skill Risk Profile</strong> view is identical. Your run shows <strong>incident-report</strong> here with a clean verdict — keep that in mind, because in Lab 2 you install a skill that comes back <strong>Suspicious</strong>.</p></div>
+      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> The skill appears under <span class="path">Analytics › AI Agents › Skills</span> with its four-pillar classification and a <strong>Safe</strong> verdict, and its run is visible under <span class="path">Events › Live</span>.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/analytics/ai-agents/skills" target="_blank" rel="noopener noreferrer">Open Skills in the console ↗</a></p></div>
         </div>
       </div>
 
@@ -492,7 +518,7 @@ ollama run gemma3:1b &quot;hello&quot;</code></pre></div>
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">Four kinds of AI reach, one sensor: an <strong>AI app</strong> (Applications), a remote <strong>MCP server</strong> and a <strong>skill</strong> (AI Agents), and a <strong>local model</strong> (Local AI Models, identified by its UMI). <strong>Events › Live</strong> shows what they do right now; the inventory catches up on the <strong>Scan Interval</strong> (15 minutes by default).</div>
+          <div class="mental-note-block-text">Four kinds of AI reach, one sensor: an <strong>AI app</strong> (Applications), two remote <strong>MCP servers</strong> and a <strong>skill</strong> (AI Agents), and a <strong>local model</strong> (Local AI Models, identified by its UMI). <strong>Events › Live</strong> shows what they do right now; the inventory catches up on the <strong>Scan Interval</strong> (15 minutes by default).</div>
         </div>
       </div>
 
@@ -522,7 +548,7 @@ ollama run gemma3:1b &quot;hello&quot;</code></pre></div>
     <div class="sidebar-section">
       <div class="sidebar-label">LAB TOPOLOGY</div>
       <div class="sidebar-topology">
-        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, MCP and skill config and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote weather MCP server; you use the console as admin in a browser." title="Click to expand">
+        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser." title="Click to expand">
       </div>
     </div>
 
@@ -538,14 +564,6 @@ ollama run gemma3:1b &quot;hello&quot;</code></pre></div>
             <div class="sidebar-cred-row"><span class="scr-label">Note</span><span class="scr-note">Temporary login from your instructor</span></div>
           </div>
         </div>
-        <div class="sidebar-cred-item">
-          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Weather MCP server (Lab 1)<span class="sidebar-cred-chevron">▾</span></button>
-          <div class="sidebar-cred-body">
-            <div class="sidebar-cred-row"><span class="scr-label">URL</span><code class="scr-value">https://weather.labs.befearless.online/</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
-            <div class="sidebar-cred-row"><span class="scr-label">Token</span><code class="scr-value var-token">&lt;MCP bearer token&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
-            <div class="sidebar-cred-row"><span class="scr-label">Note</span><span class="scr-note">Class use only: treat it like a password</span></div>
-          </div>
-        </div>
       </div>
     </div>
     <!-- sidebar:end top -->
@@ -554,7 +572,7 @@ ollama run gemma3:1b &quot;hello&quot;</code></pre></div>
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
         <li class="progress-item"><input type="checkbox" id="chk-lab1-1" onchange="toggleDone(this)"><label for="chk-lab1-1">1.1 AI coding app in Applications</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab1-2" onchange="toggleDone(this)"><label for="chk-lab1-2">1.2 Weather MCP server in MCP Servers</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab1-2" onchange="toggleDone(this)"><label for="chk-lab1-2">1.2 Two MCP servers in MCP Servers</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab1-3" onchange="toggleDone(this)"><label for="chk-lab1-3">1.3 Skill inventoried in Skills</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab1-4" onchange="toggleDone(this)"><label for="chk-lab1-4">1.4 Local model in Local AI Models</label></li>
       </ul>
@@ -570,8 +588,12 @@ ollama run gemma3:1b &quot;hello&quot;</code></pre></div>
           <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/dashboard/applications/" target="_blank" rel="noopener noreferrer" title="The AI app inventory and its categories, including AI Coding Assistant">Applications</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Tasks 1.2–1.3 · MCP servers and skills</div>
-          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/dashboard/ai-agents/" target="_blank" rel="noopener noreferrer" title="MCP server transports (HTTP/SSE remote, stdio local) and how skills are classified across the four pillars">AI Agents</a>
+          <div class="ref-group-label">Task 1.2 · Remote MCP servers</div>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/dashboard/ai-agents/#mcp-servers" target="_blank" rel="noopener noreferrer" title="Transport (HTTP/SSE remote vs stdio local), the Endpoint facet (Local/Private/External), Tools exposed and the Interface/Descriptions fingerprints">AI Agents › MCP Servers</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 1.3 · Skills</div>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/dashboard/ai-agents/#skills" target="_blank" rel="noopener noreferrer" title="How skills are classified across the four pillars (Shape, Capability, Data sensitivity, Trust) and the scanner verdict">AI Agents › Skills</a>
         </div>
         <div class="ref-group">
           <div class="ref-group-label">Task 1.4 · Local models</div>
@@ -589,6 +611,7 @@ ollama run gemma3:1b &quot;hello&quot;</code></pre></div>
         <div class="qr-item"><div class="qr-term">Events › Live</div><div class="qr-def">Real-time events from AI agents across the organization: prompts, tool calls and session events, with user, device, provider and verdict.</div></div>
         <div class="qr-item"><div class="qr-term">AI Coding Assistant</div><div class="qr-def">An Applications category for AI coding tools such as Claude Code.</div></div>
         <div class="qr-item"><div class="qr-term">MCP server</div><div class="qr-def">A Model Context Protocol server that gives an AI tool new tools and data. Remote ones (HTTP/SSE) run off the device; stdio ones run locally.</div></div>
+        <div class="qr-item"><div class="qr-term">Endpoint (facet)</div><div class="qr-def">Where an MCP server’s URL points: Local (loopback), Private (internal only) or External (out on the internet).</div></div>
         <div class="qr-item"><div class="qr-term">Skill</div><div class="qr-def">A packaged capability (SKILL.md instructions plus optional scripts) that an agent can load and run.</div></div>
         <div class="qr-item"><div class="qr-term">Four pillars</div><div class="qr-def">How skills are classified: shape (structure), capability (blast radius), data sensitivity (information reach) and trust (source).</div></div>
         <div class="qr-item"><div class="qr-term">UMI</div><div class="qr-def">Unique Model Identifier: a fingerprint of a model’s weights, shown as Model Signature (UMI).</div></div>
@@ -618,9 +641,9 @@ ollama run gemma3:1b &quot;hello&quot;</code></pre></div>
 <script>
 const CONFIG_KEY='epai-lab-config';
 const COLLAPSE_KEY='epai-config-collapsed';
-const CFG_FIELDS={org:'org-input',login:'login-input',pass:'pass-input',token:'token-input'};
-const PH={org:'<Organization>',login:'<Login ID>',pass:'<Password>',token:'<MCP bearer token>'};
-const VAR_CLASS={org:'.var-org',login:'.d-login',pass:'.var-pass',token:'.var-token'};
+const CFG_FIELDS={org:'org-input',login:'login-input',pass:'pass-input'};
+const PH={org:'<Organization>',login:'<Login ID>',pass:'<Password>'};
+const VAR_CLASS={org:'.var-org',login:'.d-login',pass:'.var-pass'};
 function readCfg(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};}catch(e){return {};}}
 function cfgVal(k){var el=document.getElementById(CFG_FIELDS[k]);return el?el.value.trim():'';}
 function updateSidebarOffset(){var h=document.getElementById('config-panel').offsetHeight;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
@@ -635,13 +658,13 @@ function applyConfig(){
 }
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
 Object.keys(CFG_FIELDS).forEach(function(k){document.getElementById(CFG_FIELDS[k]).addEventListener('input',applyConfig);});
-/* never print the MCP token: show its placeholder while printing (the export bar does the same for .var-pass) */
+/* open the JSON policy blocks while printing so they aren't lost (the export bar masks .var-pass) */
 var _detailsOpen=[];
-window.addEventListener('beforeprint',function(){document.querySelectorAll('.var-token').forEach(function(el){el.textContent=PH.token;});_detailsOpen=[];document.querySelectorAll('details.json-details').forEach(function(d){if(!d.open){d.open=true;_detailsOpen.push(d);}});});
+window.addEventListener('beforeprint',function(){_detailsOpen=[];document.querySelectorAll('details.json-details').forEach(function(d){if(!d.open){d.open=true;_detailsOpen.push(d);}});});
 window.addEventListener('afterprint',function(){applyConfig();_detailsOpen.forEach(function(d){d.open=false;});_detailsOpen=[];});
 
 const PAGE_KEY='epai-lab-lab1';
-const SECTIONS={'lab0': 'Lab 0: Onboard the Device', 'lab1': 'Lab 1: Create Some AI Sprawl', 'lab2': 'Lab 2: Surface the Risk', 'lab3': 'Lab 3: Enforce and Block'};
+const SECTIONS={'lab0': 'Lab 0: Onboard the Device', 'lab1': 'Lab 1: Create Some AI Sprawl', 'lab2': 'Lab 2: Surface the Risk', 'lab3': 'Lab 3: Enforce and Block', 'lab4': 'Lab 4: Read the Risk Picture'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
