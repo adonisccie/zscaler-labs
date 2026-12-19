@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 0: Get Started — EDU-250</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -155,6 +155,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -262,7 +263,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Prerequisites:</strong> Your lab access email</div>
           <div class="lab-meta-item"><strong>Time:</strong> ~10 minutes</div>
-          <div class="lab-meta-item"><strong>Environment:</strong> Skytap Corp: Client PC or your own browser · shared, read-only SDC tenant</div>
+          <div class="lab-meta-item"><strong>Environment:</strong> CloudShare Corp: Client PC or your own browser · shared, read-only SDC tenant</div>
         </div>
       </div>
 
@@ -314,41 +315,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-      <p>Each student is assigned a unique student ID (see your lab access email) and a dedicated virtual environment hosted in <strong>Skytap</strong>. Your lab access email also holds the username and password you use in every lab.</p>
+      <p>Each student is assigned a unique student ID (see your lab access email) and a dedicated virtual environment hosted in <strong>CloudShare</strong>. Your lab access email also holds the username and password you use in every lab.</p>
       <div class="screenshot-embed">
         <img src="screenshots/topology.png" alt="Lab topology: the Corp: Client PC runs Zscaler Client Connector and reaches the Internet through the Zscaler cloud; sign-in goes through ZIdentity; the admin portals are reached from a browser" loading="lazy">
         <div class="screenshot-caption">Lab topology. The <strong>Corp: Client PC</strong> connects through the Zscaler cloud to the Internet, sign-in goes through <strong>ZIdentity</strong>, and you reach the admin portals from a browser.</div>
       </div>
-      <div class="callout callout-info"><p><strong>Tip:</strong> You can do the labs from the browser on the Skytap <strong>Corp: Client PC</strong> or from a browser on your own computer. Lab 2 also uses Zscaler Client Connector on the Corp: Client PC.</p></div>
-      <p>Your Skytap lab window shows two frames side by side: the VM console of the Corp: Client PC on the left and the lab manual on the right. The lab manual’s blue toolbar gives you:</p>
-      <table class="legend-table">
-        <thead><tr><th>Toolbar item</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Resources</strong></td><td>A summary of this course and the credentials for your accounts.</td></tr>
-          <tr><td><strong>Actions › Pop Out</strong></td><td>Opens the manual in a new browser page, or shows a QR code to open it on another device such as a tablet.</td></tr>
-          <tr><td><strong>Actions › Collapse</strong></td><td>Collapses the manual to the edge of the browser.</td></tr>
-          <tr><td><strong>Actions › Close</strong></td><td>Closes the manual completely.</td></tr>
-        </tbody>
-      </table>
-      <ul class="step-list">
-        <li>Review the VM controls in the toolbar along the top of the VM frame. Select the help (<strong>?</strong>) icon at the right end for instructions on every tool.</li>
-      </ul>
-      <div class="screenshot-embed strip">
-        <img src="screenshots/lab0-01.png" alt="Skytap VM toolbar with window, pause, stop, power, Ctrl-Alt-Del, keyboard, credentials, clipboard, fit to window, display, connection and help icons" loading="lazy">
-        <div class="screenshot-caption">The VM toolbar. The help (<strong>?</strong>) icon at the far right explains every control.</div>
-      </div>
-      <ul class="step-list">
-        <li>If the VM is powered off or suspended, select <strong>Run</strong> (▶) in the toolbar or the large play button on the screen. The VM takes a couple of minutes to start.</li>
-      </ul>
-      <div class="screenshot-embed narrow">
-        <img src="screenshots/lab0-02.png" alt="Powered-off VM with the Run button highlighted in the toolbar and a large play button in the middle of the screen" loading="lazy">
-        <div class="screenshot-caption">A stopped VM: select <strong>Run</strong> (▶) in the toolbar or the play button in the middle.</div>
-      </div>
-      <ul class="step-list">
-        <li>Maximize your browser window and arrange the lab manual the way you like. Then select <img class="ui-icon" src="screenshots/icon-fit.png" alt="Fit to Window icon"> <strong>Fit to Window</strong> to change the VM screen resolution to fit the browser frame.</li>
-      </ul>
-      <div class="callout callout-note"><p><strong>Note:</strong> Fit the VM to the window <em>after</em> you have sized the browser and the manual; otherwise you will need to fit it again.</p></div>
-      <div class="callout callout-success"><p><strong>Verify:</strong> The Corp: Client PC is running and its screen fits the frame.</p></div>
+      <div class="callout callout-info"><p><strong>Tip:</strong> You can do the labs from the browser on the CloudShare <strong>Corp: Client PC</strong> or from a browser on your own computer. Lab 2 also uses Zscaler Client Connector on the Corp: Client PC.</p></div>
+      <p>Your CloudShare lab window shows two frames side by side: the VM console of the Corp: Client PC on the left and the lab manual on the right.</p>
         </div>
       </div>
 
@@ -456,9 +429,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="sidebar-label">LAB ENVIRONMENT</div>
       <div class="sidebar-cred-list">
         <div class="sidebar-cred-item">
-          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Corp: Client PC (Skytap VM)<span class="sidebar-cred-chevron">▾</span></button>
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Corp: Client PC (CloudShare VM)<span class="sidebar-cred-chevron">▾</span></button>
           <div class="sidebar-cred-body">
-            <div class="sidebar-cred-row"><span class="scr-label">Where</span><code class="scr-value">Left frame of your Skytap lab window</code></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Where</span><code class="scr-value">Left frame of your CloudShare lab window</code></div>
             <div class="sidebar-cred-row"><span class="scr-label">Has</span><code class="scr-value">Web browser, Zscaler Client Connector</code></div>
           </div>
         </div>
@@ -512,7 +485,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="quick-ref" id="quick-ref">
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
-        <div class="qr-item"><div class="qr-term">Skytap</div><div class="qr-def">The cloud platform that hosts your lab virtual machine and the lab manual.</div></div>
+        <div class="qr-item"><div class="qr-term">CloudShare</div><div class="qr-def">The cloud platform that hosts your lab virtual machine and the lab manual.</div></div>
         <div class="qr-item"><div class="qr-term">Corp: Client PC</div><div class="qr-def">Your lab Windows VM, with a browser and Zscaler Client Connector.</div></div>
         <div class="qr-item"><div class="qr-term">SDC</div><div class="qr-def">Solutions Demo Center: the shared Zscaler demo tenant used for these labs.</div></div>
         <div class="qr-item"><div class="qr-term">Authentication Service dashboard</div><div class="qr-def">The page you land on after signing in, with one tile per console. It used to be called ZIdentity.</div></div>
