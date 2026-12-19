@@ -255,15 +255,15 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <p><strong>Scenario:</strong> SOC teams fight a daily flood of alerts from disconnected tools: network, endpoint, cloud, email and identity. Stitching them into the full attack story is slow and error-prone, so real threats wait while analysts chase false positives. Agentic SecOps Core uses AI agents to enrich every alert with context, correlate related alerts into incidents and triage each incident with a verdict and evidence, prioritized by business risk. In this lab, you investigate two incidents: an insider data-theft attempt that only Zscaler saw, and a phishing-led compromise seen by Zscaler, third-party tools and Deception.</p>
         <div class="layer-strip"><span class="layer-pill">Deception · Labs 1–3</span><span class="layer-pill on">Agentic SOC · Labs 4–5</span><span class="layer-pill">Exposure &amp; Identity · Labs 6–8</span><span class="layer-pill">Capstone · Lab 9</span></div>
         <ul style="margin-top:10px;">
-          <li>Read the Agentic SOC overview: from thousands of alerts to a handful of incidents</li>
-          <li>Investigate an incident: AI summary, Risk Mass, response recommendations and affected entities</li>
-          <li>Check the Triage Agent’s verdicts, the Attack Path and how an alert’s risk score is calculated</li>
+          <li>Read the Agentic SOC overview: from almost 200,000 alerts to a few hundred incidents</li>
+          <li>Investigate an incident: AI summary, grouping rule, AI response actions and affected entities</li>
+          <li>Check the Triage Agent’s verdicts on the Timeline, the Attack Path and how an alert’s risk score is calculated</li>
           <li>Explore a multi-source incident with supporting and contradicting evidence and Visual Explorer</li>
         </ul>
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Lab 0</div>
           <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
-          <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › SOC Workbench</div>
+          <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › Agentic SOC</div>
         </div>
       </div>
 
@@ -272,9 +272,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="socratic-icon">💭</span>
           <span class="socratic-label">THINK FIRST · ALERTS VERSUS INCIDENTS</span>
         </div>
-        <p class="socratic-insight">You will see about 5,000 alerts become 7 incidents. Think about what that gives an analyst, and what it asks of them.</p>
+        <p class="socratic-insight">You will see almost 195,000 alerts become 241 incidents. Think about what that gives an analyst, and what it asks of them.</p>
         <ul class="socratic-questions">
-          <li>About 5,000 alerts become 7 incidents. What does that do for an analyst, and what new risk does it create?
+          <li>Almost 195,000 alerts become 241 incidents. What does that do for an analyst, and what new risk does it create?
             <div class="answer-area" data-section="lab4-q1">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -304,7 +304,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               </div>
             </div>
           </li>
-          <li>Every exfiltration attempt in the insider-threat incident was blocked. Why might it still be rated Critical?
+          <li>The AI summary says DLP blocked the insider’s uploads. Why might the incident still be rated Critical?
             <div class="answer-area" data-section="lab4-q3">
               <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -314,7 +314,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-                  <div class="model-answer-text">Severity reflects risk, not only outcome: very sensitive data (financial forecasts, card and bank details), repeated attempts across several channels that show intent, and a user who may try again in a way the controls miss. The controls worked this time; the person and the data still need action.</div>
+                  <div class="model-answer-text">Severity reflects risk, not only outcome: very sensitive data (a financial forecast that matches an exact-data fingerprint, confidential sales documents), repeated attempts across several channels that show intent, OAuth grants to personal apps that were allowed, and a user who may try again in a way the controls miss. The controls worked this time; the person, the data and the grants still need action.</div>
                 </div>
               </div>
             </div>
@@ -332,38 +332,39 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
       <p>The <strong>Agentic SOC</strong> overview is incident-focused, not alert-focused. It shows how alerts from every source flow through the AI agents into incidents with a verdict and a severity. Select any chart element to drill into it.</p>
       <ul class="step-list">
-        <li>Sign in to the Solutions Demo Center (<code>https://sdc.zslogin.net</code>) as in Lab 0 and select the <strong>SecOps Platform</strong> tile on the ZIdentity dashboard.</li>
+        <li>Sign in to the Solutions Demo Center (<code>https://sdc.zslogin.net</code>) as in Lab 0 and select the <strong>SecOps Platform</strong> tile on the dashboard (its banner now reads <strong>Authentication Service</strong>). The platform opens in a new browser tab.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-01.png" alt="ZIdentity dashboard with the SecOps Platform tile highlighted" loading="lazy">
+        <img src="screenshots/lab4-01.png" alt="Authentication Service dashboard with the SecOps Platform tile (app.avalor.io, Sales Demo Environment) highlighted" loading="lazy">
         <div class="screenshot-caption">The <strong>SecOps Platform</strong> tile opens the Agentic SecOps platform.</div>
       </div>
       <ul class="step-list">
-        <li>Select the app switcher <img class="ui-icon" src="screenshots/icon-menu.png" alt="app switcher (grid) icon"> at the top left and select <strong>SOC Workbench</strong> (Agentic SOC).</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab4-02.png" alt="App switcher listing Vulnerabilities (Unified Vulnerability Management), Assets (Asset Exposure Management), SOC Workbench (Agentic SOC, highlighted) and Identities (Identities App)" loading="lazy">
-        <div class="screenshot-caption">The app switcher. You use <strong>SOC Workbench</strong> here, <strong>Assets</strong> in Lab 6, <strong>Vulnerabilities</strong> in Lab 7 and <strong>Identities</strong> in Lab 8.</div>
-      </div>
-      <ul class="step-list">
-        <li>Read the overview from left to right: alerts from each source (here CrowdStrike, Google and Zscaler), the <strong>Enrichment Agents</strong>, the total alerts, the <strong>Correlation Agents</strong> and the incidents they built, then the <strong>Triage Agents</strong> and the verdicts and severities on the right.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab4-03.png" alt="Agentic SOC overview: CrowdStrike 82, Google 128 and Zscaler 4.81k alerts; Enrichment Agents; 5,020 alerts; Correlation Agents; 7 incidents; Triage Agents; Malicious 6, Benign 1; Critical 3 open, High 2 open, Low 1 open, High 1 closed" loading="lazy">
-        <div class="screenshot-caption">From 5,020 alerts to 7 incidents: 6 malicious and 1 benign, by severity and status.</div>
-      </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Alerts</strong> are individual detections from Zscaler and third-party tools. <strong>Incidents</strong> group related alerts, often about the same user or asset within a short time, into one case to investigate. Incidents are built in two ways: the <strong>Correlation Agent</strong> groups alerts by user, asset, artifacts, IOCs and other factors and explains its grouping, or your own <strong>grouping rules</strong> create custom incidents that match your organization’s priorities. Analysts work incidents, not alerts.</p></div>
-      <div class="callout callout-info"><p><strong>The agents:</strong> <strong>Enrichment Agents</strong> add context to every alert: host, user, asset and MITRE ATT&amp;CK. <strong>Correlation Agents</strong> group alerts into incidents. <strong>Triage Agents</strong> summarize each incident and give a verdict (benign, suspicious or malicious) with supporting and contradicting evidence.</p></div>
-      <ul class="step-list">
-        <li>Select <strong>Critical 3 (Open)</strong> on the right of the chart. The list of those incidents opens.</li>
+        <li>Select the app switcher <img class="ui-icon" src="screenshots/icon-menu.png" alt="app switcher (grid) icon"> at the top left and select <strong>Agentic SOC</strong>.</li>
       </ul>
       <div class="screenshot-embed narrow">
-        <img src="screenshots/lab4-04.png" alt="Agentic SOC overview with Critical 3 (Open) highlighted" loading="lazy">
+        <img src="screenshots/lab4-02.png" alt="App switcher listing Vulnerabilities (Unified Vulnerability Management), Assets (Asset Exposure Management), Agentic SOC (highlighted) and Identities (Identities App)" loading="lazy">
+        <div class="screenshot-caption">The app switcher. You use <strong>Agentic SOC</strong> here, <strong>Assets</strong> in Lab 6, <strong>Vulnerabilities</strong> in Lab 7 and <strong>Identities</strong> in Lab 8.</div>
+      </div>
+      <ul class="step-list">
+        <li>Read the overview from left to right: alerts from each source (here Deception, ITDR, Zscaler Security, Okta, Gmail, CrowdStrike and others), the <strong>Enrichment Agents</strong>, the total alerts, the <strong>Correlation Agents</strong> and the incidents they built, then the <strong>Triage Agents</strong> and the verdicts and severities on the right. The date range at the top right sets the period (here one year).</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab4-03.png" alt="Agentic SOC overview for Dec 19 2025 to Dec 19 2026: alerts from Deception 155k, ITDR Change Detection Entra 37.9k, Zscaler Security 507, Okta 302, ITDR Threat Detection 293, Gmail 253, CrowdStrike 204 and others 495; Enrichment Agents; 194,565 alerts; 99.87% alert reduction; Correlation Agents; 241 incidents; Triage Agents; Malicious 8, Suspicious 1, Benign 232; Critical 2, High 1, Medium 2 and Low 124 open; Critical 2, Medium 3 and Low 107 closed" loading="lazy">
+        <div class="screenshot-caption">From 194,565 alerts to 241 incidents, a 99.87% reduction: 8 malicious, 1 suspicious and 232 benign, by severity and status.</div>
+      </div>
+      <div class="callout callout-info"><p><strong>Live tenant:</strong> The demo tenant is live, so its numbers keep changing as alerts arrive and incidents close. If yours differ from the screenshots, read the same places in the console.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Alerts</strong> are individual detections from Zscaler and third-party tools. <strong>Incidents</strong> group related alerts, often about the same user or asset within a short time, into one case to investigate. Incidents are built in two ways: the <strong>Correlation Agent</strong> groups alerts by user, asset, artifacts, IOCs and other factors and explains its grouping, or your own <strong>grouping rules</strong> create custom incidents that match your organization’s priorities. Analysts work incidents, not alerts.</p></div>
+      <div class="callout callout-info"><p><strong>The agents:</strong> <strong>Enrichment Agents</strong> add context to every alert: host, user, asset and MITRE ATT&amp;CK. <strong>Correlation Agents</strong> group alerts into incidents. <strong>Triage Agents</strong> give each alert’s artifacts a verdict (benign, suspicious or malicious) with supporting and contradicting evidence. Inside an incident you also meet the <strong>Summary Agent</strong>, which writes the AI summary, and the <strong>Threat Response Recommendation Agent</strong>, which proposes response actions.</p></div>
+      <ul class="step-list">
+        <li>Select <strong>Critical 2 (Open)</strong> on the right of the chart. A panel listing those incidents opens.</li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab4-04.png" alt="Agentic SOC overview with Critical 2 (Open) highlighted" loading="lazy">
         <div class="screenshot-caption">Drill in from the chart.</div>
       </div>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-05.png" alt="Incidents CRITICAL (Open 3) list: Insider Threat - Data Exfiltration Attempt - jessica.park, HijackLoader Attack on tlindley via SharePoint, Fake Chrome Update Campaign" loading="lazy">
-        <div class="screenshot-caption">The three open critical incidents, each with its score, sources, entities, alert count and assignee.</div>
+        <img src="screenshots/lab4-05.png" alt="Incidents Critical (Open 2) panel: Insider Threat - Data Exfiltration Attempt - jessica.park@company.com (ID 9, 86.6 Critical, Malicious) and Significant Data Exfiltration Detected (ID 120, 96.3 Critical, Malicious)" loading="lazy">
+        <div class="screenshot-caption">The two open critical incidents, each with its verdict, score, sources, entities, alert count and assignee.</div>
       </div>
       <div class="socratic-block analyst-block soc-open" id="an-lab4-t1">
         <div class="socratic-header">
@@ -382,7 +383,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The centre of the chart: <strong>5,020 alerts</strong> become <strong>7 incidents</strong>, a reduction of more than 99%.</div>
+                  <div class="model-answer-text">The centre of the chart: <strong>194,565 alerts</strong> become <strong>241 incidents</strong>, an alert reduction of <strong>99.87%</strong>.</div>
                 </div>
               </div>
             </div>
@@ -397,7 +398,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The source labels on the left: <strong>Zscaler</strong> (4.81k), against CrowdStrike (82) and Google (128).</div>
+                  <div class="model-answer-text">The source labels on the left: <strong>Deception</strong> (155k), far ahead of ITDR Change Detection Entra (37.9k). Zscaler Security sent 507.</div>
                 </div>
               </div>
             </div>
@@ -412,7 +413,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The verdict bars on the right: <strong>Benign 1</strong>, against Malicious 6.</div>
+                  <div class="model-answer-text">The verdict bars on the right: <strong>Benign 232</strong>, against Malicious 8 and Suspicious 1.</div>
                 </div>
               </div>
             </div>
@@ -433,67 +434,68 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
       <p>Start with an incident built only from Zscaler alerts: an employee trying to take financial data out of the company.</p>
       <ul class="step-list">
-        <li>In the list, find <strong>Insider Threat - Data Exfiltration Attempt - jessica.park@company.com</strong>: ID 41, 100.0 Critical, verdict Malicious, 1 user, 1 asset, 4 alerts.</li>
+        <li>In the list, find <strong>Insider Threat - Data Exfiltration Attempt - jessica.park@company.com</strong>: ID 9, 86.6 Critical, verdict Malicious, 1 user, 1 asset, 6 alerts.</li>
       </ul>
       <div class="screenshot-embed narrow">
-        <img src="screenshots/lab4-06.png" alt="Incident card: Insider Threat - Data Exfiltration Attempt - jessica.park@company.com, Malicious, ID 41, 100.0 Critical, User 1, Asset 1, Alerts 4, assigned to Andy S" loading="lazy">
+        <img src="screenshots/lab4-06.png" alt="Incident card: Insider Threat - Data Exfiltration Attempt - jessica.park@company.com, Malicious, ID 9, 86.6 Critical, User 1, Asset 1, Alerts 6, assigned to Ashwini Almad" loading="lazy">
         <div class="screenshot-caption">The incident card.</div>
       </div>
       <ul class="step-list">
         <li>Select the incident title. The title tells you what kind of threat it is, what was attempted and who it involves.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-07.png" alt="Incident Detail page with the title highlighted and the Details, Affected Entities, Triage, Attack Path, Alerts, Activity and Comments tabs" loading="lazy">
-        <div class="screenshot-caption">The incident page and its tabs.</div>
+        <img src="screenshots/lab4-07.png" alt="Incident Detail page with the title highlighted, 86.6 Critical, verdict Malicious, status Ready to Remediate, and the Details, Affected Entities, Timeline, Analysis, Attack Path, Alerts, Activity and Comments tabs" loading="lazy">
+        <div class="screenshot-caption">The incident page and its tabs. The bar on the right shows where the incident is in its lifecycle: here <strong>Ready to Remediate</strong>.</div>
       </div>
       <ul class="step-list">
-        <li>On the <strong>Details</strong> tab, read the <strong>AI Incident Summary</strong> (created by the Summary Agent). In the left panel, note the <strong>Details</strong> (type, sources, alerts, entities) and the <strong>Risk Mass</strong>.</li>
+        <li>On the <strong>Details</strong> tab, read the <strong>AI Incident Summary</strong> (created by the Summary Agent). In the left panel, note the <strong>Details</strong> (type, sources, alerts, entities, assignee) and the <strong>Grouping Details</strong>.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-08.png" alt="Details panel (type Custom, sources, 4 alerts, 1 user, 1 asset), Risk Mass (4 alerts in the 18 to 57 band) and the AI Incident Summary" loading="lazy">
-        <div class="screenshot-caption">The AI summary and, on the left, the incident’s details and Risk Mass.</div>
+        <img src="screenshots/lab4-08.png" alt="Details panel (type Custom, three sources, 6 alerts, 1 user, 1 asset, assignee), Grouping Details highlighted (grouped by rule Check Insider Threat - Data Exfiltration via Multiple Channels) and the AI Incident Summary" loading="lazy">
+        <div class="screenshot-caption">The AI summary and, on the left, the incident’s details and the rule that grouped it.</div>
       </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Risk Mass</strong> sums the severity scores of all the active findings associated with an entity. Here the panel shows the incident’s alerts by score band.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Grouping Details</strong> names the custom rule that built this incident. An incident that the Correlation Agent builds shows an <strong>AI Grouping Explanation</strong> here instead; you meet one in Task 4.4.</p></div>
       <ul class="step-list">
-        <li>Note <strong>Type: Custom</strong>: a custom grouping rule built this incident, not the AI. Hover over the source icons and the alerts to see the two alert types: <strong>Zscaler Internet Access DLP Alerts</strong> and <strong>Zscaler Security Alerts</strong>.</li>
+        <li>Note <strong>Type: Custom</strong>: a custom grouping rule built this incident, not the AI. Hover over the source icons to see the three alert sources: <strong>Okta Alerts</strong>, <strong>Zscaler Internet Access DLP Alerts</strong> and <strong>Zscaler Security Alerts</strong>.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-09.png" alt="Sources tooltip: Zscaler Internet Access DLP Alerts" loading="lazy">
-        <div class="screenshot-caption">One source: ZIA DLP alerts…</div>
+        <img src="screenshots/lab4-09.png" alt="Sources tooltip: Okta Alerts" loading="lazy">
+        <div class="screenshot-caption">One source: Okta, the identity provider…</div>
       </div>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-10.png" alt="Alerts tooltip: Zscaler Security Alerts" loading="lazy">
-        <div class="screenshot-caption">…and the other: Zscaler security alerts.</div>
+        <img src="screenshots/lab4-10.png" alt="Sources tooltip: Zscaler Internet Access DLP Alerts" loading="lazy">
+        <div class="screenshot-caption">…then ZIA DLP. The third icon is Zscaler Security Alerts.</div>
       </div>
       <ul class="step-list">
-        <li>Scroll down to <strong>AI Response Recommendation</strong> (created by the Response Agent). Select <strong>Block Upload - Personal Cloud Storage</strong> to see the response action, the affected entities and step-by-step configuration.</li>
+        <li>Scroll down to <strong>AI Response Actions</strong> (created by the Threat Response Recommendation Agent). Each numbered action shows its target and a status: <strong>Success</strong> means it has already run; <strong>Proposed</strong> means it waits for a person.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-11.png" alt="AI Response Recommendation table: Block Upload - Personal Cloud Storage on FIN-LT-044, and Block Upload - Personal Cloud Storage for Finance on jessica.park and FIN-LT-044, both Proposed" loading="lazy">
-        <div class="screenshot-caption">Two recommendations, both <strong>Proposed</strong>.</div>
+        <img src="screenshots/lab4-11.png" alt="AI Response Actions: 1 Isolate FIN-LT-044 (Success, highlighted) and 2 Upgrade ZIA DLP Policy for Yahoo Mail on mail.yahoo.com (Proposed, highlighted), each with its target and a Select Playbook button" loading="lazy">
+        <div class="screenshot-caption">Actions 1 and 2: the laptop is already isolated; the DLP change for Yahoo Mail is <strong>Proposed</strong>.</div>
       </div>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-12.png" alt="Recommendation detail: create an Endpoint DLP rule that blocks uploading to Personal Cloud Storage Accounts, enable SSL inspection, and an exception for finance partner sites" loading="lazy">
-        <div class="screenshot-caption">The recommendation as configuration steps: an endpoint DLP rule, SSL inspection and an exception for approved partner sites.</div>
+        <img src="screenshots/lab4-12.png" alt="AI Response Actions: 3 Reset Okta Session for jessica.park (Success, highlighted) and 4 Block Upload - Personal Cloud Storage for Finance Department on jessica.park and drive.google.com (Proposed, highlighted)" loading="lazy">
+        <div class="screenshot-caption">Actions 3 and 4: her Okta session was reset; blocking personal cloud uploads for Finance is <strong>Proposed</strong>.</div>
       </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Proposed</strong> means a human decides. Reading a recommendation changes nothing.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Proposed</strong> means a human decides. <strong>Select Playbook</strong> runs an automated playbook for an action: do not run one in this lab. Reading an action changes nothing.</p></div>
       <ul class="step-list">
         <li>Scroll up and select the <strong>Affected Entities</strong> tab. The asset card shows the type, operating system, criticality and the numbers of alerts, tickets and findings. Select <img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon"> on the card to open the asset.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-13.png" alt="Affected Entities tab: asset FIN-LT-044, Windows workstation, criticality 8.8 High, 4 alerts, 6 tickets, 6 findings" loading="lazy">
+        <img src="screenshots/lab4-13.png" alt="Affected Entities tab (highlighted): asset FIN-LT-044, Windows workstation, criticality 9.0 Critical, 6 alerts, 2 tickets, 2 findings, with the open-details icon highlighted; user Jessica Park, Finance, 6 alerts, 3 identity findings" loading="lazy">
         <div class="screenshot-caption">The affected asset, <strong>FIN-LT-044</strong>.</div>
       </div>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-14.png" alt="Asset FIN-LT-044 details: 8.8 High, sources, Windows workstation, has PII True, has EDR True, Findings (6), Policy Violations (4), Tickets (6)" loading="lazy">
-        <div class="screenshot-caption">The asset record: the same one you will meet in Lab 6.</div>
+        <img src="screenshots/lab4-14.png" alt="Asset FIN-LT-044 details: 9.0 Critical, sources, Windows workstation, crown jewel True, has PII True, has EDR True, business criticality Critical, Risk Mass 17 highlighted; Findings (2), Policy Violations (7), Alerts (6), Tickets (2)" loading="lazy">
+        <div class="screenshot-caption">The asset record, the same one you will meet in Lab 6, with its <strong>Risk Mass</strong>.</div>
       </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Risk Mass</strong> sums the severity scores of all the active findings associated with an entity. FIN-LT-044 has 17: one critical finding (9) and one high (7.8).</p></div>
       <ul class="step-list">
-        <li>Close the asset panel. Scroll down to <strong>Users</strong> and select <img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon"> on Jessica Park’s card.</li>
+        <li>Close the asset panel. Under <strong>Users</strong>, select <img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon"> on Jessica Park’s card, then scroll the user’s details to the admin, privileged and MFA fields.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-15.png" alt="User jessica.park details: department Finance, user type Internal, is admin False, MFA enabled True, Identity findings (1), Alerts (4)" loading="lazy">
-        <div class="screenshot-caption">The user record: department, admin status, MFA and identity findings.</div>
+        <img src="screenshots/lab4-15.png" alt="User jessica.park@company.com details: type Internal; is admin False, is privileged False and MFA enabled True highlighted; Alerts 6 (4 critical, 2 medium); Identity Findings 3 (all high)" loading="lazy">
+        <div class="screenshot-caption">The user record: user type, admin and privileged status, MFA, alerts and identity findings.</div>
       </div>
       <div class="socratic-block analyst-block soc-open" id="an-lab4-t2">
         <div class="socratic-header">
@@ -512,7 +514,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>AI Incident Summary</strong>: a file from workstation FIN-LT-044 emailed to her personal Yahoo webmail, containing card details, bank account information and financial keywords, matching the FIN-EDM-FORECAST fingerprint. Zscaler Internet Access DLP contained it.</div>
+                  <div class="model-answer-text">The <strong>AI Incident Summary</strong>: on workstation FIN-LT-044 she granted OAuth access to her personal Google Drive and Yahoo Mail, then tried to upload <em>Q4_Forecast_Final_v7.xlsx</em> and confidential sales documents to personal cloud storage and as Yahoo Mail attachments. DLP policies blocked the uploads. The Timeline in Task 4.3 shows what happened to each attempt.</div>
                 </div>
               </div>
             </div>
@@ -527,7 +529,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">A custom grouping rule built it, not the Correlation Agent. You saw both kinds in the incident list: <em>Custom</em> and <em>AI</em>.</div>
+                  <div class="model-answer-text">A custom grouping rule built it, not the Correlation Agent: <strong>Grouping Details</strong> names the rule, <em>Check Insider Threat - Data Exfiltration via Multiple Channels</em>. In Task 4.4 the Incidents list shows both kinds: <em>Custom</em> and <em>AI</em>.</div>
                 </div>
               </div>
             </div>
@@ -542,67 +544,68 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">Finance department, not an admin, MFA enabled. That points to a real insider rather than a hijacked account, so the response is about DLP, HR and legal rather than a password reset.</div>
+                  <div class="model-answer-text">An internal Finance user, not an admin or privileged, with MFA enabled and three high identity findings. That points to a real insider rather than a hijacked account, so the response is about DLP, HR and legal, not only the Okta session reset the agent has already done.</div>
                 </div>
               </div>
             </div>
           </li>
         </ul>
       </div>
-      <div class="callout callout-success"><p><strong>Verify:</strong> You read the incident summary, Risk Mass, response recommendations and the affected asset and user.</p></div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You read the incident summary, grouping rule and AI response actions, and the affected asset (with its Risk Mass) and user.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-4-3">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 4.3</span>
-          <span class="task-collapsible-title">Check the Triage, Attack Path and Alerts</span>
+          <span class="task-collapsible-title">Check the Timeline, Attack Path and Alerts</span>
           <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
       <p>Check the AI’s work: the verdict for each alert, how far along the attack chain the incident got, and how each alert was scored.</p>
       <ul class="step-list">
-        <li>Select the <strong>Triage</strong> tab. Each alert shows its time, the Triage Agent’s verdict, the source and the affected entities.</li>
+        <li>Select the <strong>Timeline</strong> tab (it replaces the former <em>Triage</em> tab). Each alert appears in time order, newest first, with the action taken (Allowed, Blocked or Monitor), the Triage Agent’s verdict, the user and asset, and an <strong>Agent Outcome</strong> button. Scroll down to see all six, from the OAuth grants at 08:00 to the last DLP block at 08:14.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-16.png" alt="Triage tab: DLP Policy Violation - Email to Personal Webmail (Malicious), Personal Webmail Upload Blocked (Benign), DLP Policy Violation - Financial Data Protection" loading="lazy">
-        <div class="screenshot-caption">Per-alert verdicts: most are Malicious, but <em>Personal Webmail Upload Blocked</em> is Benign.</div>
+        <img src="screenshots/lab4-16.png" alt="Timeline tab (highlighted): 08:14 Blocked, DLP Policy Violation - Confidential Data Protection (Benign); 08:13 Monitor, Upload attempt to mail.yahoo.com attachment (Benign); 08:12 Blocked, DLP Policy Violation - Financial Data Protection (Malicious); verdicts highlighted" loading="lazy">
+        <div class="screenshot-caption">Per-alert verdicts: only <em>DLP Policy Violation - Financial Data Protection</em> is Malicious. The other five alerts are Benign.</div>
       </div>
       <ul class="step-list">
-        <li>Expand <strong>DLP Policy Violation - Email to Personal Webmail</strong> and select <strong>Triage ›</strong> next to the evidence (the file). Read why the Triage Agent says Malicious.</li>
+        <li>On <strong>DLP Policy Violation - Financial Data Protection</strong> (08:12), select <strong>Agent Outcome</strong>. Read why the Triage Agent says Malicious, then look at the <strong>Reasoning</strong> tabs below it: Supporting Evidence, Contradicting Evidence and Analysis of Discrepancies.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-17.png" alt="Evidence for Q4_Forecast_Final_v7.xlsx: verdict Malicious, confidence High, reasons: data exfiltration weapon, 97% EDM match, multiple exfiltration attempts, coordinated pattern, material non-public information" loading="lazy">
-        <div class="screenshot-caption">The reasoning: a 97% exact data match to a protected repository, three attempts across channels in four minutes and material non-public information.</div>
+        <img src="screenshots/lab4-17.png" alt="Agent Outcome for the artifact Q4_Forecast_Final_v7.xlsx, created by the Triage Agent: verdict Malicious, High Confidence (highlighted); reasons: 97% EDM match to FIN-EDM-FORECAST, multiple finance keyword matches, the file in 3 separate DLP alerts across Google Drive and Yahoo Mail, a high-criticality asset, corporate classification; Reasoning tabs below" loading="lazy">
+        <div class="screenshot-caption">The reasoning: a 97% exact data match to a protected repository, finance keywords, and the same file in three DLP alerts across two channels.</div>
       </div>
       <ul class="step-list">
-        <li>Select the <strong>Attack Path</strong> tab. The columns are the MITRE ATT&amp;CK tactics from Reconnaissance to Impact. Scroll right to <strong>Exfiltration</strong>: every technique in this incident is there.</li>
+        <li>Close the Agent Outcome pane and select the <strong>Attack Path</strong> tab. The columns are the MITRE ATT&amp;CK tactics from Reconnaissance to Impact; scroll right to see them all. This incident shows two techniques: <strong>Steal Application Access Token</strong> under Credential Access and <strong>Indicator Removal: File Deletion</strong> under Impact.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-18.png" alt="Attack Path with the MITRE ATT&amp;CK tactic columns; only the Exfiltration column has techniques: to cloud storage, over web service, over an alternative protocol" loading="lazy">
-        <div class="screenshot-caption">All in one column: <strong>Exfiltration</strong>. The legend marks techniques as predicted, observed or possible.</div>
+        <img src="screenshots/lab4-18.png" alt="Attack Path with the MITRE ATT&amp;CK tactic columns: Steal Application Access Token (Possible) under Credential Access, linked to Indicator Removal: File Deletion (Predicted) under Impact, both highlighted" loading="lazy">
+        <div class="screenshot-caption">Two techniques, neither observed: the legend marks each one as <strong>predicted</strong>, <strong>observed</strong> or <strong>possible</strong>.</div>
       </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> In other incidents, such as the one in Task 4.4, the attack path spans several tactics.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> Possible and predicted techniques are the platform’s view of where an attack could go; only observed ones come straight from the alerts. Check them against the Timeline before you put them in a report.</p></div>
       <ul class="step-list">
-        <li>Select the <strong>Alerts</strong> tab: the individual alerts that make up the incident, with score, name, MITRE tactic and technique, action and source.</li>
+        <li>Select the <strong>Alerts</strong> tab: the individual alerts that make up the incident, with score, name, MITRE tactic and technique (empty for these alerts), action, created time, source and status.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-19.png" alt="Alerts tab: 4 alerts scored 50, 50, 50 and 47, all Exfiltration, all Blocked" loading="lazy">
-        <div class="screenshot-caption">Four alerts, all exfiltration, all blocked.</div>
+        <img src="screenshots/lab4-19.png" alt="Alerts tab, 6 found, with the Score and Action columns highlighted: 86.5625 Upload attempt to mail.yahoo.com attachment (Monitor); 86.5625 DLP Policy Violation - Financial Data Protection (Blocked); 86.5625 DLP Policy Violation - Confidential Data Protection (Blocked); 85.625 Suspicious upload to personal cloud storage (Blocked); 50 and 50 Suspicious OAuth App Authorization to personal webmail and personal cloud storage (Allowed); MITRE columns empty" loading="lazy">
+        <div class="screenshot-caption">Six alerts: four uploads (three blocked, one only monitored) and two OAuth grants that were allowed.</div>
       </div>
       <ul class="step-list">
-        <li>Select <strong>DLP Policy Violation - Financial Data Protection</strong> (or its <img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon"> icon). The alert page shows its risk score, tactic, technique, entities and description.</li>
+        <li>Select <strong>DLP Policy Violation - Financial Data Protection</strong>. The alert panel shows its risk score, verdict, source, entities and description.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-20.png" alt="Alert DLP Policy Violation - Financial Data Protection: 50.0 risk score, tactic Exfiltration, technique Exfiltration to Cloud Storage, description with the DLP matches" loading="lazy">
-        <div class="screenshot-caption">The alert: risk score <strong>50</strong>.</div>
+        <img src="screenshots/lab4-20.png" alt="Alert DLP Policy Violation - Financial Data Protection: 40.0 risk score and verdict Malicious highlighted; note that the Triage Agent determined the activity is likely malicious, highlighted; source, frequency, entities, description and the start of Score Calculation" loading="lazy">
+        <div class="screenshot-caption">The alert: risk score <strong>40</strong>, verdict Malicious.</div>
       </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> The SCORE column in the Alerts list (86.5625 for this alert) is a normalized score, so it differs from the risk score in the alert panel (40), which the Score Calculation explains.</p></div>
       <ul class="step-list">
         <li>Scroll down to <strong>Score Calculation</strong>: how alert, user and asset factors added up to the final score.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-21.png" alt="Score Calculation: user factors total +4; asset factors (has EDR −5, crown jewel +10, has PII +5, business criticality Critical +10, behind firewall false +8) total +28; final score 50" loading="lazy">
+        <img src="screenshots/lab4-21.png" alt="Score Calculation: user factors (internal +1, Finance +3) total +4; asset factors (has EDR −5, crown jewel +10, has PII +5, business criticality Critical +10, behind firewall false +8) total +28, highlighted; final score 40, highlighted" loading="lazy">
         <div class="screenshot-caption">Every factor that raised or lowered the score. You can change these weights to match what risk means in your organization.</div>
       </div>
       <div class="socratic-block analyst-block soc-open" id="an-lab4-t3">
@@ -612,7 +615,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </div>
         <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
         <ul class="socratic-questions">
-          <li>Which alert did the Triage Agent call Benign, and why might it still belong in this incident?
+          <li>Which alert did the Triage Agent call Malicious, and why do the Benign ones still belong in this incident?
             <div class="answer-area" data-section="lab4-t3-a1">
               <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -622,7 +625,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>Triage</strong> tab: <em>Personal Webmail Upload Blocked</em> (Zscaler Security Alerts). On its own, a blocked upload is benign, but it involves the same user and asset within the same minutes, so it is part of the pattern.</div>
+                  <div class="model-answer-text">The <strong>Timeline</strong>: only <em>DLP Policy Violation - Financial Data Protection</em> is Malicious. On its own, a blocked upload or an OAuth grant can be benign, but all six alerts involve the same user and asset within 14 minutes, so together they are the pattern the grouping rule looks for.</div>
                 </div>
               </div>
             </div>
@@ -642,7 +645,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               </div>
             </div>
           </li>
-          <li>Which MITRE ATT&amp;CK tactic do all four alerts share?
+          <li>What action did the controls take on each alert, and which ones were not blocked?
             <div class="answer-area" data-section="lab4-t3-a3">
               <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -652,14 +655,14 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Exfiltration</strong>, in the Alerts tab’s MITRE TACTIC column and the Attack Path.</div>
+                  <div class="model-answer-text">The Alerts tab’s <strong>ACTION</strong> column (or the Timeline): three uploads <strong>Blocked</strong>, the Yahoo Mail attachment upload only <strong>Monitor</strong>, and both OAuth app authorizations <strong>Allowed</strong>. Those gaps are what the proposed actions close: upgrading the ZIA DLP policy for Yahoo Mail and blocking personal cloud uploads for Finance.</div>
                 </div>
               </div>
             </div>
           </li>
         </ul>
       </div>
-      <div class="callout callout-success"><p><strong>Verify:</strong> You checked the Triage verdicts and evidence, the Attack Path and an alert’s score calculation.</p></div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You checked the Timeline verdicts and an Agent Outcome, the Attack Path and an alert’s score calculation.</p></div>
         </div>
       </div>
 
@@ -673,58 +676,59 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
       <p>This incident combines Zscaler and third-party alerts with Deception. You write it up in the Lab 9 capstone, so take notes as you go.</p>
       <ul class="step-list">
-        <li>Select <strong>Incidents</strong> in the left menu. The list shows every incident with its severity, Risk Mass, type (Custom or AI), title and alert count.</li>
+        <li>Select <strong>Incidents</strong> <img class="ui-icon" src="screenshots/icon-incidents.png" alt="Incidents (flame) icon"> in the left menu. The Overview charts break the incidents down by status, severity and verdict. The list shows each incident’s ID, created time, type (Custom or AI), severity, name, verdict, status and sources; scroll right for total alerts, Incident Risk Mass and assignee.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-22.png" alt="Incidents list: 7 incidents with ID, severity, Risk Mass, type, title, created date and alert count" loading="lazy">
-        <div class="screenshot-caption">All seven incidents.</div>
+        <img src="screenshots/lab4-22.png" alt="Incidents page with the Incidents icon in the left menu highlighted: Overview charts by status, by severity (total 241) and by verdict; 241 incidents found, highlighted; columns ID, time created, type, severity, name, verdict, status and sources" loading="lazy">
+        <div class="screenshot-caption">All 241 incidents, sorted by Incident Risk Mass.</div>
       </div>
       <ul class="step-list">
         <li>In <strong>Search Incident</strong>, enter <code>Phishing-led compromise with deception confirmation</code> and select the incident: <em>Phishing-led compromise with deception confirmation and exfil attempt (24h)</em>.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-23.png" alt="Incidents search returning incident 43: High, Risk Mass 63.75, type AI, 7 alerts" loading="lazy">
-        <div class="screenshot-caption">Incident 43: High, built by the AI, 7 alerts.</div>
+        <img src="screenshots/lab4-23.png" alt="Incidents search for Phishing-led compromise with deception confirmation, highlighted, returning one incident, highlighted: ID 11, type AI, High, Malicious, Ready to Remediate" loading="lazy">
+        <div class="screenshot-caption">Incident 11: High, built by the AI (type <strong>AI</strong>).</div>
       </div>
       <ul class="step-list">
-        <li>On <strong>Details</strong>, read the sources, the 7 alerts, the <strong>AI Incident Summary</strong> and the <strong>Incident Flow</strong>. Scroll down for the AI Response Recommendation.</li>
+        <li>On <strong>Details</strong>, read the sources, the 9 alerts, the <strong>AI Grouping Explanation</strong> (created by the Correlation Agent) and the <strong>AI Incident Summary</strong>. Scroll down for the <strong>AI Response Actions</strong>.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-24.png" alt="Incident 43 details: sources, 7 alerts, AI Incident Summary of the DocuSign phishing, credential harvesting, Cobalt Strike, C2 to 185.199.110.153 and Dropbox exfiltration; Incident Flow from Initial Access to Exfiltration" loading="lazy">
-        <div class="screenshot-caption">The AI summary tells the story; the Incident Flow runs from Initial Access to Exfiltration.</div>
+        <img src="screenshots/lab4-24.png" alt="Incident 11 details: 58.8 High highlighted; type AI, sources, 9 alerts; AI Grouping Explanation by the Correlation Agent, highlighted; AI Incident Summary of the DocuSign phishing to matthew.nguyen on SALES-LT-221, credentials submitted to docus1gn-secure.com, Cobalt Strike, C2 to 185.199.110.153, deception files accessed and about 850MB of sales data staged for Dropbox; Incident Flow N/A; AI Response Actions starting with Isolate host (Success)" loading="lazy">
+        <div class="screenshot-caption">The AI summary tells the story; the AI Grouping Explanation says why these alerts belong together.</div>
       </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> The Correlation Agent analyzed 23 alerts from Gmail, Zscaler, CrowdStrike and Deception and found a kill chain spanning 24 hours. Its text still uses the platform’s former name, <em>SOC Workbench</em>. The <strong>Incident Flow</strong> shows N/A for this incident, so use the Timeline for the sequence.</p></div>
       <ul class="step-list">
-        <li>Select the <strong>Triage</strong> tab. Expand <strong>Phishing email detected</strong> and select <strong>Triage ›</strong> next to the evidence (the sender domain).</li>
+        <li>Select the <strong>Timeline</strong> tab and scroll down to the earliest alert, <strong>Phishing email detected</strong> at 08:07. Select its <strong>Agent Outcome</strong>: the artifact is the sender address.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-25.png" alt="Triage tab with Phishing email detected expanded; evidence docusign-notify@docus1gn-secure.com, verdict Malicious, confidence High, reasons: typosquatting, DKIM failure, newly registered domain, credential harvesting, user behavior" loading="lazy">
+        <img src="screenshots/lab4-25.png" alt="Timeline with the 08:07 Phishing email detected alert selected (Allowed; SPF: Fail, DKIM: Fail); Agent Outcome for docusign-notify@docus1gn-secure.com by the Triage Agent: verdict Malicious, High Confidence, highlighted; reasons: typosquatting, DKIM failure while SPF passed, newly registered domain, credential harvesting, user behavior" loading="lazy">
         <div class="screenshot-caption">The phishing evidence: a typosquatted DocuSign domain.</div>
       </div>
       <ul class="step-list">
-        <li>In the evidence pane, scroll to the <strong>Supporting Evidence</strong> and <strong>Contradicting Evidence</strong> tabs and read both.</li>
+        <li>In the Agent Outcome pane, scroll to <strong>Reasoning</strong> and read both the <strong>Supporting Evidence</strong> and <strong>Contradicting Evidence</strong> tabs.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-26.png" alt="Supporting Evidence and Contradicting Evidence tabs: typosquatting pattern, email authentication failure, phishing email characteristics" loading="lazy">
+        <img src="screenshots/lab4-26.png" alt="Reasoning with the Contradicting Evidence tab selected and highlighted: SPF pass, valid SSL certificate, professional appearance, no initial blocking" loading="lazy">
         <div class="screenshot-caption">The Triage Agent shows the evidence against its own verdict too.</div>
       </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> Always read the contradicting evidence. An analyst who reads only the supporting side can be confidently wrong.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> Always read the contradicting evidence. An analyst who reads only the supporting side can be confidently wrong. Check the agent against the raw alert too: the alert card says <em>SPF: Fail</em>, but the agent says SPF passed. When they disagree, the alert data wins.</p></div>
       <ul class="step-list">
-        <li>Go back to <strong>Incidents</strong> (the search is still applied) and select the <strong>Visual Explorer</strong> icon at the right end of the row.</li>
+        <li>Close the pane and go back to <strong>Incidents</strong> (the search is still applied). Scroll the list to the right, hover over the incident row and select the <strong>Visual Explorer</strong> icon that appears at its right end.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-27.png" alt="Incidents row for incident 43 with the Visual Explorer icon highlighted" loading="lazy">
-        <div class="screenshot-caption">Visual Explorer opens from the incident row.</div>
+        <img src="screenshots/lab4-27.png" alt="Incidents row for incident 11, scrolled right: 9 total alerts, Incident Risk Mass 58.75, and the Visual Explorer icon highlighted at the right end" loading="lazy">
+        <div class="screenshot-caption">Visual Explorer opens from the incident row. The icon appears only while you hover over the row.</div>
       </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Visual Explorer</strong> (Beta) shows an incident as a graph of related entities: alerts, applications, assets, IOCs, MITRE ATT&amp;CK techniques and users. Use it to explore relationships and spot patterns.</p></div>
+      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Visual Explorer</strong> shows an incident as a graph of related entities: alerts, applications, artifacts, assets, IOCs, threats and users. Use it to explore relationships and spot patterns.</p></div>
       <ul class="step-list">
-        <li>Select the <strong>Alerts</strong> node to expand it into alert types (malware, upload, phishing), then select a type to see its alerts. Expand <strong>Asset</strong>, <strong>IOCs</strong> and <strong>MITRE ATT&amp;CKs</strong> the same way.</li>
+        <li>Select the <strong>Alerts</strong> node to expand it into alert types (phishing, upload, lateral_movement, malware), then select a type to see its alerts. Expand <strong>Asset</strong>, <strong>IOCs</strong> and <strong>Threats</strong> the same way. Scroll to zoom and drag to move the graph.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-28.png" alt="Visual Explorer: the incident node linked to Alerts (expanded to malware 1, upload 2, phishing 4), Application, Asset, IOCs and MITRE ATT&amp;CKs" loading="lazy">
+        <img src="screenshots/lab4-28.png" alt="Visual Explorer: the incident node linked to Alerts, Application, Artifacts, Asset and IOCs; Alerts (9) highlighted and expanded to phishing 4, upload 2, lateral_movement 2 and malware 1, highlighted" loading="lazy">
         <div class="screenshot-caption">Alerts expanded by type.</div>
       </div>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-29.png" alt="Visual Explorer with the upload alerts expanded to Large upload to external storage and DLP Policy Violation" loading="lazy">
+        <img src="screenshots/lab4-29.png" alt="Visual Explorer with the upload type highlighted and expanded to its two alerts, highlighted: Large upload to external storage and DLP Policy Violation" loading="lazy">
         <div class="screenshot-caption">One level deeper: the two upload alerts.</div>
       </div>
       <div class="socratic-block analyst-block soc-open" id="an-lab4-t4">
@@ -744,12 +748,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The Triage evidence: typosquatting (“1” for “i” in docusign), DKIM failed while SPF passed, a newly registered domain, credentials posted within two minutes of the click, and the user went past a ZIA warning page.</div>
+                  <div class="model-answer-text">The Agent Outcome: typosquatting (“1” for “i” in docusign), a DKIM failure, a newly registered domain, credentials posted within two minutes of the click, and the user went past a ZIA warning page. (The agent says SPF passed, but the alert itself shows <em>SPF: Fail</em>.)</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>Which stages does the Incident Flow show?
+          <li>Put the attack in order: what happened first and last on the Timeline, and what did each control do?
             <div class="answer-area" data-section="lab4-t4-a2">
               <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -759,12 +763,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>Details</strong> tab: Initial Access → Execution → Defense Evasion → Credential Access → Command and Control → Exfiltration.</div>
+                  <div class="model-answer-text">The <strong>Timeline</strong>: three phishing emails at 08:07–08:09 (Allowed; SPF and DKIM failed); the user clicks the link past a warning page at 08:15; Cobalt Strike at 08:49 (Quarantined); a DLP violation at 15:07 (Blocked); a decoy file and a network share accessed at 15:20–15:21; and a large upload to Dropbox at 18:13 (Allowed).</div>
                 </div>
               </div>
             </div>
           </li>
-          <li>Which C2 address and which exfiltration does the AI summary report, and what stopped them?
+          <li>Which C2 address and which exfiltration does the AI summary report, and what did the controls stop?
             <div class="answer-area" data-section="lab4-t4-a3">
               <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
               <div class="answer-buttons">
@@ -774,22 +778,22 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The AI Incident Summary: C2 beaconing to <strong>185.199.110.153</strong> and about 1.5 GB uploaded to Dropbox (customer PII and financial files). EDR quarantined the malware and DLP blocked the exfiltration attempts.</div>
+                  <div class="model-answer-text">The AI Incident Summary: Cobalt Strike talking to C2 at <strong>185.199.110.153</strong>, and about <strong>850MB</strong> of sales data staged for exfiltration to Dropbox. On the Timeline, EDR quarantined Cobalt Strike and DLP blocked one violation, but the 18:13 large upload to Dropbox was <strong>Allowed</strong>. In AI Response Actions, the host is isolated and the phishing domain and C2 IP are blocked; blocking the URL is still Proposed.</div>
                 </div>
               </div>
             </div>
           </li>
         </ul>
       </div>
-      <div class="callout callout-success"><p><strong>Verify:</strong> You investigated a multi-source incident: AI summary, Incident Flow, Triage evidence for and against, and Visual Explorer.</p></div>
+      <div class="callout callout-success"><p><strong>Verify:</strong> You investigated a multi-source incident: AI grouping explanation and summary, the Timeline, Agent Outcome evidence for and against, and Visual Explorer.</p></div>
         </div>
       </div>
 
       <div class="recap-block">
         <span class="recap-label">LAB 4 COMPLETE</span>
-        <p class="recap-item">✓ You read the funnel from 5,020 alerts to 7 incidents.</p>
-        <p class="recap-item">✓ You investigated an insider-threat incident: AI summary, Risk Mass, recommendations, asset and user.</p>
-        <p class="recap-item">✓ You checked the Triage verdicts, the Attack Path and an alert’s score calculation.</p>
+        <p class="recap-item">✓ You read the funnel from 194,565 alerts to 241 incidents.</p>
+        <p class="recap-item">✓ You investigated an insider-threat incident: AI summary, grouping rule, response actions, asset (with Risk Mass) and user.</p>
+        <p class="recap-item">✓ You checked the Timeline verdicts and Agent Outcome, the Attack Path and an alert’s score calculation.</p>
         <p class="recap-item">✓ You explored a phishing-led incident with evidence for and against, and Visual Explorer.</p>
       </div>
 
@@ -797,7 +801,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text"><strong>Alerts</strong> are signals; <strong>incidents</strong> are stories. Enrichment Agents add context, Correlation Agents (or your rules) group alerts into incidents, and Triage Agents give a verdict with evidence <em>for and against</em>. Work an incident tab by tab: <strong>Details</strong> (summary, Risk Mass, recommendations), <strong>Affected Entities</strong>, <strong>Triage</strong>, <strong>Attack Path</strong>, <strong>Alerts</strong> (and each alert’s score calculation), then <strong>Visual Explorer</strong> for the relationships.</div>
+          <div class="mental-note-block-text"><strong>Alerts</strong> are signals; <strong>incidents</strong> are stories. Enrichment Agents add context, Correlation Agents (or your rules) group alerts into incidents, and Triage Agents give a verdict with evidence <em>for and against</em>. Work an incident tab by tab: <strong>Details</strong> (summary, grouping, response actions), <strong>Affected Entities</strong> (and each entity’s Risk Mass), <strong>Timeline</strong> (verdicts and Agent Outcome), <strong>Attack Path</strong>, <strong>Alerts</strong> (and each alert’s score calculation), then <strong>Visual Explorer</strong> for the relationships.</div>
         </div>
       </div>
 
@@ -850,7 +854,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <ul class="progress-list">
         <li class="progress-item"><input type="checkbox" id="chk-lab4-1" onchange="toggleDone(this)"><label for="chk-lab4-1">Task 4.1: Agentic SOC overview read</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab4-2" onchange="toggleDone(this)"><label for="chk-lab4-2">Task 4.2: Insider-threat incident investigated</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab4-3" onchange="toggleDone(this)"><label for="chk-lab4-3">Task 4.3: Triage, Attack Path and alert scoring checked</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab4-3" onchange="toggleDone(this)"><label for="chk-lab4-3">Task 4.3: Timeline, Attack Path and alert scoring checked</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab4-4" onchange="toggleDone(this)"><label for="chk-lab4-4">Task 4.4: Phishing-led incident explored</label></li>
       </ul>
     </div>
@@ -893,12 +897,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="qr-item"><div class="qr-term">Incident</div><div class="qr-def">A group of related alerts, built by the Correlation Agent or a custom grouping rule, investigated as one case.</div></div>
         <div class="qr-item"><div class="qr-term">Enrichment Agent</div><div class="qr-def">Adds host, user, asset and MITRE ATT&amp;CK context to each alert.</div></div>
         <div class="qr-item"><div class="qr-term">Correlation Agent</div><div class="qr-def">Groups related alerts into incidents and explains why.</div></div>
-        <div class="qr-item"><div class="qr-term">Triage Agent</div><div class="qr-def">Summarizes an incident and gives a verdict (benign, suspicious, malicious) with evidence for and against.</div></div>
-        <div class="qr-item"><div class="qr-term">Response Agent</div><div class="qr-def">Proposes response actions with step-by-step configuration.</div></div>
+        <div class="qr-item"><div class="qr-term">Triage Agent</div><div class="qr-def">Gives each alert’s artifacts a verdict (benign, suspicious, malicious) with evidence for and against: the Agent Outcome on the Timeline.</div></div>
+        <div class="qr-item"><div class="qr-term">Threat Response Recommendation Agent</div><div class="qr-def">Proposes the AI Response Actions; each shows Success once run or Proposed while it waits for a person.</div></div>
         <div class="qr-item"><div class="qr-term">Risk Mass</div><div class="qr-def">The sum of the severity scores of the active findings associated with an entity.</div></div>
         <div class="qr-item"><div class="qr-term">Custom incident</div><div class="qr-def">An incident built by your own grouping rule rather than by the AI.</div></div>
         <div class="qr-item"><div class="qr-term">Attack Path</div><div class="qr-def">The incident’s techniques laid out by MITRE ATT&amp;CK tactic.</div></div>
-        <div class="qr-item"><div class="qr-term">Visual Explorer</div><div class="qr-def">A graph view of an incident’s alerts, assets, users, IOCs and techniques.</div></div>
+        <div class="qr-item"><div class="qr-term">Visual Explorer</div><div class="qr-def">A graph view of an incident’s alerts, applications, artifacts, assets, IOCs, threats and users.</div></div>
         <div class="qr-item"><div class="qr-term">EDM</div><div class="qr-def">Exact Data Match: DLP that fingerprints real records (such as a forecast file) to detect them in traffic.</div></div>
       </div>
     </div>
