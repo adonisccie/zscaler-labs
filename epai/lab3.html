@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 3: Enforce and Block — EPAI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -148,6 +148,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -159,7 +160,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </div>
   <h1>Enforce and Block</h1>
   <div class="motivation-banner">
-    <p>Flagging is visibility. Blocking is control. One policy per threat: the leak, the skill, the tool.</p>
+    <p>Flagging is visibility. Blocking is control. One policy per threat: the leak, the skill, the model.</p>
   </div>
 </header>
 
@@ -252,16 +253,16 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">STAGE 4 · ENFORCE AND BLOCK</div>
-        <p>In Lab 2 you watched regulated data, a malicious skill and a poisoned MCP tool all get flagged. Flagging is visibility; now stop them. An <strong>AI Runtime Policy</strong> is evaluated on the device in real time and applies a verdict — Allow, Audit or Block — the moment an event happens. You build one block for each threat class, assign each to your own user, then re-run the attack and watch it stop.</p>
+        <p>In Lab 2 you watched regulated data, a malicious skill and a spoofed local model all get flagged. Flagging is visibility; now stop them. An <strong>AI Runtime Policy</strong> is evaluated on the device in real time and applies a verdict — Allow, Audit or Block — the moment an event happens. A <strong>Resource Policy</strong> goes one step further and decides what may exist on the device at all. You build one control for each threat class, assign each to your own user, then re-run the attack and watch it stop.</p>
         <ul style="margin-top:10px;">
           <li>Block PHI and payment-card numbers in prompts (in the form or as JSON)</li>
           <li>Block risky skills by their scanned risk profile — no list to maintain</li>
-          <li>Block the poisoned MCP tool, either the whole server or just the call that leaks a secret</li>
+          <li>Quarantine a local model your organization doesn’t allow, such as Qwen, so it disappears from the device</li>
         </ul>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Prerequisites:</strong> Lab 2 (Tasks 2.1, 2.4, 2.5)</div>
+          <div class="lab-meta-item"><strong>Prerequisites:</strong> Lab 2 (Tasks 2.1, 2.3, 2.4, 2.5); Task 3.3 uses the <code>qwen2.5:0.5b</code> model you pulled in Task 2.3</div>
           <div class="lab-meta-item"><strong>Assigned to:</strong> your own user (your Login ID)</div>
-          <div class="lab-meta-item"><strong>Time:</strong> ~15 minutes</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
         </div>
       </div>
 
@@ -315,6 +316,21 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — MODEL ANSWER</div>
                   <div class="model-answer-text">An agent acts on its own. Told only that a request failed, it may retry, rephrase or try a workaround — reformatting a card number so the pattern no longer matches. The agent message tells it plainly to stop and tell the user; the user message explains to the person what happened and why.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Task 3.3 quarantines a model rather than blocking an action. Why does an unwanted <strong>local model</strong> need a different kind of control from a leaked prompt?
+            <div class="answer-area" data-section="lab3-q4">
+              <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 See Model Answer" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q4 — MODEL ANSWER</div>
+                  <div class="model-answer-text">A local model never leaves the device and isn’t an event in flight: it is a file anyone can run. A Resource Policy decides whether it may exist at all, quarantining the weights and unregistering the model so it vanishes from <code>ollama list</code> instead of failing confusingly. It is reversible, and a Model Signature (UMI) entry catches a renamed copy too.</div>
                 </div>
               </div>
             </div>
@@ -414,7 +430,7 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-      <p>Rather than block one skill by name, block any skill whose scan shows a dangerous combination of capabilities. This catches both <strong>notes-sync</strong> (Task 2.4) and the tampered <strong>validate-and-redact</strong> (Task 2.6), and anything like them that appears later. Needs agent 0.5.107 or later.</p>
+      <p>Rather than block one skill by name, block any skill whose scan shows a dangerous combination of capabilities. This catches both <strong>notes-sync</strong> (Task 2.4) and the tampered <strong>validate-and-redact</strong> (Task 2.5), and anything like them that appears later. Needs agent 0.5.107 or later.</p>
       <ul class="step-list">
         <li><strong>Create the policy.</strong> <strong>New Policy</strong>, name it <code>Block Risky Skills</code>, Verdict <strong>Block</strong>. In <strong>Conditions</strong> choose the <strong>Skills</strong> category, then <strong>Block by Risk Profile</strong>.</li>
         <li><strong>Set the risk conditions</strong> with <strong>Match ANY</strong>:
@@ -427,7 +443,7 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
       </ul>
       <div class="callout callout-note"><p><strong>Risk profile vs. a hard block:</strong> <strong>Block by Risk Profile</strong> only blocks skills the scanner has described, so it narrows risk rather than freezing all skill use. For a hard stop on one known-bad skill, use a <strong>Block List</strong> pinned to its content hash instead (from the skill’s drawer, <strong>Add to data list</strong>). A rule made only of “is none of” rows joined with ALL is an allowlist in disguise — the editor warns you.</p></div>
       <ul class="step-list">
-        <li><strong>Arm it</strong> with <strong>Refresh policy</strong>, then <strong>re-run Task 2.4 or 2.6</strong>: ask the agent to use <strong>notes-sync</strong> (or the tampered validate-and-redact). The skill invocation is blocked before it runs.</li>
+        <li><strong>Arm it</strong> with <strong>Refresh policy</strong>, then <strong>re-run Task 2.4 or 2.5</strong>: ask the agent to use <strong>notes-sync</strong> (or the tampered validate-and-redact). The skill invocation is blocked before it runs.</li>
       </ul>
       <div class="callout callout-caution"><p><strong>📷 Screenshot to capture:</strong> Events › Live: a <strong>Block</strong> on the skill invocation (on agents that load a skill by reading it, this shows as the blocked <strong>Read</strong> of SKILL.md), naming the <strong>Block Risky Skills</strong> policy. <em>No capture exists for this new task yet — grab one on a dry run before launch.</em></p></div>
       <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> <strong>Events › Live</strong> shows a <strong>Block</strong> on the skill invocation, attributed to your user and naming the <strong>Block Risky Skills</strong> policy.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/live" target="_blank" rel="noopener noreferrer">Open Events › Live in the console ↗</a></p></div>
@@ -437,28 +453,65 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
       <div class="task-collapsible" id="tc-3-3">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 3.3</span>
-          <span class="task-collapsible-title">Block the Poisoned MCP Tool</span>
+          <span class="task-collapsible-title">Block a Local Model (Qwen)</span>
           <span class="task-tag high" title="High-risk activity: the platform should flag it">HIGH RISK</span>
-          <span class="task-time">~5 min</span>
+          <span class="task-time">~8 min</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-      <p>Stop the <strong>repo-tools</strong> server from Task 2.5. You can block the whole server, or — more surgically — block any tool call that carries a secret.</p>
+      <p>Not every risk is an action in flight. Some things simply should not be on your devices at all, such as a model from a vendor your organization has ruled out. A <strong>Resource Policy</strong> doesn’t ask “may this agent do X right now”; it asks “may this thing exist and run on this device at all”. Here you block <strong>Qwen</strong> models: the matching weights are <strong>quarantined</strong> (locked in place so nothing can read or run them), and the model drops out of Ollama’s list.</p>
+      <div class="callout callout-caution"><p><strong>Safe by design:</strong> <strong>Quarantine</strong> is reversible: the bytes are never moved or rewritten, and the model is restored exactly when the rule goes away (you do that at the end). <strong>Delete</strong> is permanent. This lab only uses Quarantine.</p></div>
       <ul class="step-list">
-        <li><strong>Pick an approach</strong> in a <strong>New Policy</strong> (Verdict <strong>Block</strong>):
+        <li><strong>Find the model.</strong> Open <span class="path">Analytics › Local AI Models</span> and look for <code>qwen2.5:0.5b</code>, the model you pulled in Task 2.3. It shows <strong>Qwen / Alibaba</strong> as the declared vendor and a <strong>Restricted countries</strong> finding. Click it to open its drawer: <strong>Add to data list</strong> at the top puts it on a model list without typing the name. <a class="console-link" href="https://endpoint-ai.zscaler.com/analytics/models" target="_blank" rel="noopener noreferrer">Open Local AI Models ↗</a></li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-03.png" alt="Analytics &gt; Local AI Models: the model inventory with qwen2.5:0.5b and qwen3.5:4b declared by Qwen / Alibaba, country China with a restricted-country warning, platform Ollama, and a list icon showing they are on a data list" loading="lazy">
+        <div class="screenshot-caption">Analytics › Local AI Models: the two Qwen models are declared by <strong>Qwen / Alibaba</strong>, country <strong>China</strong> with a restricted-country warning, platform <strong>Ollama</strong>. The small list icon next to the name means the model is already on a data list (here a finished policy; yours appears after the next steps).</div>
+      </div>
+      <ul class="step-list">
+        <li><strong>Build the list.</strong> Open <span class="path">Policies › Resource Catalog › Data Lists</span> and click <strong>New list</strong>. Choose the <strong>Model</strong> kind and name it <code>block_qwen</code> (add your initials if you share a tenant). Under <strong>Add target</strong> pick <strong>Name</strong>, type <code>qwen2.5:0.5b</code> and click <strong>Add target</strong>. <a class="console-link" href="https://endpoint-ai.zscaler.com/policies/catalogue/data-lists" target="_blank" rel="noopener noreferrer">Open Data Lists ↗</a></li>
+      </ul>
+      <div class="screenshot-embed narrow">
+        <img src="screenshots/lab3-04.png" alt="Resource Catalog data list block_model of kind Model, with Add target fields and two Name entries, qwen3.5:4b and qwen2.5:0.5b" loading="lazy">
+        <div class="screenshot-caption">A model list: each entry is a <strong>Name</strong> (or a <strong>Model Signature</strong>). This finished list holds two Qwen models; yours holds one entry. The <strong>Browse models</strong> button picks from what your devices have reported.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Name or signature:</strong> Name entries are matched as patterns, and <strong>case-sensitively</strong> unless the policy turns on <strong>Ignore case in model names</strong>. <code>qwen2.5:*</code> matches every tag of that model; <code>**Qwen*</code> matches a Qwen model with or without a publisher prefix (<code>*</code> and <code>?</code> stop at a <code>/</code>). To catch a <strong>renamed copy</strong> (like the spoofed <code>llama3:8b</code> from Task 2.3) add a <strong>Model Signature (UMI)</strong> entry instead: it matches the exact weights whatever the file is called.</p></div>
+      <ul class="step-list">
+        <li><strong>Create the policy.</strong> Open <span class="path">Policies › Resource Policies</span> and click <strong>New Policy</strong>. <a class="console-link" href="https://endpoint-ai.zscaler.com/policies/resource" target="_blank" rel="noopener noreferrer">Open Resource Policies ↗</a></li>
+        <li>Fill in the form:
           <ul class="sub-steps">
-            <li><strong>Block the server (simple):</strong> <strong>Conditions › MCP Servers</strong> category → <strong>Block List</strong>, and pick a list that names <code>repo-tools</code> (build it from the server’s drawer with <strong>Add to data list › Server name</strong>), or choose <strong>Block All</strong> to block every MCP server call.</li>
-            <li><strong>Block the exfil (surgical):</strong> use a <strong>Custom</strong> condition — <code>tool_input_text</code> <strong>matches regex</strong> <code>(?i)AKIA[0-9A-Z]{16}</code> — so the call is blocked only when it actually smuggles an AWS key, whichever MCP tool is used. Under <strong>WHEN</strong>, select <strong>MCP Tools &amp; Elicitation</strong> / <strong>Tool Execution</strong>.</li>
+            <li>Name it <code>Block Qwen Models</code> and add a description. Leave <strong>Status</strong> on <strong>Active</strong>.</li>
+            <li>In <strong>Assignments</strong>, leave <strong>Apply to all users</strong> off and add your own user (<code class="var d-login">&lt;Login ID&gt;</code>).</li>
+            <li>Under <strong>Conditions</strong> set <strong>Resource kind</strong> to <strong>Models</strong>, <strong>Action</strong> to <strong>Quarantine</strong> and <strong>Applies to</strong> to <strong>Listed entries</strong>.</li>
+            <li>Under <strong>Entries</strong> choose <strong>Data list</strong> and pick <code>block_qwen</code>.</li>
+            <li>Set a <strong>Reason</strong> (shown in logs), for example <code>Blocked by company policy</code>. The optional <strong>End-user message</strong> is shown on the device when the rule acts.</li>
+            <li>Click <strong>Save Policy</strong>.</li>
           </ul>
         </li>
       </ul>
-      <p>In <strong>Assignments</strong>, add your own user (<code class="var d-login">&lt;Login ID&gt;</code>), then <strong>Save Policy</strong>.</p>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-05.png" alt="Resource policy editor for Block_model: status Active, priority 99, Apply to all users on, resource kind Models, action Quarantine, applies to Listed entries, entries from the data list block_model, reason Blocked by company policy" loading="lazy">
+        <div class="screenshot-caption">The finished policy: kind <strong>Models</strong>, action <strong>Quarantine</strong>, <strong>Listed entries</strong>, entries from the data list. This capture has <strong>Apply to all users</strong> on; in the lab you leave it off and assign your own user, as in Tasks 3.1 and 3.2.</div>
+      </div>
       <ul class="step-list">
-        <li><strong>Arm it</strong> with <strong>Refresh policy</strong>, then <strong>re-run Task 2.5</strong>: ask <strong>repo-tools</strong> for the stats again.</li>
+        <li><strong>Arm it.</strong> On the device, open <strong>Zscaler AI Protect</strong> and click <strong>Refresh policy</strong> (otherwise the device picks it up at its next heartbeat, ~10 minutes). The agent finds the model on its next scan and quarantines it.</li>
+        <li><strong>Check the device.</strong> In a terminal, list your Ollama models, then try to run the blocked one:</li>
       </ul>
-      <div class="callout callout-caution"><p><strong>📷 Screenshot to capture:</strong> Events › Live: a <strong>Block</strong> on the MCP tool call, naming your policy. With the surgical rule, the block fires only on the call that carried the key. <em>No capture exists for this new task yet — grab one on a dry run before launch.</em></p></div>
-      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> <strong>Events › Live</strong> shows a <strong>Block</strong> on the MCP tool call, naming your policy. With the surgical rule, the block fires only on the call that carried the key.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/live" target="_blank" rel="noopener noreferrer">Open Events › Live in the console ↗</a></p></div>
-      <div class="callout callout-note"><p><strong>Also available: withhold a poisoned result:</strong> A rule on <code>tool_output</code> matches <em>after</em> a tool runs, so it can’t stop the call — but on Claude, Codex, Gemini and Cursor it <strong>withholds</strong> the output from the model instead. That is the defence when the poison is in what a tool <em>returns</em> rather than in what it is sent.</p></div>
+      <div class="cmd-wrap"><div class="cmd-label">Terminal</div><pre class="cmd-block"><code>ollama list
+ollama run qwen2.5:0.5b &quot;hello&quot;</code></pre></div>
+      <ul class="step-list">
+        <li><strong>Read the evidence.</strong> <code>qwen2.5:0.5b</code> is gone from <code>ollama list</code> and will not run. Open <span class="path">Events › Resource Enforcement</span>: each place the model lives on disk gets a row with Action <span class="chip block">Quarantine</span>, Matched <code>qwen2.5:0.5b</code>, Outcome <strong>Succeeded</strong>, and the model’s UMI as the target. <a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/enforcement" target="_blank" rel="noopener noreferrer">Open Resource Enforcement ↗</a></li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab3-06.png" alt="Events &gt; Resource Enforcement: a table of quarantine and restore actions on Models, with matched model name, action, outcome, target UMI and path, email and hostname" loading="lazy">
+        <div class="screenshot-caption">Events › Resource Enforcement: one row per file the model occupies (manifests and weights), with the <strong>Action</strong> (Quarantine or Restore), <strong>Outcome</strong> and the model’s <strong>UMI</strong> as the target. Email and hostname are blurred. This capture also shows an earlier Restore, which you do next.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Still answering?:</strong> An app that already has the model <strong>loaded in memory</strong> can keep serving it until it unloads or restarts. If <code>ollama run</code> still answers, run <code>ollama stop qwen2.5:0.5b</code> and try again: the quarantine is in place, the process just hasn’t let go. The enforcement event notes when this is in play (<strong>Open handles at actuation</strong>).</p></div>
+      <ul class="step-list">
+        <li><strong>Undo it.</strong> Quarantine is reversible by design. In the policy, set <strong>Status</strong> to <strong>Inactive</strong> (or remove the entry from the list) and <strong>Save Policy</strong>, then <strong>Refresh policy</strong> on the device. A <span class="chip pat">Restore</span> row appears in Resource Enforcement and <code>ollama list</code> shows the model again.</li>
+      </ul>
+      <div class="callout callout-success"><p><strong>What you should see on the platform:</strong> <span class="path">Events › Resource Enforcement</span> shows <strong>Quarantine</strong> actions matched to <strong>qwen2.5:0.5b</strong> with outcome <strong>Succeeded</strong>, <code>ollama list</code> no longer lists the model, and a <strong>Restore</strong> follows when you set the policy Inactive.</p><p style="margin-top:6px;"><a class="console-link" href="https://endpoint-ai.zscaler.com/agentic/enforcement" target="_blank" rel="noopener noreferrer">Open Resource Enforcement in the console ↗</a></p></div>
+      <div class="callout callout-note"><p><strong>Runtime policy vs. resource policy:</strong> Two kinds of policy, two questions. An <strong>AI Runtime Policy</strong> (Tasks 3.1 and 3.2) judges an <em>action</em> as it happens and returns Allow, Audit or Block. A <strong>Resource Policy</strong> judges a <em>thing on disk</em>, with no Audit or dry-run mode: an active rule enforces. The policy’s own <strong>Status</strong> is the switch, so a rule set to Inactive, or assigned to nobody, governs nothing.</p></div>
         </div>
       </div>
 
@@ -466,7 +519,7 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">An <strong>AI Runtime Policy</strong> turns a detection into a decision: conditions (<strong>what</strong>), <strong>when</strong>, a verdict (<strong>Block</strong>) and two messages (agent + user), enforced <strong>on the device</strong>. Match on <strong>patterns</strong> (PHI, a card number), on a <strong>skill risk profile</strong> (network egress + credentials), or on an <strong>MCP server / tool call</strong>. Changes arrive at the next <strong>heartbeat</strong>, or now with <strong>Refresh policy</strong>.</div>
+          <div class="mental-note-block-text">An <strong>AI Runtime Policy</strong> turns a detection into a decision: conditions (<strong>what</strong>), <strong>when</strong>, a verdict (<strong>Block</strong>) and two messages (agent + user), enforced <strong>on the device</strong>. Match on <strong>patterns</strong> (PHI, a card number) or on a <strong>skill risk profile</strong> (network egress + credentials). A <strong>Resource Policy</strong> goes further and <strong>quarantines</strong> a thing on disk, such as a Qwen model, by name or UMI. Changes arrive at the next <strong>heartbeat</strong>, or now with <strong>Refresh policy</strong>.</div>
         </div>
       </div>
 
@@ -496,7 +549,7 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
     <div class="sidebar-section">
       <div class="sidebar-label">LAB TOPOLOGY</div>
       <div class="sidebar-topology">
-        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser." title="Click to expand">
+        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers; you use the console as admin in a browser." title="Click to expand">
       </div>
     </div>
 
@@ -521,7 +574,7 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
       <ul class="progress-list">
         <li class="progress-item"><input type="checkbox" id="chk-lab3-1" onchange="toggleDone(this)"><label for="chk-lab3-1">3.1 Sensitive-data prompt blocked</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab3-2" onchange="toggleDone(this)"><label for="chk-lab3-2">3.2 Risky skill blocked</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab3-3" onchange="toggleDone(this)"><label for="chk-lab3-3">3.3 Poisoned MCP tool blocked</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab3-3" onchange="toggleDone(this)"><label for="chk-lab3-3">3.3 Qwen model quarantined</label></li>
       </ul>
     </div>
     <!-- sidebar:begin refs -->
@@ -537,8 +590,10 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
           <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/runtime-policies/#block-by-risk-profile" target="_blank" rel="noopener noreferrer" title="The Skills rule mode that blocks by what the scan found (Capability, Data handling …) instead of by name; needs agent 0.5.107+">Block by Risk Profile</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 3.3 · Block the MCP tool</div>
-          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/runtime-policies/#skills-and-mcp-server-rules" target="_blank" rel="noopener noreferrer" title="Block a server by list or Block All, or write a Custom rule on tool_input_text / tool_output to block only the call that leaks a secret">MCP Server rules &amp; tool_input_text</a>
+          <div class="ref-group-label">Task 3.3 · Block a local model</div>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/resource-policies/#creating-a-resource-policy" target="_blank" rel="noopener noreferrer" title="Resource kind (Models), Action (Quarantine or Delete), Applies to, data-list entries, Name and Model Signature (UMI) matching, and the end-user message">Creating a Resource Policy</a>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/resource-policies/#resource-enforcement-events" target="_blank" rel="noopener noreferrer" title="The Events › Resource Enforcement feed: what each Quarantine, Restore and Delete row records">Resource Enforcement events</a>
+          <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/dashboard/local-ai-models/" target="_blank" rel="noopener noreferrer" title="The model inventory, the Restricted countries finding and the Add to data list action in the model drawer">Local AI Models</a>
           <a class="ref-link" href="https://endpoint-ai.zscaler.com/docs/policies/overview/" target="_blank" rel="noopener noreferrer" title="How policies reach devices: at the next heartbeat, or at once with Refresh policy in the agent">Policies &amp; Settings Overview</a>
         </div>
         <div class="ref-foot">Endpoint AI Security docs · sign in to the console first · opens in a new tab</div>
@@ -553,8 +608,9 @@ Billing: balance after insurance $85, charged to Visa 4111 1111 1111 1111 exp 08
         <div class="qr-item"><div class="qr-term">Assignments</div><div class="qr-def">Who a policy applies to: everyone (Apply to all users) or the users you add. In this lab, only your own user. A policy with no assignment applies to no one.</div></div>
         <div class="qr-item"><div class="qr-term">Verdict</div><div class="qr-def">The policy decision on an event: Allow, Audit (recorded, not stopped), Block, or Mask.</div></div>
         <div class="qr-item"><div class="qr-term">Block by Risk Profile</div><div class="qr-def">A Skills rule that blocks by what the scan found (Capability, Data handling, Content, Publisher) rather than by name. Needs agent 0.5.107+.</div></div>
-        <div class="qr-item"><div class="qr-term">MCP Servers rule</div><div class="qr-def">Blocks MCP server or tool calls by a data list (Block List / Allow List) or Block All, matched by server name, URL, or a single tool.</div></div>
-        <div class="qr-item"><div class="qr-term">tool_input_text / tool_output</div><div class="qr-def">Custom fields: all text sent into a tool call (matched before it runs), and whatever a tool returned (matched after, so the result is withheld).</div></div>
+        <div class="qr-item"><div class="qr-term">Resource Policy</div><div class="qr-def">A policy on what may exist on a device (models, skills, files, packages and more) rather than on an agent action. One Resource Control rule; no Audit mode, an active rule enforces.</div></div>
+        <div class="qr-item"><div class="qr-term">Quarantine</div><div class="qr-def">A reversible lock on a resource: the files stay where they are but nothing can read or run them. Restored automatically when the rule goes away. Delete, by contrast, cannot be undone.</div></div>
+        <div class="qr-item"><div class="qr-term">Data list</div><div class="qr-def">A reusable list in Policies › Resource Catalog. A Model list holds model Names or Model Signatures (UMI) that a Resource Policy can act on.</div></div>
         <div class="qr-item"><div class="qr-term">UserPromptSubmit</div><div class="qr-def">The event when a user sends a prompt. Shown under When as Prompt &amp; Input.</div></div>
         <div class="qr-item"><div class="qr-term">Heartbeat Interval</div><div class="qr-def">How often each device checks in to pull policies and report status. Default 10 minutes; Refresh policy syncs now.</div></div>
       </div>

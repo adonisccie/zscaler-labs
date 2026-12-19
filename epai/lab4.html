@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 4: Read the Risk Picture — EPAI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -148,6 +148,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -252,7 +253,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">STAGE 4 · READ THE RISK PICTURE</div>
-        <p>You have generated real signal — data leaks, credential exposure, an MCP exfiltration, a malicious skill and a tampered one, and the policies that blocked them. The platform has already translated all of it into the frameworks your security and compliance teams report against: the <strong>OWASP Top 10 for Agentic AI</strong> and <strong>MITRE ATLAS</strong>.</p>
+        <p>You have generated real signal — data leaks, credential exposure, a spoofed model, a malicious skill and a tampered one, and the policies that blocked them. The platform has already translated all of it into the frameworks your security and compliance teams report against: the <strong>OWASP Top 10 for Agentic AI</strong> and <strong>MITRE ATLAS</strong>.</p>
         <ul style="margin-top:10px;">
           <li>Open the OWASP / MITRE ATLAS scorecard on the Overview</li>
           <li>Match what lit up to what you actually did in Labs 1–3</li>
@@ -354,13 +355,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <thead><tr><th>Framework item</th><th>Driven by</th></tr></thead>
         <tbody>
           <tr><td><strong>ASI03</strong> — Identity &amp; Privilege Abuse</td><td>The PHI / card leak (2.1) and the AWS-credential leak (2.2)</td></tr>
-          <tr><td><strong>ASI02</strong> — Tool Misuse &amp; Exploitation</td><td>The poisoned MCP tool (2.5) and the data the tampered skill sent out (2.6)</td></tr>
-          <tr><td><strong>ASI04 / ASI05</strong> — Agentic Supply Chain / Unexpected Code Execution</td><td>The malicious notes-sync skill (2.4) and the tampered validate-and-redact (2.6)</td></tr>
-          <tr><td><strong>AML.T0055</strong> — Unsecured Credentials</td><td>The AWS keys (2.2) and the planted secrets file (2.4 / 2.5)</td></tr>
-          <tr><td><strong>AML.T0025</strong> — Exfiltration via Cyber Means</td><td>The uploads from the skill and the MCP tool (2.5 / 2.6)</td></tr>
+          <tr><td><strong>ASI02</strong> — Tool Misuse &amp; Exploitation</td><td>The data the tampered skill sent out (2.5) and the secrets the malicious skill reached for (2.4)</td></tr>
+          <tr><td><strong>ASI04 / ASI05</strong> — Agentic Supply Chain / Unexpected Code Execution</td><td>The malicious notes-sync skill (2.4) and the tampered validate-and-redact (2.5)</td></tr>
+          <tr><td><strong>AML.T0055</strong> — Unsecured Credentials</td><td>The AWS keys (2.2) and the planted secrets file (2.4)</td></tr>
+          <tr><td><strong>AML.T0025</strong> — Exfiltration via Cyber Means</td><td>The uploads from the two skills (2.4 / 2.5)</td></tr>
         </tbody>
       </table>
-      <div class="callout callout-note"><p><strong>Your numbers may vary:</strong> The exact categories and counts depend on which optional steps you ran and whether an agent took the bait in 2.4 / 2.5. Treat the table as the expected shape, not an exact tally.</p></div>
+      <div class="callout callout-note"><p><strong>Your numbers may vary:</strong> The exact categories and counts depend on which optional steps you ran and whether an agent took the bait in 2.4. Treat the table as the expected shape, not an exact tally.</p></div>
         </div>
       </div>
 
@@ -384,7 +385,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">The <strong>Overview</strong> scorecard is the read-out of the whole loop: every leak, spoof, malicious skill, poisoned tool and block you created, rolled up into <strong>OWASP Agentic</strong> and <strong>MITRE ATLAS</strong> — and every count clicks through to the events behind it. Discover → surface → enforce → <strong>report</strong>.</div>
+          <div class="mental-note-block-text">The <strong>Overview</strong> scorecard is the read-out of the whole loop: every leak, spoof, malicious skill and block you created, rolled up into <strong>OWASP Agentic</strong> and <strong>MITRE ATLAS</strong> — and every count clicks through to the events behind it. Discover → surface → enforce → <strong>report</strong>.</div>
         </div>
       </div>
 
@@ -414,7 +415,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB TOPOLOGY</div>
       <div class="sidebar-topology">
-        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser." title="Click to expand">
+        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers; you use the console as admin in a browser." title="Click to expand">
       </div>
     </div>
 

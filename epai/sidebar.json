@@ -2,7 +2,7 @@
  "ref_base": "https://endpoint-ai.zscaler.com",
  "ref_foot": "Endpoint AI Security docs · sign in to the console first · opens in a new tab",
  "labels": {"topology": "LAB TOPOLOGY", "environment": "LAB ENVIRONMENT", "credentials": "PORTAL CREDENTIALS", "refs": "REFERENCE LINKS"},
- "topology": {"src": "screenshots/topology.png", "alt": "One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser."},
+ "topology": {"src": "screenshots/topology.png", "alt": "One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers; you use the console as admin in a browser."},
  "environment": [
   {"id": "device", "name": "Your Windows device", "rows": [
    {"label": "OS", "value": "Windows 10/11 · lab VM or your own", "copy": false},
@@ -69,12 +69,9 @@
    {"label": "Task 2.3 · Spoofed model", "links": [
     {"href": "/docs/dashboard/local-ai-models/", "text": "Local AI Models",
      "tip": "UMI fingerprinting and the Spoofed Identity finding"}]},
-   {"label": "Tasks 2.4 & 2.6 · Malicious / tampered skills", "links": [
+   {"label": "Tasks 2.4 & 2.5 · Malicious / tampered skills", "links": [
     {"href": "/docs/dashboard/ai-agents/#skills", "text": "AI Agents › Skills",
-     "tip": "The four-pillar scan that flags a skill from its instructions, the version selector across content hashes, and the scanner verdict"}]},
-   {"label": "Task 2.5 · Poisoned MCP tool", "links": [
-    {"href": "/docs/dashboard/ai-agents/#mcp-servers", "text": "AI Agents › MCP Servers",
-     "tip": "A local stdio server, its Tools exposed descriptions, and the Descriptions fingerprint that catches a later rug-pull"}]}]},
+     "tip": "The four-pillar scan that flags a skill from its instructions, the version selector across content hashes, and the scanner verdict"}]}]},
   "lab3": {"topology": true, "accounts": ["console"], "refs": [
    {"label": "Task 3.1 · Block sensitive data", "links": [
     {"href": "/docs/policies/runtime-policies/#creating-a-policy", "text": "AI Runtime Policies",
@@ -82,9 +79,13 @@
    {"label": "Task 3.2 · Block risky skills", "links": [
     {"href": "/docs/policies/runtime-policies/#block-by-risk-profile", "text": "Block by Risk Profile",
      "tip": "The Skills rule mode that blocks by what the scan found (Capability, Data handling …) instead of by name; needs agent 0.5.107+"}]},
-   {"label": "Task 3.3 · Block the MCP tool", "links": [
-    {"href": "/docs/policies/runtime-policies/#skills-and-mcp-server-rules", "text": "MCP Server rules & tool_input_text",
-     "tip": "Block a server by list or Block All, or write a Custom rule on tool_input_text / tool_output to block only the call that leaks a secret"},
+   {"label": "Task 3.3 · Block a local model", "links": [
+    {"href": "/docs/policies/resource-policies/#creating-a-resource-policy", "text": "Creating a Resource Policy",
+     "tip": "Resource kind (Models), Action (Quarantine or Delete), Applies to, data-list entries, Name and Model Signature (UMI) matching, and the end-user message"},
+    {"href": "/docs/policies/resource-policies/#resource-enforcement-events", "text": "Resource Enforcement events",
+     "tip": "The Events › Resource Enforcement feed: what each Quarantine, Restore and Delete row records"},
+    {"href": "/docs/dashboard/local-ai-models/", "text": "Local AI Models",
+     "tip": "The model inventory, the Restricted countries finding and the Add to data list action in the model drawer"},
     {"href": "/docs/policies/overview/", "text": "Policies & Settings Overview",
      "tip": "How policies reach devices: at the next heartbeat, or at once with Refresh policy in the agent"}]}]},
   "lab4": {"topology": true, "accounts": ["console"], "refs": [
