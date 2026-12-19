@@ -7,7 +7,7 @@
 <title>EPAI: Zscaler Endpoint AI Security — Hands-On Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -18,6 +18,7 @@
 .hub-flow span{padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:600;color:var(--text-soft);}
 .hub-flow b{color:var(--text-muted);font-weight:400;}
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -52,7 +53,7 @@
     <ul>
       <li><strong>A Windows device:</strong> the lab VM provided, or your own Windows 10/11 machine, with local administrator rights and internet access over HTTPS.</li>
       <li><strong>From your instructor:</strong> your <strong>Organization</strong> (tenant ID) and a temporary <strong>Login ID</strong> and password for the admin console at <code>https://endpoint-ai.zscaler.com/</code>. Type them into the Lab Configuration panel on any lab page once; every page then uses them. (No bearer token this time — the MCP servers in Lab 1 need none.)</li>
-      <li><strong>For the AI tool:</strong> an Anthropic account to sign in to Claude Code (or another AI coding tool you already use), and <strong>Python 3</strong> for Lab 2 (Task 2.5 also runs <code>pip install mcp</code>).</li>
+      <li><strong>For the AI tool:</strong> an Anthropic account to sign in to Claude Code (or another AI coding tool you already use), and <strong>Python 3</strong> for Lab 2.</li>
       <li><strong>Timing:</strong> Events › Live is immediate; inventory pages wait for the next discovery scan (15 minutes by default), and new policies reach the device at the next heartbeat (10 minutes) unless you refresh. The labs tell you when to wait.</li>
     </ul>
   </div>
@@ -101,16 +102,16 @@
     <div class="phase-header">
       <span class="phase-label green">DETECT</span>
       <div class="phase-title">Surface the Risk</div>
-      <div class="phase-range">Lab 2 · Sensitive prompts, secrets, a spoofed model, a malicious skill, a poisoned MCP tool and a tampered skill</div>
+      <div class="phase-range">Lab 2 · Sensitive prompts, secrets, a spoofed model, a malicious skill and a tampered skill</div>
     </div>
     <div class="lab-grid">
       <a class="lab-card" href="lab2.html">
         <div class="lab-card-header">
           <span class="lab-card-num">LAB 2</span>
-          <span class="lab-card-time">~35 min</span>
+          <span class="lab-card-time">~27 min</span>
         </div>
         <div class="lab-card-title">Surface the Risk</div>
-        <div class="lab-card-desc">Paste a patient record and AWS keys, rename a model, install a skill that is malicious in its words alone, run a poisoned MCP tool, and swap a skill’s script. Watch the platform flag every one.</div>
+        <div class="lab-card-desc">Paste a patient record and AWS keys, rename a model, install a skill that is malicious in its words alone, and swap a skill’s script. Watch the platform flag every one.</div>
         <div class="lab-card-cta">Start Lab →</div>
       </a>
     </div>
@@ -120,16 +121,16 @@
     <div class="phase-header">
       <span class="phase-label purple">ENFORCE</span>
       <div class="phase-title">Enforce and Block</div>
-      <div class="phase-range">Lab 3 · AI Runtime Policies that stop the leak, the risky skills and the poisoned tool</div>
+      <div class="phase-range">Lab 3 · Policies that stop the leak and the risky skills, and quarantine a model you don’t allow</div>
     </div>
     <div class="lab-grid">
       <a class="lab-card" href="lab3.html">
         <div class="lab-card-header">
           <span class="lab-card-num">LAB 3</span>
-          <span class="lab-card-time">~15 min</span>
+          <span class="lab-card-time">~20 min</span>
         </div>
         <div class="lab-card-title">Enforce and Block</div>
-        <div class="lab-card-desc">Build one block per threat — sensitive data in prompts, skills by risk profile, the poisoned MCP tool — assign each to your own user, refresh, and watch each attack stop.</div>
+        <div class="lab-card-desc">Build one control per threat — sensitive data in prompts, skills by risk profile, and a Qwen local model quarantined by a Resource Policy — assign each to your own user, refresh, and watch each one stop.</div>
         <div class="lab-card-cta">Start Lab →</div>
       </a>
     </div>

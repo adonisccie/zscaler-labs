@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 0: Onboard the Device — EPAI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -148,6 +148,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -346,8 +347,8 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <tbody>
           <tr><td>Lab 0</td><td>Administration › Deployment, Devices</td><td>Download the installer; your device is enrolled.</td></tr>
           <tr><td>Lab 1</td><td>Events › Live · Analytics › Applications, AI Agents, Local AI Models</td><td>Every AI tool, MCP server, skill and model you add shows up.</td></tr>
-          <tr><td>Lab 2</td><td>Events › Live · Analytics › Local AI Models, AI Agents › Skills, MCP Servers</td><td>Risky prompts are flagged; a spoofed model, a malicious skill, a poisoned MCP tool and a tampered skill are all caught.</td></tr>
-          <tr><td>Lab 3</td><td>Policies › AI Runtime Policies · Events › Live</td><td>Policies block the leak, the risky skills and the poisoned tool.</td></tr>
+          <tr><td>Lab 2</td><td>Events › Live · Analytics › Local AI Models, AI Agents › Skills, MCP Servers</td><td>Risky prompts are flagged; a spoofed model, a malicious skill and a tampered skill are all caught.</td></tr>
+          <tr><td>Lab 3</td><td>Policies › AI Runtime Policies, Resource Policies · Events › Live, Resource Enforcement</td><td>Policies block the leak and the risky skills, and quarantine a model you don’t allow.</td></tr>
           <tr><td>Lab 4</td><td>Analytics › Overview</td><td>Everything you did, rolled up into OWASP and MITRE ATLAS.</td></tr>
         </tbody>
       </table>
@@ -437,7 +438,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB TOPOLOGY</div>
       <div class="sidebar-topology">
-        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers, and to a local stdio MCP server; you use the console as admin in a browser." title="Click to expand">
+        <img src="screenshots/topology.png" alt="One Windows device (lab VM or your own) runs the Zscaler AI Protect agent, AI tools, remote MCP servers, a skill and local Ollama models; the agent talks outbound HTTPS only to the Endpoint AI Security console at endpoint-ai.zscaler.com and pulls policies on its heartbeat; the AI tool sends prompts to its model provider and MCP tool calls to the remote DeepWiki and AWS Knowledge servers; you use the console as admin in a browser." title="Click to expand">
       </div>
     </div>
 
