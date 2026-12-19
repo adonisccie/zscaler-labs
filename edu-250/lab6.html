@@ -252,17 +252,16 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 6</div>
-        <p><strong>Scenario:</strong> You can’t protect assets you don’t know about, and every tool keeps its own partial list: EDR, CMDB, vulnerability scanners, cloud consoles, external attack surface management. Asset Exposure Management merges those lists into one inventory, where each asset is enriched and scored. It then shows where your tools overlap, where coverage is missing and which assets break your policies.</p>
+        <p><strong>Scenario:</strong> You can’t protect assets you don’t know about, and every tool keeps its own partial list: EDR, CMDB, vulnerability scanners, cloud consoles, external attack surface management. Asset Exposure Management merges those lists into one inventory, where each asset is enriched and scored. Each asset then shows its findings, the policies it breaks and the tickets that track the fixes.</p>
         <div class="layer-strip"><span class="layer-pill">Deception · Labs 1–3</span><span class="layer-pill">Agentic SOC · Labs 4–5</span><span class="layer-pill on">Exposure &amp; Identity · Labs 6–8</span><span class="layer-pill">Capstone · Lab 9</span></div>
         <ul style="margin-top:10px;">
-          <li>Explore the unified asset inventory and drill into one asset: merged records, findings, policy violations and tickets</li>
-          <li>Read the Asset Inventory dashboard</li>
-          <li>Find coverage overlaps and gaps between security tools</li>
-          <li>Review policies, policy compliance and violation tickets</li>
+          <li>Explore the unified asset inventory and filter it by type</li>
+          <li>Drill into one asset: merged records, findings, policy violations and tickets</li>
+          <li>Find every asset running an end-of-life operating system</li>
         </ul>
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Lab 0</div>
-          <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~10 minutes</div>
           <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › Assets</div>
         </div>
       </div>
@@ -299,7 +298,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-                  <div class="model-answer-text">Compare sources. An asset that one source knows but a required source doesn’t (in the CMDB but with no EDR; not scanned by Qualys for seven days) is a gap. That is what <em>Coverage and Gap</em> and coverage policies such as “CrowdStrike not Scanning Asset” find.</div>
+                  <div class="model-answer-text">Compare sources. An asset that one source knows but a required source doesn’t (in the CMDB but with no EDR; not scanned by Qualys for seven days) is a gap. That is what coverage policies such as “not being scanned by Qualys” find: you see one on an asset’s <strong>Policy Violations</strong> tab in Task 6.1.</div>
                 </div>
               </div>
             </div>
@@ -332,7 +331,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
       <p>The <strong>Assets</strong> page is a central view of your organization’s assets and their risk. Each asset is one real asset, unified (merged) from several sources and enriched. You can explore its details and status, the source records it was merged from, its findings and its tickets.</p>
       <ul class="step-list">
-        <li>Sign in to the Solutions Demo Center (<code>https://sdc.zslogin.net</code>) as in Lab 0 and select the <strong>SecOps Platform</strong> tile on the ZIdentity dashboard.</li>
+        <li>Sign in to the Solutions Demo Center (<code>https://sdc.zslogin.net</code>) as in Lab 0 and select the <strong>SecOps Platform</strong> tile on the dashboard (its banner now reads <strong>Authentication Service</strong>).</li>
         <li>Select the app switcher <img class="ui-icon" src="screenshots/icon-menu.png" alt="app switcher (grid) icon"> at the top left and select <strong>Assets</strong> (Asset Exposure Management).</li>
       </ul>
       <div class="screenshot-embed">
@@ -479,333 +478,17 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </div>
       </div>
 
-      <div class="task-collapsible" id="tc-6-2">
-        <button class="task-collapsible-header" onclick="toggleTask(this)">
-          <span class="task-num-badge">TASK 6.2</span>
-          <span class="task-collapsible-title">Read the Asset Inventory Dashboard</span>
-    
-          <span class="task-collapsible-chevron">▾</span>
-        </button>
-        <div class="task-collapsible-body">
-      <p>The <strong>Asset Inventory</strong> dashboard answers the first questions about any environment: how many assets do we have, how many are critical, and how is that changing?</p>
-      <ul class="step-list">
-        <li>Expand the left panel and select <strong>Asset Inventory</strong>.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-15.png" alt="Asset Inventory dashboard with the left panel: Assets, Violation Tickets, Policy Violations, Users, Policies, Policy Compliance, Asset Inventory, Coverage And Gap" loading="lazy">
-        <div class="screenshot-caption">Asset Inventory in the left panel.</div>
-      </div>
-      <ul class="step-list">
-        <li>Review the widgets:</li>
-      </ul>
-      <table class="legend-table">
-        <thead><tr><th>Widget</th><th>What it shows</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Total Reported Assets</strong>, broken down by</td><td>All assets reported by your sources, broken down by a field you choose (asset source, owner and more).</td></tr>
-          <tr><td><strong>Total Assets</strong>, broken down by</td><td>Unified assets by asset type or operating system.</td></tr>
-          <tr><td><strong>Assets Over Time</strong></td><td>Total active assets over the date range.</td></tr>
-          <tr><td><strong>New Assets</strong></td><td>Assets first seen in the last six months, by owner.</td></tr>
-          <tr><td><strong>Decommissioned Assets</strong></td><td>Assets that stopped being seen in the last six months, by owner.</td></tr>
-        </tbody>
-      </table>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-16.png" alt="Total Reported Assets by asset source, Total Assets by asset type (edge server 19,450), Assets Over Time and New Assets 2,272" loading="lazy">
-        <div class="screenshot-caption">The top of the dashboard.</div>
-      </div>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-17.png" alt="Total Assets by operating system, New Assets 2,272, Total Reported Assets by asset owner ID, Decommissioned Assets 19,243" loading="lazy">
-        <div class="screenshot-caption">Further down: OS, owners, new and decommissioned assets.</div>
-      </div>
-      <ul class="step-list">
-        <li>In <strong>Total Reported Assets</strong>, change the breakdown to <strong>Asset Is Critical Asset</strong>. Try others too, such as <strong>Asset Has EDR</strong> or <strong>Asset Is Domain Controller</strong>.</li>
-      </ul>
-      <div class="screenshot-embed narrow">
-        <img src="screenshots/lab6-18.png" alt="Breakdown menu of Total Reported Assets with Asset Is Critical Asset highlighted" loading="lazy">
-        <div class="screenshot-caption">Choose a different breakdown.</div>
-      </div>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-19.png" alt="Total Reported Assets broken down by Asset Is Critical Asset, a single bar" loading="lazy">
-        <div class="screenshot-caption">The widget redraws for the new breakdown.</div>
-      </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> Every widget follows the dashboard’s filters and date range, so one filter changes the whole page.</p></div>
-      <div class="socratic-block analyst-block soc-open" id="an-lab6-t2">
-        <div class="socratic-header">
-          <span class="socratic-icon">🔎</span>
-          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
-        </div>
-        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
-        <ul class="socratic-questions">
-          <li>Which asset type is the largest?
-            <div class="answer-area" data-section="lab6-t2-a1">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Total Assets, broken down by Asset Type</strong> (edge server, 19,450 or 37.9% in the screenshot).</div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li>How many new and how many decommissioned assets were there in the last six months?
-            <div class="answer-area" data-section="lab6-t2-a2">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>New Assets</strong> and <strong>Decommissioned Assets</strong> widgets (2,272 and 19,243 in the screenshots).</div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li>What did the breakdown by Asset Is Critical Asset show? What does that tell you about the data?
-            <div class="answer-area" data-section="lab6-t2-a3">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The redrawn bar chart. In the screenshot almost every asset sits under “—” (not set), so criticality has not been tagged for most assets yet: a data-quality gap in itself.</div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="callout callout-success"><p><strong>Verify:</strong> You read the Asset Inventory widgets and changed a breakdown.</p></div>
-        </div>
-      </div>
-
-      <div class="task-collapsible" id="tc-6-3">
-        <button class="task-collapsible-header" onclick="toggleTask(this)">
-          <span class="task-num-badge">TASK 6.3</span>
-          <span class="task-collapsible-title">Find Coverage Overlaps and Gaps</span>
-          <span class="task-tag core" title="Core task: do it in the workshop">CORE</span>
-          <span class="task-collapsible-chevron">▾</span>
-        </button>
-        <div class="task-collapsible-body">
-      <p><strong>Coverage and Gap</strong> checks whether a group of assets has the security tools your policy requires, and whether some assets are covered twice.</p>
-      <ul class="step-list">
-        <li>In the left panel, select <strong>Coverage And Gap</strong>. The page has two tiles, <strong>Find Coverage Gap</strong> and <strong>Explore Coverage Overlaps</strong>, and the <strong>Asset Coverage</strong> table by source below.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-20.png" alt="Tool Coverage And Gap page with the Find Coverage Gap and Explore Coverage Overlaps tiles and the Asset Coverage table (EASM Assets 36k, Service Now Assets 13k)" loading="lazy">
-        <div class="screenshot-caption">Coverage And Gap.</div>
-      </div>
-      <ul class="step-list">
-        <li>In <strong>Explore Coverage Overlaps</strong>, select <strong>+</strong> and add <strong>CrowdStrike Environment Assets</strong> and <strong>Service Now Assets</strong>.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-21.png" alt="Explore Coverage Overlaps: CrowdStrike Environment Assets added, Service Now Assets being selected" loading="lazy">
-        <div class="screenshot-caption">Add two sources.</div>
-      </div>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-22.png" alt="Venn diagram: Service Now Assets 13k and CrowdStrike Environment Assets 519" loading="lazy">
-        <div class="screenshot-caption">The two sources as circles: their overlap is small.</div>
-      </div>
-      <ul class="step-list">
-        <li>Hover over <strong>Service Now Assets</strong> to see how many have no overlap and how many overlap with CrowdStrike. Select the circle to view the items.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-23.png" alt="Tooltip: Service Now Assets total 13k, no overlap 12.9k (99.31%), overlaps with CrowdStrike 90 (0.69%)" loading="lazy">
-        <div class="screenshot-caption">99.31% of ServiceNow assets are not in CrowdStrike.</div>
-      </div>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-24.png" alt="Service Now Assets list: asset ID, type, name, max finding severity, risk mass, owner" loading="lazy">
-        <div class="screenshot-caption">The assets behind the number.</div>
-      </div>
-      <ul class="step-list">
-        <li>Hover over the overlapping area to see the assets that both sources report.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-25.png" alt="Tooltip on the overlap: CrowdStrike Environment Assets | Service Now Assets, total 90" loading="lazy">
-        <div class="screenshot-caption">Only 90 assets are in both.</div>
-      </div>
-      <ul class="step-list">
-        <li>In <strong>Find Coverage Gap</strong>, set <strong>Show assets which were not seen by</strong> to <strong>Qualys Vulnerabilities</strong> and <strong>In the last</strong> to <strong>7</strong> days.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-26.png" alt="Find Coverage Gap: assets not seen by Qualys Vulnerabilities in the last 7 days, 51.4k by type" loading="lazy">
-        <div class="screenshot-caption">Assets Qualys hasn’t seen in a week, by type.</div>
-      </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> <strong>Find Coverage Gap</strong> finds blind spots: assets where your tools can’t currently assess risk because data, an integration or telemetry is missing.</p></div>
-      <div class="socratic-block analyst-block soc-open" id="an-lab6-t3">
-        <div class="socratic-header">
-          <span class="socratic-icon">🔎</span>
-          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
-        </div>
-        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
-        <ul class="socratic-questions">
-          <li>How many ServiceNow assets does CrowdStrike also report? What could the rest mean?
-            <div class="answer-area" data-section="lab6-t3-a1">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The overlap tooltip (90 in the screenshot). The rest are in the CMDB but not seen by the EDR: unmanaged endpoints, stale CMDB records or assets that don’t need an EDR. Each explanation leads to a different fix.</div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li>Which asset types make up most of the Qualys coverage gap?
-            <div class="answer-area" data-section="lab6-t3-a2">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>Find Coverage Gap</strong> donut legend (edge servers and domains lead in the screenshot).</div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="callout callout-success"><p><strong>Verify:</strong> You compared two tools’ coverage and found assets one scanner hasn’t seen.</p></div>
-        </div>
-      </div>
-
-      <div class="task-collapsible" id="tc-6-4">
-        <button class="task-collapsible-header" onclick="toggleTask(this)">
-          <span class="task-num-badge">TASK 6.4</span>
-          <span class="task-collapsible-title">Review Policies, Compliance and Violation Tickets</span>
-    
-          <span class="task-collapsible-chevron">▾</span>
-        </button>
-        <div class="task-collapsible-body">
-      <p>Policies are the control layer of Exposure Management. They turn findings into governance and automated response: what matters, who is accountable and what happens next when risk is detected.</p>
-      <ul class="step-list">
-        <li>In the left panel, select <strong>Policies</strong>. Review the predefined policies, with their description, severity, trigger, category and status.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-27.png" alt="Policies list: Qualys not Scanning Asset, CrowdStrike not Scanning Asset, End of Life Assets without CrowdStrike, Mac Workstations Missing from CMDB and others, with severity, category and status" loading="lazy">
-        <div class="screenshot-caption">Ten policies in three categories: Tool Coverage, OS End Of Life and CMDB Hygiene.</div>
-      </div>
-      <ul class="step-list">
-        <li>Select <strong>Mac Workstations Missing from CMDB</strong> to see its details and policy criteria: which assets it applies to and when it is violated.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-28.png" alt="Edit Policy Mac Workstations Missing from CMDB: category CMDB Hygiene, severity 5.0 Medium, asset population Asset Type equals Mac Workstation and Asset State equals ACTIVE" loading="lazy">
-        <div class="screenshot-caption">The policy’s scope: active Mac workstations.</div>
-      </div>
-      <div class="callout callout-warning"><p><strong>Look, don’t click:</strong> The policy opens in an edit view. Don’t change or save anything; go back with the browser’s back button or the <strong>Policies</strong> link.</p></div>
-      <ul class="step-list">
-        <li>Select <strong>Policy Compliance</strong>. Each policy shows the share of assets in compliance and its trend.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-29.png" alt="Policy Compliance: Asset with CrowdStrike EDR 2.67%, End of Life Assets without CrowdStrike 48.1%, CrowdStrike not Scanning Asset 0%, Mac Workstations Missing from CMDB 97.41%" loading="lazy">
-        <div class="screenshot-caption">Compliance per policy.</div>
-      </div>
-      <div class="callout callout-note"><p><strong>Note:</strong> The Policy Compliance dashboard measures, tracks and proves adherence to your security configuration standards. It turns “are we configured securely?” into a signal you can act on and report.</p></div>
-      <ul class="step-list">
-        <li>Expand <strong>End of Life Assets</strong> for the breakdown by asset type.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-30.png" alt="End of Life Assets 28.23% (35 of 124): Windows Workstation 13 pass, 89 fail; Windows Server 22 pass, 0 fail" loading="lazy">
-        <div class="screenshot-caption">Windows workstations drive the failures: 13 pass, 89 fail at the time of writing.</div>
-      </div>
-      <ul class="step-list">
-        <li>Select <strong>Violation Tickets</strong>. Violation tickets track policy violations as work: prioritized, assigned and remediated. Use the filters at the top (Severity, Status, State and more).</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-31.png" alt="Violation Tickets: 29 tickets with severity score, title, SLA, assignee, status and remediation progress" loading="lazy">
-        <div class="screenshot-caption">Policy violations as tickets.</div>
-      </div>
-      <ul class="step-list">
-        <li>Select a ticket with a severity score of <strong>9.0 Critical</strong> and read its details.</li>
-      </ul>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6-32.png" alt="Violation ticket End of Life Assets - All violations assigned to unknown: 9.0 Critical, status Reopen, Policy Violations (5,421), Assets (5,419)" loading="lazy">
-        <div class="screenshot-caption">One ticket can hold thousands of violations.</div>
-      </div>
-      <div class="socratic-block analyst-block soc-open" id="an-lab6-t4">
-        <div class="socratic-header">
-          <span class="socratic-icon">🔎</span>
-          <span class="socratic-label">ANALYST QUESTIONS · RECORD WHAT YOU FIND</span>
-        </div>
-        <p class="socratic-insight">Answer from what you see in the console. Your answers are saved with this lab and included in Export My Work.</p>
-        <ul class="socratic-questions">
-          <li>Which policies have the lowest compliance?
-            <div class="answer-area" data-section="lab6-t4-a1">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Policy Compliance</strong>: in the screenshot, CrowdStrike not Scanning Asset and ZCC Devices Not in CMDB (0%) and Asset with CrowdStrike EDR (2.67%).</div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li>In End of Life Assets, which asset type fails most?
-            <div class="answer-area" data-section="lab6-t4-a2">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The expanded breakdown: Windows Workstation (89 fail of 102 in the screenshot).</div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li>What does the critical violation ticket group together, and who owns it?
-            <div class="answer-area" data-section="lab6-t4-a3">
-              <textarea class="answer-textarea" placeholder="Record what you found in the tenant..." rows="3"></textarea>
-              <div class="answer-buttons">
-                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
-                <button class="btn-see-answer" onclick="revealSocAnswer(this)" data-label="💡 Where to look" disabled>🔒 Where to look</button>
-              </div>
-              <div class="model-answers" style="display:none;">
-                <div class="model-answer-item">
-                  <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The ticket title and <strong>Policy Violations</strong> tab: every violation of the policy for one owner group (here “assigned to unknown”). The <strong>Assignee</strong> column shows whether anyone owns it yet.</div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="callout callout-success"><p><strong>Verify:</strong> You reviewed policies, policy compliance and a violation ticket.</p></div>
-        </div>
-      </div>
-
       <div class="recap-block">
         <span class="recap-label">LAB 6 COMPLETE</span>
         <p class="recap-item">✓ You explored the unified inventory and one asset’s merged records, findings, violations and tickets.</p>
-        <p class="recap-item">✓ You read the Asset Inventory dashboard and changed a breakdown.</p>
-        <p class="recap-item">✓ You found where two tools overlap and where a scanner has gaps.</p>
-        <p class="recap-item">✓ You reviewed policies, compliance and violation tickets.</p>
+        <p class="recap-item">✓ You found the assets running an end-of-life operating system.</p>
       </div>
 
       <div class="mental-note-block">
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text"><strong>Assets</strong> merges every tool’s list into one enriched record per asset. <strong>Asset Inventory</strong> answers how many and which kinds; <strong>Coverage And Gap</strong> shows overlaps and blind spots between tools; <strong>Policies</strong> turn requirements into continuous checks, <strong>Policy Compliance</strong> measures them and <strong>Violation Tickets</strong> make them someone’s job.</div>
+          <div class="mental-note-block-text"><strong>Assets</strong> merges every tool’s list into one enriched record per asset. Open an asset to see what it is made of (<strong>Asset Merging</strong>), what is wrong with it (<strong>Findings</strong>), which rules it breaks (<strong>Policy Violations</strong>) and who is fixing it (<strong>Tickets</strong>). Filters such as <strong>Is OS End Of Life</strong> turn one question into a list of every asset that answers it.</div>
         </div>
       </div>
 
@@ -857,9 +540,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
         <li class="progress-item"><input type="checkbox" id="chk-lab6-1" onchange="toggleDone(this)"><label for="chk-lab6-1">Task 6.1: Assets explored</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab6-2" onchange="toggleDone(this)"><label for="chk-lab6-2">Task 6.2: Asset Inventory read</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab6-3" onchange="toggleDone(this)"><label for="chk-lab6-3">Task 6.3: Coverage overlaps and gaps found</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab6-4" onchange="toggleDone(this)"><label for="chk-lab6-4">Task 6.4: Policies and tickets reviewed</label></li>
       </ul>
     </div>
     <!-- sidebar:begin refs -->
@@ -871,19 +551,8 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <a class="ref-link" href="https://help.zscaler.com/aem/about-assets-aem" target="_blank" rel="noopener noreferrer" title="The Assets page: unified, enriched assets and their fields, including Risk Mass">About Assets in AEM</a>
           <a class="ref-link" href="https://help.zscaler.com/aem/viewing-managing-assets-aem" target="_blank" rel="noopener noreferrer" title="The asset panel’s tabs, including Asset Merging (the source records) and Findings">Viewing &amp; Managing Assets in AEM</a>
           <a class="ref-link" href="https://help.zscaler.com/unified/what-data-unification" target="_blank" rel="noopener noreferrer" title="How records from many sources are merged into one asset">What Is Data Unification?</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Task 6.3 · Coverage and gaps</div>
-          <a class="ref-link" href="https://help.zscaler.com/aem/viewing-tool-coverage-and-gap-dashboard" target="_blank" rel="noopener noreferrer" title="Find Coverage Gap and Explore Coverage Overlaps, the two tiles you use in Task 6.3">Viewing the Tool Coverage and Gap Dashboard</a>
-          <a class="ref-link" href="https://help.zscaler.com/aem/using-tool-coverage-policy" target="_blank" rel="noopener noreferrer" title="Policies that flag assets not covered by a critical tool, such as “CrowdStrike not Scanning Asset”">Using the Tool Coverage Policy</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Task 6.4 · Policies and tickets</div>
-          <a class="ref-link" href="https://help.zscaler.com/aem/configuring-asset-compliance-policies" target="_blank" rel="noopener noreferrer" title="How policies create violations for out-of-compliance assets">Configuring Asset Compliance Policies</a>
-          <a class="ref-link" href="https://help.zscaler.com/aem/using-cmdb-hygiene-policy" target="_blank" rel="noopener noreferrer" title="The policy type behind “Mac Workstations Missing from CMDB”">Using the CMDB Hygiene Policy</a>
-          <a class="ref-link" href="https://help.zscaler.com/aem/using-os-end-life-policy" target="_blank" rel="noopener noreferrer" title="When an asset violates the End of Life Assets policy">Using the OS End of Life Policy</a>
-          <a class="ref-link" href="https://help.zscaler.com/aem/about-policy-violations" target="_blank" rel="noopener noreferrer" title="Policy violations by severity and policy name">About Policy Violations</a>
-          <a class="ref-link" href="https://help.zscaler.com/aem/about-violation-tickets" target="_blank" rel="noopener noreferrer" title="The Violation Tickets page: details, status, assignment and dispatch to tools such as Jira">About Violation Tickets</a>
+          <a class="ref-link" href="https://help.zscaler.com/aem/about-policy-violations" target="_blank" rel="noopener noreferrer" title="The policy violations you see on an asset’s Policy Violations tab, by severity and policy name">About Policy Violations</a>
+          <a class="ref-link" href="https://help.zscaler.com/aem/using-os-end-life-policy" target="_blank" rel="noopener noreferrer" title="When an asset counts as running an end-of-life OS, as in the Is OS End Of Life filter">Using the OS End of Life Policy</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -897,10 +566,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="qr-item"><div class="qr-term">Asset merging</div><div class="qr-def">Combining the records several sources hold about the same asset into one.</div></div>
         <div class="qr-item"><div class="qr-term">Finding</div><div class="qr-def">A vulnerability or misconfiguration detected on an asset by a source.</div></div>
         <div class="qr-item"><div class="qr-term">Risk Mass</div><div class="qr-def">The sum of the severity scores of an asset’s active findings.</div></div>
-        <div class="qr-item"><div class="qr-term">Coverage overlap</div><div class="qr-def">Assets that two or more sources report.</div></div>
-        <div class="qr-item"><div class="qr-term">Coverage gap</div><div class="qr-def">Assets a required tool hasn’t seen within a time window.</div></div>
         <div class="qr-item"><div class="qr-term">Policy</div><div class="qr-def">A continuous check on assets, for example “Mac workstations must be in the CMDB”.</div></div>
-        <div class="qr-item"><div class="qr-term">Policy compliance</div><div class="qr-def">The share of in-scope assets that pass a policy.</div></div>
         <div class="qr-item"><div class="qr-term">Violation ticket</div><div class="qr-def">A ticket that tracks policy violations through assignment and remediation.</div></div>
         <div class="qr-item"><div class="qr-term">EOL</div><div class="qr-def">End of life: an OS or product no longer supported with security updates.</div></div>
       </div>

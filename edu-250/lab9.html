@@ -264,7 +264,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Prerequisites:</strong> Complete Labs 4–8</div>
           <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
-          <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › SOC Workbench (plus Assets and Explore › Logs)</div>
+          <div class="lab-meta-item"><strong>Console:</strong> SecOps Platform tile › Agentic SOC (plus Assets and Explore › Logs)</div>
         </div>
       </div>
 
@@ -327,10 +327,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <table class="legend-table">
         <thead><tr><th>Ask</th><th>What you need</th><th>Where to look</th></tr></thead>
         <tbody>
-          <tr><td>1. Is it real?</td><td>The verdict, with supporting and contradicting evidence</td><td>Details · Triage</td></tr>
-          <tr><td>2. How far did it go?</td><td>Kill-chain stages observed, timeline, indicators</td><td>Incident Flow · Attack Path · Alerts · Visual Explorer · Logs</td></tr>
+          <tr><td>1. Is it real?</td><td>The verdict, with supporting and contradicting evidence</td><td>Details · Timeline › Agent Outcome</td></tr>
+          <tr><td>2. How far did it go?</td><td>Kill-chain stages observed, timeline, indicators</td><td>Timeline · Attack Path · Alerts · Visual Explorer · Logs</td></tr>
           <tr><td>3. Who and what?</td><td>The user’s and the asset’s risk</td><td>Affected Entities · Assets · Identities</td></tr>
-          <tr><td>4. Is it contained?</td><td>What was blocked or quarantined, and what is only proposed</td><td>AI Response Recommendation · alert actions · Orchestrate</td></tr>
+          <tr><td>4. Is it contained?</td><td>What was blocked or quarantined, and what is only proposed</td><td>AI Response Actions and their playbooks · alert actions</td></tr>
           <tr><td>5. Who needs to know?</td><td>Owner, next steps, people to notify, and by when</td><td>Your incident summary</td></tr>
         </tbody>
       </table>
@@ -344,20 +344,29 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
       <ul class="step-list">
-        <li>In the SecOps Platform, open the <strong>SOC Workbench</strong> (<img class="ui-icon" src="screenshots/icon-menu.png" alt="app switcher (grid) icon"> › SOC Workbench), select <strong>Incidents</strong>, search for <code>Phishing-led compromise with deception confirmation</code> and open the incident.</li>
+        <li>In the SecOps Platform, open <strong>Agentic SOC</strong> (<img class="ui-icon" src="screenshots/icon-menu.png" alt="app switcher (grid) icon"> › Agentic SOC) and select <strong>Incidents</strong> <img class="ui-icon" src="screenshots/icon-incidents.png" alt="Incidents (flame) icon"> in the left menu. Search for <code>Phishing-led compromise with deception confirmation</code> and open the incident.</li>
         <li>On <strong>Details</strong>, record the verdict, severity, score and status, and read the AI Incident Summary.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-24.png" alt="Incident 43 details: High 63.8, verdict Malicious, status Opened, sources, 7 alerts, AI Incident Summary and Incident Flow" loading="lazy">
-        <div class="screenshot-caption">Incident 43: verdict, severity, status and the AI’s story.</div>
+        <img src="screenshots/lab4-24.png" alt="Incident 11 details: 58.8 High highlighted, verdict Malicious, status Ready to Remediate, type AI, 9 alerts; AI Grouping Explanation by the Correlation Agent, highlighted; AI Incident Summary; Incident Flow N/A; AI Response Actions starting with Isolate host (Success)" loading="lazy">
+        <div class="screenshot-caption">Incident 11: verdict, severity, status and the AI’s story.</div>
       </div>
       <ul class="step-list">
-        <li>Select <strong>Triage</strong>. Expand each alert and read its verdict. For the phishing alert, open the evidence and read <strong>Supporting Evidence</strong> and <strong>Contradicting Evidence</strong>.</li>
+        <li>Select the <strong>Timeline</strong> tab. Every alert appears newest first, with the action taken, the Triage Agent’s verdict and an <strong>Agent Outcome</strong> button. Scroll to the end, to the earliest alert, <strong>Phishing email detected</strong> at 08:07 UTC, and select its <strong>Agent Outcome</strong>.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-26.png" alt="Supporting and Contradicting Evidence tabs for the phishing domain" loading="lazy">
-        <div class="screenshot-caption">Read both sides before you decide.</div>
+        <img src="screenshots/lab9-01.png" alt="Timeline scrolled to the end: two Phishing email detected alerts at 08:08 and 08:07 UTC, Dec 13 2026, each Allowed and Malicious with SPF: Fail and DKIM: Fail; the Agent Outcome button of the 08:07 alert highlighted" loading="lazy">
+        <div class="screenshot-caption">The evidence for each alert is behind its <strong>Agent Outcome</strong> button.</div>
       </div>
+      <ul class="step-list">
+        <li>The pane lists the alert’s <strong>ARTIFACTS</strong> on the left: here one, the sender <code>docusign-notify@docus1gn-secure.com</code>. On the right are the Triage Agent’s verdict for the selected artifact and its reasons.</li>
+        <li>Scroll down to <strong>Reasoning</strong> and read all three tabs: <strong>Supporting Evidence</strong>, <strong>Contradicting Evidence</strong> and <strong>Analysis of Discrepancies</strong>.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-02.png" alt="Agent Outcome for the 08:07 phishing email (Alert ID 8657): the ARTIFACTS (1) list with docusign-notify@docus1gn-secure.com, highlighted; verdict Malicious, High Confidence; Reasoning with the Contradicting Evidence tab highlighted and its content highlighted: SPF pass, valid SSL certificate, professional appearance, no initial blocking" loading="lazy">
+        <div class="screenshot-caption">Agent Outcome: the artifacts on the left; the verdict and the evidence for and against on the right.</div>
+      </div>
+      <div class="callout callout-note"><p><strong>Note:</strong> There is no <em>Triage</em> tab any more: each alert’s verdict and its evidence for and against are in its <strong>Agent Outcome</strong>. When the ARTIFACTS list shows more than one artifact, select each in turn; each has its own verdict.</p></div>
       <div class="socratic-block analyst-block soc-open" id="an-lab9-t1">
         <div class="socratic-header">
           <span class="socratic-icon">🔎</span>
@@ -375,7 +384,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The incident header on <strong>Details</strong> (Malicious, High, 63.75, Opened in the screenshots).</div>
+                  <div class="model-answer-text">The incident header on <strong>Details</strong>: Malicious, High (58.8), Ready to Remediate in the lab tenant at the time of writing. The Incidents list shows the same score as Incident Risk Mass 58.75.</div>
                 </div>
               </div>
             </div>
@@ -390,7 +399,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Triage › Supporting Evidence</strong>: for example the typosquatted sender domain and the DKIM failure, or credentials submitted within two minutes of the click.</div>
+                  <div class="model-answer-text"><strong>Timeline › Agent Outcome › Supporting Evidence</strong> on the 08:07 phishing email: for example the typosquatted sender domain (docus1gn for docusign) and the DKIM failure, or credentials posted to /login within two minutes of the click.</div>
                 </div>
               </div>
             </div>
@@ -405,7 +414,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Triage › Contradicting Evidence</strong>. Record it and say why it does or doesn’t outweigh the supporting evidence.</div>
+                  <div class="model-answer-text"><strong>Agent Outcome › Reasoning › Contradicting Evidence</strong>: SPF pass, a valid SSL certificate, a professional-looking page and no initial hard block (ZIA showed a warning page). None of it outweighs the supporting evidence: certificates are free and look-alike pages are what phishing is. And the alert card itself says <em>SPF: Fail</em>, so the agent’s “SPF pass” is a discrepancy to note, not evidence.</div>
                 </div>
               </div>
             </div>
@@ -425,14 +434,35 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
       <ul class="step-list">
-        <li>On <strong>Details</strong>, read the <strong>Incident Flow</strong>; then select <strong>Attack Path</strong> to see the techniques under each MITRE ATT&amp;CK tactic.</li>
-        <li>Select <strong>Alerts</strong>: note the first and last <strong>Alert Created</strong> times and each alert’s source.</li>
-        <li>From the incident row on the Incidents page, open <strong>Visual Explorer</strong> and expand <strong>IOCs</strong> and <strong>MITRE ATT&amp;CKs</strong>.</li>
+        <li>On the <strong>Timeline</strong>, read the alerts from the bottom (oldest) to the top (newest) and list each stage with its time and action: the phishing emails, the link click, the malware, the DLP alert, the decoy access and the upload. The <strong>Incident Flow</strong> on Details shows N/A for this incident, so the Timeline tells the story.</li>
+        <li>Select <strong>Attack Path</strong> and scroll right to see every MITRE ATT&amp;CK tactic. The legend separates <strong>Observed</strong>, <strong>Possible</strong> and <strong>Predicted</strong> techniques: note which kind this incident shows.</li>
       </ul>
       <div class="screenshot-embed">
-        <img src="screenshots/lab4-28.png" alt="Visual Explorer with the Alerts node expanded into malware, upload and phishing, plus Application, Asset, IOCs and MITRE ATT&amp;CKs nodes" loading="lazy">
-        <div class="screenshot-caption">Visual Explorer: the alerts by type and the IOCs to collect.</div>
+        <img src="screenshots/lab9-03.png" alt="Attack Path scrolled right, from Initial Access to Impact: Scheduled Task/Job: Scheduled Task under Persistence (Possible, orange) and Data Encrypted for Impact under Impact (Predicted, red), both highlighted" loading="lazy">
+        <div class="screenshot-caption">Attack Path: one Possible and one Predicted technique, nothing Observed.</div>
       </div>
+      <ul class="step-list">
+        <li>Select <strong>Alerts</strong>: note each alert’s score, <strong>Action</strong>, <strong>Alert Created</strong> time and source.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-04.png" alt="Alerts tab of incident 11, 9 found: scores from 58.75 (Cobalt Strike malware detected with C2 activity, Quarantined) down to 42.0312 (DLP Policy Violation, Blocked); the Action column (Quarantined, Allowed, Warn Page Showed, Blocked) and the Alert Created column (2026-12-15 20:26:22 to 20:44:36) highlighted; source icons; status Discovered" loading="lazy">
+        <div class="screenshot-caption">Alerts: the action each control took, and when each alert was created.</div>
+      </div>
+      <ul class="step-list">
+        <li>Go back to <strong>Incidents</strong>, scroll right on the incident row and select <strong>Visual Explorer</strong> (as in Lab 4). Select <strong>IOCs</strong>, then each IOC type (domain, file, ip) to see the indicators.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-05.png" alt="Visual Explorer: the incident node linked to Artifacts, Asset and IOCs; IOCs (4) highlighted and expanded to domain (2), file (1) and ip (1); the four IOC nodes highlighted: dropbox.com, docusign-notify@docus1gn-secure.com, a file on \\FS-DECOY\Finance and 185.199.110.153" loading="lazy">
+        <div class="screenshot-caption">Visual Explorer: the four IOCs to collect.</div>
+      </div>
+      <ul class="step-list">
+        <li>Back on the incident’s <strong>Timeline</strong>, select <strong>Agent Outcome</strong> on the newest alert, <strong>Large upload to external storage</strong> (18:13), and compare what the agent says with what the alert card says.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-10.png" alt="Agent Outcome for Large upload to external storage (18:13 UTC, Allowed): Size: 850MB on the alert card, highlighted; artifact dropbox.com; verdict badge Benign, highlighted, with Medium Confidence; the text “The IOC is SUSPICIOUS with MEDIUM confidence”, highlighted; Large Data Volume: 612 MB upload spike, highlighted" loading="lazy">
+        <div class="screenshot-caption">Check the agent against the alert: 850MB or 612 MB? Benign or suspicious?</div>
+      </div>
+      <div class="callout callout-caution"><p><strong>Check the agent:</strong> The alert card says <em>Size: 850MB</em>; the agent says 612 MB. The verdict badge says <em>Benign</em>; the text says suspicious. Its <strong>Analysis of Discrepancies</strong> explains the suspicion: Dropbox itself is legitimate, but this upload came from a compromised laptop, broke the Sales policy on unsanctioned file sharing, and DLP saw confidential roadmap and pricing documents. Quote the alert in your report and note the discrepancy (Think First Q2).</p></div>
       <div class="go-further">
         <div class="go-further-label">Go further (optional) · check the logs</div>
       <p>In <strong>Explore › Logs</strong> (Lab 5), set a custom time range that includes the incident date and look for the C2 address from the AI summary, using the query builder or <strong>Add to Search</strong> on a log that contains it. If older data is outside the log retention period, record that as a gap.</p>
@@ -454,7 +484,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>Incident Flow</strong> (Initial Access → Execution → Defense Evasion → Credential Access → Command and Control → Exfiltration) and the <strong>Attack Path</strong>.</div>
+                  <div class="model-answer-text">The <strong>Timeline</strong>, oldest first: three phishing emails (08:07–08:09) → link clicked past a warning page and credentials submitted (08:15) → Cobalt Strike beacon to the C2 server (08:49, quarantined) → DLP on sensitive sales documents (15:07, blocked) → decoy file and decoy share accessed (15:20–15:21) → 850MB uploaded to Dropbox (18:13, allowed). That is initial access, credential access, execution and C2, discovery and exfiltration. The <strong>Attack Path</strong> adds only a Possible technique (Scheduled Task, under Persistence) and a Predicted one (Data Encrypted for Impact): neither was observed.</div>
                 </div>
               </div>
             </div>
@@ -469,7 +499,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>Alerts</strong> tab’s Alert Created column, or the times on the <strong>Triage</strong> tab.</div>
+                  <div class="model-answer-text">The <strong>Timeline</strong> times: 08:07 to 18:13 UTC on Dec 13, 2026, about ten hours. The <strong>Alerts</strong> tab’s Alert Created column shows a different date (Dec 15 in the lab tenant) because it records when each alert was created. Use the Timeline for when the activity happened, and say which you used.</div>
                 </div>
               </div>
             </div>
@@ -484,7 +514,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Visual Explorer › IOCs</strong>, the Triage evidence and the AI summary: the phishing domain <code>docus1gn-secure.com</code> and sender, the C2 IP <code>185.199.110.153</code>, and the malware hash.</div>
+                  <div class="model-answer-text"><strong>Visual Explorer › IOCs</strong> and the Agent Outcomes: the sender <code>docusign-notify@docus1gn-secure.com</code> and its domain <code>docus1gn-secure.com</code>, the C2 IP <code>185.199.110.153</code>, and the decoy file on <code>\\FS-DECOY\Finance</code> (for the deception team). <code>dropbox.com</code> is listed too: share it as the exfiltration destination, not as a domain to block for everyone.</div>
                 </div>
               </div>
             </div>
@@ -504,9 +534,26 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
       <ul class="step-list">
-        <li>Select <strong>Affected Entities</strong>. Open the asset (<img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon">) and read its criticality, whether it is a crown jewel or holds PII, its findings and its tickets.</li>
-        <li>Open the user (<img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon">) and read their department, admin status, MFA and identity findings.</li>
+        <li>Select <strong>Affected Entities</strong>. Each card shows the asset or the user with its alerts and findings.</li>
       </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-06.png" alt="Affected Entities: asset SALES-LT-221 (Windows workstation, criticality 9.7 Critical highlighted, 9 alerts, 2 tickets, 2 findings) and user Matthew Nguyen (Sales, 9 alerts, 3 identity findings), with the open (») button on each card highlighted" loading="lazy">
+        <div class="screenshot-caption">Affected Entities: one asset, one user.</div>
+      </div>
+      <ul class="step-list">
+        <li>Open the asset (<img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon">) and read its criticality, whether it is a crown jewel, holds PII or has EDR, and its Risk Mass. The menu on the left lists its findings, policy violations, alerts and tickets.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-07.png" alt="Asset SALES-LT-221 details: 9.7 CRITICAL highlighted; Windows Workstation; Asset Is Crown Jewel False, highlighted; Has PII False and Has EDR False, highlighted; business criticality Medium; Risk Mass 18 (C 9.7, H 7.9), highlighted; menu with Findings (2), Policy Violations (7), Alerts (9), Incidents (1) and Tickets (2)" loading="lazy">
+        <div class="screenshot-caption">The asset: a critical score, but not a crown jewel and no PII flag.</div>
+      </div>
+      <ul class="step-list">
+        <li>Close the panel, open the user (<img class="ui-icon" src="screenshots/icon-open.png" alt="open details (») icon">) and read their department, state, admin and privileged status, MFA and identity findings.</li>
+      </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-08.png" alt="User matthew.nguyen@company.com details: Sales, Internal user; State ACTIVE, highlighted; Is Admin False, Is Privileged False and MFA Enabled True, highlighted; 9 alerts (all Medium) and 3 identity findings (all High)" loading="lazy">
+        <div class="screenshot-caption">The user: not an admin, MFA on, and the account still active.</div>
+      </div>
       <div class="go-further">
         <div class="go-further-label">Go further (optional) · the asset in Exposure Management</div>
       <p>Open <strong>Assets</strong> (Lab 6), search for the asset name and look at its findings and policy violations: did an unpatched browser or a missing control make the compromise easier?</p>
@@ -528,7 +575,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Affected Entities</strong> › the asset card and its details: criticality, crown jewel and PII fields (the AI summary names the sales laptop SALES-LT-221).</div>
+                  <div class="model-answer-text"><strong>Affected Entities</strong> › the asset’s details: SALES-LT-221, a Windows workstation (the sales laptop), criticality 9.7 Critical, Risk Mass 18 (C 9.7 + H 7.9), not a crown jewel, Has PII False, business criticality Medium. <em>Has EDR</em> shows False although CrowdStrike quarantined the malware on it: record that as a data gap to check.</div>
                 </div>
               </div>
             </div>
@@ -543,7 +590,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text"><strong>Affected Entities</strong> › the user’s details (matthew.nguyen@company.com in the AI summary).</div>
+                  <div class="model-answer-text"><strong>Affected Entities</strong> › the user’s details: Matthew Nguyen (matthew.nguyen@company.com), Sales, not an admin or privileged, MFA enabled, state ACTIVE, 3 High identity findings. MFA is on, but the user submitted credentials and the account is still active: reset and revoke anyway.</div>
                 </div>
               </div>
             </div>
@@ -558,7 +605,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">Compare the asset and user context with Lab 4’s critical incident: an asset that isn’t a crown jewel, a user who isn’t an admin and blocked exfiltration all lower the risk. Check the fields and explain with what you found.</div>
+                  <div class="model-answer-text">The incident’s score matches its highest alert score (Cobalt Strike, 58.75 on the Alerts tab). Compare the context with Lab 4’s Critical incident: here the asset is not a crown jewel and has no PII flag, and the user is neither admin nor privileged and has MFA. Check the fields and explain with what you found.</div>
                 </div>
               </div>
             </div>
@@ -578,10 +625,17 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
       <ul class="step-list">
-        <li>On <strong>Details</strong>, scroll to <strong>AI Response Recommendation</strong>: record each action and its status.</li>
-        <li>On <strong>Alerts</strong>, read the <strong>Action</strong> column: which alerts were blocked and which were only detected.</li>
-        <li>Re-read the end of the AI summary: what did the EDR and DLP do?</li>
+        <li>On <strong>Details</strong>, scroll to <strong>AI Response Actions</strong> (from the Threat Response Recommendation Agent). Record each action, its status (<strong>Success</strong> or <strong>Proposed</strong>) and any playbook result on the right.</li>
       </ul>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab9-09.png" alt="AI Response Actions 2 to 4: 2 Block Phishing Domain docus1gn-secure.com (Success); 3 Block URL docus1gn-secure.com, Proposed, highlighted, with Playbook Block IP Address Failed, highlighted; 4 Block C2 IP 185.199.110.153 (Success) with Playbook Block Domain Failed, highlighted, and Failed on the IP entity, highlighted" loading="lazy">
+        <div class="screenshot-caption">Success is not the whole story: read the playbook results too.</div>
+      </div>
+      <ul class="step-list">
+        <li>On <strong>Alerts</strong>, read the <strong>Action</strong> column: which alerts were blocked or quarantined, and which were allowed or only warned.</li>
+        <li>Re-read the end of the AI summary: was the sales data only staged, or did it leave?</li>
+      </ul>
+      <div class="callout callout-warning"><p><strong>Read only:</strong> Do not select <strong>Select Playbook</strong>, rerun a playbook or select <strong>Apply Changes</strong> in this lab. Reading an action changes nothing.</p></div>
       <div class="callout callout-note"><p><strong>Note:</strong> Lab 1 and Lab 3 showed how Deception orchestration rules contain attackers automatically, for example through Zscaler Private Access. Ask yourself which response here was automatic, which needs a human, and what nothing has addressed yet.</p></div>
       <div class="socratic-block analyst-block soc-open" id="an-lab9-t4">
         <div class="socratic-header">
@@ -600,7 +654,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q1 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The <strong>Status</strong> column of AI Response Recommendation and the alerts’ <strong>Action</strong> column.</div>
+                  <div class="model-answer-text"><strong>AI Response Actions</strong> in the lab tenant at the time of writing: Isolate host SALES-LT-221 and Block Phishing Domain show Success; Block URL is only Proposed; Block C2 IP shows Success, but its playbook (Block Domain) and the IP entity both show Failed. The playbooks don’t match their actions (Block IP Address for a URL, Block Domain for an IP): raise that with whoever owns them.</div>
                 </div>
               </div>
             </div>
@@ -615,7 +669,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q2 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The AI summary: the EDR quarantined the malware and DLP policies blocked the exfiltration attempts.</div>
+                  <div class="model-answer-text">The alerts’ <strong>Action</strong> column: CrowdStrike <em>Quarantined</em> Cobalt Strike and DLP <em>Blocked</em> the sensitive sales documents. Nothing stopped the exfiltration: <em>Large upload to external storage</em> (850MB to Dropbox) was <em>Allowed</em>, as were the phishing emails and the decoy access, and the link click got only a warning page.</div>
                 </div>
               </div>
             </div>
@@ -630,7 +684,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
               <div class="model-answers" style="display:none;">
                 <div class="model-answer-item">
                   <div class="model-answer-q">Q3 — WHERE TO LOOK</div>
-                  <div class="model-answer-text">The credentials the user submitted (reset them and revoke sessions), the C2 address and phishing domain (block them), and anyone else who received the same email (hunt for them).</div>
+                  <div class="model-answer-text">The data already in Dropbox. The credentials the user submitted: the account is still ACTIVE, so reset them and revoke sessions. The phishing URL (only proposed) and the C2 IP (its playbook failed): confirm both are blocked. And anyone else who received the same emails or talked to the C2 IP: hunt for them.</div>
                 </div>
               </div>
             </div>
@@ -674,15 +728,15 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <table class="legend-table">
         <thead><tr><th>Field</th><th>Model answer (lab tenant at the time of writing; yours may differ)</th></tr></thead>
         <tbody>
-          <tr><td>Who</td><td>Matthew Nguyen (matthew.nguyen@company.com).</td></tr>
-          <tr><td>Where</td><td>Sales laptop SALES-LT-221 (add its criticality, crown jewel and PII status from Affected Entities).</td></tr>
-          <tr><td>What</td><td>Phishing-led compromise with deception confirmation and an exfiltration attempt. AI-correlated incident 43, 7 alerts, verdict Malicious, severity High (63.75).</td></tr>
-          <tr><td>When</td><td>Mar 18, 2026 (the incident’s discovery date); take the first and last times from the Alerts tab. The whole pattern spans less than 24 hours.</td></tr>
-          <tr><td>How</td><td>DocuSign-themed phishing from <code>docusign-notify@docus1gn-secure.com</code> (typosquatted, DKIM failed) → the user clicked, went past the warning page and submitted credentials → <code>payload.dll</code> dropped through a browser exploit, PowerShell obfuscation and process injection → Cobalt Strike beacon to C2 <code>185.199.110.153</code> → upload of about 1.5 GB to Dropbox attempted.</td></tr>
-          <tr><td>Impact</td><td>Customer PII and financial files targeted (Customer_List_Confidential.xlsx, Q2_Sales_Pipeline_2026.xlsx); the user’s credentials exposed.</td></tr>
-          <tr><td>Evidence</td><td>7 alerts from Gmail, Zscaler and CrowdStrike (and any other sources listed); Triage verdicts with supporting and contradicting evidence; Incident Flow and Attack Path; IOCs: domain, C2 IP, file hash. Quote alert evidence over the summary where they differ.</td></tr>
-          <tr><td>Response</td><td>The EDR quarantined the malware; DLP blocked the exfiltration attempts; record the status of each AI-recommended action.</td></tr>
-          <tr><td>Hand-off</td><td>Owner: the assigned analyst. Next steps: reset the user’s password and revoke sessions; enforce MFA; block the domain, URL and C2 IP; hunt for other recipients and other hosts talking to the C2 IP; verify or reimage SALES-LT-221; notify according to the incident response plan.</td></tr>
+          <tr><td>Who</td><td>Matthew Nguyen (matthew.nguyen@company.com), Sales; not an admin or privileged; MFA enabled; account still active.</td></tr>
+          <tr><td>Where</td><td>Sales laptop SALES-LT-221, a Windows workstation: criticality 9.7 Critical, not a crown jewel, no PII flag. Isolated by an AI response action.</td></tr>
+          <tr><td>What</td><td>Phishing-led compromise with deception confirmation and an exfiltration attempt. AI-correlated incident 11, 9 alerts, verdict Malicious, severity High (58.8; Incident Risk Mass 58.75), status Ready to Remediate.</td></tr>
+          <tr><td>When</td><td>Dec 13, 2026, from 08:07 UTC (the first phishing email) to 18:13 UTC (the upload to Dropbox): about ten hours, within the incident’s 24-hour window. Times from the Timeline.</td></tr>
+          <tr><td>How</td><td>Three DocuSign-themed phishing emails from <code>docusign-notify@docus1gn-secure.com</code> (typosquatted; SPF and DKIM fail on the alerts), 08:07–08:09 → the user clicked past the ZIA warning page and submitted credentials (08:15) → Cobalt Strike beacon to C2 <code>185.199.110.153</code>, quarantined (08:49) → DLP blocked sensitive sales documents (15:07) → decoy file and decoy share on <code>\\FS-DECOY</code> accessed, confirming hands-on activity (15:20–15:21) → 850MB uploaded to Dropbox, allowed (18:13).</td></tr>
+          <tr><td>Impact</td><td>An 850MB upload to Dropbox was allowed, so assume sales data left the organization (the agent says 612 MB). The Triage Agent links it to confidential documents such as Roadmap_H2_2026.pptx and pricing_strategy.docx. The user’s credentials are exposed, and the laptop ran Cobalt Strike.</td></tr>
+          <tr><td>Evidence</td><td>9 alerts from Gmail, Zscaler security alerts and DLP, CrowdStrike and Deception; the Triage Agent’s verdict in each Agent Outcome, with supporting and contradicting evidence; the Attack Path (Possible and Predicted only); IOCs: sender and domain, C2 IP, decoy file path, dropbox.com. Discrepancies noted: SPF Fail on the alert vs SPF pass in the agent’s reasoning; 850MB vs 612 MB; the upload’s Benign badge vs “suspicious” in its text. Quote alert evidence over the agent and the summary where they differ.</td></tr>
+          <tr><td>Response</td><td>Done: SALES-LT-221 isolated; the phishing domain blocked; Cobalt Strike quarantined by the EDR; the sensitive documents blocked by DLP. Not done: Block URL is only proposed; the Block C2 IP playbook failed; the Dropbox upload was allowed.</td></tr>
+          <tr><td>Hand-off</td><td>Owner: the incident’s assignee (on Details). Next steps: reset the user’s password and revoke sessions; confirm the URL and C2 IP blocks, with the right playbooks; find out what reached Dropbox and get it removed; hunt for other recipients of the three emails and other hosts talking to the C2 IP; verify or reimage SALES-LT-221; notify according to the incident response plan, since data has left the organization.</td></tr>
         </tbody>
       </table>
         </div>
@@ -708,7 +762,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">Five questions, in order: <strong>Is it real?</strong> (Triage, evidence for and against) · <strong>How far did it go?</strong> (Incident Flow, Attack Path, Visual Explorer, logs) · <strong>Who and what?</strong> (Affected Entities, Assets, Identities) · <strong>Is it contained?</strong> (actions and their status) · <strong>Who needs to know?</strong> (your summary: evidence, not adjectives).</div>
+          <div class="mental-note-block-text">Five questions, in order: <strong>Is it real?</strong> (Timeline › Agent Outcome, evidence for and against) · <strong>How far did it go?</strong> (Timeline, Attack Path, Alerts, Visual Explorer, logs) · <strong>Who and what?</strong> (Affected Entities, Assets, Identities) · <strong>Is it contained?</strong> (actions, their status and their playbook results) · <strong>Who needs to know?</strong> (your summary: evidence, not adjectives).</div>
         </div>
       </div>
 
@@ -785,7 +839,8 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="quick-ref" id="quick-ref">
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
-        <div class="qr-item"><div class="qr-term">Verdict</div><div class="qr-def">The Triage Agent’s judgment: benign, suspicious or malicious.</div></div>
+        <div class="qr-item"><div class="qr-term">Verdict</div><div class="qr-def">The Triage Agent’s judgment on an artifact: benign, suspicious or malicious.</div></div>
+        <div class="qr-item"><div class="qr-term">Agent Outcome</div><div class="qr-def">The pane behind an alert’s Agent Outcome button: its artifacts, the Triage Agent’s verdict on each, and the reasoning (supporting, contradicting, discrepancies).</div></div>
         <div class="qr-item"><div class="qr-term">Supporting / contradicting evidence</div><div class="qr-def">The facts for and against a verdict.</div></div>
         <div class="qr-item"><div class="qr-term">IOC</div><div class="qr-def">Indicator of compromise: a domain, IP address, hash or other artifact of an attack.</div></div>
         <div class="qr-item"><div class="qr-term">Typosquatting</div><div class="qr-def">Registering a look-alike domain, such as docus1gn for docusign.</div></div>
