@@ -7,10 +7,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 8: ZDX Alerts &amp; Diagnostics — EDU-202</title>
+<title>Lab 8: ZDX Cloud App Monitoring — EDU-202</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}
 .task-collapsible{border:1px solid #dde1e7;border-radius:10px;margin-bottom:14px;overflow:hidden;}
 .task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:#f7f8fa;border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
@@ -37,7 +37,7 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
 </style>
 <style id="export-css">
-/* EXPORT MY WORK: download the student's questions and notes, or print the whole lab with them */
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
 .export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
 .export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
 .export-bar-hint{font-size:11px;color:var(--text-muted);}
@@ -64,6 +64,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .pr-task{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin:10px 0 2px;}
 .pr-list{padding-left:22px;margin:4px 0 10px;}
 .pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer{margin:8px 0 4px;padding:8px 12px;border-left:3px solid var(--blue);background:#fff;}
+.pr-answer-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.pr-answer-text{font-size:13px;line-height:1.6;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer.empty .pr-answer-text{font-style:italic;color:var(--text-muted);}
 .pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
 .pr-ref-group{margin:8px 0 10px;}
 .pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
@@ -74,20 +78,24 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   @page{size:A4;margin:14mm 14mm 16mm;}
   html,body{background:#fff!important;}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact;opacity:1!important;}
-  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
+  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
   .pr-only{display:block;}
   main{display:block;max-width:none;margin:0;padding:0;}
   .section-block{margin-bottom:0;}
   .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge,.pr-task{break-after:avoid;}
-  .task-collapsible{overflow:visible;}
+  .task-collapsible,.socratic-block{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
   .task-collapsible-header{cursor:default;}
   .task-collapsible-body{display:block!important;}
-  .screenshot-embed,.callout,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed,.callout,.mental-note-block,.pr-answer,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
   .screenshot-embed img{max-height:270px!important;cursor:default;}
   .lab-hero img{max-height:200px;width:auto!important;margin:0 auto;}
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -97,9 +105,9 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
     <span class="eyebrow-chip">LAB 8 · ZDX</span>
     <div class="header-dot"></div>
   </div>
-  <h1>ZDX Alerts &amp; <em>Diagnostics</em></h1>
+  <h1>ZDX Cloud App <em>Monitoring</em></h1>
   <div class="motivation-banner">
-    <p>Monitoring collects data, but without alerting you still rely on users to report problems. In this lab you configure a ZDX alert rule that fires when application performance degrades beyond a threshold, and you launch a Diagnostics Session to capture real-time device telemetry, including Wi-Fi, DNS, cloud path and application metrics, for a specific user.</p>
+    <p>Remote users report a slow internal application and choppy Teams audio. Before you can fix it, you need data. ZDX lets you deploy synthetic Web and Cloud Path probes that continuously measure availability and network performance from users' endpoints to an application. In this lab you build a monitoring collection for a custom mail server application using both probe types.</p>
   </div>
 </header>
 
@@ -129,11 +137,11 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </div>
 <div class="export-bar">
   <span class="export-bar-label">EXPORT MY WORK</span>
-  <span class="export-bar-hint">Download the questions and notes you saved on this lab's tasks, or print the whole lab with them included</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
   <div class="export-bar-actions">
-    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions and notes from every task on this lab as a text file">&#10515; Download .txt</button>
-    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
-    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions and notes you saved on this lab">&#128465; Clear my work</button>
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers from this lab as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions, notes and Think First answers. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
   </div>
   <div class="export-confirm" id="export-confirm" role="alert" hidden>
     <span class="export-confirm-text" id="export-confirm-text"></span>
@@ -146,119 +154,146 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   <div class="content-col">
 
     <div class="section-block" id="section-lab8">
-      <h2>Lab 8: ZDX Alerts &amp; Diagnostics</h2>
+      <h2>Lab 8: ZDX Cloud App Monitoring</h2>
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 8</div>
-        <p><strong>Scenario:</strong> You are a Network Operations Center (NOC) engineer seeing a spike in complaints that an internal application intermittently freezes or takes too long to load for remote users. By the time IT investigates, performance often returns to normal, which makes it hard to prove impact, identify patterns, and tell whether the issue is user-specific, site-specific, ISP-related or application-related. To reduce mean time to detect (MTTD) and speed up troubleshooting, you configure Zscaler Digital Experience (ZDX) alerts that notify the NOC automatically when user experience degrades beyond acceptable thresholds. When alerts trigger, you launch ZDX Diagnostics Sessions to capture real-time client and network telemetry and pinpoint the likely root cause.</p>
+        <p><strong>Scenario:</strong> As an IT engineer, you've received multiple tickets from remote users reporting that an internal application is slow and that Microsoft Teams calls have choppy audio in the afternoon. The Service Desk can confirm that the users are connected, but cannot tell whether the degradation comes from the user's local Wi-Fi or ISP, an intermediate network hop, DNS resolution, the internet path, or the cloud provider or application itself. To isolate the issue proactively and create repeatable monitoring, you use Zscaler Digital Experience (ZDX) probes: first you define a custom application for a business-critical SaaS destination, then you deploy a Web probe and a Cloud Path probe.</p>
         <ul style="margin-top:10px;">
-          <li>Configure ZDX alerting in your Experience Center tenant to detect user-experience degradation (for example, Page Fetch Time or ZDX Score) for a business-critical application.</li>
-          <li>Validate that the alert rule and the ZDX Diagnostics Session report give actionable evidence for NOC troubleshooting and escalation: device resource health (CPU/memory), Wi-Fi signal and local network details, DNS resolution performance, and an application performance breakdown.</li>
+          <li>Configure a custom application in your Experience Center tenant to monitor a business-critical SaaS destination used by remote users.</li>
+          <li>Provision a Web probe for the custom application to measure availability and web transaction performance.</li>
+          <li>Provision a Cloud Path probe for the same application to measure network-path health (latency, loss and jitter).</li>
         </ul>
         <figure class="lab-hero">
-          <img src="images/lab8-hero.png" alt="Lab 8 — ZDX Alerts and Diagnostics" loading="lazy">
+          <img src="images/lab8-hero.png" alt="Lab 8 — ZDX Cloud App Monitoring" loading="lazy">
         </figure>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> ~15 minutes</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
           <div class="lab-meta-item"><strong>Service:</strong> Zscaler Digital Experience (ZDX)</div>
-          <div class="lab-meta-item"><strong>Prerequisite:</strong> Lab 7 probes (Mail Server_Web, Mail Server_Cloud) created and enabled</div>
+          <div class="lab-meta-item"><strong>Note:</strong> Allow 15–30 min after setup for metrics to appear</div>
+          <div class="lab-meta-item"><strong>Client Connector:</strong> sign back <strong>in</strong> as <code>student@</code>, so probes can run on this PC</div>
         </div>
+      </div>
+
+      <div class="socratic-block" id="soc-lab8">
+        <div class="socratic-header" role="button" tabindex="0" aria-expanded="false">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · ZDX MONITORING</span>
+        </div>
+        <p class="socratic-insight">ZDX measures the experience from the user's own device. Before you create probes, think about what each type measures and why you need both.</p>
+        <ul class="socratic-questions">
+          <li>A Web probe loads a URL. A Cloud Path probe traces the network route to the host. Why configure both?
+            <div class="answer-area" data-section="lab8-q1">
+              <textarea class="answer-textarea" aria-label="My answer to question 1" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">They answer different questions. The <strong>Web probe</strong> says <em>is the application available, and how fast is it?</em> The <strong>Cloud Path probe</strong> says <em>where on the way is the delay or loss?</em> With only the Web probe you know users are suffering, but not why. With both, you can see whether to look at the home Wi-Fi, the internet provider or the application.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>ZDX probes run on the user's own device, not on a server in a data center. Why does that matter for remote users?
+            <div class="answer-area" data-section="lab8-q2">
+              <textarea class="answer-textarea" aria-label="My answer to question 2" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">A probe in a data center has a perfect connection, so it reports that all is well while the user struggles. The user's traffic starts on their Wi-Fi, passes their router and their internet provider, and only then reaches the cloud. A probe on the <strong>device itself</strong> takes the same path and sees the same problems, even when only one person is affected.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>You include all users and exclude nobody. That is fine in a lab. What would you think about before doing it in a company with 20,000 users?
+            <div class="answer-area" data-section="lab8-q3">
+              <textarea class="answer-textarea" aria-label="My answer to question 3" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Purpose and noise. Every probe runs regularly on every included device, and creates traffic to the target and data to review. Start from the question you want to answer: which users really depend on this app, and from where? Use the probing and exclusion criteria to pick those groups. A <strong>smaller, well-chosen group</strong> often gives a clearer picture than everyone.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
 
       <!-- Task 8.1 -->
       <div class="task-collapsible open" id="task-8-1">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 8.1</span>
-          <span class="task-collapsible-title">Create an Alert Rule</span>
+          <span class="task-collapsible-title">Adding an End User Collection</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you add a new alert rule for an application.</p>
+            <p style="margin-bottom:12px;">In this task, you add an end user collection in the Experience Center portal.</p>
             <ol class="step-list">
-              <li>On Corp Client PC 1, sign in to Zscaler Client Connector with the student credentials provided to you.</li>
-              <li>In the Experience Center home page, type <code>Alerts Overview</code> in the Search menu and select the matching option (Digital Experience &gt; Alerts).
+              <li><strong>Sign in to the Experience Center portal.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Alert Rules and Templates</strong> to go to the Rules page.
+                  <li>On Corp Client PC 1, go to <code>console.zscaler.com</code>.</li>
+                  <li>Sign in with the tenant credentials from your lab access instructions: <code>student@<span class="var-fqdn">&lt;Student FQDN&gt;</span></code> and your session password.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab8/lab8-p163-a.png" alt="ZDX Alerts Overview page with the Alert Rules and Templates button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Alerts Overview › <strong>Alert Rules and Templates</strong>.</div>
+                      <img src="screenshots/lab8/lab8-p139-a.png" alt="Zscaler sign-in page asking for the Login ID to your ZIdentity account" loading="lazy">
+                      <div class="screenshot-caption">Zscaler sign-in page.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li>Select <strong>Add Alert Rule</strong>.</li>
-              <li>In the <strong>Add Alert Rule</strong> window, enter:
-                <ul class="sub-steps">
-                  <li>Name: <code>alert_mailserver</code></li>
-                  <li>Status: <strong>Enabled</strong></li>
-                  <li>Type: <strong>Application</strong></li>
-                  <li>Severity: <strong>Medium</strong></li>
-                </ul>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p164-a.png" alt="Add Alert Rule Configure Rule step with Name alert_mailserver, Status Enabled, Type Applications and Severity Medium highlighted" loading="lazy">
-                  <div class="screenshot-caption">Configure Rule: <code>alert_mailserver</code>, Enabled, Applications, Medium.</div>
-                </div>
-              </li>
-              <li>Select <strong>Next</strong>.</li>
-              <li>On the <strong>Filters</strong> tab, configure the application filters, then select <strong>Next</strong>:
+              <li>In the Experience Center home page, type <code>Probes</code> in the Search menu and select the matching option (Digital Experience &gt; Settings &amp; Configuration).
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select the application you created in the previous lab (<strong>Mail Server</strong>).</li>
-                  <li>Select the probe for the application from the drop-down list (<strong>Mail Server_Web</strong>).</li>
+                  <li>Select <strong>Add</strong> to create an end user collection.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p140-a.png" alt="ZDX Probes page under Settings and Configuration with the Add link under End User Monitoring highlighted" loading="lazy">
+                      <div class="screenshot-caption">Probes page: <strong>+ Add</strong> starts a new end user collection.</div>
+                    </div>
+                  </li>
                 </ol>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p165-a.png" alt="Filters step with Application Mail Server and Web Probe Mail Server_Web highlighted" loading="lazy">
-                  <div class="screenshot-caption">Filters: Mail Server and its Web probe.</div>
-                </div>
               </li>
-              <li>Add a geolocation filter, then select <strong>Next</strong>:
+              <li>In the <strong>Add End User Collection</strong> drawer, enter the following values:
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Add Filter</strong>.</li>
-                  <li>Select <strong>Geolocation</strong>.</li>
-                  <li>Expand the geolocation <strong>Asia</strong> and select a specific region, for example <strong>India</strong>.</li>
+                  <li>Under <strong>End User Collection Settings</strong>: Name <code>Custom Application</code>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p141-a.png" alt="Add End User Collection drawer with Name Custom Application highlighted and Status Enable" loading="lazy">
+                      <div class="screenshot-caption">Collection name <code>Custom Application</code>.</div>
+                    </div>
+                  </li>
+                  <li>Under <strong>Exclusion Criteria</strong>: User Groups, Users, Location Group, Zscaler Locations, Departments and Devices all set to <strong>None</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p142-a.png" alt="Exclusion Criteria section with every field set to None" loading="lazy">
+                      <div class="screenshot-caption">Exclusion Criteria: None everywhere.</div>
+                    </div>
+                  </li>
+                  <li>Under <strong>Probing Criteria</strong>: All User Groups, All Users, All Location Groups, All Zscaler Locations, All Departments and All Devices.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p143-a.png" alt="Probing Criteria section with every field set to All and the Add button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Probing Criteria: All everywhere, then Add.</div>
+                    </div>
+                  </li>
                 </ol>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p166-a.png" alt="Geolocation filter picker with Asia expanded and India selected" loading="lazy">
-                  <div class="screenshot-caption">Geolocation filter: Asia › India.</div>
-                </div>
               </li>
-              <li>On the <strong>Criteria</strong> tab, create the following criteria, then select <strong>Next</strong>:
-                <ul class="sub-steps">
-                  <li>Page Fetch Time &gt; <code>800</code> ms</li>
-                  <li>ZDX Score &lt; <code>50</code></li>
-                </ul>
+              <li>Select <strong>Add</strong>.</li>
+              <li>Confirm that the end user collection named <strong>Custom Application</strong> appears in the list.
                 <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p167-a.png" alt="Criteria step with Page Fetch Time at least 800 ms and ZDX Score below 50, joined by ALL" loading="lazy">
-                  <div class="screenshot-caption">Both conditions must match (ALL): slow page fetch and a poor ZDX Score.</div>
-                </div>
-              </li>
-              <li>On the <strong>Actions</strong> tab, enter the following details, then select <strong>Next</strong>:
-                <ul class="sub-steps">
-                  <li>Alert Only if Repeated: <code>2</code> times in a row</li>
-                  <li>Number of Active Devices is: <code>1</code></li>
-                  <li>Alert Delivery Method: <strong>Email</strong></li>
-                  <li>Alert Recipients: any dummy email ID</li>
-                </ul>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p168-a.png" alt="Actions step with Alert Only if Repeated 2, Number of Active Devices 1, Alert Delivery Method Email and an alert recipient highlighted" loading="lazy">
-                  <div class="screenshot-caption">Throttle to 2 repeats on 1 device; deliver by email.</div>
-                </div>
-              </li>
-              <li>On the <strong>Review</strong> tab, review the entire configuration and select <strong>Save</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p169-a.png" alt="Add Alert Rule Review step summarising the rule and its filters, with the Save button highlighted" loading="lazy">
-                  <div class="screenshot-caption">Review, then Save.</div>
-                </div>
-              </li>
-              <li>Verify that the <strong>alert_mailserver</strong> alert rule appears in the alert rules list.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p170-a.png" alt="Alert Rules list showing alert_mailserver Enabled for application Mail Server and probe Mail Server_Web with email delivery" loading="lazy">
-                  <div class="screenshot-caption"><strong>alert_mailserver</strong> is enabled.</div>
+                  <img src="screenshots/lab8/lab8-p144-a.png" alt="Probes page with the Custom Application collection highlighted in the End User tree and shown as Enabled" loading="lazy">
+                  <div class="screenshot-caption">The <strong>Custom Application</strong> collection is listed and enabled.</div>
                 </div>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t9-1">
+          <div class="section-qa" data-section="t8-1">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 8.1</span>
               <span class="section-qa-chevron">▾</span>
@@ -267,15 +302,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t9-1" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t9-1',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t9-1"></div>
+                  <textarea class="section-qa-textarea" id="sq-t8-1" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t8-1',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t8-1"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t9-1" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t9-1',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t9-1"></div>
+                  <textarea class="section-qa-textarea" id="sn-t8-1" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t8-1',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t8-1"></div>
                 </div>
               </div>
             </div>
@@ -287,93 +322,43 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="task-collapsible open" id="task-8-2">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 8.2</span>
-          <span class="task-collapsible-title">Configure a Diagnostic Session</span>
+          <span class="task-collapsible-title">Create a Custom Application</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create a Diagnostics Session for your organisation's Student user.</p>
+            <p style="margin-bottom:12px;">In this task, you create a custom application inside the collection.</p>
             <ol class="step-list">
-              <li>In the Experience Center home page, type <code>Diagnostics</code> in the Search menu and select the matching option (Digital Experience &gt; Reports).
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Start New Diagnostics Session</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab8/lab8-p171-a.png" alt="ZDX Diagnostics page with In Progress and History tables and the Start New Diagnostics Session button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Diagnostics › <strong>Start New Diagnostics Session</strong>.</div>
-                    </div>
-                  </li>
-                </ol>
+              <li>Go to the end user collection created in Task 8.1 and select <strong>Add Application</strong>.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p145-a.png" alt="Custom Application collection selected with the Add Application button highlighted" loading="lazy">
+                  <div class="screenshot-caption">Select <strong>Add Application</strong>.</div>
+                </div>
               </li>
-              <li>If you don't see <strong>Start New Diagnostics Session</strong>, enable machine hostname collection:
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Type <code>User Privacy</code> in the Search menu and select the matching option (Infrastructure &gt; Advanced Settings).</li>
-                  <li>Select the <strong>User Privacy</strong> tab.</li>
-                  <li>Enable <strong>Collect Machine Hostname Information</strong>.</li>
-                  <li>Select <strong>Save</strong>.</li>
-                  <li>Refresh the page, then return to Diagnostics and confirm that <strong>Start New Diagnostics Session</strong> is available.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab8/lab8-p172-a.png" alt="Advanced Settings User Privacy tab with Collect Machine Hostname Information enabled and highlighted" loading="lazy">
-                      <div class="screenshot-caption">Advanced Settings › User Privacy › <strong>Collect Machine Hostname Information</strong>.</div>
-                    </div>
-                  </li>
-                </ol>
-              </li>
-              <li>In the <strong>Start New Diagnostics Session</strong> window, enter:
+              <li>In the <strong>Add Application</strong> drawer, enter the following values:
                 <ul class="sub-steps">
-                  <li>Name: <code>diagnostics_session_student<span class="var-sidnum">&lt;studentID&gt;</span></code> (for example, <code>diagnostics_session_student000205</code>)</li>
-                  <li>User: the Student Admin user name assigned to you</li>
-                  <li>Device: select the user's device</li>
-                  <li>Select <strong>Deep Tracing</strong> and set <strong>Run Session For</strong> to <strong>5 Minutes</strong></li>
+                  <li>Name: <code>Mail Server</code></li>
+                  <li>Status: <strong>Disable</strong></li>
+                  <li>Application Type: <strong>Custom</strong></li>
                 </ul>
                 <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p173-a.png" alt="Start New Diagnostics Session General step with the session name, Student Admin user and device, Deep Tracing checked and Run Session For 5 Minutes highlighted" loading="lazy">
-                  <div class="screenshot-caption">General: name, user, device, Deep Tracing for 5 minutes.</div>
+                  <img src="screenshots/lab8/lab8-p146-a.png" alt="Add Application drawer with Name Mail Server, Status Disable and Application Type Custom highlighted and the Add button" loading="lazy">
+                  <div class="screenshot-caption">Mail Server, Status Disable, Application Type Custom.</div>
                 </div>
               </li>
-              <li>Select <strong>Next</strong>.</li>
-              <li>Select the probes for the session:
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Application: <strong>Mail Server</strong></li>
-                  <li>Select the Web probe (<strong>Mail Server_Web</strong>) and the Cloud Path probe (<strong>Mail Server_Cloud</strong>).</li>
-                </ol>
-              </li>
-              <li>Under <strong>Cloud Path Probe Thresholds</strong>, set:
-                <ul class="sub-steps">
-                  <li>Packet Loss: <code>20</code>%</li>
-                  <li>Latency: <code>10</code> ms</li>
-                </ul>
-              </li>
-              <li>Select <strong>Save</strong>.
+              <li>Select <strong>Add</strong>.</li>
+              <li>Confirm that the <strong>Mail Server</strong> application is created under the end user collection.
                 <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p174-a.png" alt="Configure step with Application Mail Server, Web Probe Mail Server_Web, Cloud Path Probe Mail Server_Cloud, Packet Loss 20 percent and Latency 10 ms highlighted, and the Save button" loading="lazy">
-                  <div class="screenshot-caption">Probes and Cloud Path thresholds (20% loss, 10 ms), then Save.</div>
+                  <img src="screenshots/lab8/lab8-p147-a.png" alt="Probes navigation tree with Mail Server highlighted under Custom Application" loading="lazy">
+                  <div class="screenshot-caption">Mail Server sits under the Custom Application collection.</div>
                 </div>
-              </li>
-              <li>In the <strong>In Progress</strong> table, find the session you just created.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab8/lab8-p175-a.png" alt="Diagnostics In Progress table showing the new Deep Tracing session with status Created" loading="lazy">
-                  <div class="screenshot-caption">The session is running (In Progress).</div>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> You enable the Mail Server application after you add a probe.</p>
                 </div>
-              </li>
-              <li>Proceed to the next lab. After five minutes, return to <strong>Diagnostics</strong>:
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>In the <strong>History</strong> table, locate the completed session.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab8/lab8-p176-a.png" alt="Diagnostics History table showing the Deep Tracing session with status Completed and the view icon" loading="lazy">
-                      <div class="screenshot-caption">The completed session in History.</div>
-                    </div>
-                  </li>
-                  <li>Select the <strong>View</strong> icon to open the session report.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab8/lab8-p177-a.png" alt="Completed diagnostic session report showing the Cloud Path hop-by-hop diagram from client to Wi-Fi access point, gateway and ZIA Public Service Edge to mail.google.com, with a latency chart" loading="lazy">
-                      <div class="screenshot-caption">The session report: hop-by-hop Cloud Path and latency over the session.</div>
-                    </div>
-                  </li>
-                </ol>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t9-2">
+          <div class="section-qa" data-section="t8-2">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 8.2</span>
               <span class="section-qa-chevron">▾</span>
@@ -382,19 +367,202 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t9-2" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t9-2',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t9-2"></div>
+                  <textarea class="section-qa-textarea" id="sq-t8-2" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t8-2',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t8-2"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t9-2" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t9-2',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t9-2"></div>
+                  <textarea class="section-qa-textarea" id="sn-t8-2" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t8-2',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t8-2"></div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Task 8.3 -->
+      <div class="task-collapsible open" id="task-8-3">
+        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
+          <span class="task-num-badge">Task 8.3</span>
+          <span class="task-collapsible-title">Create Custom Probes</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </div>
+        <div class="task-collapsible-body">
+          <div class="task-block">
+            <p style="margin-bottom:12px;">In this task, you configure probes for the custom application you created in Task 8.2.</p>
+            <ol class="step-list">
+              <li>Under the <strong>Mail Server</strong> application, select <strong>Add Probe</strong>.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p148-a.png" alt="Mail Server application page, status Disabled, with the Add Probe button highlighted" loading="lazy">
+                  <div class="screenshot-caption">Select <strong>Add Probe</strong>.</div>
+                </div>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In <strong>Add Probe in Custom Application</strong>, select <strong>End User Web</strong>, then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p149-a.png" alt="Select a Probe Type step with End User Web checked and the Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Probe type: <strong>End User Web</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li>Under <strong>Configure Web Probe</strong>, enter the following values, then select <strong>Next</strong>:
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Under <strong>General</strong>:
+                    <ul class="sub-steps">
+                      <li>Name: <code>Mail Server_Web</code></li>
+                      <li>Application: <strong>Mail Server</strong></li>
+                      <li>Run Frequency (minutes): <code>5</code></li>
+                      <li>Destination URL: <code>https://mail.google.com</code></li>
+                    </ul>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p150-a.png" alt="Configure Web Probe General section with Name Mail Server_Web, Run Frequency 5 and Destination URL https://mail.google.com highlighted" loading="lazy">
+                      <div class="screenshot-caption">Web probe <code>Mail Server_Web</code> fetches <code>https://mail.google.com</code> every 5 minutes.</div>
+                    </div>
+                  </li>
+                  <li>Under <strong>Probing Criteria</strong>: Users, User Group, Locations, Location Group, Departments and OS all set to <strong>All</strong>.</li>
+                  <li>Under <strong>Exclusion Criteria</strong>: Users, User Group, Locations, Location Group, Departments and OS all set to <strong>None</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p151-a.png" alt="Web probe Probing Criteria set to All and Exclusion Criteria set to None, both highlighted" loading="lazy">
+                      <div class="screenshot-caption">Probing Criteria All; Exclusion Criteria None.</div>
+                    </div>
+                  </li>
+                  <li>Under <strong>Additional Parameters</strong>:
+                    <ul class="sub-steps">
+                      <li>Number of Attempts: <code>2</code></li>
+                      <li>Timeout (seconds): <code>60</code></li>
+                      <li>Follow Redirect: <strong>Enable</strong></li>
+                      <li>Maximum Redirects: <code>5</code></li>
+                    </ul>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p152-a.png" alt="Additional Parameters with Number of Attempts 2, Timeout 60, Follow Redirect Enable and Maximum Redirects 5 highlighted, and the Next button" loading="lazy">
+                      <div class="screenshot-caption">2 attempts, 60 s timeout, follow up to 5 redirects.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li>Review the configuration, then select <strong>Submit</strong> to create the Web probe.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p153-a.png" alt="Review Web Probe page summarising the general information, probing and exclusion criteria, with the Submit button highlighted" loading="lazy">
+                  <div class="screenshot-caption">Review the Web probe, then Submit.</div>
+                </div>
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p154-a.png" alt="Mail Server probe list showing Mail Server_Web as Disabled, GET, running every 5 minutes" loading="lazy">
+                  <div class="screenshot-caption">The Web probe is listed but disabled, because the application is still disabled.</div>
+                </div>
+              </li>
+              <li>Edit the application: open <strong>Actions</strong> › <strong>Edit</strong>, set Status to <strong>Enabled</strong> in the Edit Application drawer, then select <strong>Update</strong>.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p154-b.png" alt="Mail Server Actions menu open with Edit highlighted" loading="lazy">
+                  <div class="screenshot-caption">Actions › Edit.</div>
+                </div>
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p155-a.png" alt="Edit Application drawer with Status Enable highlighted and the Update button" loading="lazy">
+                  <div class="screenshot-caption">Status Enable, then Update.</div>
+                </div>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> When you enable the custom application, ZDX automatically enables its Web probe. Depending on your organisation's ZDX plan, metrics can take 15–30 minutes to appear for a newly configured application. Continue to the next lab and return later to verify the metrics.</p>
+                </div>
+              </li>
+              <li><strong>Add a Cloud Path probe.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Select <strong>Add Probe</strong> for the Mail Server application, select <strong>End User Cloud Path</strong>, then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p156-a.png" alt="Mail Server, now Enabled, with its Web probe Enabled and the Add Probe button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Mail Server and its Web probe are now enabled. Select Add Probe again.</div>
+                    </div>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p156-b.png" alt="Select a Probe Type step with End User Cloud Path checked and the Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Probe type: <strong>End User Cloud Path</strong>.</div>
+                    </div>
+                  </li>
+                  <li>In <strong>Configure Cloud Probe</strong>, enter the following values, then select <strong>Next</strong>:
+                    <ul class="sub-steps">
+                      <li>Name: <code>Mail Server_Cloud</code></li>
+                      <li>Status: <strong>Enable</strong></li>
+                      <li>Application: <strong>Mail Server</strong></li>
+                      <li>Probe Type: <strong>Cloud Path</strong></li>
+                      <li>Follow Web Probe: <code>Mail Server_Web</code></li>
+                      <li>Run Frequency (minutes): <code>5</code></li>
+                      <li>Cloud Path Host: <code>mail.google.com</code></li>
+                    </ul>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p157-a.png" alt="Configure Cloud Probe with Name Mail Server_Cloud, Status Enable, Follow Web Probe Mail Server_Web, Run Frequency 5 and Cloud Path Host mail.google.com highlighted" loading="lazy">
+                      <div class="screenshot-caption">Cloud Path probe <code>Mail Server_Cloud</code> follows the Web probe to <code>mail.google.com</code>.</div>
+                    </div>
+                  </li>
+                  <li>Under <strong>Probing Criteria</strong>: Users, User Group, Locations, Location Group, Departments and Devices all set to <strong>All</strong>.</li>
+                  <li>Under <strong>Exclusion Criteria</strong>: Users, User Group, Locations, Location Group, Departments and Devices all set to <strong>None</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p159-a.png" alt="Cloud Path probe Probing Criteria set to All and Exclusion Criteria set to None, both highlighted" loading="lazy">
+                      <div class="screenshot-caption">Probing Criteria All; Exclusion Criteria None.</div>
+                    </div>
+                  </li>
+                  <li>Under <strong>Cloud Path Probe Configuration</strong>:
+                    <ul class="sub-steps">
+                      <li>Protocol: <strong>ICMP</strong></li>
+                      <li>Packet Count: <code>5</code></li>
+                      <li>Interval (ms): <code>1000</code></li>
+                      <li>Timeout (ms): <code>1000</code></li>
+                    </ul>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab8/lab8-p160-a.png" alt="Additional Parameters with Protocol ICMP, Packet Count 5, Interval 1000 and Timeout 1000 highlighted, and the Next button" loading="lazy">
+                      <div class="screenshot-caption">ICMP, 5 packets, 1000 ms interval and timeout.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li>Review the probe configuration, then select <strong>Submit</strong> to create the probe.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p161-a.png" alt="Review Cloud Path Probe page with the Submit button highlighted" loading="lazy">
+                  <div class="screenshot-caption">Review the Cloud Path probe, then Submit.</div>
+                </div>
+              </li>
+              <li>Confirm that the <strong>Mail Server_Web</strong> and <strong>Mail Server_Cloud</strong> probes appear under the Mail Server application.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab8/lab8-p161-b.png" alt="Mail Server probe list showing Mail Server_Web (GET) and Mail Server_Cloud (ICMP), both Enabled and running every 5 minutes" loading="lazy">
+                  <div class="screenshot-caption">Both probes are enabled and running every 5 minutes.</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="section-qa" data-section="t8-3">
+            <button class="section-qa-header" onclick="toggleSectionQA(this)">
+              <span class="section-qa-title">Questions &amp; Notes — Task 8.3</span>
+              <span class="section-qa-chevron">▾</span>
+            </button>
+            <div class="section-qa-body">
+              <div class="section-qa-grid">
+                <div>
+                  <div class="section-qa-label">My Questions</div>
+                  <textarea class="section-qa-textarea" id="sq-t8-3" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t8-3',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t8-3"></div>
+                </div>
+                <div>
+                  <div class="section-qa-label">My Notes</div>
+                  <textarea class="section-qa-textarea" id="sn-t8-3" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t8-3',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t8-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text"><ul class="mental-note-list">
+            <li><strong>Order:</strong> end user collection → application → Web probe → Cloud Path probe.</li>
+            <li><strong>Web probe</strong> = how fast? <strong>Cloud Path probe</strong> = where is the delay?</li>
+            <li><strong>Status matters:</strong> the application starts disabled. Enable it after you add the Web probe.</li>
+            <li><strong>Be patient:</strong> first metrics can take 15–30 minutes. Go on, then come back.</li>
+          </ul></div>
         </div>
       </div>
 
@@ -437,9 +605,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item" id="prog-chk-lab8-1"><input type="checkbox" id="chk-lab8-1" onchange="toggleDone(this)"><label for="chk-lab8-1">Task 8.1: alert_mailserver rule saved</label></li>
-        <li class="progress-item" id="prog-chk-lab8-2"><input type="checkbox" id="chk-lab8-2" onchange="toggleDone(this)"><label for="chk-lab8-2">Task 8.2: Diagnostics session started</label></li>
-        <li class="progress-item" id="prog-chk-lab8-3"><input type="checkbox" id="chk-lab8-3" onchange="toggleDone(this)"><label for="chk-lab8-3">Task 8.2: Session report reviewed</label></li>
+        <li class="progress-item" id="prog-chk-lab7-1"><input type="checkbox" id="chk-lab7-1" onchange="toggleDone(this)"><label for="chk-lab7-1">Task 8.1: Custom Application collection added</label></li>
+        <li class="progress-item" id="prog-chk-lab7-2"><input type="checkbox" id="chk-lab7-2" onchange="toggleDone(this)"><label for="chk-lab7-2">Task 8.2: Mail Server application created</label></li>
+        <li class="progress-item" id="prog-chk-lab7-3"><input type="checkbox" id="chk-lab7-3" onchange="toggleDone(this)"><label for="chk-lab7-3">Task 8.3: Web probe added, app enabled</label></li>
+        <li class="progress-item" id="prog-chk-lab7-4"><input type="checkbox" id="chk-lab7-4" onchange="toggleDone(this)"><label for="chk-lab7-4">Task 8.3: Cloud Path probe added</label></li>
       </ul>
     </div>
 
@@ -447,16 +616,18 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Task 8.1 · Alert rule</div>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/about-alerts" target="_blank" rel="noopener noreferrer" title="How ZDX alert rules, templates and the Alerts Overview fit together">About Alerts (ZDX)</a>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/configuring-alert-rule" target="_blank" rel="noopener noreferrer" title="Every tab of Add Alert Rule: filters, geolocation, criteria such as Page Fetch Time and ZDX Score, and throttling">Configuring an Alert Rule</a>
+          <div class="ref-group-label">Task 8.1 · End user collection</div>
+          <a class="ref-link" href="https://help.zscaler.com/zdx/managing-collections" target="_blank" rel="noopener noreferrer" title="The Add End User Collection drawer: settings, exclusion and probing criteria">Managing Collections</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 8.2 · Diagnostics session</div>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/about-diagnostics" target="_blank" rel="noopener noreferrer" title="What a Deep Tracing diagnostics session collects from the device">About Diagnostics</a>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/starting-new-diagnostics-session" target="_blank" rel="noopener noreferrer" title="Choosing the user, device, probes, duration and Cloud Path thresholds">Starting a New Diagnostics Session</a>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/viewing-diagnostics-session-results" target="_blank" rel="noopener noreferrer" title="Reading the completed session report from the History table">Viewing Diagnostics Session Results</a>
-          <a class="ref-link" href="https://help.zscaler.com/zscaler-client-connector/about-user-privacy" target="_blank" rel="noopener noreferrer" title="Why Collect Machine Hostname Information must be on before sessions can start">About User Privacy (Client Connector)</a>
+          <div class="ref-group-label">Task 8.2 · Custom application</div>
+          <a class="ref-link" href="https://help.zscaler.com/zdx/about-applications" target="_blank" rel="noopener noreferrer" title="Predefined versus custom applications and their probes">About Applications (ZDX)</a>
+          <a class="ref-link" href="https://help.zscaler.com/zdx/adding-custom-application" target="_blank" rel="noopener noreferrer" title="Creating Mail Server with Application Type Custom">Adding a Custom Application</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 8.3 · Web &amp; Cloud Path probes</div>
+          <a class="ref-link" href="https://help.zscaler.com/zdx/about-probes" target="_blank" rel="noopener noreferrer" title="What Web and Cloud Path probes measure, and why an app needs a Web probe to be enabled">About Probes</a>
+          <a class="ref-link" href="https://help.zscaler.com/zdx/configuring-probe" target="_blank" rel="noopener noreferrer" title="Web probe settings and Cloud Path settings such as Follow Web Probe and ICMP">Configuring a Probe</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -484,7 +655,9 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
         <div class="qr-item"><div class="qr-term">Privileged Credentials</div><div class="qr-def">Vaulted usernames and passwords that a credentials policy injects into a console, so users never see them.</div></div>
         <div class="qr-item"><div class="qr-term">AppProtection</div><div class="qr-def">Inline web-application firewall in ZPA: OWASP CRS, ThreatLabZ, WebSocket and API controls on private app traffic.</div></div>
         <div class="qr-item"><div class="qr-term">Paranoia level</div><div class="qr-def">How wide a net the OWASP controls cast: higher levels catch more but raise false positives.</div></div>
-        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">Settings for Browser Isolation of private apps, e.g. render-only with View Office Files in Isolation.</div></div>
+        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">What users can do in an isolated session: copy, paste, file transfer, watermark. Internet sites (Lab 4) and private apps (Lab 7) use separate profiles.</div></div>
+        <div class="qr-item"><div class="qr-term">URL Filtering</div><div class="qr-def">ZIA policy that allows, blocks or isolates websites by URL category.</div></div>
+        <div class="qr-item"><div class="qr-term">Cloud App Control</div><div class="qr-def">ZIA policy for named cloud apps such as LinkedIn. Checked before URL Filtering; an explicit allow skips URL Filtering unless cascading is on.</div></div>
         <div class="qr-item"><div class="qr-term">End User Collection</div><div class="qr-def">A ZDX container that sets which users and devices run the probes of the applications inside it.</div></div>
         <div class="qr-item"><div class="qr-term">Web / Cloud Path probe</div><div class="qr-def">A Web probe times page fetches to a URL; a Cloud Path probe traces hop-by-hop latency, loss and jitter to the host.</div></div>
         <div class="qr-item"><div class="qr-term">SDC</div><div class="qr-def">Solutions Demo Center: a shared, read-only tenant with pre-populated data, used for the reporting and Workflow Automation labs.</div></div>
@@ -499,18 +672,17 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </div>
 
 <div class="page-nav">
-  <a class="page-nav-btn page-nav-prev" href="lab7.html">← Lab 7: ZDX Cloud App Monitoring</a>
-  <div class="page-nav-message">Detect it before users report it — then prove the root cause.</div>
-  <a class="page-nav-btn page-nav-next" href="lab9.html">Lab 9: Automation using APIs →</a>
+  <a class="page-nav-btn page-nav-prev" href="lab7.html">← Lab 7: Zero Trust Browser</a>
+  <div class="page-nav-message">Probes are running — continue to Lab 9 while metrics warm up!</div>
+  <a class="page-nav-btn page-nav-next" href="lab9.html">Lab 9: ZDX Alerts &amp; Diagnostics →</a>
 </div>
 
 <script>
-// PAGE_KEY and SECTION_IDS carried over from the Rev 3.4 lab9.html (same lab content) so saved notes survive the renumbering
 const CONFIG_KEY='edu202-expc-lab-config';
 const CONFIG_COLLAPSED_KEY='edu202-config-collapsed';
 const FOOTER_KEY='edu202-footer-collapsed';
-const PAGE_KEY='edu202-lab-lab9';
-var SECTION_IDS=['t9-1','t9-2'];
+const PAGE_KEY='edu202-lab-lab8';
+var SECTION_IDS=['t8-1','t8-2','t8-3'];
 
 function loadConfig(){
   try{applyConfig();}catch(e){}
@@ -545,8 +717,14 @@ function renderSectionN(id){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(lo
 function deleteSectionQ(id,idx){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionQ(id);}catch(e){}}
 function deleteSectionN(id,idx){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionN(id);}catch(e){}}
 
-function saveSocAnswer(btn){try{var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta||!ta.value.trim())return;var seeBtn=area.querySelector('.btn-see-answer');if(seeBtn)seeBtn.disabled=false;btn.textContent='✓ Saved';}catch(e){}}
-function revealSocAnswer(btn){try{var area=btn.closest('.answer-area');var ma=area.querySelector('.model-answers');if(ma)ma.style.display=ma.style.display==='none'?'block':'none';btn.textContent=btn.textContent.includes('Hide')?'🔍 See Model Answer':'🔍 Hide Model Answer';}catch(e){}}
+/* THINK FIRST: the answer is saved per question (PAGE_KEY-socans-<id>), survives a reload, and unlocks the model answer */
+function socKey(area){return PAGE_KEY+'-socans-'+area.dataset.section;}
+function savedAnswer(area){try{var s=localStorage.getItem(socKey(area));return s&&s.trim()?s.trim():'';}catch(e){return '';}}
+function setSocState(area){var saved=savedAnswer(area),see=area.querySelector('.btn-see-answer'),add=area.querySelector('.btn-add-answer');add.textContent=saved?'Update My Answer':'+ Add My Answer';see.disabled=!saved;if(!saved)area.querySelector('.model-answers').style.display='none';see.textContent=!saved?'🔒 See Model Answer':(area.querySelector('.model-answers').style.display==='none'?'💡 See Model Answer':'▲ Hide Model Answer');}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area'),ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}try{localStorage.setItem(socKey(area),ta.value);}catch(e){}setSocState(area);btn.textContent='✓ Saved';setTimeout(function(){setSocState(area);},1200);}
+function revealSocAnswer(btn){if(btn.disabled)return;var area=btn.closest('.answer-area'),ma=area.querySelector('.model-answers');ma.style.display=ma.style.display==='none'?'block':'none';setSocState(area);}
+function toggleSoc(h){var open=h.closest('.socratic-block').classList.toggle('soc-open');h.setAttribute('aria-expanded',open?'true':'false');}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){toggleSoc(h);});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSoc(h);}});});document.querySelectorAll('.answer-area').forEach(function(area){area.querySelector('.answer-textarea').value=savedAnswer(area);setSocState(area);});});
 
 function toggleDone(cb){try{var key=PAGE_KEY+'-check-'+cb.id;localStorage.setItem(key,cb.checked?'1':'0');cb.closest('li').classList.toggle('done',cb.checked);}catch(e){}}
 function loadChecklist(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){try{var v=localStorage.getItem(PAGE_KEY+'-check-'+cb.id);if(v==='1'){cb.checked=true;cb.closest('li').classList.add('done');}}catch(e){}});}
@@ -573,7 +751,7 @@ document.addEventListener('DOMContentLoaded',function(){
 function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
 function copySidebarCred(val,btn){try{navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
 function copyPortalCred(type,btn){try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var val='';if(type==='student-user')val=d.fqdn?'student@'+d.fqdn:'';else if(type==='hvac-user')val=d.fqdn?'hvac@'+d.fqdn:'';else if(type==='pass')val=d.pass||'';if(!val){if(btn){btn.textContent='!';setTimeout(function(){btn.textContent='⎘';},1200);}return;}navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
-/* EXPORT MY WORK: .txt = the student's questions and notes from every task; Print / PDF (and Ctrl+P) = the whole lab with them included.
+/* EXPORT MY WORK: .txt = the student's questions and notes from every task plus the Think First answers; Print / PDF (and Ctrl+P) = the whole lab with them included.
    EDU-202 keeps questions and notes per task (PAGE_KEY-sq-<id> / PAGE_KEY-sn-<id>, ids in SECTION_IDS). Renumbered pages keep their old
    PAGE_KEY and task ids, so labels come from the page itself and the file name uses the lab number in the page title. */
 var COURSE_NAME='EDU-202 · Zscaler for Users — Engineer';
@@ -586,14 +764,17 @@ function readTaskList(kind,id){try{var a=JSON.parse(localStorage.getItem(PAGE_KE
 function taskLabel(id){var qa=document.querySelector('.section-qa[data-section="'+id+'"]'),tc=qa&&qa.closest('.task-collapsible');
   if(tc){var b=tc.querySelector('.task-num-badge'),t=tc.querySelector('.task-collapsible-title');if(b)return b.textContent.trim()+(t?' · '+t.textContent.trim():'');}
   var st=qa&&qa.querySelector('.section-qa-title');return st?st.textContent.replace(/^.*—\s*/,'').trim():id;}
-function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});return {groups:groups,nq:nq,nn:nn};}
-function hasMyWork(w){return w.nq+w.nn>0;}
+function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});
+  var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var a=savedAnswer(area);if(a)ans.push({n:i+1,q:socQuestion(area),a:a});});return {groups:groups,nq:nq,nn:nn,ans:ans};}
+function socQuestion(area){var c=area.closest('li').cloneNode(true);c.querySelector('.answer-area').remove();return c.textContent.replace(/\s+/g,' ').trim();}
+function hasMyWork(w){return w.nq+w.nn+w.ans.length>0;}
 function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
 function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
   L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
   function section(title,key,total){L.push(title+' ('+total+')',rule);if(!total){L.push('None saved.','');return;}var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;L.push(g.label);g[key].forEach(function(t){n++;var p='  '+n+'. ';L.push(p+ind(t,new Array(p.length+1).join(' ')));});L.push('');});}
   section('MY QUESTIONS','qs',w.nq);section('MY NOTES','ns',w.nn);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');w.ans.forEach(function(x){L.push('  Q'+x.n+'. '+x.q,'  My answer: '+ind(x.a,'             '),'');});
   return L.join(NL);}
 function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-202_Lab'+labNumber()+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
 function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
@@ -605,6 +786,7 @@ function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenant
   var head=document.createElement('div');head.className='pr-only pr-head';
   head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
   col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.answer-area').forEach(function(area){var a=savedAnswer(area),d=document.createElement('div');d.className='pr-only pr-answer'+(a?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(a?escHTML(a):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
   function section(title,key,total){var h='<h3>'+title+' ('+total+')</h3>';if(!total)return h+'<p class="pr-empty">None saved.</p>';var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;h+='<div class="pr-task">'+escHTML(g.label)+'</div><ol class="pr-list" start="'+(n+1)+'">';g[key].forEach(function(t){n++;h+='<li>'+escHTML(t)+'</li>';});h+='</ol>';});return h;}
   var html=section('My Questions','qs',w.nq)+section('My Notes','ns',w.nn);
@@ -617,18 +799,19 @@ window.addEventListener('afterprint',removePrintBlocks);
 /* the button waits for every screenshot to load first, so none print blank */
 function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
 function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
-/* clear: removes this lab's questions and notes (and any unsaved text in the task Q&A boxes) after a confirm step.
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
    The saved Lab Configuration, Lab Progress ticks, task open/closed state and other labs are not touched. */
 function plural(n,word){return n+' '+word+(n===1?'':'s');}
-function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();});}
-function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();})||[].slice.call(document.querySelectorAll('.answer-area')).some(function(a){return a.querySelector('.answer-textarea').value.trim()!==savedAnswer(a);});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
   if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
-  var what=parts.length?parts.join(' and '):'the text you typed';
+  var what=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1'):'the text you typed';
   document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
   document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
 function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
 function clearMyWork(){exportIds().forEach(function(id){try{localStorage.removeItem(PAGE_KEY+'-sq-'+id);localStorage.removeItem(PAGE_KEY+'-sn-'+id);}catch(e){}renderSectionQ(id);renderSectionN(id);});
   document.querySelectorAll('.section-qa-textarea').forEach(function(t){t.value='';});
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(socKey(area));}catch(e){}area.querySelector('.answer-textarea').value='';setSocState(area);});
   loadQList();loadNList();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
 </script>

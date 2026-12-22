@@ -7,10 +7,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 7: ZDX Cloud App Monitoring — EDU-202</title>
+<title>Lab 7: ZPA Zero Trust Browser — EDU-202</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}
 .task-collapsible{border:1px solid #dde1e7;border-radius:10px;margin-bottom:14px;overflow:hidden;}
 .task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:#f7f8fa;border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
@@ -37,7 +37,7 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
 </style>
 <style id="export-css">
-/* EXPORT MY WORK: download the student's questions and notes, or print the whole lab with them */
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
 .export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
 .export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
 .export-bar-hint{font-size:11px;color:var(--text-muted);}
@@ -64,6 +64,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .pr-task{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin:10px 0 2px;}
 .pr-list{padding-left:22px;margin:4px 0 10px;}
 .pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer{margin:8px 0 4px;padding:8px 12px;border-left:3px solid var(--blue);background:#fff;}
+.pr-answer-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.pr-answer-text{font-size:13px;line-height:1.6;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer.empty .pr-answer-text{font-style:italic;color:var(--text-muted);}
 .pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
 .pr-ref-group{margin:8px 0 10px;}
 .pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
@@ -74,32 +78,36 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   @page{size:A4;margin:14mm 14mm 16mm;}
   html,body{background:#fff!important;}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact;opacity:1!important;}
-  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
+  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
   .pr-only{display:block;}
   main{display:block;max-width:none;margin:0;padding:0;}
   .section-block{margin-bottom:0;}
   .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge,.pr-task{break-after:avoid;}
-  .task-collapsible{overflow:visible;}
+  .task-collapsible,.socratic-block{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
   .task-collapsible-header{cursor:default;}
   .task-collapsible-body{display:block!important;}
-  .screenshot-embed,.callout,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed,.callout,.mental-note-block,.pr-answer,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
   .screenshot-embed img{max-height:270px!important;cursor:default;}
   .lab-hero img{max-height:200px;width:auto!important;margin:0 auto;}
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
 <header>
   <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › <a href="index.html">EDU-202</a> › Lab 7</div>
   <div class="header-top">
-    <span class="eyebrow-chip">LAB 7 · ZDX</span>
+    <span class="eyebrow-chip">LAB 7 · ZPA</span>
     <div class="header-dot"></div>
   </div>
-  <h1>ZDX Cloud App <em>Monitoring</em></h1>
+  <h1>ZPA Zero Trust <em>Browser</em></h1>
   <div class="motivation-banner">
-    <p>Remote users report a slow internal application and choppy Teams audio. Before you can fix it, you need data. ZDX lets you deploy synthetic Web and Cloud Path probes that continuously measure availability and network performance from users' endpoints to an application. In this lab you build a monitoring collection for a custom mail server application using both probe types.</p>
+    <p>Zero Trust Browser brings browser isolation to ZPA: clientless users get a rendered-only view of private applications through a secure cloud browser, and copy, paste, upload, download and print are controlled by the isolation profile. In this lab you create a render-only profile and isolate the DVWA app for clientless users.</p>
   </div>
 </header>
 
@@ -129,11 +137,11 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </div>
 <div class="export-bar">
   <span class="export-bar-label">EXPORT MY WORK</span>
-  <span class="export-bar-hint">Download the questions and notes you saved on this lab's tasks, or print the whole lab with them included</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
   <div class="export-bar-actions">
-    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions and notes from every task on this lab as a text file">&#10515; Download .txt</button>
-    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
-    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions and notes you saved on this lab">&#128465; Clear my work</button>
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers from this lab as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions, notes and Think First answers. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
   </div>
   <div class="export-confirm" id="export-confirm" role="alert" hidden>
     <span class="export-confirm-text" id="export-confirm-text"></span>
@@ -146,90 +154,160 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   <div class="content-col">
 
     <div class="section-block" id="section-lab7">
-      <h2>Lab 7: ZDX Cloud App Monitoring</h2>
+      <h2>Lab 7: ZPA Zero Trust Browser</h2>
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 7</div>
-        <p><strong>Scenario:</strong> As an IT engineer, you've received multiple tickets from remote users reporting that an internal application is slow and that Microsoft Teams calls have choppy audio in the afternoon. The Service Desk can confirm that the users are connected, but cannot tell whether the degradation comes from the user's local Wi-Fi or ISP, an intermediate network hop, DNS resolution, the internet path, or the cloud provider or application itself. To isolate the issue proactively and create repeatable monitoring, you use Zscaler Digital Experience (ZDX) probes: first you define a custom application for a business-critical SaaS destination, then you deploy a Web probe and a Cloud Path probe.</p>
+        <p><strong>Scenario:</strong> You are an IT engineer responsible for enabling secure, browser-based access to sensitive internal web applications for users who may not be connected through Zscaler Client Connector. You use browser isolation in Zscaler Private Access (ZPA) to reduce data exposure by limiting user actions such as downloading, uploading, copying and pasting, and printing.</p>
         <ul style="margin-top:10px;">
-          <li>Configure a custom application in your Experience Center tenant to monitor a business-critical SaaS destination used by remote users.</li>
-          <li>Provision a Web probe for the custom application to measure availability and web transaction performance.</li>
-          <li>Provision a Cloud Path probe for the same application to measure network-path health (latency, loss and jitter).</li>
+          <li>Create an Isolation Profile configured for render-only access.</li>
+          <li>Create an Isolation Policy that applies the profile to a specific application segment.</li>
+          <li>Validate that users can view content in isolation, but cannot perform restricted actions.</li>
         </ul>
         <figure class="lab-hero">
-          <img src="images/lab7-hero.png" alt="Lab 7 — ZDX Cloud App Monitoring" loading="lazy">
+          <img src="images/lab7-hero.png" alt="Lab 7 — ZPA Zero Trust Browser" loading="lazy">
         </figure>
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
-          <div class="lab-meta-item"><strong>Service:</strong> Zscaler Digital Experience (ZDX)</div>
-          <div class="lab-meta-item"><strong>Note:</strong> Allow 15–30 min after setup for metrics to appear</div>
+          <div class="lab-meta-item"><strong>Service:</strong> Zscaler Private Access (ZPA) — Browser Isolation</div>
+          <div class="lab-meta-item"><strong>Prerequisite:</strong> DVWA application segment from Lab 6</div>
+          <div class="lab-meta-item"><strong>Client Connector:</strong> <strong>signed out</strong> for the test in Task 7.3</div>
         </div>
+      </div>
+
+      <div class="socratic-block" id="soc-lab7">
+        <div class="socratic-header" role="button" tabindex="0" aria-expanded="false">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · ZERO TRUST BROWSER FOR PRIVATE APPS</span>
+        </div>
+        <p class="socratic-insight">In Lab 4 isolation protected your users from the internet. Here it protects your application from the user's device. Think about what changes when the direction of the risk is reversed.</p>
+        <ul class="socratic-questions">
+          <li>In a render-only session, users see the application but cannot move files or text out of it. Why is that stronger than blocking certain file types at a proxy?
+            <div class="answer-area" data-section="lab7-q1">
+              <textarea class="answer-textarea" aria-label="My answer to question 1" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Blocking file types depends on a <strong>list</strong>. Someone can rename a file, change its format or paste its content as text. Render-only isolation removes the <strong>path</strong> instead: the app opens in a cloud browser, and copy, paste, upload, download and print are switched off between it and the device. There is no list to keep up to date. One gap remains, a photo of the screen, and that is what question 3 is about.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>The isolation policy can use <em>Allow Isolation</em> or <em>Bypass Isolation</em>. When would you use a bypass rule, and where would you put it?
+            <div class="answer-area" data-section="lab7-q2">
+              <textarea class="answer-textarea" aria-label="My answer to question 2" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Use a bypass for a <strong>trusted exception</strong>: for example, most contractors are isolated, but one support team must upload files. The matching users then open the app without the cloud browser. Put the specific bypass rule <strong>above</strong> the general isolation rule, because rules are checked from the top and the first match wins.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>The guide leaves the watermark optional in this lab. When would you turn it on, and what does it protect against?
+            <div class="answer-area" data-section="lab7-q3">
+              <textarea class="answer-textarea" aria-label="My answer to question 3" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Turn it on when the screen itself is sensitive, such as customer records or financial data. Isolation stops copying and downloading, but not a phone camera. A watermark with the user ID and time does not block the photo; it makes the leak <strong>traceable</strong>, and people behave differently when their name is on the screen.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="callout callout-note">
+        <p><strong>Before you start:</strong> Before applying the isolation policy, open the DVWA application and note how copy and paste work: try pasting anything into a DVWA feature such as <strong>XSS (Stored)</strong> or <strong>SQL Injection</strong>. Also try <strong>File Upload</strong>, where you can upload any file. After you apply the policy, repeat the same actions during final testing and compare the behaviour.</p>
+      </div>
+      <div class="screenshot-embed">
+        <img src="screenshots/lab7/lab7-p126-a.png" alt="DVWA Stored XSS page with a pasted script in the Message field and the SQL Injection and XSS (Stored) menu items highlighted" loading="lazy">
+        <div class="screenshot-caption">Before isolation: pasting into DVWA works normally.</div>
       </div>
 
       <!-- Task 7.1 -->
       <div class="task-collapsible open" id="task-7-1">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 7.1</span>
-          <span class="task-collapsible-title">Adding an End User Collection</span>
+          <span class="task-collapsible-title">Creating Isolation Profiles</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you add an end user collection in the Experience Center portal.</p>
+            <p style="margin-bottom:12px;">In this task, you create an isolation profile for render-only access.</p>
             <ol class="step-list">
-              <li><strong>Sign in to the Experience Center portal.</strong>
+              <li><strong>Create the isolation profile.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>On Corp Client PC 1, go to <code>console.zscaler.com</code>.</li>
-                  <li>Sign in with the tenant credentials from your lab access instructions: <code>student@<span class="var-fqdn">&lt;Student FQDN&gt;</span></code> and your session password.
+                  <li>In the Experience Center home page, type <code>Isolation Profile</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Browser Isolation Private Apps).</li>
+                  <li>Select <strong>+ Add</strong>.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p139-a.png" alt="Zscaler sign-in page asking for the Login ID to your ZIdentity account" loading="lazy">
-                      <div class="screenshot-caption">Zscaler sign-in page.</div>
+                      <img src="screenshots/lab7/lab7-p127-a.png" alt="Isolation Profiles page under Browser Isolation Private Apps with the Add button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Isolation Profile page: select <strong>Add</strong>.</div>
+                    </div>
+                  </li>
+                  <li>Configure the isolation profile: Name <code>render_only_profile</code>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab7/lab7-p128-a.png" alt="Isolation Profile Create page on General Information with Name render_only_profile highlighted and the Next button" loading="lazy">
+                      <div class="screenshot-caption">General Information: <code>render_only_profile</code>.</div>
+                    </div>
+                    <div class="callout callout-note">
+                      <p><strong>Note:</strong> Isolation profile names in ZPA cannot include special characters and cannot match names used by ZIA isolation profiles.</p>
+                    </div>
+                  </li>
+                  <li>Select <strong>Next</strong>.</li>
+                  <li>On the <strong>Company Settings</strong> tab, leave the default settings, then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab7/lab7-p129-a.png" alt="Company Settings step with default values" loading="lazy">
+                      <div class="screenshot-caption">Company Settings: defaults.</div>
+                    </div>
+                  </li>
+                  <li>Configure the render-only settings: enable <strong>View Office Files in Isolation</strong> only.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab7/lab7-p130-a.png" alt="Security step with View Office Files in Isolation enabled and all other settings disabled" loading="lazy">
+                      <div class="screenshot-caption">Security: only View Office Files in Isolation is enabled.</div>
+                    </div>
+                  </li>
+                  <li>Select <strong>Next</strong>.</li>
+                  <li>On the <strong>Regions</strong> page, select all regions, then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab7/lab7-p131-a.png" alt="Regions step with all isolation regions selected and the Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Regions: select every isolation region.</div>
+                    </div>
+                    <div class="callout callout-note">
+                      <p><strong>Note:</strong> The Regions page controls which regional deployments the profile applies to.</p>
+                    </div>
+                  </li>
+                  <li>On the <strong>Isolation Banner</strong> page, leave the default settings. Optionally add watermarks, then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab7/lab7-p132-a.png" alt="Isolation Experience and banner step with default settings" loading="lazy">
+                      <div class="screenshot-caption">Isolation Experience and banner: defaults.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li>In the Experience Center home page, type <code>Probes</code> in the Search menu and select the matching option (Digital Experience &gt; Settings &amp; Configuration).
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Add</strong> to create an end user collection.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p140-a.png" alt="ZDX Probes page under Settings and Configuration with the Add link under End User Monitoring highlighted" loading="lazy">
-                      <div class="screenshot-caption">Probes page: <strong>+ Add</strong> starts a new end user collection.</div>
-                    </div>
-                  </li>
-                </ol>
-              </li>
-              <li>In the <strong>Add End User Collection</strong> drawer, enter the following values:
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Under <strong>End User Collection Settings</strong>: Name <code>Custom Application</code>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p141-a.png" alt="Add End User Collection drawer with Name Custom Application highlighted and Status Enable" loading="lazy">
-                      <div class="screenshot-caption">Collection name <code>Custom Application</code>.</div>
-                    </div>
-                  </li>
-                  <li>Under <strong>Exclusion Criteria</strong>: User Groups, Users, Location Group, Zscaler Locations, Departments and Devices all set to <strong>None</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p142-a.png" alt="Exclusion Criteria section with every field set to None" loading="lazy">
-                      <div class="screenshot-caption">Exclusion Criteria: None everywhere.</div>
-                    </div>
-                  </li>
-                  <li>Under <strong>Probing Criteria</strong>: All User Groups, All Users, All Location Groups, All Zscaler Locations, All Departments and All Devices.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p143-a.png" alt="Probing Criteria section with every field set to All and the Add button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Probing Criteria: All everywhere, then Add.</div>
-                    </div>
-                  </li>
-                </ol>
-              </li>
-              <li>Select <strong>Add</strong>.</li>
-              <li>Confirm that the end user collection named <strong>Custom Application</strong> appears in the list.
+              <li>Review your profile settings, then select <strong>Save</strong>.
                 <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p144-a.png" alt="Probes page with the Custom Application collection highlighted in the End User tree and shown as Enabled" loading="lazy">
-                  <div class="screenshot-caption">The <strong>Custom Application</strong> collection is listed and enabled.</div>
+                  <img src="screenshots/lab7/lab7-p133-a.png" alt="Review step with the Save button highlighted" loading="lazy">
+                  <div class="screenshot-caption">Review, then Save.</div>
                 </div>
               </li>
+              <li>Confirm that the <strong>render_only_profile</strong> isolation profile appears in the profiles list.</li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t8-1">
+          <div class="section-qa" data-section="t7-1">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 7.1</span>
               <span class="section-qa-chevron">▾</span>
@@ -238,15 +316,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t8-1" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t8-1',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t8-1"></div>
+                  <textarea class="section-qa-textarea" id="sq-t7-1" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t7-1',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t7-1"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t8-1" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t8-1',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t8-1"></div>
+                  <textarea class="section-qa-textarea" id="sn-t7-1" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t7-1',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t7-1"></div>
                 </div>
               </div>
             </div>
@@ -258,43 +336,45 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="task-collapsible open" id="task-7-2">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 7.2</span>
-          <span class="task-collapsible-title">Create a Custom Application</span>
+          <span class="task-collapsible-title">Creating Isolation Policies</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create a custom application inside the collection.</p>
+            <p style="margin-bottom:12px;">In this task, you create an isolation policy so the DVWA application can be viewed only in the isolated browser. Users cannot upload or download files, copy or paste data, or print.</p>
             <ol class="step-list">
-              <li>Go to the end user collection created in Task 7.1 and select <strong>Add Application</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p145-a.png" alt="Custom Application collection selected with the Add Application button highlighted" loading="lazy">
-                  <div class="screenshot-caption">Select <strong>Add Application</strong>.</div>
-                </div>
+              <li>In the console's left navigation bar, go to <strong>Isolation Policy</strong> (Zero Trust Browser &gt; Browser Isolation Private Apps &gt; Isolation Policy).
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Select <strong>+ Add Rule</strong> to create a new policy.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab7/lab7-p134-a.png" alt="Isolation Policy page in the Zero Trust Browser menu with Isolation Policy and the Add Rule button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Isolation Policy: select <strong>Add Rule</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
               </li>
-              <li>In the <strong>Add Application</strong> drawer, enter the following values:
-                <ul class="sub-steps">
-                  <li>Name: <code>Mail Server</code></li>
-                  <li>Status: <strong>Disable</strong></li>
-                  <li>Application Type: <strong>Custom</strong></li>
-                </ul>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p146-a.png" alt="Add Application drawer with Name Mail Server, Status Disable and Application Type Custom highlighted and the Add button" loading="lazy">
-                  <div class="screenshot-caption">Mail Server, Status Disable, Application Type Custom.</div>
-                </div>
-              </li>
-              <li>Select <strong>Add</strong>.</li>
-              <li>Confirm that the <strong>Mail Server</strong> application is created under the end user collection.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p147-a.png" alt="Probes navigation tree with Mail Server highlighted under Custom Application" loading="lazy">
-                  <div class="screenshot-caption">Mail Server sits under the Custom Application collection.</div>
-                </div>
-                <div class="callout callout-note">
-                  <p><strong>Note:</strong> You enable the Mail Server application after you add a probe.</p>
-                </div>
+              <li>Configure the isolation policy:
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Policy name: <code>isolate_policy_render_only</code></li>
+                  <li>Under <strong>Isolation Profile</strong>, select <code>render_only_profile</code>.</li>
+                  <li>Add criteria for the DVWA application segment:
+                    <ul class="sub-steps">
+                      <li>Select <strong>+ Add Criteria</strong>, then select <strong>Applications</strong>.</li>
+                      <li>Under <strong>Application Segments</strong>, select your <strong>DVWA</strong> segment.</li>
+                    </ul>
+                  </li>
+                  <li>Select <strong>Add Rule</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab7/lab7-p135-a.png" alt="Isolation Policy Add Rule page with Action Allow Isolation, Isolation Profile render_only_profile, Rule Name isolate_policy_render_only, the DVWA segment and the Web Browser client type as criteria" loading="lazy">
+                      <div class="screenshot-caption">Rule <code>isolate_policy_render_only</code>: isolate DVWA with <code>render_only_profile</code>. The screenshot also shows the Web Browser client type.</div>
+                    </div>
+                  </li>
+                  <li>Confirm that the <strong>isolate_policy_render_only</strong> policy is created and includes the DVWA application segment in its criteria.</li>
+                </ol>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t8-2">
+          <div class="section-qa" data-section="t7-2">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 7.2</span>
               <span class="section-qa-chevron">▾</span>
@@ -303,15 +383,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t8-2" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t8-2',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t8-2"></div>
+                  <textarea class="section-qa-textarea" id="sq-t7-2" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t7-2',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t7-2"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t8-2" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t8-2',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t8-2"></div>
+                  <textarea class="section-qa-textarea" id="sn-t7-2" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t7-2',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t7-2"></div>
                 </div>
               </div>
             </div>
@@ -323,148 +403,49 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="task-collapsible open" id="task-7-3">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 7.3</span>
-          <span class="task-collapsible-title">Create Custom Probes</span>
+          <span class="task-collapsible-title">Testing and Verifying</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you configure probes for the custom application you created in Task 7.2.</p>
+            <p style="margin-bottom:12px;">Now that you have a policy that isolates DVWA, verify that it works. To simulate a third-party user, disconnect from Zscaler Client Connector, then browse to the protected application.</p>
             <ol class="step-list">
-              <li>Under the <strong>Mail Server</strong> application, select <strong>Add Probe</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p148-a.png" alt="Mail Server application page, status Disabled, with the Add Probe button highlighted" loading="lazy">
-                  <div class="screenshot-caption">Select <strong>Add Probe</strong>.</div>
-                </div>
+              <li><strong>Disconnect from Zscaler Client Connector.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>In <strong>Add Probe in Custom Application</strong>, select <strong>End User Web</strong>, then select <strong>Next</strong>.
+                  <li>Open the DVWA application in a new browser tab using its <strong>External Domain</strong>.</li>
+                  <li>To copy the External Domain from the console:
+                    <ul class="sub-steps">
+                      <li>Type <code>Browser Access</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Web Access).</li>
+                      <li>Copy the External Domain of <code>dvwa-<span class="var-xyz">XYZ</span>.patraining.safemarch.com</code>, then paste it into a browser address bar.</li>
+                    </ul>
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p149-a.png" alt="Select a Probe Type step with End User Web checked and the Next button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Probe type: <strong>End User Web</strong>.</div>
+                      <img src="screenshots/lab7/lab7-p136-a.png" alt="Browser Access list with the dvwa internal domain highlighted and the External Domain copy icon highlighted" loading="lazy">
+                      <div class="screenshot-caption">Copy the DVWA External Domain.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li>Under <strong>Configure Web Probe</strong>, enter the following values, then select <strong>Next</strong>:
+              <li><strong>Authenticate to the application.</strong> If prompted, sign in to your SAML IdP. This may be transparent if you already have an active session.</li>
+              <li><strong>Validate render-only behaviour.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Under <strong>General</strong>:
-                    <ul class="sub-steps">
-                      <li>Name: <code>Mail Server_Web</code></li>
-                      <li>Application: <strong>Mail Server</strong></li>
-                      <li>Run Frequency (minutes): <code>5</code></li>
-                      <li>Destination URL: <code>https://mail.google.com</code></li>
-                    </ul>
+                  <li>Sign in to the DVWA application (<code>admin</code> / <code>password</code>).</li>
+                  <li>Attempt to manipulate files or data.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p150-a.png" alt="Configure Web Probe General section with Name Mail Server_Web, Run Frequency 5 and Destination URL https://mail.google.com highlighted" loading="lazy">
-                      <div class="screenshot-caption">Web probe <code>Mail Server_Web</code> fetches <code>https://mail.google.com</code> every 5 minutes.</div>
+                      <img src="screenshots/lab7/lab7-p137-a.png" alt="DVWA opened in an isolated session with the Zscaler isolation banner highlighted" loading="lazy">
+                      <div class="screenshot-caption">DVWA now opens in an isolated session; note the isolation banner.</div>
                     </div>
                   </li>
-                  <li>Under <strong>Probing Criteria</strong>: Users, User Group, Locations, Location Group, Departments and OS all set to <strong>All</strong>.</li>
-                  <li>Under <strong>Exclusion Criteria</strong>: Users, User Group, Locations, Location Group, Departments and OS all set to <strong>None</strong>.
+                  <li>Confirm that you can open and view content in the isolated browser, but you cannot download, upload, copy, paste or print.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p151-a.png" alt="Web probe Probing Criteria set to All and Exclusion Criteria set to None, both highlighted" loading="lazy">
-                      <div class="screenshot-caption">Probing Criteria All; Exclusion Criteria None.</div>
-                    </div>
-                  </li>
-                  <li>Under <strong>Additional Parameters</strong>:
-                    <ul class="sub-steps">
-                      <li>Number of Attempts: <code>2</code></li>
-                      <li>Timeout (seconds): <code>60</code></li>
-                      <li>Follow Redirect: <strong>Enable</strong></li>
-                      <li>Maximum Redirects: <code>5</code></li>
-                    </ul>
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p152-a.png" alt="Additional Parameters with Number of Attempts 2, Timeout 60, Follow Redirect Enable and Maximum Redirects 5 highlighted, and the Next button" loading="lazy">
-                      <div class="screenshot-caption">2 attempts, 60 s timeout, follow up to 5 redirects.</div>
+                      <img src="screenshots/lab7/lab7-p137-b.png" alt="File Upload dialog showing that protected storage is empty so no files can be selected" loading="lazy">
+                      <div class="screenshot-caption">File Upload finds nothing to upload: the endpoint's files are out of reach.</div>
                     </div>
                   </li>
                 </ol>
-              </li>
-              <li>Review the configuration, then select <strong>Submit</strong> to create the Web probe.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p153-a.png" alt="Review Web Probe page summarising the general information, probing and exclusion criteria, with the Submit button highlighted" loading="lazy">
-                  <div class="screenshot-caption">Review the Web probe, then Submit.</div>
-                </div>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p154-a.png" alt="Mail Server probe list showing Mail Server_Web as Disabled, GET, running every 5 minutes" loading="lazy">
-                  <div class="screenshot-caption">The Web probe is listed but disabled, because the application is still disabled.</div>
-                </div>
-              </li>
-              <li>Edit the application: open <strong>Actions</strong> › <strong>Edit</strong>, set Status to <strong>Enabled</strong> in the Edit Application drawer, then select <strong>Update</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p154-b.png" alt="Mail Server Actions menu open with Edit highlighted" loading="lazy">
-                  <div class="screenshot-caption">Actions › Edit.</div>
-                </div>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p155-a.png" alt="Edit Application drawer with Status Enable highlighted and the Update button" loading="lazy">
-                  <div class="screenshot-caption">Status Enable, then Update.</div>
-                </div>
-                <div class="callout callout-note">
-                  <p><strong>Note:</strong> When you enable the custom application, ZDX automatically enables its Web probe. Depending on your organisation's ZDX plan, metrics can take 15–30 minutes to appear for a newly configured application. Continue to the next lab and return later to verify the metrics.</p>
-                </div>
-              </li>
-              <li><strong>Add a Cloud Path probe.</strong>
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Add Probe</strong> for the Mail Server application, select <strong>End User Cloud Path</strong>, then select <strong>Next</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p156-a.png" alt="Mail Server, now Enabled, with its Web probe Enabled and the Add Probe button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Mail Server and its Web probe are now enabled. Select Add Probe again.</div>
-                    </div>
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p156-b.png" alt="Select a Probe Type step with End User Cloud Path checked and the Next button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Probe type: <strong>End User Cloud Path</strong>.</div>
-                    </div>
-                  </li>
-                  <li>In <strong>Configure Cloud Probe</strong>, enter the following values, then select <strong>Next</strong>:
-                    <ul class="sub-steps">
-                      <li>Name: <code>Mail Server_Cloud</code></li>
-                      <li>Status: <strong>Enable</strong></li>
-                      <li>Application: <strong>Mail Server</strong></li>
-                      <li>Probe Type: <strong>Cloud Path</strong></li>
-                      <li>Follow Web Probe: <code>Mail Server_Web</code></li>
-                      <li>Run Frequency (minutes): <code>5</code></li>
-                      <li>Cloud Path Host: <code>mail.google.com</code></li>
-                    </ul>
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p157-a.png" alt="Configure Cloud Probe with Name Mail Server_Cloud, Status Enable, Follow Web Probe Mail Server_Web, Run Frequency 5 and Cloud Path Host mail.google.com highlighted" loading="lazy">
-                      <div class="screenshot-caption">Cloud Path probe <code>Mail Server_Cloud</code> follows the Web probe to <code>mail.google.com</code>.</div>
-                    </div>
-                  </li>
-                  <li>Under <strong>Probing Criteria</strong>: Users, User Group, Locations, Location Group, Departments and Devices all set to <strong>All</strong>.</li>
-                  <li>Under <strong>Exclusion Criteria</strong>: Users, User Group, Locations, Location Group, Departments and Devices all set to <strong>None</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p159-a.png" alt="Cloud Path probe Probing Criteria set to All and Exclusion Criteria set to None, both highlighted" loading="lazy">
-                      <div class="screenshot-caption">Probing Criteria All; Exclusion Criteria None.</div>
-                    </div>
-                  </li>
-                  <li>Under <strong>Cloud Path Probe Configuration</strong>:
-                    <ul class="sub-steps">
-                      <li>Protocol: <strong>ICMP</strong></li>
-                      <li>Packet Count: <code>5</code></li>
-                      <li>Interval (ms): <code>1000</code></li>
-                      <li>Timeout (ms): <code>1000</code></li>
-                    </ul>
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab7/lab7-p160-a.png" alt="Additional Parameters with Protocol ICMP, Packet Count 5, Interval 1000 and Timeout 1000 highlighted, and the Next button" loading="lazy">
-                      <div class="screenshot-caption">ICMP, 5 packets, 1000 ms interval and timeout.</div>
-                    </div>
-                  </li>
-                </ol>
-              </li>
-              <li>Review the probe configuration, then select <strong>Submit</strong> to create the probe.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p161-a.png" alt="Review Cloud Path Probe page with the Submit button highlighted" loading="lazy">
-                  <div class="screenshot-caption">Review the Cloud Path probe, then Submit.</div>
-                </div>
-              </li>
-              <li>Confirm that the <strong>Mail Server_Web</strong> and <strong>Mail Server_Cloud</strong> probes appear under the Mail Server application.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab7/lab7-p161-b.png" alt="Mail Server probe list showing Mail Server_Web (GET) and Mail Server_Cloud (ICMP), both Enabled and running every 5 minutes" loading="lazy">
-                  <div class="screenshot-caption">Both probes are enabled and running every 5 minutes.</div>
-                </div>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t8-3">
+          <div class="section-qa" data-section="t7-3">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 7.3</span>
               <span class="section-qa-chevron">▾</span>
@@ -473,19 +454,32 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t8-3" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t8-3',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t8-3"></div>
+                  <textarea class="section-qa-textarea" id="sq-t7-3" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t7-3',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t7-3"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t8-3" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t8-3',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t8-3"></div>
+                  <textarea class="section-qa-textarea" id="sn-t7-3" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t7-3',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t7-3"></div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text"><ul class="mental-note-list">
+            <li><strong>Profile versus policy:</strong> the profile says <em>what is restricted</em>; the policy says <em>which sessions</em> are isolated.</li>
+            <li><strong>Different direction:</strong> ZIA isolation protects users from websites; ZPA isolation protects apps and data from unmanaged devices.</li>
+            <li><strong>Render-only:</strong> users can view and work in the app, but cannot copy, upload, download or print.</li>
+            <li><strong>Test before and after:</strong> repeating the same action is the best proof that the policy works.</li>
+          </ul></div>
         </div>
       </div>
 
@@ -522,16 +516,23 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
             <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value"><span class="var-pass">&lt;Session Password&gt;</span></code><button class="scr-copy" onclick="copyPortalCred('pass',this)" title="Copy">⎘</button></div>
           </div>
         </div>
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">DVWA app login<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">admin</code><button class="scr-copy" onclick="copySidebarCred('admin',this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value">password</code><button class="scr-copy" onclick="copySidebarCred('password',this)" title="Copy">⎘</button></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item" id="prog-chk-lab7-1"><input type="checkbox" id="chk-lab7-1" onchange="toggleDone(this)"><label for="chk-lab7-1">Task 7.1: Custom Application collection added</label></li>
-        <li class="progress-item" id="prog-chk-lab7-2"><input type="checkbox" id="chk-lab7-2" onchange="toggleDone(this)"><label for="chk-lab7-2">Task 7.2: Mail Server application created</label></li>
-        <li class="progress-item" id="prog-chk-lab7-3"><input type="checkbox" id="chk-lab7-3" onchange="toggleDone(this)"><label for="chk-lab7-3">Task 7.3: Web probe added, app enabled</label></li>
-        <li class="progress-item" id="prog-chk-lab7-4"><input type="checkbox" id="chk-lab7-4" onchange="toggleDone(this)"><label for="chk-lab7-4">Task 7.3: Cloud Path probe added</label></li>
+        <li class="progress-item" id="prog-chk-lab6-0"><input type="checkbox" id="chk-lab6-0" onchange="toggleDone(this)"><label for="chk-lab6-0">Before: DVWA copy/paste &amp; upload tried</label></li>
+        <li class="progress-item" id="prog-chk-lab6-1"><input type="checkbox" id="chk-lab6-1" onchange="toggleDone(this)"><label for="chk-lab6-1">Task 7.1: render_only_profile saved</label></li>
+        <li class="progress-item" id="prog-chk-lab6-2"><input type="checkbox" id="chk-lab6-2" onchange="toggleDone(this)"><label for="chk-lab6-2">Task 7.2: isolate_policy_render_only on DVWA</label></li>
+        <li class="progress-item" id="prog-chk-lab6-3"><input type="checkbox" id="chk-lab6-3" onchange="toggleDone(this)"><label for="chk-lab6-3">Task 7.3: Render-only behaviour confirmed</label></li>
       </ul>
     </div>
 
@@ -539,18 +540,18 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Task 7.1 · End user collection</div>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/managing-collections" target="_blank" rel="noopener noreferrer" title="The Add End User Collection drawer: settings, exclusion and probing criteria">Managing Collections</a>
+          <div class="ref-group-label">Task 7.1 · Isolation profile</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser" target="_blank" rel="noopener noreferrer" title="How isolated rendering keeps app data off the endpoint">What Is Zero Trust Browser?</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access" target="_blank" rel="noopener noreferrer" title="Every step of the profile wizard, including View Office Files in Isolation and Regions">Creating Isolation Profiles for Private Access</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 7.2 · Custom application</div>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/about-applications" target="_blank" rel="noopener noreferrer" title="Predefined versus custom applications and their probes">About Applications (ZDX)</a>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/adding-custom-application" target="_blank" rel="noopener noreferrer" title="Creating Mail Server with Application Type Custom">Adding a Custom Application</a>
+          <div class="ref-group-label">Task 7.2 · Isolation policy</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/about-isolation-policy" target="_blank" rel="noopener noreferrer" title="How isolation rules decide which private apps open in isolation">About Isolation Policy</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/configuring-isolation-policies" target="_blank" rel="noopener noreferrer" title="Adding isolate_policy_render_only with the DVWA segment as criteria">Configuring Isolation Policies</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 7.3 · Web &amp; Cloud Path probes</div>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/about-probes" target="_blank" rel="noopener noreferrer" title="What Web and Cloud Path probes measure, and why an app needs a Web probe to be enabled">About Probes</a>
-          <a class="ref-link" href="https://help.zscaler.com/zdx/configuring-probe" target="_blank" rel="noopener noreferrer" title="Web probe settings and Cloud Path settings such as Follow Web Probe and ICMP">Configuring a Probe</a>
+          <div class="ref-group-label">Task 7.3 · Test as a third party</div>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/about-browser-access" target="_blank" rel="noopener noreferrer" title="How a user without Client Connector reaches DVWA through its External Domain">About Browser Access</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -578,7 +579,9 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
         <div class="qr-item"><div class="qr-term">Privileged Credentials</div><div class="qr-def">Vaulted usernames and passwords that a credentials policy injects into a console, so users never see them.</div></div>
         <div class="qr-item"><div class="qr-term">AppProtection</div><div class="qr-def">Inline web-application firewall in ZPA: OWASP CRS, ThreatLabZ, WebSocket and API controls on private app traffic.</div></div>
         <div class="qr-item"><div class="qr-term">Paranoia level</div><div class="qr-def">How wide a net the OWASP controls cast: higher levels catch more but raise false positives.</div></div>
-        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">Settings for Browser Isolation of private apps, e.g. render-only with View Office Files in Isolation.</div></div>
+        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">What users can do in an isolated session: copy, paste, file transfer, watermark. Internet sites (Lab 4) and private apps (Lab 7) use separate profiles.</div></div>
+        <div class="qr-item"><div class="qr-term">URL Filtering</div><div class="qr-def">ZIA policy that allows, blocks or isolates websites by URL category.</div></div>
+        <div class="qr-item"><div class="qr-term">Cloud App Control</div><div class="qr-def">ZIA policy for named cloud apps such as LinkedIn. Checked before URL Filtering; an explicit allow skips URL Filtering unless cascading is on.</div></div>
         <div class="qr-item"><div class="qr-term">End User Collection</div><div class="qr-def">A ZDX container that sets which users and devices run the probes of the applications inside it.</div></div>
         <div class="qr-item"><div class="qr-term">Web / Cloud Path probe</div><div class="qr-def">A Web probe times page fetches to a URL; a Cloud Path probe traces hop-by-hop latency, loss and jitter to the host.</div></div>
         <div class="qr-item"><div class="qr-term">SDC</div><div class="qr-def">Solutions Demo Center: a shared, read-only tenant with pre-populated data, used for the reporting and Workflow Automation labs.</div></div>
@@ -593,18 +596,17 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </div>
 
 <div class="page-nav">
-  <a class="page-nav-btn page-nav-prev" href="lab6.html">← Lab 6: Zero Trust Browser</a>
-  <div class="page-nav-message">Probes are running — continue to Lab 8 while metrics warm up!</div>
-  <a class="page-nav-btn page-nav-next" href="lab8.html">Lab 8: ZDX Alerts &amp; Diagnostics →</a>
+  <a class="page-nav-btn page-nav-prev" href="lab6.html">← Lab 6: ZPA AppProtection</a>
+  <div class="page-nav-message">You're getting deep into ZPA — isolation layer complete!</div>
+  <a class="page-nav-btn page-nav-next" href="lab8.html">Lab 8: ZDX Cloud App Monitoring →</a>
 </div>
 
 <script>
-// PAGE_KEY and SECTION_IDS carried over from the Rev 3.4 lab8.html (same lab content) so saved notes survive the renumbering
 const CONFIG_KEY='edu202-expc-lab-config';
 const CONFIG_COLLAPSED_KEY='edu202-config-collapsed';
 const FOOTER_KEY='edu202-footer-collapsed';
-const PAGE_KEY='edu202-lab-lab8';
-var SECTION_IDS=['t8-1','t8-2','t8-3'];
+const PAGE_KEY='edu202-lab-lab7';
+var SECTION_IDS=['t7-1','t7-2','t7-3'];
 
 function loadConfig(){
   try{applyConfig();}catch(e){}
@@ -624,7 +626,7 @@ function toggleFooter(btn){try{var f=document.getElementById('site-footer');if(!
 function loadFooterState(){try{var c=localStorage.getItem(FOOTER_KEY);if(c==='1'){var f=document.getElementById('site-footer');var btn=f?f.querySelector('.footer-toggle'):null;if(f)f.classList.add('collapsed');if(btn)btn.textContent='▼ Show';}}catch(e){}}
 
 function toggleTask(header){var coll=header.closest('.task-collapsible');if(!coll)return;var open=coll.classList.toggle('open');try{var key=PAGE_KEY+'-task-'+coll.id;localStorage.setItem(key,open?'1':'0');}catch(e){}}
-function loadTaskStates(){document.querySelectorAll('.task-collapsible').forEach(function(el){try{var k=PAGE_KEY+'-task-'+el.id;var v=localStorage.getItem(k);if(v==='0')el.classList.remove('open');else if(v==='1')el.classList.add('open');}catch(e){}});}
+function loadTaskStates(){SECTION_IDS.forEach(function(id){try{var taskNum=id.replace('t','task-').replace('-','-');var els=document.querySelectorAll('.task-collapsible');els.forEach(function(el){var k=PAGE_KEY+'-task-'+el.id;var v=localStorage.getItem(k);if(v==='0')el.classList.remove('open');else if(v==='1')el.classList.add('open');});}catch(e){}});}
 
 function toggleQPanel(btn){var body=document.getElementById('q-body');btn.classList.toggle('open');body.classList.toggle('open');loadQList();}
 function toggleNPanel(btn){var body=document.getElementById('n-body');btn.classList.toggle('open');body.classList.toggle('open');loadNList();}
@@ -639,8 +641,14 @@ function renderSectionN(id){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(lo
 function deleteSectionQ(id,idx){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionQ(id);}catch(e){}}
 function deleteSectionN(id,idx){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionN(id);}catch(e){}}
 
-function saveSocAnswer(btn){try{var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta||!ta.value.trim())return;var seeBtn=area.querySelector('.btn-see-answer');if(seeBtn)seeBtn.disabled=false;btn.textContent='✓ Saved';}catch(e){}}
-function revealSocAnswer(btn){try{var area=btn.closest('.answer-area');var ma=area.querySelector('.model-answers');if(ma)ma.style.display=ma.style.display==='none'?'block':'none';btn.textContent=btn.textContent.includes('Hide')?'🔍 See Model Answer':'🔍 Hide Model Answer';}catch(e){}}
+/* THINK FIRST: the answer is saved per question (PAGE_KEY-socans-<id>), survives a reload, and unlocks the model answer */
+function socKey(area){return PAGE_KEY+'-socans-'+area.dataset.section;}
+function savedAnswer(area){try{var s=localStorage.getItem(socKey(area));return s&&s.trim()?s.trim():'';}catch(e){return '';}}
+function setSocState(area){var saved=savedAnswer(area),see=area.querySelector('.btn-see-answer'),add=area.querySelector('.btn-add-answer');add.textContent=saved?'Update My Answer':'+ Add My Answer';see.disabled=!saved;if(!saved)area.querySelector('.model-answers').style.display='none';see.textContent=!saved?'🔒 See Model Answer':(area.querySelector('.model-answers').style.display==='none'?'💡 See Model Answer':'▲ Hide Model Answer');}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area'),ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}try{localStorage.setItem(socKey(area),ta.value);}catch(e){}setSocState(area);btn.textContent='✓ Saved';setTimeout(function(){setSocState(area);},1200);}
+function revealSocAnswer(btn){if(btn.disabled)return;var area=btn.closest('.answer-area'),ma=area.querySelector('.model-answers');ma.style.display=ma.style.display==='none'?'block':'none';setSocState(area);}
+function toggleSoc(h){var open=h.closest('.socratic-block').classList.toggle('soc-open');h.setAttribute('aria-expanded',open?'true':'false');}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){toggleSoc(h);});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSoc(h);}});});document.querySelectorAll('.answer-area').forEach(function(area){area.querySelector('.answer-textarea').value=savedAnswer(area);setSocState(area);});});
 
 function toggleDone(cb){try{var key=PAGE_KEY+'-check-'+cb.id;localStorage.setItem(key,cb.checked?'1':'0');cb.closest('li').classList.toggle('done',cb.checked);}catch(e){}}
 function loadChecklist(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){try{var v=localStorage.getItem(PAGE_KEY+'-check-'+cb.id);if(v==='1'){cb.checked=true;cb.closest('li').classList.add('done');}}catch(e){}});}
@@ -667,7 +675,7 @@ document.addEventListener('DOMContentLoaded',function(){
 function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
 function copySidebarCred(val,btn){try{navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
 function copyPortalCred(type,btn){try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var val='';if(type==='student-user')val=d.fqdn?'student@'+d.fqdn:'';else if(type==='hvac-user')val=d.fqdn?'hvac@'+d.fqdn:'';else if(type==='pass')val=d.pass||'';if(!val){if(btn){btn.textContent='!';setTimeout(function(){btn.textContent='⎘';},1200);}return;}navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
-/* EXPORT MY WORK: .txt = the student's questions and notes from every task; Print / PDF (and Ctrl+P) = the whole lab with them included.
+/* EXPORT MY WORK: .txt = the student's questions and notes from every task plus the Think First answers; Print / PDF (and Ctrl+P) = the whole lab with them included.
    EDU-202 keeps questions and notes per task (PAGE_KEY-sq-<id> / PAGE_KEY-sn-<id>, ids in SECTION_IDS). Renumbered pages keep their old
    PAGE_KEY and task ids, so labels come from the page itself and the file name uses the lab number in the page title. */
 var COURSE_NAME='EDU-202 · Zscaler for Users — Engineer';
@@ -680,14 +688,17 @@ function readTaskList(kind,id){try{var a=JSON.parse(localStorage.getItem(PAGE_KE
 function taskLabel(id){var qa=document.querySelector('.section-qa[data-section="'+id+'"]'),tc=qa&&qa.closest('.task-collapsible');
   if(tc){var b=tc.querySelector('.task-num-badge'),t=tc.querySelector('.task-collapsible-title');if(b)return b.textContent.trim()+(t?' · '+t.textContent.trim():'');}
   var st=qa&&qa.querySelector('.section-qa-title');return st?st.textContent.replace(/^.*—\s*/,'').trim():id;}
-function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});return {groups:groups,nq:nq,nn:nn};}
-function hasMyWork(w){return w.nq+w.nn>0;}
+function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});
+  var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var a=savedAnswer(area);if(a)ans.push({n:i+1,q:socQuestion(area),a:a});});return {groups:groups,nq:nq,nn:nn,ans:ans};}
+function socQuestion(area){var c=area.closest('li').cloneNode(true);c.querySelector('.answer-area').remove();return c.textContent.replace(/\s+/g,' ').trim();}
+function hasMyWork(w){return w.nq+w.nn+w.ans.length>0;}
 function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
 function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
   L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
   function section(title,key,total){L.push(title+' ('+total+')',rule);if(!total){L.push('None saved.','');return;}var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;L.push(g.label);g[key].forEach(function(t){n++;var p='  '+n+'. ';L.push(p+ind(t,new Array(p.length+1).join(' ')));});L.push('');});}
   section('MY QUESTIONS','qs',w.nq);section('MY NOTES','ns',w.nn);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');w.ans.forEach(function(x){L.push('  Q'+x.n+'. '+x.q,'  My answer: '+ind(x.a,'             '),'');});
   return L.join(NL);}
 function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-202_Lab'+labNumber()+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
 function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
@@ -699,6 +710,7 @@ function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenant
   var head=document.createElement('div');head.className='pr-only pr-head';
   head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
   col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.answer-area').forEach(function(area){var a=savedAnswer(area),d=document.createElement('div');d.className='pr-only pr-answer'+(a?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(a?escHTML(a):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
   function section(title,key,total){var h='<h3>'+title+' ('+total+')</h3>';if(!total)return h+'<p class="pr-empty">None saved.</p>';var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;h+='<div class="pr-task">'+escHTML(g.label)+'</div><ol class="pr-list" start="'+(n+1)+'">';g[key].forEach(function(t){n++;h+='<li>'+escHTML(t)+'</li>';});h+='</ol>';});return h;}
   var html=section('My Questions','qs',w.nq)+section('My Notes','ns',w.nn);
@@ -711,18 +723,19 @@ window.addEventListener('afterprint',removePrintBlocks);
 /* the button waits for every screenshot to load first, so none print blank */
 function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
 function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
-/* clear: removes this lab's questions and notes (and any unsaved text in the task Q&A boxes) after a confirm step.
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
    The saved Lab Configuration, Lab Progress ticks, task open/closed state and other labs are not touched. */
 function plural(n,word){return n+' '+word+(n===1?'':'s');}
-function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();});}
-function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();})||[].slice.call(document.querySelectorAll('.answer-area')).some(function(a){return a.querySelector('.answer-textarea').value.trim()!==savedAnswer(a);});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
   if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
-  var what=parts.length?parts.join(' and '):'the text you typed';
+  var what=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1'):'the text you typed';
   document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
   document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
 function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
 function clearMyWork(){exportIds().forEach(function(id){try{localStorage.removeItem(PAGE_KEY+'-sq-'+id);localStorage.removeItem(PAGE_KEY+'-sn-'+id);}catch(e){}renderSectionQ(id);renderSectionN(id);});
   document.querySelectorAll('.section-qa-textarea').forEach(function(t){t.value='';});
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(socKey(area));}catch(e){}area.querySelector('.answer-textarea').value='';setSocState(area);});
   loadQList();loadNList();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
 </script>
