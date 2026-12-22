@@ -7,10 +7,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 11: Troubleshoot WAN Failover from the Gateway — EDU-280</title>
+<title>Lab 11: Choose the DTLS Underlay Path for ZIA Traffic — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -139,9 +140,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <span class="eyebrow-chip">Lab 11 · EDU-280</span>
     <span class="header-dot"></span>
   </div>
-  <h1>Lab 11: Troubleshoot WAN Failover from the Gateway</h1>
+  <h1>Lab 11: Choose the DTLS Underlay Path for ZIA Traffic</h1>
   <div class="motivation-banner">
-    <p>Use the gateway’s own tools to explain why SaaS kept working while web browsing paused during an ISP outage.</p>
+    <p>Test Balanced, Best and None, and read in the route table which DTLS tunnel carries ZIA traffic.</p>
   </div>
 </header>
 
@@ -239,38 +240,39 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   <div class="content-col">
 
     <div class="section-block" id="section-lab11">
-      <h2>Lab 11: Troubleshoot WAN Failover from the Gateway</h2>
+      <h2>Lab 11: Choose the DTLS Underlay Path for ZIA Traffic</h2>
 
       <div class="lab-header-card">
         <div class="lab-badge">OPTIONAL LAB</div>
-        <p>In Lab 10 the Adobe ping kept running while the 8.8.8.8 ping stopped for about a minute. A helpdesk ticket describing that difference is common after an ISP outage. In this lab you use the gateway’s own tools to explain it, layer by layer: gateway health, the path each type of traffic takes, and the link and tunnel history.</p>
-        <div class="callout callout-note"><p><strong>Scenario:</strong> The helpdesk reports: “During the ISP outage our SaaS application kept working, but web browsing stopped for a minute.” Collect the evidence that explains why.</p></div>
+        <p>Traffic Distribution decides how ZIA traffic uses the two DTLS tunnels on each WAN link. You change the setting three times and read the route table each time, so you can explain each result to the network team.</p>
+        <div class="callout callout-note"><p><strong>Scenario:</strong> The network team wants ZIA traffic on both WAN links at the same time. Before they change the production setting, they ask you to test Balanced, Best and None on this branch.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
-          <li>Confirm gateway health and the HA role.</li>
-          <li>See how the gateway chooses a path for PBR traffic and for ZIA traffic.</li>
-          <li>Check the link and tunnel status in the portal.</li>
+        <ul style="margin-top:6px;padding-left:20px;">
+          <li>Map the DTLS tunnels and record the current Traffic Distribution.</li>
+          <li>Test Balanced and find the two primary tunnels in use.</li>
+          <li>Test Best and None, and find the tunnel each one selects.</li>
+          <li>Restore the original setting and confirm zia0 to zia3 are Up.</li>
         </ul>
-        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ show appliance-status returns OK on the Active unit; exactly one unit is MASTER.</li><li>☐ You can point to the PBR mark (0x800, …_best table) and the ZIA mark (0x603, zia_dtls_rt table).</li><li>☐ You found the ge1 Down and Up events, and zia0 and zia1 are Up.</li></ul></div>
-        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Command rejected — show … commands run in the Appliance Admin Console; ip … commands run in the Console tab.</li><li>⚠ Different mark numbers or table names — values can differ between pods; match the lines by policy name.</li></ul></div>
+        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ Each Traffic Distribution setting produces the route-table shape described in its task.</li><li>☐ tcpdump shows traffic on the tunnel that each route table predicts.</li><li>☐ The original Traffic Distribution is restored and zia0 to zia3 are Up.</li></ul></div>
+        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Route table name not found — the ID and the suffix change with the mode. Read the table name from show ip rule again after each change.</li><li>⚠ Packets on only one tunnel — Balanced hashes each flow to one tunnel. Open a third ping window to see the second primary tunnel.</li></ul></div>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> 20 min</div>
+          <div class="lab-meta-item"><strong>Time:</strong> 25 min</div>
           <div class="lab-meta-item"><strong>Type:</strong> Optional</div>
-          <div class="lab-meta-item"><strong>Before you start:</strong> Lab 10</div>
-          <div class="lab-meta-item"><strong>You’ll use:</strong> Appliance Admin Console, Console tab, Experience Center</div>
+          <div class="lab-meta-item"><strong>Before you start:</strong> Lab 3 (DTLS tunnels and Default ZIA Rule)</div>
+          <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, Server, IoT, Appliance Admin Console</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
       <div class="socratic-block" id="soc-lab11">
   <div class="socratic-header">
     <span class="socratic-icon">💭</span>
-    <span class="socratic-label">THINK FIRST · TROUBLESHOOT WAN FAILOVER</span>
+    <span class="socratic-label">THINK FIRST · DTLS UNDERLAY PATH</span>
   </div>
-  <p class="socratic-insight">The helpdesk says SaaS kept working but browsing stopped for a minute. Build the explanation layer by layer.</p>
+  <p class="socratic-insight">Four tunnels are up. The Traffic Distribution setting decides which of them actually carry traffic.</p>
   <ul class="socratic-questions">
-    <li>Why check HA role and appliance status before anything else?
+    <li>There are four tunnels. Why does Balanced use only two of them?
       <div class="answer-area" data-section="lab11-q1">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -280,12 +282,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q1 — MODEL ANSWER</div>
-            <div class="model-answer-text">If anything there fails, the problem is not in the policies. If the last role change predates the outage, the gap users saw was not an HA failover.</div>
+            <div class="model-answer-text">Each WAN link has a primary tunnel (zia0 on ge1, zia2 on ge2) and a secondary tunnel to another data center (zia1, zia3). Balanced shares flows across the two primary tunnels, one per link. The secondary tunnels have a higher metric and wait as backups.</div>
           </div>
         </div>
       </div>
     </li>
-    <li>What do fwmark 0x800 and 0x603 tell you?
+    <li>You set Balanced, but a single ping appears on only one tunnel. Is something wrong?
       <div class="answer-area" data-section="lab11-q2">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -295,12 +297,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-            <div class="model-answer-text">0x800 is your PBR rule, using a table with both WAN next hops; 0x603 is the Default ZIA Rule, using the zia_dtls_rt tunnel table, which must wait for the switch to the tunnel on the other link.</div>
+            <div class="model-answer-text">No. Balanced hashes each flow to one tunnel, so all packets of one ping stay together. You need several flows to see both tunnels in use.</div>
           </div>
         </div>
       </div>
     </li>
-    <li>Why can a link be Up with a poor score?
+    <li>ge1 fails. Which tunnel takes over with Best, and which with None?
       <div class="answer-area" data-section="lab11-q3">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -310,7 +312,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-            <div class="model-answer-text">The score is built from latency, loss and jitter; a degraded ISP can lower it while the link stays Up.</div>
+            <div class="model-answer-text">In both cases zia2 on ge2, because zia0 and zia1 both run on ge1 and go down with it. The difference shows when only zia0 fails: None moves to zia1 on the same link, while Best moves to zia2 on the other link.</div>
           </div>
         </div>
       </div>
@@ -321,77 +323,116 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="task-collapsible open" id="tc-11-1">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 11.1</span>
-          <span class="task-collapsible-title">Gateway health and HA role</span>
+          <span class="task-collapsible-title">Map the tunnels and record the current setting</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> Traffic Distribution decides which DTLS tunnel carries ZIA traffic. Record the setting now, so you can restore it in Task 11.5.</div>
 <ul class="step-list">
-<li>In the <strong>Appliance Admin Console</strong> of the Active unit, run <code>show appliance-status</code>.</li>
+<li>In your site go to <strong>Connectivity &gt; Internet &amp; SaaS</strong> and note the four zia tunnels: one primary and one secondary tunnel for each WAN link.</li>
 </ul>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show appliance-status</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Gateway State ACTIVE; every WAN connectivity check returns <strong>OK</strong>; all services <strong>active</strong>; all containers <strong>Up</strong>.</div></div></div>
-<div class="screenshot-embed"><img src="screenshots/lab11-s01.png" alt="In the Appliance Admin Console of the Active unit, run show appliance-status." loading="lazy"><div class="screenshot-caption">In the Appliance Admin Console of the Active unit, run show appliance-status.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> This one command checks the gateway’s path to Zscaler, its services and its containers. If anything here fails, fix it first — the problem is not in the policies.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s01.png" alt="zia0 and zia1 run on ge1; zia2 and zia3 run on ge2" loading="lazy"><div class="screenshot-caption">zia0 and zia1 run on ge1; zia2 and zia3 run on ge2</div></div>
 <ul class="step-list">
-<li>Run <code>vyos show vrrp</code> on both gateway tabs.</li>
+<li>Go to <strong>Forwarding Policy</strong>, click <strong>Configure</strong>, then the gear icon of the <strong>Default ZIA Rule</strong>, and choose <strong>Edit</strong>. Record the primary WAN, the secondary WAN and the Traffic Distribution value. Click <strong>Cancel</strong> without saving.</li>
 </ul>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — BOTH GATEWAYS</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>vyos show vrrp</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>One unit is <strong>MASTER</strong> and the other <strong>BACKUP</strong>.</div><div><strong>Last Transition</strong> on the MASTER is older than your Lab 10 test.</div></div></div>
-<div class="screenshot-embed"><img src="screenshots/lab11-s02.png" alt="Run vyos show vrrp on both gateway tabs." loading="lazy"><div class="screenshot-caption">Run vyos show vrrp on both gateway tabs.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> If the last role change happened before the outage, the gateways did not swap roles, so the gap users saw was not an HA failover. That points the investigation at the WAN path.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s02.png" alt="Go to Forwarding Policy, click Configure, then the gear icon of the Default ZIA Rule, and choose Edit. Record the primary WAN, the secondary WAN and…" loading="lazy"><div class="screenshot-caption">Go to Forwarding Policy, click Configure, then the gear icon of the Default ZIA Rule, and choose Edit. Record the primary WAN, the secondary WAN and…</div></div>
+<ul class="step-list">
+<li>In the <strong>Appliance Admin Console</strong> of the Active unit, run the command below to read the mode from the table name.</li>
+</ul>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show ip rule</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>A line for the Default ZIA Rule mark that looks up a <strong>zia_dtls</strong> table. A name ending in <strong>_balanced</strong> or <strong>_best</strong> is that mode; a name with no suffix is <strong>None</strong>.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s03.png" alt="This branch uses Best: the table name ends in _best" loading="lazy"><div class="screenshot-caption">This branch uses Best: the table name ends in _best</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> The table name shows the mode the gateway applies. You can check it on the gateway without opening the portal.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-11-2">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 11.2</span>
-          <span class="task-collapsible-title">How the gateway chooses a path</span>
+          <span class="task-collapsible-title">Set Balanced and test the primary tunnels</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> Balanced spreads ZIA flows across the two primary tunnels.</div>
 <ul class="step-list">
-<li>In the <strong>Appliance Admin Console</strong>, run <code>show iptables PBR-RULES -t mangle</code>.</li>
+<li>Edit the <strong>Default ZIA Rule</strong>: keep ge1 as the primary WAN and ge2 as the secondary WAN on both appliances, and set <strong>Traffic Distribution</strong> to <strong>Balanced</strong>. Click <strong>Save</strong> and <strong>Commit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab11-s03.png" alt="In the Appliance Admin Console, run show iptables PBR-RULES -t mangle." loading="lazy"><div class="screenshot-caption">In the Appliance Admin Console, run show iptables PBR-RULES -t mangle.</div></div>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show iptables PBR-RULES -t mangle</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div><strong>PBR-Policy: <span class="var var-podL">pod##</span>-SaaS-Apps-WAN</strong> sets <strong>MARK 0x800</strong> on Adobe ICMP.</div><div><strong>PBR-Policy: Default ZIA Rule</strong> sets <strong>MARK 0x603</strong>.</div></div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> Every forwarding or routing policy becomes an iptables rule that marks matching packets. The mark records which policy the packet matched.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s04.png" alt="Edit the Default ZIA Rule: keep ge1 as the primary WAN and ge2 as the secondary WAN on both appliances, and set Traffic Distribution to Balanced.…" loading="lazy"><div class="screenshot-caption">Edit the Default ZIA Rule: keep ge1 as the primary WAN and ge2 as the secondary WAN on both appliances, and set Traffic Distribution to Balanced.…</div></div>
 <ul class="step-list">
-<li>Open <strong>Troubleshooting</strong> &gt; <strong>Console</strong> on the Active unit and run <code>ip rule ls</code>.</li>
+<li>On the <strong>Server</strong> VM, open a Command Prompt and run <code>ping 8.8.8.8 -t</code>. On the <strong>IoT</strong> VM, run <code>ping 8.8.8.8</code>. Leave both running.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab11-s04.png" alt="Open Troubleshooting &gt; Console on the Active unit and run ip rule ls." loading="lazy"><div class="screenshot-caption">Open Troubleshooting &gt; Console on the Active unit and run ip rule ls.</div></div>
-<div class="term-card"><div class="term-head">CONSOLE TAB — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>ip rule ls</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div><strong>fwmark 0x800 lookup p_…_best</strong> — the routing table of your PBR rule.</div><div><strong>fwmark 0x603 lookup zia_dtls_rt</strong> — the routing table that sends traffic into the ZIA DTLS tunnels.</div></div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> Each mark points to its own routing table. Adobe traffic (0x800) uses a table with both WAN next hops, so a link failure only changes the next hop. ZIA traffic (0x603) uses the tunnel table, so it has to wait for the switch to the tunnel on the other link. This is the answer to the helpdesk ticket.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s05.png" alt="On the Server VM, open a Command Prompt and run ping 8.8.8.8 -t. On the IoT VM, run ping 8.8.8.8. Leave both running." loading="lazy"><div class="screenshot-caption">On the Server VM, open a Command Prompt and run ping 8.8.8.8 -t. On the IoT VM, run ping 8.8.8.8. Leave both running.</div></div>
 <ul class="step-list">
-<li>Back in the <strong>Appliance Admin Console</strong>, run <code>show ip route</code>.</li>
+<li>In the Appliance Admin Console, run the commands below. Replace <code>&lt;id&gt;</code> with the ID from <code>show ip rule</code>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab11-s05.png" alt="Back in the Appliance Admin Console, run show ip route." loading="lazy"><div class="screenshot-caption">Back in the Appliance Admin Console, run show ip route.</div></div>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show ip route</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Two default routes: <strong>via 10.120.1.254 dev ge1</strong> and <strong>via 10.130.1.254 dev ge2</strong>.</div></div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> The main table handles traffic that no policy marked. With ge1 off, only the ge2 default route remains — another way to confirm which link is in use during an outage.</p></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show ip rule</code></div><div class="term-line"><span class="term-prompt">$</span><code>show ip route table zia_dtls_&lt;id&gt;_balanced</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>One default route with two next hops, each <strong>weight 1</strong>, on the two primary tunnels (zia0 and zia2). The other tunnels have higher metrics.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s06.png" alt="In the Appliance Admin Console, run the commands below. Replace &lt;id&gt; with the ID from show ip rule." loading="lazy"><div class="screenshot-caption">In the Appliance Admin Console, run the commands below. Replace &lt;id&gt; with the ID from show ip rule.</div></div>
+<ul class="step-list">
+<li>Run tcpdump on each primary tunnel in the route table, for example <code>tcpdump -i zia0 host 8.8.8.8</code> and <code>tcpdump -i zia2 host 8.8.8.8</code>. Press <strong>Ctrl+C</strong> after a few lines.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab11-s07.png" alt="In this capture both IoT pings use zia0, and zia2 is empty" loading="lazy"><div class="screenshot-caption">In this capture both IoT pings use zia0, and zia2 is empty</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> Balanced hashes each flow to one tunnel, so a few pings may all land on the same tunnel, as in the screenshot. Start more pings from different VMs until you see packets on both primary tunnels.</p></div>
+<div class="callout callout-why"><p><strong>Why:</strong> Balanced spreads ZIA flows across both primary tunnels. If one ISP fails, the flows move to the other primary tunnel.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-11-3">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 11.3</span>
-          <span class="task-collapsible-title">Link and tunnel status in the portal</span>
+          <span class="task-collapsible-title">Set Best and find the lowest-metric tunnel</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> Best sends traffic over the tunnel with the lowest metric. The other tunnels stay as backups.</div>
 <ul class="step-list">
-<li>In your site open <strong>Interfaces</strong> and select <strong>WAN</strong>. Check <strong>Link Status</strong>, <strong>Admin Status</strong> and <strong>Link Score</strong> for ge1 and ge2 on both gateways.</li>
+<li>Edit the <strong>Default ZIA Rule</strong> and set <strong>Traffic Distribution</strong> to <strong>Best</strong>. Keep ge1 as the primary WAN and ge2 as the secondary WAN. Click <strong>Save</strong> and <strong>Commit</strong>.</li>
+<li>In the Appliance Admin Console, run the commands below. Read the ID from <code>show ip rule</code> again, because it changes with the mode.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab11-s06.png" alt="In your site open Interfaces and select WAN. Check Link Status, Admin Status and Link Score for ge1 and ge2 on both gateways." loading="lazy"><div class="screenshot-caption">In your site open Interfaces and select WAN. Check Link Status, Admin Status and Link Score for ge1 and ge2 on both gateways.</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab11-s07.png" alt="In your site open Interfaces and select WAN. Check Link Status, Admin Status and Link Score for ge1 and ge2 on both gateways." loading="lazy"><div class="screenshot-caption">In your site open Interfaces and select WAN. Check Link Status, Admin Status and Link Score for ge1 and ge2 on both gateways.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> The link score is calculated from latency, loss and jitter — the value that Best uses to choose a link for your PBR rule. A link can be Up and still have a poor score when the ISP is degraded.</p></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show ip rule</code></div><div class="term-line"><span class="term-prompt">$</span><code>show ip route table zia_dtls_&lt;id&gt;_best</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>One default route with the lowest metric (<strong>10</strong>) on a single tunnel. Higher metrics (20, 100 and 110) are backups.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s08.png" alt="In the Appliance Admin Console, run the commands below. Read the ID from show ip rule again, because it changes with the mode." loading="lazy"><div class="screenshot-caption">In the Appliance Admin Console, run the commands below. Read the ID from show ip rule again, because it changes with the mode.</div></div>
 <ul class="step-list">
-<li>Open <strong>Monitoring</strong> &gt; <strong>WAN Health</strong> and click the <strong>WAN Score</strong> of ge1. Find the interface Down and Up events from your Lab 10 test.</li>
+<li>With the pings still running, run tcpdump on the tunnel with metric 10. Packets appear on that tunnel only.</li>
 </ul>
-<div class="callout callout-why"><p><strong>Why:</strong> This history gives you the exact start and end of the outage, which you can match to the time in the helpdesk ticket.</p></div>
-<div class="screenshot-embed"><img src="screenshots/lab11-s08.png" alt="Open Monitoring &gt; WAN Health and click the WAN Score of ge1. Find the interface Down and Up events from your Lab 10 test." loading="lazy"><div class="screenshot-caption">Open Monitoring &gt; WAN Health and click the WAN Score of ge1. Find the interface Down and Up events from your Lab 10 test.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s09.png" alt="Server and IoT pings both use zia0" loading="lazy"><div class="screenshot-caption">Server and IoT pings both use zia0</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> Best follows the lowest metric. In the screenshot the next tunnel is zia2, the primary tunnel on the other WAN link, so a failed ISP moves traffic straight to the other link.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-11-4">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 11.4</span>
+          <span class="task-collapsible-title">Set None and check the fixed primary path</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> None keeps all ZIA traffic on the configured primary tunnel. It moves only when that tunnel fails.</div>
 <ul class="step-list">
-<li>Open <strong>Connectivity</strong> &gt; <strong>Internet &amp; SaaS</strong>. Check that <strong>zia0</strong> and <strong>zia1</strong> show protocol <strong>DTLS</strong> and status <strong>Up</strong>.</li>
+<li>Edit the <strong>Default ZIA Rule</strong> and set <strong>Traffic Distribution</strong> to <strong>None</strong>. Click <strong>Save</strong> and <strong>Commit</strong>.</li>
+<li>In the Appliance Admin Console, run the commands below with the new ID.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab11-s09.png" alt="Open Connectivity &gt; Internet &amp; SaaS. Check that zia0 and zia1 show protocol DTLS and status Up." loading="lazy"><div class="screenshot-caption">Open Connectivity &gt; Internet &amp; SaaS. Check that zia0 and zia1 show protocol DTLS and status Up.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> There is one DTLS tunnel per WAN link. Both must be Up again for ZIA traffic to have a backup path the next time a link fails.</p></div>
-<div class="callout callout-info"><p><strong>Tip:</strong> Work from the outside in: <strong>gateway</strong> (show appliance-status, vyos show vrrp) → <strong>policy mark</strong> (show iptables PBR-RULES) → <strong>path</strong> (ip rule ls, show ip route) → <strong>link and tunnel</strong> (Interfaces, WAN Health, Internet &amp; SaaS).</p></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show ip rule</code></div><div class="term-line"><span class="term-prompt">$</span><code>show ip route table zia_dtls_&lt;id&gt;</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Four default routes with metrics <strong>10, 20, 30 and 40</strong>. The metric 10 tunnel is the primary tunnel on ge1, and the table name has no mode suffix.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab11-s10.png" alt="In the Appliance Admin Console, run the commands below with the new ID." loading="lazy"><div class="screenshot-caption">In the Appliance Admin Console, run the commands below with the new ID.</div></div>
+<ul class="step-list">
+<li>With the pings still running, run tcpdump on the metric 10 tunnel. Packets appear on that tunnel only.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab11-s11.png" alt="With the pings still running, run tcpdump on the metric 10 tunnel. Packets appear on that tunnel only." loading="lazy"><div class="screenshot-caption">With the pings still running, run tcpdump on the metric 10 tunnel. Packets appear on that tunnel only.</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> None is the simplest mode: one path carries all ZIA traffic, and the other tunnels stand by until they are needed.</p></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> Compare the backup order. <strong>None</strong> goes zia0 → zia1 → zia2 → zia3, so it tries the second tunnel on ge1 before it moves to ge2. <strong>Best</strong> goes zia0 → zia2 → zia1 → zia3.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-11-5">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 11.5</span>
+          <span class="task-collapsible-title">Restore the original setting and confirm the tunnels</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> Traffic Distribution changes how every ZIA flow leaves the site. Restore the value you recorded in Task 11.1.</div>
+<ul class="step-list">
+<li>Edit the <strong>Default ZIA Rule</strong>, set <strong>Traffic Distribution</strong> back to the value you recorded in Task 11.1 (<strong>Best</strong> if you followed Lab 3), then <strong>Save</strong> and <strong>Commit</strong>. Stop the ping windows with <strong>Ctrl+C</strong>.</li>
+<li>Go to <strong>Connectivity &gt; Internet &amp; SaaS</strong> and check that zia0 to zia3 are all <strong>Up</strong>.</li>
+</ul>
+<div class="callout callout-why"><p><strong>Why:</strong> Balanced, Best and None each change how ZIA traffic leaves the site. Restoring the setting leaves the pod as you found it.</p></div>
         </div>
       </div>
 
@@ -399,7 +440,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">Work outside-in: <strong>gateway</strong> (<code>show appliance-status</code>, <code>vyos show vrrp</code>) → <strong>policy mark</strong> (<code>show iptables PBR-RULES -t mangle</code>) → <strong>path</strong> (<code>ip rule ls</code>, <code>show ip route</code>) → <strong>link and tunnel</strong> (Interfaces, WAN Health, Internet &amp; SaaS).</div>
+          <div class="mental-note-block-text">Tunnel map: <strong>zia0/zia1 = ge1</strong>, <strong>zia2/zia3 = ge2</strong>. The lowest metric wins. <strong>Balanced</strong> = zia0 + zia2 share flows, <strong>Best</strong> = zia0 → zia2 → zia1 → zia3, <strong>None</strong> = zia0 → zia1 → zia2 → zia3. Read the table name from <code>show ip rule</code> after every change, and restore the original setting.</div>
         </div>
       </div>
 
@@ -408,7 +449,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div>
             <div class="tool-label">ASK A QUESTION</div>
             <textarea class="tool-textarea" id="q-lab11" placeholder="What are you unsure about?" rows="3"></textarea>
-            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab11','Lab 11: Troubleshoot WAN Failover')">Add Question</button></div>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab11','Lab 11: DTLS Underlay Path')">Add Question</button></div>
           </div>
           <div>
             <div class="tool-label">ADD A NOTE</div>
@@ -457,9 +498,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab11a" onchange="toggleDone(this)"><label for="chk-lab11a">show appliance-status returns OK on the Active unit; exactly one unit is MASTER.</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab11b" onchange="toggleDone(this)"><label for="chk-lab11b">You can point to the PBR mark (0x800, …_best table) and the ZIA mark (0x603, zia_dtls_rt table).</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab11c" onchange="toggleDone(this)"><label for="chk-lab11c">You found the ge1 Down and Up events, and zia0 and zia1 are Up.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab11a" onchange="toggleDone(this)"><label for="chk-lab11a">Each Traffic Distribution setting produces the route-table shape described in its task.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab11b" onchange="toggleDone(this)"><label for="chk-lab11b">tcpdump shows traffic on the tunnel that each route table predicts.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab11c" onchange="toggleDone(this)"><label for="chk-lab11c">The original Traffic Distribution is restored and zia0 to zia3 are Up.</label></li>
         </ul>
     </div>
     <!-- sidebar:begin refs -->
@@ -467,19 +508,14 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Task 11.1 · Gateway health and HA role</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/using-zero-trust-branch-debug-console-for-troubleshooting" target="_blank" rel="noopener noreferrer" title="The gateway commands, including show vrrp, for checking health and the HA role">Using the ZTB Debug Console for Troubleshooting</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-ha-site-vrrp" target="_blank" rel="noopener noreferrer" title="How VRRP decides which unit is MASTER and which BACKUP">Configuring an HA Site with VRRP</a>
+          <div class="ref-group-label">Task 11.1 · Tunnels and rule</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-custom-internet-saas-gateway-zero-trust-branch" target="_blank" rel="noopener noreferrer" title="The primary and secondary data centers behind the DTLS tunnels">Configuring a Custom Internet &amp; SaaS Gateway</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/using-zero-trust-branch-debug-console-for-troubleshooting" target="_blank" rel="noopener noreferrer" title="The gateway commands, including the ip rule list you read in every task">Using the ZTB Debug Console for Troubleshooting</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 11.2 · Path selection</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-forwarding-policies" target="_blank" rel="noopener noreferrer" title="Policy-based routing and the default rule, the policies behind the marks you read in Task 11.2">Understanding Forwarding Policies</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/testing-routing-policies" target="_blank" rel="noopener noreferrer" title="Verifying the path a forwarding rule picks">Testing Forwarding Policies</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Task 11.3 · Links and tunnels</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/interface-monitoring" target="_blank" rel="noopener noreferrer" title="Link Status and the link score from latency, loss and jitter that you check for ge1 and ge2">Interface Monitoring</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-custom-internet-saas-gateway-zero-trust-branch" target="_blank" rel="noopener noreferrer" title="Why there is one DTLS tunnel per WAN link to the primary and secondary data centers">Configuring a Custom Internet &amp; SaaS Gateway</a>
+          <div class="ref-group-label">Tasks 11.2–11.4 · Traffic Distribution</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-forwarding-policies" target="_blank" rel="noopener noreferrer" title="What Best, Balanced and None mean in the forwarding rule form">Configuring Forwarding Policies</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-zero-trust-branch-wan-monitoring-score-behavior" target="_blank" rel="noopener noreferrer" title="How the gateway scores each WAN link">Understanding WAN Monitoring Score Behavior</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -488,9 +524,11 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="quick-ref" id="quick-ref">
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
-      <div class="qr-item"><div class="qr-term">fwmark</div><div class="qr-def">Packet mark linking a policy to a routing table.</div></div>
-      <div class="qr-item"><div class="qr-term">zia_dtls_rt</div><div class="qr-def">Routing table that sends marked traffic into the ZIA DTLS tunnels.</div></div>
-      <div class="qr-item"><div class="qr-term">vyos show vrrp</div><div class="qr-def">Shows MASTER/BACKUP state and last transition.</div></div>
+      <div class="qr-item"><div class="qr-term">Underlay</div><div class="qr-def">The WAN link (ge1 or ge2) that a DTLS tunnel runs over.</div></div>
+      <div class="qr-item"><div class="qr-term">Balanced</div><div class="qr-def">Shares ZIA flows across the primary tunnels of both WAN links.</div></div>
+      <div class="qr-item"><div class="qr-term">Best</div><div class="qr-def">Uses the tunnel with the lowest metric; the others are backups.</div></div>
+      <div class="qr-item"><div class="qr-term">None</div><div class="qr-def">Uses the configured primary tunnel and moves only when it fails.</div></div>
+      <div class="qr-item"><div class="qr-term">Metric</div><div class="qr-def">Route preference; the lowest number is used first.</div></div>
       </div>
     </div>
   </aside>
@@ -498,13 +536,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
 <div class="page-nav">
   <a class="page-nav-btn page-nav-prev" href="lab10.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 10: WAN Link Failover</span></a>
-  <div class="page-nav-message">Every layer explained. Close it out.</div>
+  <div class="page-nav-message">You can now explain every path to ZIA. Close it out.</div>
   <a class="page-nav-btn page-nav-next" href="wrapup.html"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">Wrap-Up</span></a>
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
-  <span>Lab 11: Troubleshoot WAN Failover</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
+  <span>Lab 11: DTLS Underlay Path</span>
 </footer>
 
 <script>
@@ -534,8 +572,8 @@ function applyConfig(){
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
-const PAGE_KEY='edu-280-lab-lab11';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const PAGE_KEY='edu-280-lab-lab11v2';
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
@@ -584,7 +622,7 @@ function buildMyWorkText(w){var NL='\r\n',rule='--------------------------------
   L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
   w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
   return L.join(NL);}
-function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-280_'+PAGE_KEY.replace(/^edu-280-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-280_'+PAGE_KEY.replace(/^edu-280-lab-lab/,'Lab').replace(/v2$/,'')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
 function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
 /* print: add the student's work into the page just before printing, take it out again afterwards */
 function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}

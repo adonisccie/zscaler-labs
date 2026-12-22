@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 3: Secure Internet and Private Access — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -246,21 +247,21 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <p>DTLS runs over UDP 443 and outperforms IPSec on lossy links. ZPA gives users zero trust access to branch servers without exposing them to the internet.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> With segmentation in place, you must confirm that branch devices reach the internet securely through Zscaler, that branch users can open private apps through ZPA, and that a remote user can RDP to the branch server.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Switch the ZIA tunnels from IPSec to auto-provisioned DTLS (Z-Tunnel).</li>
           <li>Validate internet security and ZPA web access from the branch.</li>
           <li>Create an internal DNS policy and RDP to the branch server through ZPA.</li>
           <li>Find the RDP session in Private Diagnostics.</li>
         </ul>
-        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ zia0/zia1 DTLS Up; Default ZIA Rule uses ZIA-DTLS on both appliances.</li><li>☐ ip.zscaler.com, pings, 888.com block and dcweb.ztwan.lab as expected.</li><li>☐ RDP to <span class="var var-podL">pod##</span>-winserver.ztwan.lab works and appears in Private Diagnostics.</li></ul></div>
-        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ No internet after the switch — check the Default ZIA Rule on both appliances and Commit.</li><li>⚠ dcweb does not load — use http:// — https:// is not published.</li><li>⚠ 888.com not blocked — try http://888.com, lottery.com or casino.com.</li></ul></div>
+        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ zia0 to zia3 show DTLS Up; Default ZIA Rule uses ZIA-DTLS on both appliances.</li><li>☐ ip.zscaler.com, pings, 888.com block and dcweb.ztwan.lab as expected.</li><li>☐ RDP to <span class="var var-podL">pod##</span>-winserver.ztwan.lab works and appears in Private Diagnostics.</li></ul></div>
+        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ No internet after the switch — check the Default ZIA Rule on both appliances and Commit.</li><li>⚠ dcweb does not load — use http://; https:// is not published.</li><li>⚠ 888.com not blocked — try http://888.com, lottery.com or casino.com.</li></ul></div>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> 45 min</div>
+          <div class="lab-meta-item"><strong>Time:</strong> 40 min</div>
           <div class="lab-meta-item"><strong>Type:</strong> Core</div>
           <div class="lab-meta-item"><strong>Before you start:</strong> Labs 1–2; App Connector Connected</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, Server, Corp Client PC</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -326,44 +327,44 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <div class="task-purpose"><strong>Purpose:</strong> Release 8.1.x creates DTLS tunnels to ZIA automatically — one per WAN link, with TLS fallback and automatic certificate renewal — once you switch the site to Z-Tunnel.</div>
+          <div class="task-purpose"><strong>Purpose:</strong> Once you switch the site to Z-Tunnel, release 8.3.x creates the DTLS tunnels to ZIA automatically — two per WAN link (a primary and a secondary data center), with TLS fallback and automatic certificate renewal.</div>
 <ul class="step-list">
 <li>In your site open <strong>Connectivity</strong> <span class="ann">[1]</span> &gt; <strong>Internet &amp; SaaS</strong> <span class="ann">[2]</span> and click <strong>Switch to Z-Tunnel</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s01.png" alt="In your site open Connectivity [1] &gt; Internet &amp; SaaS [2] and click Switch to Z-Tunnel [3]." loading="lazy"><div class="screenshot-caption">In your site open Connectivity [1] &gt; Internet &amp; SaaS [2] and click Switch to Z-Tunnel [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s01.png" alt="In your site open Connectivity &gt; Internet &amp; SaaS and click Switch to Z-Tunnel." loading="lazy"><div class="screenshot-caption">In your site open Connectivity &gt; Internet &amp; SaaS and click Switch to Z-Tunnel.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> DTLS runs over UDP, so, like IPSec, it avoids the slowdown of carrying TCP inside TCP, and it can fall back to TLS when UDP is blocked. Auto-provisioning also removes manual tunnel and credential setup.</p></div>
 <ul class="step-list">
 <li>Click <strong>Confirm</strong>.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab3-s02.png" alt="Click Confirm." loading="lazy"><div class="screenshot-caption">Click Confirm.</div></div>
 <ul class="step-list">
-<li>“Updated Auto Provisioned Tunnel Type Successfully” appears. The switch takes about two minutes.</li>
+<li>“Updated Auto Provisioned Tunnel Type Successfully” appears. The switch takes about two minutes, so the tunnel list is empty at first. Click <strong>Refresh</strong> until the tunnels appear.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s03.png" alt="“Updated Auto Provisioned Tunnel Type Successfully” appears. The switch takes about two minutes." loading="lazy"><div class="screenshot-caption">“Updated Auto Provisioned Tunnel Type Successfully” appears. The switch takes about two minutes.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s03.png" alt="The switch is confirmed. The tunnel list is still empty while the DTLS tunnels are built" loading="lazy"><div class="screenshot-caption">The switch is confirmed. The tunnel list is still empty while the DTLS tunnels are built</div></div>
 <ul class="step-list">
-<li><strong>zia0</strong> and <strong>zia1</strong> now show protocol <strong>DTLS</strong> and status <strong>Up</strong>. A banner reminds you to update the Forwarding Policy — click <strong>Forwarding Policy</strong>.</li>
+<li><strong>zia0</strong>, <strong>zia1</strong>, <strong>zia2</strong> and <strong>zia3</strong> now show protocol DTLS and status <strong>Up</strong>. A banner reminds you to update the Forwarding Policy — click <strong>Forwarding Policy</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s04.png" alt="zia0 and zia1 now show protocol DTLS and status Up. A banner reminds you to update the Forwarding Policy — click Forwarding Policy." loading="lazy"><div class="screenshot-caption">zia0 and zia1 now show protocol DTLS and status Up. A banner reminds you to update the Forwarding Policy — click Forwarding Policy.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s04.png" alt="zia0, zia1, zia2 and zia3 now show protocol DTLS and status Up. A banner reminds you to update the Forwarding Policy — click Forwarding Policy." loading="lazy"><div class="screenshot-caption">zia0, zia1, zia2 and zia3 now show protocol DTLS and status Up. A banner reminds you to update the Forwarding Policy — click Forwarding Policy.</div></div>
+<div class="values-card"><div class="values-head">TUNNEL MAP</div><table class="creds-table values-table"><thead><tr><th>Tunnel</th><th>WAN link</th><th>Role</th></tr></thead><tbody><tr><td class="values-field"><strong>zia0</strong></td><td><strong>ge1</strong></td><td><strong>Primary</strong></td></tr><tr><td class="values-field"><strong>zia1</strong></td><td><strong>ge1</strong></td><td><strong>Secondary</strong></td></tr><tr><td class="values-field"><strong>zia2</strong></td><td><strong>ge2</strong></td><td><strong>Primary</strong></td></tr><tr><td class="values-field"><strong>zia3</strong></td><td><strong>ge2</strong></td><td><strong>Secondary</strong></td></tr></tbody></table></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Switching the tunnel type builds the DTLS tunnels but does not move any traffic. The Forwarding Policy decides which tunnel carries which traffic, so the Default ZIA Rule must point to ZIA-DTLS — otherwise traffic keeps looking for the old IPSec tunnels.</p></div>
 <ul class="step-list">
-<li>Find the <strong>Default ZIA Rule</strong> (currently ZIA-IPSEC), click its gear icon and select <strong>Edit</strong>.</li>
+<li>Click <strong>Configure</strong>, find the <strong>Default ZIA Rule</strong> (currently ZIA-IPSEC), click its gear icon and select <strong>Edit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s05.png" alt="Find the Default ZIA Rule (currently ZIA-IPSEC), click its gear icon and select Edit." loading="lazy"><div class="screenshot-caption">Find the Default ZIA Rule (currently ZIA-IPSEC), click its gear icon and select Edit.</div></div>
-<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Next Hop Interface Type [1, 3]</strong></td><td><strong>ZIA-DTLS</strong></td></tr><tr><td class="values-field"><strong>ZIA Gateway [2, 4]</strong></td><td><strong>Default ZIA Gateway</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab3-s06.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Click <strong>Save</strong> <span class="ann">[5]</span>.</p>
+<div class="screenshot-embed"><img src="screenshots/lab3-s05.png" alt="Click Configure, find the Default ZIA Rule (currently ZIA-IPSEC), click its gear icon and select Edit." loading="lazy"><div class="screenshot-caption">Click Configure, find the Default ZIA Rule (currently ZIA-IPSEC), click its gear icon and select Edit.</div></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Forwarding method</strong> <span class="ann">[1]</span></td><td><strong>ZIA-DTLS</strong></td></tr><tr><td class="values-field"><strong>Appliance 1</strong> <span class="ann">[2]</span> — Primary / Secondary Interface</td><td><strong>ge1(WAN) / ge2(WAN)</strong></td></tr><tr><td class="values-field"><strong>Appliance 1</strong> <span class="ann">[2]</span> — Internet &amp; SaaS Gateway</td><td><strong>Default ZIA Gateway</strong></td></tr><tr><td class="values-field"><strong>Appliance 2</strong> <span class="ann">[3]</span> — Primary / Secondary Interface</td><td><strong>ge1(WAN) / ge2(WAN)</strong></td></tr><tr><td class="values-field"><strong>Appliance 2</strong> <span class="ann">[3]</span> — Internet &amp; SaaS Gateway</td><td><strong>Default ZIA Gateway</strong></td></tr><tr><td class="values-field"><strong>Traffic Distribution</strong> <span class="ann">[4]</span></td><td><strong>Best</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s06.png" alt="Enter these values in the Default ZIA Rule" loading="lazy"><div class="screenshot-caption">Enter these values in the Default ZIA Rule</div></div>
 <ul class="step-list">
-<li>Click <strong>Commit</strong>.</li>
+<li>Click <strong>Save</strong> <span class="ann">[5]</span>, then click <strong>Commit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s07.png" alt="Click Commit." loading="lazy"><div class="screenshot-caption">Click Commit.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s07.png" alt="Click Save, then click Commit." loading="lazy"><div class="screenshot-caption">Click Save, then click Commit.</div></div>
 <div class="callout callout-see"><p><strong>What you see:</strong> Internet-bound traffic from the branch now uses DTLS tunnels on both appliances.</p></div>
 <ul class="step-list">
-<li>Confirm in ZIA: <strong>Analytics &gt; Data Explorer &gt; Internet &amp; SaaS &gt; Tunnel Insights &gt; Logs</strong>. Add the filter <strong>Location</strong> <span class="ann">[1–2]</span><strong>,</strong> <strong>Include</strong> <span class="ann">[3]</span>, value <strong><span class="var var-podL">pod##</span>-student-location</strong>, and click <strong>Run Query</strong> <span class="ann">[4]</span>.</li>
+<li>Confirm in ZIA: <strong>Data Explorer &gt; Internet &amp; SaaS &gt; Tunnel Insights &gt; Logs</strong>. Add the filter <strong>Location</strong> <span class="ann">[1–2]</span>, <strong>Include</strong> <span class="ann">[3]</span>, value <strong><span class="var var-podL">pod##</span>-student-location</strong>, and click <strong>Run Query</strong> <span class="ann">[4]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s08.png" alt="Confirm in ZIA: Analytics &gt; Data Explorer &gt; Internet &amp; SaaS &gt; Tunnel Insights &gt; Logs. Add the filter Location [1–2], Include [3], value…" loading="lazy"><div class="screenshot-caption">Confirm in ZIA: Analytics &gt; Data Explorer &gt; Internet &amp; SaaS &gt; Tunnel Insights &gt; Logs. Add the filter Location [1–2], Include [3], value…</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s08.png" alt="Confirm in ZIA: Data Explorer &gt; Internet &amp; SaaS &gt; Tunnel Insights &gt; Logs. Add the filter Location, Include, value pod##-student-location, and click…" loading="lazy"><div class="screenshot-caption">Confirm in ZIA: Data Explorer &gt; Internet &amp; SaaS &gt; Tunnel Insights &gt; Logs. Add the filter Location, Include, value pod##-student-location, and click…</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> This is independent proof from the ZIA side: the cloud sees your branch traffic arriving through the tunnel, not just the gateway reporting it as Up.</p></div>
 <div class="callout callout-see"><p><strong>What you see:</strong> Log records confirm that your branch traffic is tunneled to ZIA.</p></div>
-<div class="callout callout-note"><p><strong>Note:</strong> Auto-provisioned DTLS tunnels are fail-close by default: if both tunnels are down, ZIA-bound traffic is dropped rather than sent direct to the internet. You see this behaviour in optional Labs 10 and 11.</p></div>
+<div class="callout callout-note"><p><strong>Note:</strong> Auto-provisioned DTLS tunnels are <strong>fail-close</strong> by default: if <strong>all</strong> of them are down, ZIA-bound traffic is dropped rather than sent direct to the internet. Optional Lab 10 takes only one WAN link down, so there you see traffic recover on the other link instead.</p></div>
         </div>
       </div>
 
@@ -376,7 +377,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> Run these tests on the Server VM (Subnet10). Together they prove that traffic leaves through Zscaler, security policy applies, and private apps are reachable.</div>
 <ul class="step-list">
-<li>Browse to <strong>http://ip.zscaler.com</strong>. The page confirms you are going through a Zscaler data center and shows which one.</li>
+<li>Browse to <code>http://ip.zscaler.com</code>. The page confirms you are going through a Zscaler data center and shows which one.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab3-s09.png" alt="Browse to http://ip.zscaler.com. The page confirms you are going through a Zscaler data center and shows which one." loading="lazy"><div class="screenshot-caption">Browse to http://ip.zscaler.com. The page confirms you are going through a Zscaler data center and shows which one.</div></div>
 <ul class="step-list">
@@ -385,14 +386,14 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <div class="screenshot-embed"><img src="screenshots/lab3-s10.png" alt="In Command Prompt run ping 10.1.10.1, ping 8.8.8.8 and ping cnn.com. All reply." loading="lazy"><div class="screenshot-caption">In Command Prompt run ping 10.1.10.1, ping 8.8.8.8 and ping cnn.com. All reply.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Each ping tests one layer: 10.1.10.1 is the VLAN gateway (local LAN works), 8.8.8.8 is the internet by IP (routing and tunnel work), and cnn.com adds name resolution (DNS works).</p></div>
 <ul class="step-list">
-<li>Browse to <strong>http://www.888.com</strong>. The Zscaler block page appears because gambling sites are blocked by ZIA policy.</li>
+<li>Browse to <code>http://www.888.com</code>. The Zscaler block page appears because gambling sites are blocked by ZIA policy.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab3-s11.png" alt="Browse to http://www.888.com. The Zscaler block page appears because gambling sites are blocked by ZIA policy." loading="lazy"><div class="screenshot-caption">Browse to http://www.888.com. The Zscaler block page appears because gambling sites are blocked by ZIA policy.</div></div>
 <ul class="step-list">
-<li>Browse to <strong>http://dcweb.ztwan.lab</strong> (http, not https). The data-center web page loads through ZPA.</li>
+<li>Browse to <code>http://dcweb.ztwan.lab</code> (http, not https). The data-center web page loads through ZPA.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab3-s12.png" alt="Browse to http://dcweb.ztwan.lab (http, not https). The data-center web page loads through ZPA." loading="lazy"><div class="screenshot-caption">Browse to http://dcweb.ztwan.lab (http, not https). The data-center web page loads through ZPA.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> The App Connector you added in Lab 1 brokers this connection: the app is never exposed to the internet.</p></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> This is an <strong>outbound</strong> ZPA connection: ZT Branch encapsulates it in an mTLS tunnel and sends it to ZPA, so the app is never exposed to the internet. The App Connector you added in Lab 1 is not used here; it serves <strong>inbound</strong> ZPA connections to apps hosted at this site, which you use in Tasks 3.4 and 3.5.</p></div>
         </div>
       </div>
 
@@ -411,31 +412,27 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>In Zscaler Client Connector, enter <strong><span class="var var-podL">pod##</span>-student@<span class="var var-fqdn">&lt;FQDN&gt;</span></strong> <span class="ann">[1]</span> and click <strong>Login</strong> <span class="ann">[2]</span>. Complete sign-in with your portal password.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s14.png" alt="In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password." loading="lazy"><div class="screenshot-caption">In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password.</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab3-s15.png" alt="In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password." loading="lazy"><div class="screenshot-caption">In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password.</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab3-s16.png" alt="In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password." loading="lazy"><div class="screenshot-caption">In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password.</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab3-s17.png" alt="In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password." loading="lazy"><div class="screenshot-caption">In Zscaler Client Connector, enter pod##-student@ [1] and click Login [2]. Complete sign-in with your portal password.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s14.png" alt="Send your login ID to the VM with Actions &gt; Send Text, then click Login" loading="lazy"><div class="screenshot-caption">Send your login ID to the VM with Actions &gt; Send Text, then click Login</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s15.png" alt="Enter the login ID again and click Next" loading="lazy"><div class="screenshot-caption">Enter the login ID again and click Next</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s16.png" alt="Enter your portal password and click Sign In. Authentication can take 1–2 minutes" loading="lazy"><div class="screenshot-caption">Enter your portal password and click Sign In. Authentication can take 1–2 minutes</div></div>
 <ul class="step-list">
-<li>Check that <strong>Private Access</strong> and <strong>Internet Security</strong> are <strong>ON</strong>, the status is <strong>Authenticated</strong> and the network type is <strong>Off-Trusted Network</strong>.</li>
+<li>Check that Private Access and Internet Security are <strong>ON</strong>, the status is <strong>Authenticated</strong> and the network type is <strong>Off-Trusted Network</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s18.png" alt="Check that Private Access and Internet Security are ON, the status is Authenticated and the network type is Off-Trusted Network." loading="lazy"><div class="screenshot-caption">Check that Private Access and Internet Security are ON, the status is Authenticated and the network type is Off-Trusted Network.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s17.png" alt="Client Connector is authenticated" loading="lazy"><div class="screenshot-caption">Client Connector is authenticated</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s18.png" alt="Service status and network type" loading="lazy"><div class="screenshot-caption">Service status and network type</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Off-Trusted Network means Client Connector has detected that it is outside the corporate network, so it sends private application traffic through ZPA instead of expecting direct access.</p></div>
 <ul class="step-list">
-<li>Browse to <strong>http://ip.zscaler.com</strong>: this user also reaches the internet through a Zscaler data center.</li>
+<li>Browse to <code>http://ip.zscaler.com</code>: this user also reaches the internet through a Zscaler data center.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab3-s19.png" alt="Browse to http://ip.zscaler.com: this user also reaches the internet through a Zscaler data center." loading="lazy"><div class="screenshot-caption">Browse to http://ip.zscaler.com: this user also reaches the internet through a Zscaler data center.</div></div>
 <ul class="step-list">
-<li><strong>Initiate Ping Test:</strong></li>
+<li>On the Corp Client PC, open a Command Prompt and run <code>ping 8.8.8.8</code>.</li>
 </ul>
-<p>To do this, follow these steps:</p>
+<div class="screenshot-embed"><img src="screenshots/lab3-s20.png" alt="On the Corp Client PC, open a Command Prompt and run ping 8.8.8.8." loading="lazy"><div class="screenshot-caption">On the Corp Client PC, open a Command Prompt and run ping 8.8.8.8.</div></div>
 <ul class="step-list">
-<li>On your laptop (or the Client PC VM), open a command prompt and perform the ping test by <strong>ping 8.8.8.8</strong>.</li>
+<li>Run <code>ping cnn.com</code> to confirm that name resolution and internet access work.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s20.png" alt="On your laptop (or the Client PC VM), open a command prompt and perform the ping test by ping 8.8.8.8." loading="lazy"><div class="screenshot-caption">On your laptop (or the Client PC VM), open a command prompt and perform the ping test by ping 8.8.8.8.</div></div>
-<ul class="step-list">
-<li>Initiate another ping test by <strong>ping cnn.com</strong> and validate if the internet is up and running.</li>
-</ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s21.png" alt="Initiate another ping test by ping cnn.com and validate if the internet is up and running." loading="lazy"><div class="screenshot-caption">Initiate another ping test by ping cnn.com and validate if the internet is up and running.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s21.png" alt="Run ping cnn.com to confirm that name resolution and internet access work." loading="lazy"><div class="screenshot-caption">Run ping cnn.com to confirm that name resolution and internet access work.</div></div>
         </div>
       </div>
 
@@ -446,26 +443,26 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <div class="task-purpose"><strong>Purpose:</strong> The branch server is reached by name: <span class="var var-podL">pod##</span>-winserver.ztwan.lab. A DNS policy sends lookups for that name to the private DNS servers instead of public DNS.</div>
+          <div class="task-purpose"><strong>Purpose:</strong> <span class="var var-podL">pod##</span>-winserver.ztwan.lab is the same branch Windows Server you used earlier (real address 10.1.10.10). The remote user reaches it from outside through Client Connector, so for this site it is an inbound ZPA connection, terminated by the App Connector running on the ZT Branch gateway.</div>
+<div class="callout callout-why"><p><strong>Why:</strong> This DNS policy lets the App Connector resolve the internal name through the private DNS servers. Without it, the name would resolve to a ZPA synthetic IP address (because it is a ZPA app), creating a resolution loop.</p></div>
 <ul class="step-list">
 <li>In your site open the <strong>DNS Policy</strong> tab <span class="ann">[2]</span> and click <strong>Configure</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s22.png" alt="In your site open the DNS Policy tab [2] and click Configure [3]." loading="lazy"><div class="screenshot-caption">In your site open the DNS Policy tab [2] and click Configure [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s22.png" alt="In your site open the DNS Policy tab and click Configure." loading="lazy"><div class="screenshot-caption">In your site open the DNS Policy tab and click Configure.</div></div>
 <ul class="step-list">
-<li>Click <strong>Add Policy</strong>.</li>
+<li>Click <strong>Add Rule</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s23.png" alt="Click Add Policy." loading="lazy"><div class="screenshot-caption">Click Add Policy.</div></div>
-<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Name</strong> <span class="ann">[1]</span></td><td><strong><span class="var var-podU">POD##</span>-Internal-DNS-Policy</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[2]</span></td><td><strong>Local interface IPs</strong></td></tr><tr><td class="values-field"><strong>Destination Domains</strong> <span class="ann">[3–5]</span></td><td>Custom Domain: <code><span class="var var-podL">pod##</span>-winserver.ztwan.lab</code> &gt; Add</td></tr><tr><td class="values-field"><strong>Action</strong> <span class="ann">[6]</span></td><td><strong>Redirect</strong></td></tr><tr><td class="values-field"><strong>DNS Gateways</strong> <span class="ann">[7]</span></td><td><strong>Private DNS Servers</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab3-s24.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Click <strong>Add</strong> <span class="ann">[8]</span>.</p>
+<div class="screenshot-embed"><img src="screenshots/lab3-s23.png" alt="Click Add Rule." loading="lazy"><div class="screenshot-caption">Click Add Rule.</div></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Name</strong> <span class="ann">[1]</span></td><td><strong><span class="var var-podU">POD##</span>-Internal-DNS-Policy</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[2]</span></td><td><strong>Local interface IPs</strong></td></tr><tr><td class="values-field"><strong>Destination Domains</strong> <span class="ann">[3–5]</span></td><td><strong>Custom Domain: <span class="var var-podL">pod##</span>-winserver.ztwan.lab &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Action</strong> <span class="ann">[6]</span></td><td><strong>Redirect</strong></td></tr><tr><td class="values-field"><strong>DNS Gateways</strong> <span class="ann">[7]</span></td><td><strong>Private DNS Servers</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s24.png" alt="Enter these values in the DNS rule" loading="lazy"><div class="screenshot-caption">Enter these values in the DNS rule</div></div>
 <ul class="step-list">
-<li>Click <strong>Commit</strong>.</li>
+<li>Click <strong>Add</strong> <span class="ann">[8]</span>, then click <strong>Commit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s25.png" alt="Click Commit." loading="lazy"><div class="screenshot-caption">Click Commit.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s25.png" alt="Click Add, then click Commit." loading="lazy"><div class="screenshot-caption">Click Add, then click Commit.</div></div>
 <ul class="step-list">
-<li>On the Corp Client PC, run <code>ping <span class="var var-podL">pod##</span>-winserver.ztwan.lab</code>. Replies confirm that the name resolves through the private DNS servers.</li>
+<li>On the Corp Client PC, run <strong>ping <span class="var var-podL">pod##</span>-winserver.ztwan.lab</strong>. Replies confirm the inbound ZPA path works: the App Connector on the gateway resolves the name through the private DNS servers and reaches the server.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s26.png" alt="On the Corp Client PC, run ping pod##-winserver.ztwan.lab. Replies confirm that the name resolves through the private DNS servers." loading="lazy"><div class="screenshot-caption">On the Corp Client PC, run ping pod##-winserver.ztwan.lab. Replies confirm that the name resolves through the private DNS servers.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s26.png" alt="On the Corp Client PC, run ping pod##-winserver.ztwan.lab. Replies confirm the inbound ZPA path works: the App Connector on the gateway resolves the…" loading="lazy"><div class="screenshot-caption">On the Corp Client PC, run ping pod##-winserver.ztwan.lab. Replies confirm the inbound ZPA path works: the App Connector on the gateway resolves the…</div></div>
         </div>
       </div>
 
@@ -477,9 +474,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>To use Windows 10 (Server VM) as a remote desktop user, open <strong>Remote Desktop Connection</strong> and enter <code><span class="var var-podL">pod##</span>-winserver.ztwan.lab</code>.</li>
+<li>On the <strong>Corp Client PC</strong>, open <strong>Remote Desktop Connection</strong> and enter <strong><span class="var var-podL">pod##</span>-winserver.ztwan.lab</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s27.png" alt="To use Windows 10 (Server VM) as a remote desktop user, open Remote Desktop Connection and enter pod##-winserver.ztwan.lab." loading="lazy"><div class="screenshot-caption">To use Windows 10 (Server VM) as a remote desktop user, open Remote Desktop Connection and enter pod##-winserver.ztwan.lab.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s27.png" alt="On the Corp Client PC, open Remote Desktop Connection and enter pod##-winserver.ztwan.lab." loading="lazy"><div class="screenshot-caption">On the Corp Client PC, open Remote Desktop Connection and enter pod##-winserver.ztwan.lab.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> RDP is not a web application. Reaching it through ZPA shows that ZPA brokers any TCP application, while the server stays invisible to the internet.</p></div>
 <ul class="step-list">
 <li>Log in as <code>administrator</code> with password <code>Zscaler123!</code> and click <strong>OK</strong>.</li>
@@ -503,7 +500,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>In the Experience Center open <strong>Data Explorer</strong> <span class="ann">[1]</span> &gt; <strong>Private Diagnostics</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s30.png" alt="In the Experience Center open Data Explorer [1] &gt; Private Diagnostics [2]." loading="lazy"><div class="screenshot-caption">In the Experience Center open Data Explorer [1] &gt; Private Diagnostics [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s30.png" alt="In the Experience Center open Data Explorer &gt; Private Diagnostics." loading="lazy"><div class="screenshot-caption">In the Experience Center open Data Explorer &gt; Private Diagnostics.</div></div>
 <ul class="step-list">
 <li>Set <strong>Log Type</strong> to <strong>User Activity</strong>.</li>
 </ul>
@@ -512,12 +509,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>Add the filter <strong>POLICY: ACCESS POLICY NAME</strong> <span class="ann">[1]</span> <strong>Equals</strong> <span class="ann">[2]</span> <strong><span class="var var-podL">pod##</span>-AccessPolicy</strong> <span class="ann">[3]</span> and click <strong>Apply</strong> <span class="ann">[4]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab3-s32.png" alt="Add the filter POLICY: ACCESS POLICY NAME [1] Equals [2] pod##-AccessPolicy [3] and click Apply [4]." loading="lazy"><div class="screenshot-caption">Add the filter POLICY: ACCESS POLICY NAME [1] Equals [2] pod##-AccessPolicy [3] and click Apply [4].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab3-s32.png" alt="Add the filter POLICY: ACCESS POLICY NAME Equals pod##-AccessPolicy and click Apply." loading="lazy"><div class="screenshot-caption">Add the filter POLICY: ACCESS POLICY NAME Equals pod##-AccessPolicy and click Apply.</div></div>
 <ul class="step-list">
 <li>Open your session. The panel shows the user and IP, the access policy and action, the application and server, and the connection status and bytes.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab3-s33.png" alt="Open your session. The panel shows the user and IP, the access policy and action, the application and server, and the connection status and bytes." loading="lazy"><div class="screenshot-caption">Open your session. The panel shows the user and IP, the access policy and action, the application and server, and the connection status and bytes.</div></div>
-<div class="callout callout-info"><p><strong>Tip:</strong> <strong>Optional (5 min):</strong> repeat the Task 3.2 tests from the IoT and OT1 Ubuntu VMs, and ping 10.1.10.10 from each. All reply, because the Subnet10 → Subnet20 rule is set to Skip.</p></div>
+<div class="callout callout-tip"><p><strong>Tip:</strong> Optional (5 min): repeat the Task 3.2 tests from the IoT and OT1 Ubuntu VMs, and ping 10.1.10.10 from each. All reply: your only rule between these subnets covers Subnet10 → Subnet20, and it is set to Skip.</p></div>
         </div>
       </div>
 
@@ -525,7 +522,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">DTLS = UDP 443 with TLS fallback, <strong>auto-provisioned</strong> (zia0, zia1). Switch tunnels <strong>and</strong> point the <strong>Default ZIA Rule</strong> to <code>ZIA-DTLS</code>, then Commit. Auto-provisioned tunnels are <strong>fail-close</strong>. Use <code>http://dcweb.ztwan.lab</code> (not https). Verify RDP in <strong>Private Diagnostics › User Activity</strong>.</div>
+          <div class="mental-note-block-text">DTLS = UDP 443 with TLS fallback, <strong>auto-provisioned</strong>: zia0/zia1 on ge1, zia2/zia3 on ge2. Switch tunnels <strong>and</strong> point the <strong>Default ZIA Rule</strong> to <code>ZIA-DTLS</code>, then Commit. Auto-provisioned tunnels are <strong>fail-close</strong>. Use <code>http://dcweb.ztwan.lab</code> (not https). Verify RDP in <strong>Private Diagnostics › User Activity</strong>.</div>
         </div>
       </div>
 
@@ -591,7 +588,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab3a" onchange="toggleDone(this)"><label for="chk-lab3a">zia0/zia1 DTLS Up; Default ZIA Rule uses ZIA-DTLS on both appliances.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab3a" onchange="toggleDone(this)"><label for="chk-lab3a">zia0 to zia3 show DTLS Up; Default ZIA Rule uses ZIA-DTLS on both appliances.</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab3b" onchange="toggleDone(this)"><label for="chk-lab3b">ip.zscaler.com, pings, 888.com block and dcweb.ztwan.lab as expected.</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab3c" onchange="toggleDone(this)"><label for="chk-lab3c">RDP to <span class="var var-podL">pod##</span>-winserver.ztwan.lab works and appears in Private Diagnostics.</label></li>
         </ul>
@@ -607,7 +604,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </div>
         <div class="ref-group">
           <div class="ref-group-label">Task 3.2 · Validate in ZIA</div>
-          <a class="ref-link" href="https://help.zscaler.com/zia/tunnel-insights-logs-filters" target="_blank" rel="noopener noreferrer" title="The filters, such as Location, that you use in Tunnel Insights to find your pod's tunnels">Tunnel Insights Logs: Filters (ZIA)</a>
+          <a class="ref-link" href="https://help.zscaler.com/zia/tunnel-logs-filters" target="_blank" rel="noopener noreferrer" title="The filters, such as Location, that you use in Tunnel Insights to find your pod's tunnels">Tunnel Insights Logs: Filters (ZIA)</a>
           <a class="ref-link" href="https://help.zscaler.com/zia/about-url-filtering" target="_blank" rel="noopener noreferrer" title="Why the gambling test site shows the Zscaler block page">About URL Filtering (ZIA)</a>
         </div>
         <div class="ref-group">
@@ -648,7 +645,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 3: Internet &amp; Private Access</span>
 </footer>
 
@@ -680,7 +677,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab3';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

@@ -7,10 +7,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 8: Troubleshoot with Admin Console Diagnostics — EDU-280</title>
+<title>Lab 8: Translate Source Addresses with Policy-Based NAT — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -139,9 +140,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <span class="eyebrow-chip">Lab 8 · EDU-280</span>
     <span class="header-dot"></span>
   </div>
-  <h1>Lab 8: Troubleshoot with Admin Console Diagnostics</h1>
+  <h1>Lab 8: Translate Source Addresses with Policy-Based NAT</h1>
   <div class="motivation-banner">
-    <p>Work from the outside in: Appliance Admin Console status first, then Linux tools for interfaces, containers, HA and policy hits.</p>
+    <p>Give one SaaS application its own fixed source address, and leave the rest of the branch alone.</p>
   </div>
 </header>
 
@@ -239,38 +240,39 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   <div class="content-col">
 
     <div class="section-block" id="section-lab8">
-      <h2>Lab 8: Troubleshoot with Admin Console Diagnostics</h2>
+      <h2>Lab 8: Translate Source Addresses with Policy-Based NAT</h2>
 
       <div class="lab-header-card">
         <div class="lab-badge">OPTIONAL LAB</div>
-        <p>Work from the outside in: Appliance Admin Console status first, then Linux tools for interfaces, containers, HA and policy hits.</p>
-        <div class="callout callout-note"><p><strong>Scenario:</strong> A user reports intermittent problems. You collect the evidence a support engineer would ask for.</p></div>
+        <p>Policy-based NAT changes the source address of selected traffic only. Here the Adobe traffic from Lab 5 leaves through a WAN VIP, while the rest of the branch keeps its normal path.</p>
+        <div class="callout callout-note"><p><strong>Scenario:</strong> A partner’s upstream firewall allow-lists fixed source addresses for this branch, one per WAN link. Only the Adobe traffic must use those addresses.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
-          <li>Read interfaces and routes with the Appliance Admin Console.</li>
-          <li>Inspect neighbours, ZPA mappings, containers and VRRP.</li>
-          <li>Capture live traffic and confirm policy hits at the data plane.</li>
+        <ul style="margin-top:6px;padding-left:20px;">
+          <li>Record the source address that the Adobe traffic uses today.</li>
+          <li>Create a WAN VIP on each WAN link.</li>
+          <li>Enable Override NAT with a WAN VIP on the Lab 5 rule.</li>
+          <li>Prove the translated source with tcpdump and the PBR-NAT-RULES chain.</li>
         </ul>
-        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ All commands return the expected data on the Active unit.</li></ul></div>
-        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Both units MASTER — VRRP split-brain — check the ge4 HA link.</li><li>⚠ Command rejected in the Admin Console — the Appliance Admin Console accepts show/run/config; use the Console tab for Linux tools.</li></ul></div>
+        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ Override NAT on <span class="var var-podL">pod##</span>-SaaS-Apps-WAN is committed with SNAT type WAN VIP.</li><li>☐ tcpdump shows a WAN VIP as the source address of the Adobe ICMP packets.</li><li>☐ PBR-NAT-RULES lists the SNAT rules, and pkts goes up when you start a new Adobe ping.</li></ul></div>
+        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Source is still the WAN interface address — check that Override NAT is on and the rule is committed, then stop and restart the ping. If no packets appear on ge1, capture on ge2.</li><li>⚠ pkts stays at 0 — stop the ping and start it again. If it is still 0, check that the Lab 5 rule is committed.</li></ul></div>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> 30 min</div>
+          <div class="lab-meta-item"><strong>Time:</strong> 25 min</div>
           <div class="lab-meta-item"><strong>Type:</strong> Optional</div>
-          <div class="lab-meta-item"><strong>Before you start:</strong> Lab 5</div>
-          <div class="lab-meta-item"><strong>You’ll use:</strong> Appliance Admin Console, Console tab, Server</div>
+          <div class="lab-meta-item"><strong>Before you start:</strong> Lab 5 (Adobe PBR rule)</div>
+          <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, Server, Appliance Admin Console</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
       <div class="socratic-block" id="soc-lab8">
   <div class="socratic-header">
     <span class="socratic-icon">💭</span>
-    <span class="socratic-label">THINK FIRST · ADMIN CONSOLE DIAGNOSTICS</span>
+    <span class="socratic-label">THINK FIRST · POLICY-BASED NAT</span>
   </div>
-  <p class="socratic-insight">A user reports intermittent problems. Collect the evidence a support engineer would ask for.</p>
+  <p class="socratic-insight">A partner firewall trusts addresses, not applications. Think about which address it sees, and who else could use it.</p>
   <ul class="socratic-questions">
-    <li>Why start with show ip before looking at policy?
+    <li>Why does the branch need one WAN VIP per WAN link instead of a single VIP?
       <div class="answer-area" data-section="lab8-q1">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -280,12 +282,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q1 — MODEL ANSWER</div>
-            <div class="model-answer-text">An interface with a missing or wrong address explains most connectivity problems before you need to look any deeper.</div>
+            <div class="model-answer-text">Traffic Distribution is Best, so Adobe can leave on ge1 or ge2, and each link is a different ISP subnet. An address from one subnet can’t be used on the other link. The partner therefore allow-lists one address per link.</div>
           </div>
         </div>
       </div>
     </li>
-    <li>A host is missing from ip neighbour. What does that suggest?
+    <li>Why use Override NAT on one rule instead of changing the NAT for the whole site?
       <div class="answer-area" data-section="lab8-q2">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -295,12 +297,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-            <div class="model-answer-text">It has never reached the gateway, which points to a LAN or VLAN problem rather than a policy problem.</div>
+            <div class="model-answer-text">It changes the source address only for traffic that matches the rule. The partner’s allow-list then covers just the Adobe traffic, and nothing else in the branch gains that access or changes its behaviour.</div>
           </div>
         </div>
       </div>
     </li>
-    <li>A PBR rule is Active in the portal but shows zero packets. What is the likely cause?
+    <li>tcpdump shows the WAN VIP as source, but the pkts counter is 0. Is the NAT working?
       <div class="answer-area" data-section="lab8-q3">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -310,7 +312,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-            <div class="model-answer-text">The wrong source subnet. ge6 = Subnet10, ge7 = Subnet20, ge8 = Subnet30.</div>
+            <div class="model-answer-text">Yes. The address on the wire is the real proof. Linux NAT rules count only the first packet of a new flow, so a ping that was already running adds nothing. Restart the ping and the counter goes up.</div>
           </div>
         </div>
       </div>
@@ -321,96 +323,109 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="task-collapsible open" id="tc-8-1">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 8.1</span>
-          <span class="task-collapsible-title">Interfaces and routes (Appliance Admin Console)</span>
+          <span class="task-collapsible-title">Record the current source address</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> You need a baseline. Without it you cannot show that the translation changed the source address.</div>
 <ul class="step-list">
-<li>Open <strong>Troubleshooting</strong> <span class="ann">[1]</span> &gt; <strong>Appliance Admin Console</strong> <span class="ann">[2]</span> on the Active unit and click <strong>Connect</strong> <span class="ann">[3]</span>.</li>
+<li>On the <strong>Server</strong> VM, open a Command Prompt, run <code>ping adobe.com -t</code> and leave it running. Note the Adobe IP address.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s01.png" alt="Open Troubleshooting [1] &gt; Appliance Admin Console [2] on the Active unit and click Connect [3]." loading="lazy"><div class="screenshot-caption">Open Troubleshooting [1] &gt; Appliance Admin Console [2] on the Active unit and click Connect [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab8-s01.png" alt="On the Server VM, open a Command Prompt, run ping adobe.com -t and leave it running. Note the Adobe IP address." loading="lazy"><div class="screenshot-caption">On the Server VM, open a Command Prompt, run ping adobe.com -t and leave it running. Note the Adobe IP address.</div></div>
 <ul class="step-list">
-<li>Run <code>show ip</code> to list every interface and its address.</li>
+<li>In the <strong>Appliance Admin Console</strong> of the Active unit, run the command below with the Adobe IP from your ping. If no packets appear on ge1, the best link is ge2: run the same command with <code>-i ge2</code>. Press <strong>Ctrl+C</strong> after a few lines.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s02.png" alt="Run show ip to list every interface and its address." loading="lazy"><div class="screenshot-caption">Run show ip to list every interface and its address.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> Start with the basics: an interface with a missing or wrong address explains most connectivity problems before you look any deeper.</p></div>
-<ul class="step-list">
-<li>Run <code>show ip route</code> to see the routing table, including the default route via 10.120.1.254.</li>
-</ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s03.png" alt="Run show ip route to see the routing table, including the default route via 10.120.1.254." loading="lazy"><div class="screenshot-caption">Run show ip route to see the routing table, including the default route via 10.120.1.254.</div></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>tcpdump -i ge1 host &lt;Adobe IP&gt;</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>The source address on each request is the WAN interface address (10.120.1.x on ge1 or 10.130.1.x on ge2).</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab8-s02.png" alt="Before the change, the source is the WAN interface address (10.120.1.2 on gw-02)" loading="lazy"><div class="screenshot-caption">Before the change, the source is the WAN interface address (10.120.1.2 on gw-02)</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> The baseline shows the address that upstream systems see today. Compare it with the same capture in Task 8.4.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-8-2">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 8.2</span>
-          <span class="task-collapsible-title">Neighbours and ZPA mappings (Console tab)</span>
+          <span class="task-collapsible-title">Create a WAN VIP on each WAN link</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> A WAN VIP is a fixed address on a WAN link that an upstream firewall can allow-list. Each WAN gets its own, because the Best link can be either one.</div>
 <ul class="step-list">
-<li>Open the <strong>Console</strong> tab and run <code>ip neighbour</code> to see the ARP table of LAN hosts.</li>
+<li>Open <strong>VLANs</strong> and select <strong>WAN Zone</strong> in the filter. Click the gear icon of each WAN entry, choose <strong>Edit</strong>, enter the <strong>Virtual IP</strong> from the table and click <strong>Save</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s04.png" alt="Open the Console tab and run ip neighbour to see the ARP table of LAN hosts." loading="lazy"><div class="screenshot-caption">Open the Console tab and run ip neighbour to see the ARP table of LAN hosts.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> This is the list of LAN hosts the gateway has learned through ARP. A host that is missing here has never reached the gateway, which points to a LAN or VLAN problem rather than a policy problem.</p></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>WAN link</th><th>Entries to edit</th><th>Virtual IP</th></tr></thead><tbody><tr><td class="values-field"><strong>ge1</strong></td><td><strong>wan-<span class="var var-podL">pod##</span>-student-lab-gw-01 and wan-<span class="var var-podL">pod##</span>-student-lab-gw-02</strong></td><td><strong>10.120.1.10</strong></td></tr><tr><td class="values-field"><strong>ge2</strong></td><td><strong>wan2-ZTB-<span class="var var-podN">##</span>-1 and wan2-ZTB-<span class="var var-podN">##</span>-2</strong></td><td><strong>10.130.1.10</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab8-s03.png" alt="The Virtual IP field on the ge1 entry of gw-01" loading="lazy"><div class="screenshot-caption">The Virtual IP field on the ge1 entry of gw-01</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> Both gateways get the same VIP on each link, because it belongs to the site, not to one unit. The Active unit uses it, so the address stays the same after a gateway failover.</p></div>
 <ul class="step-list">
-<li>Run <code>cat /etc/airgap/zcc/fqdn.txt</code> and confirm <strong>dcweb.ztwan.lab</strong> is listed — the private app you opened in Lab 3.</li>
+<li>In the <strong>Appliance Admin Console</strong> of the Active unit, check that both VIPs are there.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s05.png" alt="Run cat /etc/airgap/zcc/fqdn.txt and confirm dcweb.ztwan.lab is listed — the private app you opened in Lab 3." loading="lazy"><div class="screenshot-caption">Run cat /etc/airgap/zcc/fqdn.txt and confirm dcweb.ztwan.lab is listed — the private app you opened in Lab 3.</div></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show ip addr show ge1</code></div><div class="term-line"><span class="term-prompt">$</span><code>show ip addr show ge2</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>ge1 lists <strong>10.120.1.10/24</strong> and ge2 lists <strong>10.130.1.10/24</strong> as a secondary address.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab8-s04.png" alt="Both WAN VIPs appear as secondary addresses. (show ip ls at the top is not a permitted command, so ignore that line.)" loading="lazy"><div class="screenshot-caption">Both WAN VIPs appear as secondary addresses. (show ip ls at the top is not a permitted command, so ignore that line.)</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> The NAT rule translates to this address, so the upstream device sees one fixed source per link for the flows that match the rule.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-8-3">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 8.3</span>
-          <span class="task-collapsible-title">Containers, VRRP and live traffic</span>
+          <span class="task-collapsible-title">Enable Override NAT on the Lab 5 rule</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> Override NAT changes the source for one forwarding rule only. The rest of the site is not affected.</div>
 <ul class="step-list">
-<li>Run <code>docker ps</code>: every ZTB service runs as a container and all should be Up.</li>
+<li>In your site open <strong>Forwarding Policy</strong>, click <strong>Configure</strong>, and edit <strong><span class="var var-podL">pod##</span>-SaaS-Apps-WAN</strong>.</li>
+<li>Turn on <strong>Override NAT</strong> and set <strong>SNAT Type</strong> to <strong>WAN VIP</strong>.</li>
+<li>Keep ge1 as the primary and ge2 as the secondary interface on both appliances, but clear all four <strong>Next Hop IP</strong> fields. Then click <strong>Save</strong> and <strong>Commit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s06.png" alt="Run docker ps: every ZTB service runs as a container and all should be Up." loading="lazy"><div class="screenshot-caption">Run docker ps: every ZTB service runs as a container and all should be Up.</div></div>
-<ul class="step-list">
-<li>Run <code>docker stats --no-stream</code> and check no container is close to its CPU or memory limit.</li>
-</ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s07.png" alt="Run docker stats --no-stream and check no container is close to its CPU or memory limit." loading="lazy"><div class="screenshot-caption">Run docker stats --no-stream and check no container is close to its CPU or memory limit.</div></div>
-<ul class="step-list">
-<li>Now type <code>docker exec vyos_container</code> <code>su - vyos</code> <code>sh -c '/opt/vyatta/bin/vyatta-op-cmd-wrapper show vrrp'</code>. This command executes the <code>show vrrp</code> VRRP (Virtual Router Redundancy Protocol) status command inside the VyOS container using Docker, by switching to the <code>vyos</code> user.</li>
-</ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s08.png" alt="Now type docker exec vyos_container su - vyos sh -c '/opt/vyatta/bin/vyatta-op-cmd-wrapper show vrrp'. This command executes the show vrrp VRRP…" loading="lazy"><div class="screenshot-caption">Now type docker exec vyos_container su - vyos sh -c '/opt/vyatta/bin/vyatta-op-cmd-wrapper show vrrp'. This command executes the show vrrp VRRP…</div></div>
-<ul class="step-list">
-<li>Now, for the last command to test. You need to run a ping test from your Subnet10 (Windows <strong>Server</strong>). For this, go to the CloudShare portal and log in to the Windows Server.</li>
-</ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s09.png" alt="Now, for the last command to test. You need to run a ping test from your Subnet10 (Windows Server). For this, go to the CloudShare portal and log in…" loading="lazy"><div class="screenshot-caption">Now, for the last command to test. You need to run a ping test from your Subnet10 (Windows Server). For this, go to the CloudShare portal and log in…</div></div>
-<ul class="step-list">
-<li>Open the command prompt and run the continuous ping test by using this command – <code>ping 8.8.8.8 -t</code></li>
-</ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s10.png" alt="Open the command prompt and run the continuous ping test by using this command – ping 8.8.8.8 -t" loading="lazy"><div class="screenshot-caption">Open the command prompt and run the continuous ping test by using this command – ping 8.8.8.8 -t</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> The capture in the next step needs live traffic to show. A continuous ping keeps packets flowing while you switch back to the Console tab.</p></div>
-<p>Now, switch back to the Console tab and type <code>tcpdump -i ge6 icmp -c 20</code>. This command captures and displays 20 ICMP packets (such as ping requests/replies) on the <code>ge6</code> network interface.</p>
-<div class="screenshot-embed"><img src="screenshots/lab8-s11.png" alt="Now, switch back to the Console tab and type tcpdump -i ge6 icmp -c 20. This command captures and displays 20 ICMP packets (such as ping…" loading="lazy"><div class="screenshot-caption">Now, switch back to the Console tab and type tcpdump -i ge6 icmp -c 20. This command captures and displays 20 ICMP packets (such as ping…</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> ge6 is the Subnet10 LAN interface, so you see the Server’s pings as they arrive at the gateway — before any policy or tunnel is applied.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab8-s05.png" alt="Override NAT with SNAT Type WAN VIP, and empty Next Hop IP fields" loading="lazy"><div class="screenshot-caption">Override NAT with SNAT Type WAN VIP, and empty Next Hop IP fields</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> Override NAT is offered only for rules that use LAN/WAN forwarding. The Lab 5 rule uses LAN/WAN, so the option appears.</p></div>
+<div class="callout callout-note"><p><strong>Note:</strong> You clear only the next-hop addresses, not the interfaces. The rule still has two WAN interfaces to choose from, which Lab 10 depends on.</p></div>
         </div>
       </div>
 
       <div class="task-collapsible" id="tc-8-4">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 8.4</span>
-          <span class="task-collapsible-title">Policy hits at the data plane</span>
+          <span class="task-collapsible-title">Prove the translated source</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <div class="task-purpose"><strong>Purpose:</strong> The portal shows whether a rule is active; counters show whether traffic actually matches it.</div>
+          <div class="task-purpose"><strong>Purpose:</strong> A changed address on the wire and a matching rule show that the NAT rule works, not just that it was saved.</div>
 <ul class="step-list">
-<li>Run <code>iptables -nvL PBR-RULES -t mangle</code>. The pkts column for your Lab 5 rule is non-zero.</li>
+<li>On the Server, stop the Adobe ping with <strong>Ctrl+C</strong> and start it again. Note the Adobe IP, which may have changed.</li>
+<li>Repeat <code>tcpdump -i ge1 host &lt;Adobe IP&gt;</code> (or <code>-i ge2</code>). The source address is now the WAN VIP. Press <strong>Ctrl+C</strong> after a few lines.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s12.png" alt="Run iptables -nvL PBR-RULES -t mangle. The pkts column for your Lab 5 rule is non-zero." loading="lazy"><div class="screenshot-caption">Run iptables -nvL PBR-RULES -t mangle. The pkts column for your Lab 5 rule is non-zero.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab8-s06.png" alt="After the change, the source is the WAN VIP 10.120.1.10" loading="lazy"><div class="screenshot-caption">After the change, the source is the WAN VIP 10.120.1.10</div></div>
 <ul class="step-list">
-<li>Run <code>ip rule ls</code> to see marked traffic pointed at its routing table.</li>
+<li>Run the command below and look for the SNAT rules with the comment <strong>PBR-Policy: <span class="var var-podL">pod##</span>-SaaS-Apps-WAN</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab8-s13.png" alt="Run ip rule ls to see marked traffic pointed at its routing table." loading="lazy"><div class="screenshot-caption">Run ip rule ls to see marked traffic pointed at its routing table.</div></div>
-<div class="callout callout-info"><p><strong>Tip:</strong> A PBR rule that is Active in the portal but shows zero packets usually has the wrong source subnet. GE6 = Subnet10, GE7 = Subnet20, GE8 = Subnet30.</p></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show iptables -t nat -L PBR-NAT-RULES -n -v --line-numbers</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Two SNAT rules with the comment <strong>PBR-Policy: <span class="var var-podL">pod##</span>-SaaS-Apps-WAN</strong>: one on ge1 to 10.120.1.10 and one on ge2 to 10.130.1.10. After a new ping, <strong>pkts</strong> on the link in use is above 0.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab8-s07.png" alt="Both SNAT rules are installed. The counters are still 0 in this screenshot" loading="lazy"><div class="screenshot-caption">Both SNAT rules are installed. The counters are still 0 in this screenshot</div></div>
+<div class="callout callout-note"><p><strong>Note:</strong> Linux NAT rules count the first packet of each new flow, not every packet. A ping that was already running does not add to <strong>pkts</strong>, which is why the screenshot can show 0. Stop the ping, start it again and run the command once more.</p></div>
+<div class="callout callout-why"><p><strong>Why:</strong> The SNAT rules sit in PBR-NAT-RULES, ahead of the site-level translation. The tcpdump source address is your main proof; the counter confirms which rule did it.</p></div>
+        </div>
+      </div>
+
+      <div class="task-collapsible" id="tc-8-5">
+        <button class="task-collapsible-header" onclick="toggleTask(this)">
+          <span class="task-num-badge">TASK 8.5</span>
+          <span class="task-collapsible-title">Check the scope of the rule</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </button>
+        <div class="task-collapsible-body">
+          <div class="task-purpose"><strong>Purpose:</strong> Override NAT must change only the traffic that matches the rule.</div>
+<ul class="step-list">
+<li>Stop the Adobe ping with <strong>Ctrl+C</strong> and note the <strong>pkts</strong> values. On the Server VM, run <code>ping youtube.com -t</code> and note the YouTube IP address.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab8-s08.png" alt="Stop the Adobe ping with Ctrl+C and note the pkts values. On the Server VM, run ping youtube.com -t and note the YouTube IP address." loading="lazy"><div class="screenshot-caption">Stop the Adobe ping with Ctrl+C and note the pkts values. On the Server VM, run ping youtube.com -t and note the YouTube IP address.</div></div>
+<ul class="step-list">
+<li>On the Active unit, run <code>tcpdump -i ge1 host &lt;YouTube IP&gt;</code> and <code>tcpdump -i ge2 host &lt;YouTube IP&gt;</code>. Both show 0 packets.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab8-s09.png" alt="On the Active unit, run tcpdump -i ge1 host &lt;YouTube IP&gt; and tcpdump -i ge2 host &lt;YouTube IP&gt;. Both show 0 packets." loading="lazy"><div class="screenshot-caption">On the Active unit, run tcpdump -i ge1 host &lt;YouTube IP&gt; and tcpdump -i ge2 host &lt;YouTube IP&gt;. Both show 0 packets.</div></div>
+<ul class="step-list">
+<li>Run the PBR-NAT-RULES command from Task 8.4 again. The <strong>pkts</strong> values have not changed. Stop the YouTube ping.</li>
+</ul>
+<div class="callout callout-why"><p><strong>Why:</strong> YouTube does not match the rule, so it is neither steered to the WAN nor translated to the WAN VIP: it still goes through the ZIA tunnel, as you saw in Lab 5. The partner’s allow-list therefore covers the SaaS traffic you chose, and nothing else.</p></div>
         </div>
       </div>
 
@@ -418,7 +433,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text"><code>show …</code>/<code>run …</code>/<code>config …</code> belong in the <strong>Appliance Admin Console</strong>; Linux tools (<code>ip</code>, <code>tcpdump</code>, <code>docker</code>, <code>iptables</code>) belong in the <strong>Console tab</strong>. Both gateways showing MASTER means VRRP split-brain — check ge4.</div>
+          <div class="mental-note-block-text"><strong>Override NAT</strong> works per forwarding rule, and only for <code>LAN/WAN</code> forwarding. One <strong>WAN VIP per link</strong>: <code>10.120.1.10</code> (ge1) and <code>10.130.1.10</code> (ge2). Clear the <strong>Next Hop IP</strong> fields, keep both interfaces. Prove it with <code>tcpdump</code> first, then <code>PBR-NAT-RULES</code>; the counter counts <strong>new flows</strong>, not packets.</div>
         </div>
       </div>
 
@@ -427,7 +442,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div>
             <div class="tool-label">ASK A QUESTION</div>
             <textarea class="tool-textarea" id="q-lab8" placeholder="What are you unsure about?" rows="3"></textarea>
-            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab8','Lab 8: Admin Console Diagnostics')">Add Question</button></div>
+            <div class="tool-row"><button class="btn-add-q" onclick="addQuestion('lab8','Lab 8: Policy-Based NAT')">Add Question</button></div>
           </div>
           <div>
             <div class="tool-label">ADD A NOTE</div>
@@ -476,7 +491,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab8a" onchange="toggleDone(this)"><label for="chk-lab8a">All commands return the expected data on the Active unit.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab8a" onchange="toggleDone(this)"><label for="chk-lab8a">Override NAT on <span class="var var-podL">pod##</span>-SaaS-Apps-WAN is committed with SNAT type WAN VIP.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab8b" onchange="toggleDone(this)"><label for="chk-lab8b">tcpdump shows a WAN VIP as the source address of the Adobe ICMP packets.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab8c" onchange="toggleDone(this)"><label for="chk-lab8c">PBR-NAT-RULES lists the SNAT rules, and pkts goes up when you start a new Adobe ping.</label></li>
         </ul>
     </div>
     <!-- sidebar:begin refs -->
@@ -484,14 +501,18 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Tasks 8.1–8.4 · Console diagnostics</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/using-zero-trust-branch-debug-console-for-troubleshooting" target="_blank" rel="noopener noreferrer" title="The docker, show vrrp, tcpdump, iptables PBR-RULES and ip rule ls commands you run in this lab">Using the ZTB Debug Console for Troubleshooting</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/resolving-zero-trust-branch-configuration-activation-issues" target="_blank" rel="noopener noreferrer" title="A checklist for gateway and WAN problems when the console shows something wrong">Resolving Configuration and Activation Issues</a>
+          <div class="ref-group-label">Task 8.2 · WAN VIP</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-vlan" target="_blank" rel="noopener noreferrer" title="The VLAN form you open for each WAN link: zone, interface IP and default gateway">Configuring a VLAN</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 8.4 · Policy hits at the data plane</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/testing-routing-policies" target="_blank" rel="noopener noreferrer" title="Confirming that traffic really follows your Lab 5 forwarding rule">Testing Forwarding Policies</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-forwarding-policies" target="_blank" rel="noopener noreferrer" title="Policy-based routing, the feature behind the PBR-RULES counters you read">Understanding Forwarding Policies</a>
+          <div class="ref-group-label">Task 8.3 · Override NAT</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-forwarding-policies" target="_blank" rel="noopener noreferrer" title="The forwarding rule form, including the Override NAT option">Configuring Forwarding Policies</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-forwarding-policies" target="_blank" rel="noopener noreferrer" title="How a forwarding rule selects the traffic that gets the new source address">Understanding Forwarding Policies</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Tasks 8.4–8.5 · Proving it</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/testing-routing-policies" target="_blank" rel="noopener noreferrer" title="Capturing with tcpdump on the primary and secondary interfaces">Testing Forwarding Policies</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/using-zero-trust-branch-debug-console-for-troubleshooting" target="_blank" rel="noopener noreferrer" title="The gateway commands for reading iptables rules and capturing traffic">Using the ZTB Debug Console for Troubleshooting</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -500,10 +521,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="quick-ref" id="quick-ref">
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
-      <div class="qr-item"><div class="qr-term">Console tab</div><div class="qr-def">Linux shell on the gateway (Site › Troubleshooting › Console).</div></div>
-      <div class="qr-item"><div class="qr-term">ip neighbour</div><div class="qr-def">ARP table of LAN hosts the gateway has learned.</div></div>
-      <div class="qr-item"><div class="qr-term">docker ps</div><div class="qr-def">Lists ZTB service containers; all should be Up.</div></div>
-      <div class="qr-item"><div class="qr-term">PBR-RULES</div><div class="qr-def">iptables mangle chain holding PBR marks and counters.</div></div>
+      <div class="qr-item"><div class="qr-term">WAN VIP</div><div class="qr-def">Fixed address on a WAN link, shared by both gateways, used as the source for selected traffic.</div></div>
+      <div class="qr-item"><div class="qr-term">Override NAT</div><div class="qr-def">Sets the source address for one forwarding rule only.</div></div>
+      <div class="qr-item"><div class="qr-term">SNAT</div><div class="qr-def">Source NAT: rewrites the source address of a packet as it leaves.</div></div>
+      <div class="qr-item"><div class="qr-term">PBR-NAT-RULES</div><div class="qr-def">iptables chain that holds the NAT rules of your forwarding policies.</div></div>
       </div>
     </div>
   </aside>
@@ -511,13 +532,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
 <div class="page-nav">
   <a class="page-nav-btn page-nav-prev" href="lab7.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 7: Monitor the Branch</span></a>
-  <div class="page-nav-message">Outside-in diagnostics are a habit now.</div>
+  <div class="page-nav-message">One rule, one source address, proven on the wire.</div>
   <a class="page-nav-btn page-nav-next" href="lab9.html"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">Lab 9: Ransomware Kill Switch</span></a>
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
-  <span>Lab 8: Admin Console Diagnostics</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
+  <span>Lab 8: Policy-Based NAT</span>
 </footer>
 
 <script>
@@ -547,8 +568,8 @@ function applyConfig(){
 function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
-const PAGE_KEY='edu-280-lab-lab8';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const PAGE_KEY='edu-280-lab-lab8v2';
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
@@ -597,7 +618,7 @@ function buildMyWorkText(w){var NL='\r\n',rule='--------------------------------
   L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');
   w.ans.forEach(function(a){L.push('Q'+a.n+'. '+a.q,'My answer: '+ind(a.a,'           '),'');});
   return L.join(NL);}
-function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-280_'+PAGE_KEY.replace(/^edu-280-lab-lab/,'Lab')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-280_'+PAGE_KEY.replace(/^edu-280-lab-lab/,'Lab').replace(/v2$/,'')+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
 function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
 /* print: add the student's work into the page just before printing, take it out again afterwards */
 function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}

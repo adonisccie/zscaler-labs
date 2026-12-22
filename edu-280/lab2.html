@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 2: Segment East-West Traffic — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -246,21 +247,21 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <p>ZTB firewall policies work at layer 3/4 on subnets and ports; application controls happen in ZIA. By default the branch allows traffic between its VLANs, so segmentation starts here.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> Security has asked you to reduce lateral movement inside the branch. The Windows Server segment must not reach IoT devices, while a business exception allows OT devices to reach IoT at this site only.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Prove that VLANs can reach each other by default.</li>
           <li>Block Subnet10 → Subnet20 with a macrosegmentation rule and verify it with hit counts.</li>
           <li>See what the Skip action does.</li>
           <li>Override a global block with a site-level allow rule for OT → IoT.</li>
         </ul>
         <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ Subnet10 → Subnet20 times out with the Drop rule; Hit Count &gt; 0.</li><li>☐ With Skip, the ping replies again.</li><li>☐ OT1 → 10.1.20.10 replies with <span class="var var-podU">POD##</span>-Allow-OT-to-IoT; Hit Count &gt; 0.</li></ul></div>
-        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Rule not taking effect — ICMP ID reuse — close the prompt, wait up to 5 minutes, retry.</li><li>⚠ Hit Count is 0 after commit — expected; it resets on every commit.</li></ul></div>
+        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Rule not taking effect — ICMP ID reuse: close the prompt, wait up to 5 minutes, retry.</li><li>⚠ Hit Count is 0 after commit — expected; it resets on every commit.</li></ul></div>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> 30 min</div>
+          <div class="lab-meta-item"><strong>Time:</strong> 25 min</div>
           <div class="lab-meta-item"><strong>Type:</strong> Core</div>
           <div class="lab-meta-item"><strong>Before you start:</strong> Lab 1</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, Server, OT1</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -331,8 +332,8 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <li>In CloudShare open the <strong>Server</strong> VM (Subnet10), open a Command Prompt and ping the IoT and OT hosts.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab2-s01.png" alt="In CloudShare open the Server VM (Subnet10), open a Command Prompt and ping the IoT and OT hosts." loading="lazy"><div class="screenshot-caption">In CloudShare open the Server VM (Subnet10), open a Command Prompt and ping the IoT and OT hosts.</div></div>
-<div class="term-card"><div class="term-head">SERVER VM (SUBNET10) — COMMAND PROMPT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>ping 10.1.20.10 [1]</code></div><div class="term-line"><span class="term-prompt">$</span><code>ping 10.1.30.10 [2]</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Both reply: the default System-All-Networks rule allows traffic between VLANs.</div></div></div>
-<div class="screenshot-embed"><img src="screenshots/lab2-s02.png" alt="In CloudShare open the Server VM (Subnet10), open a Command Prompt and ping the IoT and OT hosts." loading="lazy"><div class="screenshot-caption">In CloudShare open the Server VM (Subnet10), open a Command Prompt and ping the IoT and OT hosts.</div></div>
+<div class="term-card"><div class="term-head">SERVER VM (SUBNET10) — COMMAND PROMPT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>ping 10.1.20.10</code></div><div class="term-line"><span class="term-prompt">$</span><code>ping 10.1.30.10</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Both reply: the default <strong>System-All-Networks</strong> rule allows traffic between VLANs.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s02.png" alt="Both hosts reply before any policy is added" loading="lazy"><div class="screenshot-caption">Both hosts reply before any policy is added</div></div>
         </div>
       </div>
 
@@ -343,7 +344,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <div class="task-purpose"><strong>Purpose:</strong> ZTB evaluates policies in a fixed order — site-specific rules, then template rules, then global rules, then system rules — and the first match wins.</div>
+          <div class="task-purpose"><strong>Purpose:</strong> ZT Branch evaluates policies in a fixed order — site-specific rules, then template rules, then global rules, then system rules — and the first match wins.</div>
 <ul class="step-list">
 <li>Review the evaluation order.</li>
 </ul>
@@ -353,37 +354,41 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab2-s04.png" alt="Go to Zero Trust Branch &gt; Deployments &gt; Sites and select your site." loading="lazy"><div class="screenshot-caption">Go to Zero Trust Branch &gt; Deployments &gt; Sites and select your site.</div></div>
 <ul class="step-list">
-<li>Open <strong>Security Policy</strong> <span class="ann">[1]</span> and click <strong>Configure</strong> <span class="ann">[2]</span>.</li>
+<li>Open <strong>Security Policy</strong> <span class="ann">[1]</span> and click the <strong>Active Rules</strong> tab or the <strong>Manage</strong> link <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s05.png" alt="Open Security Policy [1] and click Configure [2]." loading="lazy"><div class="screenshot-caption">Open Security Policy [1] and click Configure [2].</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> The highlighted System-All-Networks rule permits all traffic between VLANs — that is why your pings succeeded.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s05.png" alt="Open Security Policy and click the Active Rules tab or the Manage link." loading="lazy"><div class="screenshot-caption">Open Security Policy and click the Active Rules tab or the Manage link.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s06.png" alt="The Active Rules tab with the default System-All-Networks rule highlighted" loading="lazy"><div class="screenshot-caption">The Active Rules tab with the default System-All-Networks rule highlighted</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> The highlighted <strong>System-All-Networks</strong> rule permits all traffic between VLANs — that is why your pings succeeded.</p></div>
 <ul class="step-list">
-<li>Click <strong>Add Policy</strong>.</li>
+<li>Click <strong>Configure</strong> and then select <strong>Add Rule</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s06.png" alt="Click Add Policy." loading="lazy"><div class="screenshot-caption">Click Add Policy.</div></div>
-<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Action</strong> <span class="ann">[1]</span></td><td><strong>Drop</strong></td></tr><tr><td class="values-field"><strong>Name</strong> <span class="ann">[2]</span></td><td><strong><span class="var var-podU">POD##</span>-Block-Subnet10-to-Subnet20</strong></td></tr><tr><td class="values-field"><strong>Source zone</strong> <span class="ann">[3]</span></td><td><strong>LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Destination zone</strong> <span class="ann">[4]</span></td><td><strong>LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[5–7]</span></td><td><strong>Network &gt; Subnet/Host: 10.1.10.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Destination</strong> <span class="ann">[8–10]</span></td><td><strong>Network &gt; Subnet/Host: 10.1.20.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Ports</strong> <span class="ann">[11]</span></td><td><strong>All</strong></td></tr><tr><td class="values-field"><strong>Time Schedule Group</strong> <span class="ann">[12]</span></td><td><strong>Optional (for example Mon-Fri-8-5)</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab2-s07.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Click <strong>Add</strong> <span class="ann">[13]</span> to save the rule.</p>
+<div class="screenshot-embed"><img src="screenshots/lab2-s07.png" alt="Click Configure" loading="lazy"><div class="screenshot-caption">Click Configure</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s08.png" alt="Then click Add Rule" loading="lazy"><div class="screenshot-caption">Then click Add Rule</div></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Action</strong> <span class="ann">[1]</span></td><td><strong>Drop</strong></td></tr><tr><td class="values-field"><strong>Name</strong> <span class="ann">[2]</span></td><td><strong><span class="var var-podU">POD##</span>-Block-Subnet10-to-Subnet20</strong></td></tr><tr><td class="values-field"><strong>Source zone</strong> <span class="ann">[3]</span></td><td><strong>LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Destination zone</strong> <span class="ann">[4]</span></td><td><strong>LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[5–7]</span></td><td><strong>Network &gt; Subnet/Host: 10.1.10.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Destination</strong> <span class="ann">[8–10]</span></td><td><strong>Network &gt; Subnet/Host: 10.1.20.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Ports</strong> <span class="ann">[11]</span></td><td><strong>All</strong></td></tr><tr><td class="values-field"><strong>Time Schedule Group</strong> <span class="ann">[12]</span></td><td><strong>Optional (for example: Mon-Fri-8-5)</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s09.png" alt="Enter these values in the Add Rule form" loading="lazy"><div class="screenshot-caption">Enter these values in the Add Rule form</div></div>
+<ul class="step-list">
+<li>Click <strong>Add</strong> <span class="ann">[13]</span> to save the rule.</li>
+</ul>
 <div class="callout callout-caution"><p><strong>Caution:</strong> A committed Drop rule applies immediately to all matching traffic. Check the source and destination before you click Commit.</p></div>
 <ul class="step-list">
 <li>Click <strong>Commit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s08.png" alt="Click Commit." loading="lazy"><div class="screenshot-caption">Click Commit.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s10.png" alt="Click Commit." loading="lazy"><div class="screenshot-caption">Click Commit.</div></div>
 <ul class="step-list">
-<li>The rule’s <strong>Hit Count</strong> resets to <strong>0</strong> after the commit, so you can see new matches.</li>
+<li>The rule’s <strong>Hit Count</strong> resets to 0 after the commit, so you can see new matches.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s09.png" alt="The rule’s Hit Count resets to 0 after the commit, so you can see new matches." loading="lazy"><div class="screenshot-caption">The rule’s Hit Count resets to 0 after the commit, so you can see new matches.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s11.png" alt="The rule’s Hit Count resets to 0 after the commit, so you can see new matches." loading="lazy"><div class="screenshot-caption">The rule’s Hit Count resets to 0 after the commit, so you can see new matches.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Policy changes in Configure mode are only staged. Commit pushes the complete policy set to both gateways in one go, so you can prepare several changes and apply them together.</p></div>
 <ul class="step-list">
 <li>On the Server VM, run <code>ping 10.1.20.10</code> again.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s10.png" alt="On the Server VM, run ping 10.1.20.10 again." loading="lazy"><div class="screenshot-caption">On the Server VM, run ping 10.1.20.10 again.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s12.png" alt="On the Server VM, run ping 10.1.20.10 again." loading="lazy"><div class="screenshot-caption">On the Server VM, run ping 10.1.20.10 again.</div></div>
 <div class="callout callout-see"><p><strong>What you see:</strong> Request timed out, 100% loss: the Drop rule is matching.</p></div>
 <ul class="step-list">
-<li>Back in the policy list, the Hit Count is now <strong>1 or more</strong>.</li>
+<li>Back in the policy list, the <strong>Hit Count</strong> is now 1 or more.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s11.png" alt="Back in the policy list, the Hit Count is now 1 or more." loading="lazy"><div class="screenshot-caption">Back in the policy list, the Hit Count is now 1 or more.</div></div>
-<div class="callout callout-info"><p><strong>Tip:</strong> If the rule does not seem to work, Windows may be reusing the same ICMP ID for up to 5 minutes. Close the Command Prompt, wait, and test again.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s13.png" alt="Back in the policy list, the Hit Count is now 1 or more." loading="lazy"><div class="screenshot-caption">Back in the policy list, the Hit Count is now 1 or more.</div></div>
+<div class="callout callout-tip"><p><strong>Tip:</strong> If the rule does not seem to work, Windows may be reusing the same ICMP ID for up to 5 minutes. Close the Command Prompt, wait, and test again.</p></div>
         </div>
       </div>
 
@@ -398,23 +403,23 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>Click <strong>Configure</strong>, then the gear icon <span class="ann">[1]</span> of your rule and <strong>Edit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s12.png" alt="Click Configure, then the gear icon [1] of your rule and Edit." loading="lazy"><div class="screenshot-caption">Click Configure, then the gear icon [1] of your rule and Edit.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s14.png" alt="Click Configure, then the gear icon of your rule and Edit." loading="lazy"><div class="screenshot-caption">Click Configure, then the gear icon of your rule and Edit.</div></div>
 <ul class="step-list">
 <li>Set <strong>Action</strong> to <strong>Skip</strong> <span class="ann">[1]</span> and click <strong>Save</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s13.png" alt="Set Action to Skip [1] and click Save [2]." loading="lazy"><div class="screenshot-caption">Set Action to Skip [1] and click Save [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s15.png" alt="Set Action to Skip and click Save." loading="lazy"><div class="screenshot-caption">Set Action to Skip and click Save.</div></div>
 <ul class="step-list">
 <li>Click <strong>Commit</strong>. The Hit Count resets to 0.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s14.png" alt="Click Commit. The Hit Count resets to 0." loading="lazy"><div class="screenshot-caption">Click Commit. The Hit Count resets to 0.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s16.png" alt="Click Commit. The Hit Count resets to 0." loading="lazy"><div class="screenshot-caption">Click Commit. The Hit Count resets to 0.</div></div>
 <ul class="step-list">
-<li><code>Ping 10.1.20.10</code> again from the Server: it replies.</li>
+<li>Run <code>ping 10.1.20.10</code> again from the Server: it replies.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s15.png" alt="Ping 10.1.20.10 again from the Server: it replies." loading="lazy"><div class="screenshot-caption">Ping 10.1.20.10 again from the Server: it replies.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s17.png" alt="Run ping 10.1.20.10 again from the Server: it replies." loading="lazy"><div class="screenshot-caption">Run ping 10.1.20.10 again from the Server: it replies.</div></div>
 <ul class="step-list">
-<li>Compare hit counts: your rule stays at <strong>0</strong>, while the default System-All-Networks rule increases.</li>
+<li>Compare hit counts: your rule stays at 0, while the default <strong>System-All-Networks</strong> rule increases.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s16.png" alt="Compare hit counts: your rule stays at 0, while the default System-All-Networks rule increases." loading="lazy"><div class="screenshot-caption">Compare hit counts: your rule stays at 0, while the default System-All-Networks rule increases.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s18.png" alt="Compare hit counts: your rule stays at 0, while the default System-All-Networks rule increases." loading="lazy"><div class="screenshot-caption">Compare hit counts: your rule stays at 0, while the default System-All-Networks rule increases.</div></div>
 <div class="callout callout-see"><p><strong>What you see:</strong> Because your rule is skipped, the next matching rule — the default allow rule — handles the traffic.</p></div>
         </div>
       </div>
@@ -430,37 +435,36 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>Open <strong>Zero Trust Branch &gt; Security &gt; Device Segmentation Policy &gt; Global Policy</strong> and find the OT → IoT block rule.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s17.png" alt="Open Zero Trust Branch &gt; Security &gt; Device Segmentation Policy &gt; Global Policy and find the OT → IoT block rule." loading="lazy"><div class="screenshot-caption">Open Zero Trust Branch &gt; Security &gt; Device Segmentation Policy &gt; Global Policy and find the OT → IoT block rule.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s19.png" alt="Open Zero Trust Branch &gt; Security &gt; Device Segmentation Policy &gt; Global Policy and find the OT → IoT block rule." loading="lazy"><div class="screenshot-caption">Open Zero Trust Branch &gt; Security &gt; Device Segmentation Policy &gt; Global Policy and find the OT → IoT block rule.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Look at the global rule before you work around it. Global rules apply to every site, so changing this rule would affect all branches; a site rule changes only yours.</p></div>
 <ul class="step-list">
 <li>From the <strong>OT1</strong> VM, run <code>ping 10.1.20.10</code>. It fails because of the global rule.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s18.png" alt="From the OT1 VM, run ping 10.1.20.10. It fails because of the global rule." loading="lazy"><div class="screenshot-caption">From the OT1 VM, run ping 10.1.20.10. It fails because of the global rule.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s20.png" alt="From the OT1 VM, run ping 10.1.20.10. It fails because of the global rule." loading="lazy"><div class="screenshot-caption">From the OT1 VM, run ping 10.1.20.10. It fails because of the global rule.</div></div>
 <ul class="step-list">
 <li>Open <strong>Site Policy</strong> <span class="ann">[1]</span> &gt; your site <span class="ann">[2]</span> and click <strong>Configure</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s19.png" alt="Open Site Policy [1] &gt; your site [2] and click Configure [3]." loading="lazy"><div class="screenshot-caption">Open Site Policy [1] &gt; your site [2] and click Configure [3].</div></div>
-<div class="callout callout-note"><p><strong>Note:</strong> The site policy list has a Show All toggle. Turn it on to display the global policies alongside your site policies, or turn it off to hide them and see only the rules for your site.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s21.png" alt="Open Site Policy &gt; your site and click Configure." loading="lazy"><div class="screenshot-caption">Open Site Policy &gt; your site and click Configure.</div></div>
+<div class="callout callout-note"><p><strong>Note:</strong> The site policy list has a <strong>Show All</strong> toggle. Turn it on to display the global policies alongside your site policies, or turn it off to see only the rules for your site.</p></div>
 <ul class="step-list">
-<li>Click <strong>Add Policy</strong>.</li>
+<li>Click <strong>Add Rule</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s20.png" alt="Click Add Policy." loading="lazy"><div class="screenshot-caption">Click Add Policy.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s22.png" alt="Click Add Rule." loading="lazy"><div class="screenshot-caption">Click Add Rule.</div></div>
 <div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Action</strong> <span class="ann">[1]</span></td><td><strong>Accept</strong></td></tr><tr><td class="values-field"><strong>Name</strong> <span class="ann">[2]</span></td><td><strong><span class="var var-podU">POD##</span>-Allow-OT-to-IoT</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[3–5]</span></td><td><strong>Subnet/Host 10.1.30.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Destination</strong> <span class="ann">[6–8]</span></td><td><strong>Subnet/Host 10.1.20.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Ports</strong> <span class="ann">[9]</span></td><td><strong>All</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab2-s21.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Click <strong>Add</strong> <span class="ann">[10]</span>.</p>
+<div class="screenshot-embed"><img src="screenshots/lab2-s23.png" alt="Enter these values in the Add Rule form" loading="lazy"><div class="screenshot-caption">Enter these values in the Add Rule form</div></div>
 <ul class="step-list">
-<li>Click <strong>Commit</strong>.</li>
+<li>Click <strong>Add</strong> <span class="ann">[10]</span>, then click <strong>Commit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s22.png" alt="Click Commit." loading="lazy"><div class="screenshot-caption">Click Commit.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s24.png" alt="Click Add, then click Commit." loading="lazy"><div class="screenshot-caption">Click Add, then click Commit.</div></div>
 <ul class="step-list">
-<li>From OT1, ping 10.1.20.10 again: replies start within a few seconds.</li>
+<li>From OT1, ping <code>10.1.20.10</code> again: replies start within a few seconds.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s23.png" alt="From OT1, ping 10.1.20.10 again: replies start within a few seconds." loading="lazy"><div class="screenshot-caption">From OT1, ping 10.1.20.10 again: replies start within a few seconds.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s25.png" alt="From OT1, ping 10.1.20.10 again: replies start within a few seconds." loading="lazy"><div class="screenshot-caption">From OT1, ping 10.1.20.10 again: replies start within a few seconds.</div></div>
 <div class="callout callout-see"><p><strong>What you see:</strong> Site rules are evaluated before global rules, so your Accept rule wins for this site only.</p></div>
 <ul class="step-list">
-<li>The rule’s Hit Count is now 1 or more.</li>
+<li>The rule’s <strong>Hit Count</strong> is now 1 or more.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab2-s24.png" alt="The rule’s Hit Count is now 1 or more." loading="lazy"><div class="screenshot-caption">The rule’s Hit Count is now 1 or more.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab2-s26.png" alt="The rule’s Hit Count is now 1 or more." loading="lazy"><div class="screenshot-caption">The rule’s Hit Count is now 1 or more.</div></div>
         </div>
       </div>
 
@@ -531,7 +535,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="ref-group">
           <div class="ref-group-label">Tasks 2.1–2.2 · Security policy</div>
           <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-security-policies" target="_blank" rel="noopener noreferrer" title="The evaluation order: site policies are checked first, then template policies; the first match stops evaluation">Understanding Security Policies</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-security-policies" target="_blank" rel="noopener noreferrer" title="The Add Policy form and its actions: Accept, Reject, Drop and Skip">Configuring Security Policies</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-security-policies" target="_blank" rel="noopener noreferrer" title="The security rule form and its actions: Accept, Reject, Drop and Skip">Configuring Security Policies</a>
         </div>
         <div class="ref-group">
           <div class="ref-group-label">Tasks 2.3–2.4 · Skip, global and site rules</div>
@@ -561,7 +565,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 2: Segment East-West Traffic</span>
 </footer>
 
@@ -593,7 +597,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab2';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
