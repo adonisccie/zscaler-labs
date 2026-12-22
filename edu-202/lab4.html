@@ -7,10 +7,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 4: ZPA Privileged Remote Access — EDU-202</title>
+<title>Lab 4: ZIA Zero Trust Browser — EDU-202</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}
 .task-collapsible{border:1px solid #dde1e7;border-radius:10px;margin-bottom:14px;overflow:hidden;}
 .task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:#f7f8fa;border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
@@ -37,7 +37,7 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
 </style>
 <style id="export-css">
-/* EXPORT MY WORK: download the student's questions and notes, or print the whole lab with them */
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
 .export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
 .export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
 .export-bar-hint{font-size:11px;color:var(--text-muted);}
@@ -64,6 +64,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .pr-task{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin:10px 0 2px;}
 .pr-list{padding-left:22px;margin:4px 0 10px;}
 .pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer{margin:8px 0 4px;padding:8px 12px;border-left:3px solid var(--blue);background:#fff;}
+.pr-answer-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.pr-answer-text{font-size:13px;line-height:1.6;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer.empty .pr-answer-text{font-style:italic;color:var(--text-muted);}
 .pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
 .pr-ref-group{margin:8px 0 10px;}
 .pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
@@ -74,32 +78,36 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   @page{size:A4;margin:14mm 14mm 16mm;}
   html,body{background:#fff!important;}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact;opacity:1!important;}
-  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
+  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
   .pr-only{display:block;}
   main{display:block;max-width:none;margin:0;padding:0;}
   .section-block{margin-bottom:0;}
   .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge,.pr-task{break-after:avoid;}
-  .task-collapsible{overflow:visible;}
+  .task-collapsible,.socratic-block{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
   .task-collapsible-header{cursor:default;}
   .task-collapsible-body{display:block!important;}
-  .screenshot-embed,.callout,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed,.callout,.mental-note-block,.pr-answer,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
   .screenshot-embed img{max-height:270px!important;cursor:default;}
   .lab-hero img{max-height:200px;width:auto!important;margin:0 auto;}
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
 <header>
   <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › <a href="index.html">EDU-202</a> › Lab 4</div>
   <div class="header-top">
-    <span class="eyebrow-chip">LAB 4 · ZPA</span>
+    <span class="eyebrow-chip">LAB 4 · ZIA</span>
     <div class="header-dot"></div>
   </div>
-  <h1>ZPA Privileged <em>Remote Access</em></h1>
+  <h1>ZIA Zero Trust <em>Browser</em></h1>
   <div class="motivation-banner">
-    <p>Privileged Remote Access (PRA) gives contractors and third-party vendors a browser-based RDP or SSH session to internal servers: no VPN, no Zscaler Client Connector, and no credentials revealed to the user. In this lab you build the full PRA stack (application segments, a privileged portal, consoles, credentials and two policies), then verify live sessions in the admin portal.</p>
+    <p>Some websites are useful but risky. Instead of allowing or blocking them, Zero Trust Browser opens them in a remote browser in the cloud, so users can view the page while downloads, uploads, copy and paste stay under your control. In this lab you isolate social networking sites, then let LinkedIn through as an exception.</p>
   </div>
 </header>
 
@@ -129,11 +137,11 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </div>
 <div class="export-bar">
   <span class="export-bar-label">EXPORT MY WORK</span>
-  <span class="export-bar-hint">Download the questions and notes you saved on this lab's tasks, or print the whole lab with them included</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
   <div class="export-bar-actions">
-    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions and notes from every task on this lab as a text file">&#10515; Download .txt</button>
-    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
-    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions and notes you saved on this lab">&#128465; Clear my work</button>
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers from this lab as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions, notes and Think First answers. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
   </div>
   <div class="export-confirm" id="export-confirm" role="alert" hidden>
     <span class="export-confirm-text" id="export-confirm-text"></span>
@@ -146,144 +154,186 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   <div class="content-col">
 
     <div class="section-block" id="section-lab4">
-      <h2>Lab 4: ZPA Privileged Remote Access</h2>
+      <h2>Lab 4: ZIA Zero Trust Browser</h2>
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 4</div>
-        <p><strong>Scenario:</strong> You are an IT engineer tasked with enabling secure, time-limited access for third-party vendor support to troubleshoot critical Microsoft Windows and Linux servers in your organisation. These servers are inside the corporate environment and are reachable only through the Zero Trust Exchange. The organisation requires a solution that avoids VPNs and does not require external users to install Zscaler Client Connector, so access is secure and limited strictly to authorised personnel.</p>
+        <p><strong>Scenario:</strong> Your organisation needs to let users access social networking sites while reducing the risk from downloads, uploads and data exfiltration. You configure Zero Trust Browser (Browser Isolation) so that sites open in an isolated session and users can view content without being able to copy, paste or transfer files. You also validate how isolation behaves when it is applied through URL Filtering and Cloud App Control policies.</p>
         <ul style="margin-top:10px;">
-          <li>Configure a Privileged Portal and Privileged Consoles to enable clientless, browser-based access to a Linux server over SSH and a Windows server over RDP, without Client Connector or browser plugins.</li>
-          <li>Configure privileged application segments that restrict access to only the target Windows and Linux systems.</li>
-          <li>Provision privileged policies that assign access rights to specific users.</li>
-          <li>Configure Privileged Credentials so users connect with predefined credentials instead of their own.</li>
-          <li>Validate privileged remote access by opening SSH and RDP sessions through the browser-based PRA portal.</li>
+          <li>Create an Isolation Profile that allows view-only access (no download, upload, copy or paste).</li>
+          <li>Configure a URL Filtering rule that isolates selected Social Networking URL categories.</li>
+          <li>Create a Cloud App Control policy that lets LinkedIn bypass isolation while other social networking sites remain isolated.</li>
+          <li>Verify isolation by testing social networking sites such as x.com, instagram.com, linkedin.com and facebook.com.</li>
         </ul>
         <figure class="lab-hero">
-          <img src="images/lab4-hero.png" alt="Lab 4 — ZPA Privileged Remote Access" loading="lazy">
+          <img src="images/lab4-hero.png" alt="Lab 4 — ZIA Zero Trust Browser" loading="lazy">
         </figure>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> ~50 minutes</div>
-          <div class="lab-meta-item"><strong>Service:</strong> Zscaler Private Access (ZPA) — PRA</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
+          <div class="lab-meta-item"><strong>Service:</strong> Zscaler Internet Access (ZIA) — Browser Isolation</div>
+          <div class="lab-meta-item"><strong>Client Connector:</strong> must be <strong>signed in</strong> as <code>student@</code> on Corp Client PC 1</div>
         </div>
+      </div>
+
+      <div class="socratic-block" id="soc-lab4">
+        <div class="socratic-header" role="button" tabindex="0" aria-expanded="false">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · BROWSER ISOLATION FOR THE INTERNET</span>
+        </div>
+        <p class="socratic-insight">Isolation opens a website in a remote browser in the cloud, so the page runs there and not on the user's computer. Before you configure it, think about the risk it removes and how ZIA decides which sites to isolate.</p>
+        <ul class="socratic-questions">
+          <li>Isolation runs the website in a remote browser instead of on the user's computer. Which attacks does that stop, and what does it cost the user?
+            <div class="answer-area" data-section="lab4-q1">
+              <textarea class="answer-textarea" aria-label="My answer to question 1" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">The page's own code runs in the cloud browser, so <strong>drive-by downloads, malicious scripts and browser exploits</strong> have no direct path to the endpoint. The profile can also stop copy, paste and file transfer, which reduces data loss. The cost is experience: there is an extra hop, and very interactive sites can feel slower. That is why isolation suits <em>risky but useful</em> sites, not all web traffic. It is not a cure for everything either: a user can still be tricked into typing a password into a fake page.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>The profile leaves <em>Original URL</em> enabled. What problem does that setting solve, and how can you still tell that a page is isolated?
+            <div class="answer-area" data-section="lab4-q2">
+              <textarea class="answer-textarea" aria-label="My answer to question 2" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Without it, users see a long isolation address instead of the site they asked for. That is confusing, and it teaches people to trust strange URLs. With <strong>Original URL</strong> on, the browser bar is meant to show the real site address. You can still recognise isolation by the banner when the page opens and by the <strong>watermark</strong> you enable in this lab. If you see an address containing <code>isolation.zscaler.com</code>, as in the guide's screenshots, that also proves the page is isolated.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>The URL Filtering rule says <em>Isolate</em>, not <em>Allow</em> or <em>Block</em>. When is Isolate the better choice?
+            <div class="answer-area" data-section="lab4-q3">
+              <textarea class="answer-textarea" aria-label="My answer to question 3" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Block is simple, but it stops people who have a good reason to visit, and it pushes them to look for a way around. Allow gives full access and full risk. <strong>Isolate</strong> is the middle path: the user can see the site, while the profile controls what can move between the site and the device. In this lab, staff can view social networks but cannot take files or text in or out.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Your URL Filtering rule isolates all social networking sites. You then add a Cloud App Control rule that allows LinkedIn. Which one wins for LinkedIn, and why?
+            <div class="answer-area" data-section="lab4-q4">
+              <textarea class="answer-textarea" aria-label="My answer to question 4" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q4 — MODEL ANSWER</div>
+                  <div class="model-answer-text"><strong>Cloud App Control wins.</strong> ZIA checks it before URL Filtering, and when it explicitly allows an app, the service skips URL Filtering by default. So LinkedIn opens normally, and never reaches your Isolate rule. The other sites have no Cloud App Control rule, so URL Filtering still isolates them. This changes if you turn on <em>Cascade to URL Filtering</em>: then both policies apply, and LinkedIn would be isolated again.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
 
       <!-- Task 4.1 -->
       <div class="task-collapsible open" id="task-4-1">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 4.1</span>
-          <span class="task-collapsible-title">Creating Application Segments</span>
+          <span class="task-collapsible-title">Build Isolation Profile</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">The lab uses two application segments: one for the Windows VM and one for the Linux VM. First you create the segment for the Windows VM, <strong>Corp Win Svr 2025</strong>.</p>
+            <p style="margin-bottom:12px;">In this task, you build an Isolation Profile that defines what users can do in an isolated session. They can view and interact with content, but cannot download, upload, copy or paste it.</p>
             <ol class="step-list">
-              <li><strong>Go to the Application Segments page.</strong> In the Experience Center home page, type <code>Application Segments</code> in the Search menu and select the matching option (Private Access &gt; Private Applications).</li>
-              <li><strong>Add an application segment.</strong> Select <strong>Add Application Segment</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab4/lab4-p067-a.png" alt="Defined Application Segments page with Add Application Segment highlighted" loading="lazy">
-                  <div class="screenshot-caption">Select <strong>Add Application Segment</strong>.</div>
-                </div>
-              </li>
-              <li><strong>Configure the application segment</strong> with the following values:
+              <li><strong>Go to the isolation profiles page.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Name: <code>PRA_RDP1_win Svr</code></li>
-                  <li>Applications: <code>10.0.0.1</code> (IP address of the Win Svr)</li>
-                  <li>Access Type: <strong>Privileged Remote Access</strong></li>
-                  <li>Protocol: <strong>RDP</strong></li>
-                  <li>Port: <code>3389</code></li>
-                  <li>Connection Security: <strong>Any</strong>
+                  <li>In the Experience Center home page, type <code>Isolation Profile &amp; Banner</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Browser Isolation Internet Access).</li>
+                </ol>
+              </li>
+              <li><strong>Add an isolation profile.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Select <strong>Add Isolation Profile</strong>.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p068-a.png" alt="Add Application Segment form with the name PRA_RDP1_win Svr highlighted" loading="lazy">
-                      <div class="screenshot-caption">Name the segment <code>PRA_RDP1_win Svr</code>.</div>
-                    </div>
-                  </li>
-                  <li>Under <strong>Client Connector Access</strong>: Default Port Ranges <strong>RDP (3389)</strong>; UDP Port Ranges <code>3389</code>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p069-a.png" alt="Application 10.0.0.1 with Privileged Remote Access, RDP protocol, port 3389 and Client Connector Access settings highlighted" loading="lazy">
-                      <div class="screenshot-caption">10.0.0.1 as a Privileged Remote Access app over RDP 3389.</div>
-                    </div>
-                  </li>
-                  <li>Under <strong>Common Configuration</strong>, keep everything as it is.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p070-a.png" alt="Common Configuration section left at defaults with Next highlighted" loading="lazy">
-                      <div class="screenshot-caption">Leave Common Configuration at the defaults.</div>
-                    </div>
-                  </li>
-                  <li>Select <strong>Next</strong>.</li>
-                  <li>Select the segment group: Name <code>CorpApps</code>.</li>
-                  <li>Select the server group: Name <code>CorpServers</code>, then select <strong>Next</strong>.</li>
-                  <li>Review and save the configuration.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p071-a.png" alt="Review step showing the PRA_RDP1_win Svr segment, CorpApps segment group, CorpServers server group and OnPrem connector group" loading="lazy">
-                      <div class="screenshot-caption">Review: PRA_RDP1_win Svr → CorpApps → CorpServers → OnPrem.</div>
+                      <img src="screenshots/lab4/lab4-p067-a.png" alt="Browser Isolation page with the Isolation Profiles tab and the Add Isolation Profile button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Isolation Profiles tab: select <strong>Add Isolation Profile</strong>.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li>Verify the settings and select <strong>Save</strong>.</li>
-              <li><strong>Create the access policy rule for the PRA application segments.</strong>
+              <li><strong>Configure General Information.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Open the Access Policy editor in one of these ways:
-                    <ul class="sub-steps">
-                      <li>In the Add Application Segment window, select <strong>Edit Policy</strong>.</li>
-                      <li>Type <code>Access Policy</code> in the Search menu and select the matching option.</li>
-                    </ul>
+                  <li>Name: <code>Isolate_Social networking</code></li>
+                  <li>Description: <code>Isolate Social Networking Sites to view only</code></li>
+                  <li>Leave all other settings at their default values, then select <strong>Next</strong>.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p072-a.png" alt="Policies step of the wizard with Edit Policy highlighted" loading="lazy">
-                      <div class="screenshot-caption">Edit Policy jumps to the Access Policy page.</div>
-                    </div>
-                  </li>
-                  <li>Select <strong>Add Rule</strong>.</li>
-                  <li>Configure the following settings:
-                    <ul class="sub-steps">
-                      <li>Rule Action: <strong>Allow Access</strong></li>
-                      <li>Rule Name: <code>PRA_Allow_Access</code></li>
-                      <li>App Connector Selection Method: <strong>All App Connector Groups</strong></li>
-                    </ul>
-                  </li>
-                  <li>Define the criteria: select <strong>Applications</strong> and choose the <strong>PRA_RDP1_win Svr</strong> application segment.</li>
-                  <li>Select <strong>Add Rule</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p073-a.png" alt="Access Policy Add Rule page with the PRA_RDP1_win Svr segment, Action Allow Access, Rule Name PRA_Allow_Access, All App Connector groups and Add Rule highlighted" loading="lazy">
-                      <div class="screenshot-caption">Rule <code>PRA_Allow_Access</code>: Allow Access to PRA_RDP1_win Svr through all App Connector groups.</div>
+                      <img src="screenshots/lab4/lab4-p068-a.png" alt="General Information step with the name Isolate_Social networking, Turbo Mode enabled, the description, and the Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">General Information: name and description.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li><strong>Create an application segment for the Corp Log Streaming Connector VM.</strong>
-                <div class="callout callout-note">
-                  <p><strong>Note:</strong> Repeat the same process to create another application segment, this time for the VM Corp Log Streaming Connector (<code>10.0.0.20</code>).</p>
-                </div>
+              <li><strong>Review Company Settings.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Add Application Segment</strong> and configure it with these values:
-                    <ul class="sub-steps">
-                      <li>Name: <code>PRA_SSH2_Log_Streaming_Connector_PC</code></li>
-                      <li>Applications: <code>10.0.0.20</code> (IP address of the Corp Log Streaming Connector)</li>
-                      <li>Access Type: <strong>Privileged Remote Access</strong></li>
-                      <li>Protocol: <strong>SSH</strong></li>
-                      <li>Port: <code>22</code></li>
-                    </ul>
-                  </li>
-                  <li>Under <strong>Client Connector Access</strong>: Default Port Ranges <strong>SSH (22)</strong>.</li>
-                  <li>Under <strong>Common Configuration</strong>, keep everything as it is.</li>
-                  <li>Select <strong>Next</strong>.</li>
-                  <li>Select the segment group <code>CorpApps</code>, then select <strong>Next</strong>.</li>
-                  <li>Select the server group <code>CorpServers</code>, then select <strong>Next</strong>.</li>
-                  <li>Review the configuration.</li>
-                  <li>Verify the settings and select <strong>Save</strong>.</li>
-                  <li>Edit the access policy <code>PRA_Allow_Access</code>: in its criteria, add the application segment <strong>PRA_SSH2_Log_Streaming_Connector_PC</strong>.</li>
-                  <li>Select <strong>Save</strong>.
+                  <li>Leave all settings at their default values, then select <strong>Next</strong>.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p075-a.png" alt="Access Policy Edit Rule page for PRA_Allow_Access with both PRA application segments selected and the Save button highlighted" loading="lazy">
-                      <div class="screenshot-caption"><code>PRA_Allow_Access</code> now covers both PRA segments.</div>
+                      <img src="screenshots/lab4/lab4-p069-a.png" alt="Company Settings step with the recommended PAC file URL and default values, Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Company Settings: defaults.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Review Security.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Leave all settings at their default values. Before you continue, scroll to the top of the tab and check that the <strong>copy and paste</strong> and <strong>file transfer</strong> settings are all <strong>Disabled</strong>. They are what makes this profile view-only.</li>
+                  <li>Select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p070-a.png" alt="Lower part of the Security step: viewing Office files disabled, Original URL enabled, microphone and camera, application deep linking and Votiro CDR disabled, Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Lower part of the Security tab: Original URL is enabled and the rest is disabled. The copy, paste and file transfer settings are further up.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Configure Regions.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In <strong>Isolation Regions</strong>, select any two regions close to you. Then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p071-a.png" alt="Regions step with Hyderabad and Mumbai selected as isolation regions and the Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">The example uses Hyderabad and Mumbai. Choose the two regions nearest to <em>you</em>.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Configure the isolation experience and save.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Enable <strong>Watermarking</strong>, then enable <strong>Date &amp; Timestamp</strong>.</li>
+                  <li>Leave all other settings at their default values, then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p072-a.png" alt="Experience step with Enable Watermarking and Date and Timestamp both set to Enabled and highlighted" loading="lazy">
+                      <div class="screenshot-caption">Experience: the watermark will help you recognise an isolated page.</div>
+                    </div>
+                  </li>
+                  <li>Review the isolation profile, then select <strong>Save</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p073-a.png" alt="Review step showing the isolation banner preview and watermark settings, Save button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Review, then Save.</div>
                     </div>
                   </li>
                 </ol>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t5-1">
+          <div class="section-qa" data-section="t4-1">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 4.1</span>
               <span class="section-qa-chevron">▾</span>
@@ -292,15 +342,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t5-1" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t5-1',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t5-1"></div>
+                  <textarea class="section-qa-textarea" id="sq-t4-1" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t4-1',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t4-1"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t5-1" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t5-1',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t5-1"></div>
+                  <textarea class="section-qa-textarea" id="sn-t4-1" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t4-1',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t4-1"></div>
                 </div>
               </div>
             </div>
@@ -312,36 +362,93 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="task-collapsible open" id="task-4-2">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 4.2</span>
-          <span class="task-collapsible-title">Creating the Portal</span>
+          <span class="task-collapsible-title">Implement Isolation Policy</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create a Privileged Remote Access portal that third-party users and internal users can use to reach the systems you configured.</p>
+            <p style="margin-bottom:12px;">In this task, you add a URL Filtering rule that sends users to Browser Isolation when they open sites in selected URL categories. Then you test what the user sees.</p>
             <ol class="step-list">
-              <li>In the Experience Center home page, type <code>Privileged Portals</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Clientless Portal).
+              <li><strong>Add a URL Filtering rule.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Add</strong>.</li>
-                  <li>Configure the following values:
+                  <li>Type <code>URL Filtering</code> in the Search menu and select the matching option (Internet Access &gt; Policy).</li>
+                  <li>On the URL Filtering Policy page, select <strong>Add Rule</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p074-a.png" alt="URL Filtering Policy page with the Add Rule button highlighted and one existing rule named Risky URL Categories" loading="lazy">
+                      <div class="screenshot-caption">URL Filtering Policy: select <strong>Add Rule</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Configure the rule.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>On the right, under <strong>Actions</strong> and <strong>URL Filtering Rule</strong>, set:
                     <ul class="sub-steps">
-                      <li>Name: <code>Privileged_Portal</code></li>
-                      <li>Certificate Type: <strong>Managed</strong></li>
-                      <li>Portal URL: <code>praportal</code></li>
-                      <li>Domain Suffix: select any one from the drop-down menu</li>
-                      <li>User Portal for Portal Links: <strong>None</strong></li>
+                      <li>Web Traffic: <strong>Isolate</strong></li>
+                      <li>Isolation Profile: <code>Isolate_Social networking</code></li>
+                      <li>Rule Name: <code>Outbound_Social site</code></li>
+                      <li>Rule Order: <strong>1</strong></li>
+                      <li>Rule Status: <strong>Enabled</strong></li>
+                    </ul>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p075-a.png" alt="Add Rule page with Web Traffic Isolate, the isolation profile, the rule name Outbound_Social site, rule order 1 and status Enabled highlighted" loading="lazy">
+                      <div class="screenshot-caption">Right side: action, profile, name, order and status. Do not select Save yet.</div>
+                    </div>
+                  </li>
+                  <li>On the left, under <strong>Criteria</strong>, set:
+                    <ul class="sub-steps">
+                      <li>URL Categories: <strong>Social Networking</strong>, <strong>Social Networking Adult</strong></li>
+                      <li>Protocols: <strong>HTTP</strong>, <strong>HTTPS</strong></li>
+                      <li>User Agent: <strong>Chrome</strong>, <strong>Firefox</strong>, <strong>Microsoft Edge</strong>, <strong>Microsoft Internet Explorer</strong>, <strong>Safari</strong></li>
+                    </ul>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p076-a.png" alt="Add Rule criteria with the two Social Networking URL categories, HTTP and HTTPS protocols and five browsers as user agents highlighted" loading="lazy">
+                      <div class="screenshot-caption">Left side: which sites, protocols and browsers the rule applies to.</div>
+                    </div>
+                  </li>
+                  <li>Select <strong>Save</strong>.</li>
+                </ol>
+              </li>
+              <li><strong>Activate the changes.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Select the <strong>Activation</strong> icon at the top right, then select <strong>Activate</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p077-a.png" alt="Activation menu open at the top right with the Activate button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Activation menu. The rule list behind it comes from an earlier version of the lab: your rule is named <code>Outbound_Social site</code> and its action must be <strong>Isolate</strong>, not Disabled.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Test isolation for social networking sites.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>On Corp Client PC 1, open Zscaler Client Connector and check that you are signed in.</li>
+                  <li>Open an <strong>Incognito</strong> window and visit each of these sites:
+                    <ul class="sub-steps">
+                      <li><code>x.com</code></li>
+                      <li><code>instagram.com</code></li>
+                      <li><code>linkedin.com</code></li>
+                      <li><code>facebook.com</code></li>
                     </ul>
                   </li>
-                  <li>Select <strong>Save</strong>.
+                  <li>Verify that each site opens in an isolated session. Look for the date and time <strong>watermark</strong>. If you cannot see it, check the address bar for an <code>isolation.zscaler.com</code> address.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p077-a.png" alt="Add Portal dialog with Name Privileged_Portal, Status Enabled, Certificate Type Managed, Portal URL praportal with a domain suffix, and the Save button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Portal <code>Privileged_Portal</code> with a Managed certificate and the <code>praportal</code> URL.</div>
+                      <img src="screenshots/lab4/lab4-p077-b.png" alt="LinkedIn opened in isolation with a date and time watermark and an isolation.zscaler.com address" loading="lazy">
+                      <div class="screenshot-caption">LinkedIn is isolated: note the watermark and the isolation address.</div>
+                    </div>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p078-a.png" alt="Instagram opened in isolation with a watermark" loading="lazy">
+                      <div class="screenshot-caption">Instagram is isolated.</div>
+                    </div>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p078-b.png" alt="X opened in isolation with a watermark" loading="lazy">
+                      <div class="screenshot-caption">X is isolated.</div>
                     </div>
                   </li>
                 </ol>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t5-2">
+          <div class="section-qa" data-section="t4-2">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 4.2</span>
               <span class="section-qa-chevron">▾</span>
@@ -350,15 +457,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t5-2" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t5-2',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t5-2"></div>
+                  <textarea class="section-qa-textarea" id="sq-t4-2" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t4-2',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t4-2"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t5-2" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t5-2',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t5-2"></div>
+                  <textarea class="section-qa-textarea" id="sn-t4-2" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t4-2',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t4-2"></div>
                 </div>
               </div>
             </div>
@@ -370,56 +477,87 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="task-collapsible open" id="task-4-3">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 4.3</span>
-          <span class="task-collapsible-title">Creating the Consoles</span>
+          <span class="task-collapsible-title">Add Cloud App Control Policies</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create the consoles that appear on the portal. Consoles represent the devices that users can access.</p>
+            <p style="margin-bottom:12px;">In this task, you create a Cloud App Control rule that allows LinkedIn, while URL Filtering continues to isolate the other social networking sites. Then you activate the change and check both results.</p>
             <ol class="step-list">
-              <li>In the Experience Center home page, type <code>Privileged Consoles</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Privileged Remote Access). Select <strong>Add</strong>.</li>
-              <li>Configure the consoles with the following values:
+              <li><strong>Go to the Cloud App Control policy.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Privileged Remote Access Portal: <code>Privileged_Portal</code></li>
-                  <li>Privileged Remote Access Applications: select both application segments created in Task 4.1.</li>
-                  <li>Select <strong>Next</strong>.
+                  <li>Type <code>Cloud App Control</code> in the Search menu and select <strong>SaaS/Cloud App Policy</strong> (Data Security &gt; Inline CASB &gt; Configuration). The search result shows its earlier name, Cloud App Control Policy.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p078-a.png" alt="Add Console dialog on the Console Type step with portal Privileged_Portal and applications 10.0.0.1:3389 and 10.0.0.20:22 selected" loading="lazy">
-                      <div class="screenshot-caption">Pick the portal and both PRA applications (10.0.0.1:3389 and 10.0.0.20:22).</div>
+                      <img src="screenshots/lab4/lab4-p079-a.png" alt="Search menu with cloud app control typed and the result SaaS/Cloud App Policy highlighted" loading="lazy">
+                      <div class="screenshot-caption">Pick <strong>SaaS/Cloud App Policy</strong>, not URL Filtering.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li>On the <strong>Consoles</strong> tab, verify that the details for each application are correct:
+              <li><strong>Add a Social Networking rule.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Protocol: <strong>SSH</strong> or <strong>RDP</strong></li>
-                  <li>Port: <code>22</code> or <code>3389</code></li>
-                  <li>Connection Security for RDP: as set on the segment (the screenshots show <strong>Any</strong>)</li>
-                  <li>Select <strong>Next</strong>.
+                  <li>In the list of application categories, select <strong>Social Networking</strong>.</li>
+                  <li>Select <strong>Add Rule</strong>.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p079-a.png" alt="Consoles step showing the Windows console with RDP, domain 10.0.0.1, port 3389 and connection security Any" loading="lazy">
-                      <div class="screenshot-caption">Windows console: RDP to 10.0.0.1:3389.</div>
-                    </div>
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p080-a.png" alt="Consoles step showing the Linux console with SSH, domain 10.0.0.20 and port 22, and the Next button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Linux console: SSH to 10.0.0.20:22.</div>
+                      <img src="screenshots/lab4/lab4-p080-a.png" alt="Cloud App Control Policy page with the Social Networking category highlighted and the Add Rule button" loading="lazy">
+                      <div class="screenshot-caption">Social Networking category, then <strong>Add Rule</strong>.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li>Review the details and select <strong>Save</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab4/lab4-p081-a.png" alt="Add Console Review step listing the Windows RDP and Linux SSH consoles on Privileged_Portal with the Save button highlighted" loading="lazy">
-                  <div class="screenshot-caption">Review both consoles, then select Save.</div>
-                </div>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab4/lab4-p082-a.png" alt="Privileged Consoles list showing Linux SSH 10.0.0.20 port 22 and Windows RDP 10.0.0.1 port 3389, both enabled" loading="lazy">
-                  <div class="screenshot-caption">The Linux and Windows consoles are listed and enabled.</div>
-                </div>
+              <li><strong>Configure the rule.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Under <strong>Criteria</strong>, set Cloud Applications: <strong>LinkedIn</strong></li>
+                  <li>Under <strong>Actions</strong>, set Viewing: <strong>Allow</strong>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p081-a.png" alt="Add Rule page with LinkedIn as the cloud application and the Viewing action set to Allow highlighted" loading="lazy">
+                      <div class="screenshot-caption">Actions: Viewing is set to <strong>Allow</strong>.</div>
+                    </div>
+                  </li>
+                  <li>Scroll down and set Rule Name: <code>allow-outbound-linkedin-any</code></li>
+                  <li>Rule Order: <strong>1</strong></li>
+                  <li>Leave <strong>Cascade to URL Filtering</strong> switched off, then select <strong>Save</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p082-a.png" alt="Lower part of the Add Rule page: Cascade to URL Filtering off, rule name allow-outbound-linkedin-any, rule order 1, status Enabled and the Save button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Details: name, order and status. <em>Cascade to URL Filtering</em> stays off.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Activate the changes.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Select the <strong>Activation</strong> icon at the top right, then select <strong>Activate</strong>.</li>
+                </ol>
+              </li>
+              <li><strong>Verify the behaviour.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In a new Incognito window, open the other social networking sites and confirm that they still open in isolation.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p083-a.png" alt="X still opened in isolation with a watermark" loading="lazy">
+                      <div class="screenshot-caption">X is still isolated.</div>
+                    </div>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p083-b.png" alt="Instagram still opened in isolation with a watermark" loading="lazy">
+                      <div class="screenshot-caption">Instagram is still isolated.</div>
+                    </div>
+                  </li>
+                  <li>Open <code>linkedin.com</code> and confirm that it is allowed and <strong>not</strong> isolated.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab4/lab4-p083-c.png" alt="LinkedIn opened directly with the address linkedin.com and no watermark" loading="lazy">
+                      <div class="screenshot-caption">LinkedIn now opens directly: a normal address and no watermark.</div>
+                    </div>
+                  </li>
+                </ol>
               </li>
             </ol>
+            <div class="callout callout-note">
+              <p><strong>Why LinkedIn skips isolation:</strong> ZIA checks Cloud App Control before URL Filtering. When Cloud App Control explicitly allows an app, URL Filtering is skipped by default, so LinkedIn never reaches your Isolate rule. With <em>Cascade to URL Filtering</em> on, both policies would apply and LinkedIn would be isolated again.</p>
+            </div>
+            <div class="callout callout-troubleshoot">
+              <p><strong>Not the result you expected?</strong> Check that you activated the change, that Client Connector is signed in, and that you opened a new Incognito window. Policy changes can take a short time to reach your session.</p>
+            </div>
           </div>
-          <div class="section-qa" data-section="t5-3">
+          <div class="section-qa" data-section="t4-3">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 4.3</span>
               <span class="section-qa-chevron">▾</span>
@@ -428,15 +566,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t5-3" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t5-3',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t5-3"></div>
+                  <textarea class="section-qa-textarea" id="sq-t4-3" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t4-3',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t4-3"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t5-3" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t5-3',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t5-3"></div>
+                  <textarea class="section-qa-textarea" id="sn-t4-3" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t4-3',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t4-3"></div>
                 </div>
               </div>
             </div>
@@ -444,296 +582,16 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
         </div>
       </div>
 
-      <!-- Task 4.4 -->
-      <div class="task-collapsible open" id="task-4-4">
-        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
-          <span class="task-num-badge">Task 4.4</span>
-          <span class="task-collapsible-title">Creating Privileged Credentials</span>
-          <span class="task-collapsible-chevron">▾</span>
-        </div>
-        <div class="task-collapsible-body">
-          <div class="task-block">
-            <p style="margin-bottom:12px;">Privileged Credentials let third-party users or contractors sign in to a console without entering credentials. Access to the stored credentials is controlled by a Privileged Credentials policy. In this task, you create a privileged credential for each server; in the next task, you map them to the consoles users reach through <strong>Privileged_Portal</strong>.</p>
-            <ol class="step-list">
-              <li>In the Experience Center home page, type <code>Privileged Credentials</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Credentials Management).
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>Add</strong>.</li>
-                  <li>Create a privileged credential for the Windows server:
-                    <ul class="sub-steps">
-                      <li>Name: <code>PRA_windows</code></li>
-                      <li>Type: <strong>UserName-Password</strong></li>
-                      <li>User Name: <code>administrator</code></li>
-                      <li>Password: <code>Admin-123!</code></li>
-                    </ul>
-                  </li>
-                  <li>Select <strong>Save</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p084-a.png" alt="Add Privileged Credential form for PRA_windows with the Username-Password type and administrator user" loading="lazy">
-                      <div class="screenshot-caption">Credential <code>PRA_windows</code> for the Windows server.</div>
-                    </div>
-                  </li>
-                </ol>
-              </li>
-              <li>Create a privileged credential for the Linux system the same way:
-                <ul class="sub-steps">
-                  <li>Name: <code>PRA_Log_Streaming_Connector</code></li>
-                  <li>Type: <strong>UserName-Password</strong></li>
-                  <li>User Name: <code>admin</code></li>
-                  <li>Password: <code>Zscaler1!</code></li>
-                </ul>
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab4/lab4-p085-a.png" alt="Privileged Credentials list showing the Log Streaming connector credential with user admin and PRA_windows with user administrator" loading="lazy">
-                  <div class="screenshot-caption">Both credentials are listed. The screenshots spell the Linux one <em>PRA_Log_Streamming_Connector</em>; any name works if you use the same one in Task 4.5.</div>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div class="section-qa" data-section="t5-4">
-            <button class="section-qa-header" onclick="toggleSectionQA(this)">
-              <span class="section-qa-title">Questions &amp; Notes — Task 4.4</span>
-              <span class="section-qa-chevron">▾</span>
-            </button>
-            <div class="section-qa-body">
-              <div class="section-qa-grid">
-                <div>
-                  <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t5-4" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t5-4',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t5-4"></div>
-                </div>
-                <div>
-                  <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t5-4" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t5-4',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t5-4"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Task 4.5 -->
-      <div class="task-collapsible open" id="task-4-5">
-        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
-          <span class="task-num-badge">Task 4.5</span>
-          <span class="task-collapsible-title">Creating Privileged Credential Policy</span>
-          <span class="task-collapsible-chevron">▾</span>
-        </div>
-        <div class="task-collapsible-body">
-          <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create credential policies that map the privileged credentials to specific consoles.</p>
-            <ol class="step-list">
-              <li><strong>Create the credential policy for RDP.</strong>
-                <ol class="sub-steps" style="list-style:lower-roman;">
-                  <li>In the Experience Center home page, type <code>Credentials Policy</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Privileged Remote Access).</li>
-                  <li>Select <strong>Add Rule</strong> and configure these values:
-                    <ul class="sub-steps">
-                      <li>Name: <code>PRA_Credential_policy_RDP</code></li>
-                      <li>Privileged Credentials: <code>PRA_windows</code></li>
-                      <li>Criteria: Privileged Consoles › <strong>Windows</strong></li>
-                    </ul>
-                  </li>
-                </ol>
-              </li>
-              <li>Select <strong>Add Rule</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab4/lab4-p086-a.png" alt="Credentials Policy Add Rule page with Rule Name PRA_Credential_policy_RDP, Privileged Consoles Windows and Credentials PRA_windows, and the Add Rule button highlighted" loading="lazy">
-                  <div class="screenshot-caption"><code>PRA_Credential_policy_RDP</code>: Windows console → <code>PRA_windows</code>.</div>
-                </div>
-              </li>
-              <li><strong>Create the credential policy for SSH.</strong>
-                <ol class="sub-steps" style="list-style:lower-roman;">
-                  <li>Repeat the same steps for the Log Streaming Connector (Linux) console:
-                    <ul class="sub-steps">
-                      <li>Name: <code>PRA_Credential_policy_SSH</code></li>
-                      <li>Privileged Credentials: <code>PRA_Log_Streaming_Connector</code></li>
-                      <li>Criteria: Privileged Consoles › <strong>Linux</strong></li>
-                    </ul>
-                  </li>
-                  <li>Select <strong>Add Rule</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p087-a.png" alt="Credentials Policy Add Rule page with Rule Name PRA_Credential_policy_SSH, Privileged Consoles Linux and the Log Streaming connector credential, and the Add Rule button highlighted" loading="lazy">
-                      <div class="screenshot-caption"><code>PRA_Credential_policy_SSH</code>: Linux console → the Log Streaming Connector credential.</div>
-                    </div>
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p088-a.png" alt="Credentials Policy list with the RDP and SSH credential policy rules" loading="lazy">
-                      <div class="screenshot-caption">Both credential policies are in place.</div>
-                    </div>
-                  </li>
-                </ol>
-              </li>
-            </ol>
-          </div>
-          <div class="section-qa" data-section="t5-5">
-            <button class="section-qa-header" onclick="toggleSectionQA(this)">
-              <span class="section-qa-title">Questions &amp; Notes — Task 4.5</span>
-              <span class="section-qa-chevron">▾</span>
-            </button>
-            <div class="section-qa-body">
-              <div class="section-qa-grid">
-                <div>
-                  <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t5-5" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t5-5',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t5-5"></div>
-                </div>
-                <div>
-                  <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t5-5" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t5-5',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t5-5"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Task 4.6 -->
-      <div class="task-collapsible open" id="task-4-6">
-        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
-          <span class="task-num-badge">Task 4.6</span>
-          <span class="task-collapsible-title">Create Consoles Policy</span>
-          <span class="task-collapsible-chevron">▾</span>
-        </div>
-        <div class="task-collapsible-body">
-          <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create a consoles policy for your Privileged Remote Access consoles.</p>
-            <ol class="step-list">
-              <li>In the Experience Center home page, type <code>Consoles Policy</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Privileged Remote Access). Select <strong>Add Rule</strong>.</li>
-              <li>Configure the console policy:
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Name: <code>PRA_Console_Policy</code></li>
-                  <li>Under <strong>Console Configuration</strong>:
-                    <ul class="sub-steps">
-                      <li>Clipboard Copy: <strong>Enabled</strong></li>
-                      <li>Record Session: <strong>Enabled</strong></li>
-                      <li>Join Session: <strong>Enabled</strong></li>
-                      <li>Share Session: <strong>Monitor Session</strong></li>
-                    </ul>
-                  </li>
-                  <li>On the Criteria tab, select <strong>Add Criteria</strong> › <strong>Applications</strong>.</li>
-                  <li>In Application Segments, select both application segments created in Task 4.1.</li>
-                </ol>
-              </li>
-              <li>Select <strong>Add Rule</strong>.
-                <div class="screenshot-embed">
-                  <img src="screenshots/lab4/lab4-p090-a.png" alt="Consoles Policy Add Rule page with Rule Name PRA_Console_Policy, both PRA segments as criteria, and the Console Configuration settings highlighted" loading="lazy">
-                  <div class="screenshot-caption"><code>PRA_Console_Policy</code>: clipboard copy, session recording, monitor-style sharing and join enabled for both segments.</div>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div class="section-qa" data-section="t5-6">
-            <button class="section-qa-header" onclick="toggleSectionQA(this)">
-              <span class="section-qa-title">Questions &amp; Notes — Task 4.6</span>
-              <span class="section-qa-chevron">▾</span>
-            </button>
-            <div class="section-qa-body">
-              <div class="section-qa-grid">
-                <div>
-                  <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t5-6" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t5-6',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t5-6"></div>
-                </div>
-                <div>
-                  <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t5-6" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t5-6',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t5-6"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Task 4.7 -->
-      <div class="task-collapsible open" id="task-4-7">
-        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
-          <span class="task-num-badge">Task 4.7</span>
-          <span class="task-collapsible-title">Testing and Verifying</span>
-          <span class="task-collapsible-chevron">▾</span>
-        </div>
-        <div class="task-collapsible-body">
-          <div class="task-block">
-            <p style="margin-bottom:12px;">Now that you have created the PRA components (portal and consoles), test connectivity and verify the sessions in the admin portal.</p>
-            <ol class="step-list">
-              <li><strong>Log out of Zscaler Client Connector</strong> on Corp Client PC 1.</li>
-              <li><strong>Launch the privileged portal.</strong>
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>On the Corp Client PC 1 VM, sign in to the Experience Center console at <code>console.zscaler.com</code>.</li>
-                  <li>Type <code>Privileged Portal</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Clientless Portal).</li>
-                  <li>Select <strong>Launch</strong> to open the portal.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p091-a.png" alt="Privileged Portals list with the launch icon next to the Privileged_Portal URL highlighted" loading="lazy">
-                      <div class="screenshot-caption">Launch <strong>Privileged_Portal</strong> from its URL.</div>
-                    </div>
-                  </li>
-                  <li>If prompted, log in with your student tenant credentials (<code>student@<span class="var-fqdn">&lt;Student FQDN&gt;</span></code>).
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab4/lab4-p092-a.png" alt="PRA portal My Consoles page showing the Linux and Windows consoles" loading="lazy">
-                      <div class="screenshot-caption">My Consoles: Linux and Windows.</div>
-                    </div>
-                    <ol class="sub-steps" style="list-style:lower-roman;">
-                      <li>Select the Windows VM (<code>10.0.0.1</code>) on the privileged portal and log in to the Windows system.
-                        <div class="screenshot-embed">
-                          <img src="screenshots/lab4/lab4-p092-b.png" alt="Windows desktop of Corp Win Svr 2025 running inside a browser tab through the PRA portal" loading="lazy">
-                          <div class="screenshot-caption">An RDP session in the browser: the vaulted credential signs you in.</div>
-                        </div>
-                      </li>
-                      <li>Verify the session details in the portal: type <code>Live Sessions</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Privileged Remote Access), then view the active RDP session.
-                        <div class="screenshot-embed">
-                          <img src="screenshots/lab4/lab4-p093-a.png" alt="Search menu with Live Sessions typed and the result under Zero Trust Browser, Privileged Remote Access highlighted" loading="lazy">
-                          <div class="screenshot-caption">Search for <strong>Live Sessions</strong>.</div>
-                        </div>
-                        <div class="screenshot-embed">
-                          <img src="screenshots/lab4/lab4-p093-b.png" alt="Live Sessions page with the RDP counter at 1 and an active Windows RDP session under PRA_Console_Policy" loading="lazy">
-                          <div class="screenshot-caption">The active RDP session, governed by PRA_Console_Policy.</div>
-                        </div>
-                      </li>
-                      <li>In the privileged portal, select the Linux VM (<code>10.0.0.20</code>).
-                        <div class="screenshot-embed">
-                          <img src="screenshots/lab4/lab4-p094-a.png" alt="SSH terminal session to the Log Streaming Connector inside a browser tab through the PRA portal" loading="lazy">
-                          <div class="screenshot-caption">An SSH session in the browser to the Log Streaming Connector.</div>
-                        </div>
-                      </li>
-                      <li>After you log in to the Log Streaming Connector VM, verify the SSH session: open <strong>Live Sessions</strong> again and confirm that the active SSH session appears.
-                        <div class="screenshot-embed">
-                          <img src="screenshots/lab4/lab4-p095-a.png" alt="Live Sessions page with the SSH counter at 1 and an active Linux SSH session under PRA_Console_Policy" loading="lazy">
-                          <div class="screenshot-caption">The active SSH session appears in Live Sessions.</div>
-                        </div>
-                      </li>
-                    </ol>
-                  </li>
-                </ol>
-              </li>
-            </ol>
-          </div>
-          <div class="section-qa" data-section="t5-7">
-            <button class="section-qa-header" onclick="toggleSectionQA(this)">
-              <span class="section-qa-title">Questions &amp; Notes — Task 4.7</span>
-              <span class="section-qa-chevron">▾</span>
-            </button>
-            <div class="section-qa-body">
-              <div class="section-qa-grid">
-                <div>
-                  <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t5-7" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t5-7',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t5-7"></div>
-                </div>
-                <div>
-                  <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t5-7" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t5-7',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t5-7"></div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text"><ul class="mental-note-list">
+            <li><strong>Two parts:</strong> the isolation profile says <em>what users can do</em>; the URL Filtering rule says <em>which sites</em> are isolated.</li>
+            <li><strong>Order of checks:</strong> Cloud App Control comes first. An explicit allow there skips URL Filtering unless cascading is on.</li>
+            <li><strong>Activate:</strong> ZIA policy changes do nothing until you activate them.</li>
+            <li><strong>Proof of isolation:</strong> look for the watermark, the banner or an <code>isolation.zscaler.com</code> address.</li>
+          </ul></div>
         </div>
       </div>
 
@@ -770,35 +628,16 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
             <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value"><span class="var-pass">&lt;Session Password&gt;</span></code><button class="scr-copy" onclick="copyPortalCred('pass',this)" title="Copy">⎘</button></div>
           </div>
         </div>
-        <div class="sidebar-cred-item">
-          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Corp Win Svr 2025<span class="sidebar-cred-chevron">▾</span></button>
-          <div class="sidebar-cred-body">
-            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">administrator</code><button class="scr-copy" onclick="copySidebarCred('administrator',this)" title="Copy">⎘</button></div>
-            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value">Admin-123!</code><button class="scr-copy" onclick="copySidebarCred('Admin-123!',this)" title="Copy">⎘</button></div>
-            <div class="sidebar-cred-row"><span class="scr-label">IP</span><code class="scr-value">10.0.0.1</code><button class="scr-copy" onclick="copySidebarCred('10.0.0.1',this)" title="Copy">⎘</button></div>
-          </div>
-        </div>
-        <div class="sidebar-cred-item">
-          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Corp Log Streaming Connector<span class="sidebar-cred-chevron">▾</span></button>
-          <div class="sidebar-cred-body">
-            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">admin</code><button class="scr-copy" onclick="copySidebarCred('admin',this)" title="Copy">⎘</button></div>
-            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value">Zscaler1!</code><button class="scr-copy" onclick="copySidebarCred('Zscaler1!',this)" title="Copy">⎘</button></div>
-            <div class="sidebar-cred-row"><span class="scr-label">IP</span><code class="scr-value">10.0.0.20</code><button class="scr-copy" onclick="copySidebarCred('10.0.0.20',this)" title="Copy">⎘</button></div>
-          </div>
-        </div>
       </div>
     </div>
 
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item" id="prog-chk-lab4-1"><input type="checkbox" id="chk-lab4-1" onchange="toggleDone(this)"><label for="chk-lab4-1">Task 4.1: RDP + SSH PRA segments and access rule</label></li>
-        <li class="progress-item" id="prog-chk-lab4-2"><input type="checkbox" id="chk-lab4-2" onchange="toggleDone(this)"><label for="chk-lab4-2">Task 4.2: Privileged_Portal created</label></li>
-        <li class="progress-item" id="prog-chk-lab4-3"><input type="checkbox" id="chk-lab4-3" onchange="toggleDone(this)"><label for="chk-lab4-3">Task 4.3: Windows + Linux consoles</label></li>
-        <li class="progress-item" id="prog-chk-lab4-4"><input type="checkbox" id="chk-lab4-4" onchange="toggleDone(this)"><label for="chk-lab4-4">Task 4.4: Two privileged credentials</label></li>
-        <li class="progress-item" id="prog-chk-lab4-5"><input type="checkbox" id="chk-lab4-5" onchange="toggleDone(this)"><label for="chk-lab4-5">Task 4.5: RDP + SSH credential policies</label></li>
-        <li class="progress-item" id="prog-chk-lab4-6"><input type="checkbox" id="chk-lab4-6" onchange="toggleDone(this)"><label for="chk-lab4-6">Task 4.6: PRA_Console_Policy</label></li>
-        <li class="progress-item" id="prog-chk-lab4-7"><input type="checkbox" id="chk-lab4-7" onchange="toggleDone(this)"><label for="chk-lab4-7">Task 4.7: RDP + SSH live sessions verified</label></li>
+        <li class="progress-item" id="prog-chk-lab4-1"><input type="checkbox" id="chk-lab4-1" onchange="toggleDone(this)"><label for="chk-lab4-1">Task 4.1: Isolate_Social networking profile saved</label></li>
+        <li class="progress-item" id="prog-chk-lab4-2"><input type="checkbox" id="chk-lab4-2" onchange="toggleDone(this)"><label for="chk-lab4-2">Task 4.2: Outbound_Social site rule activated</label></li>
+        <li class="progress-item" id="prog-chk-lab4-3"><input type="checkbox" id="chk-lab4-3" onchange="toggleDone(this)"><label for="chk-lab4-3">Task 4.2: Social sites open in isolation</label></li>
+        <li class="progress-item" id="prog-chk-lab4-4"><input type="checkbox" id="chk-lab4-4" onchange="toggleDone(this)"><label for="chk-lab4-4">Task 4.3: LinkedIn allowed, others still isolated</label></li>
       </ul>
     </div>
 
@@ -806,37 +645,19 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Task 4.1 · PRA application segments</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/understanding-privileged-remote-access" target="_blank" rel="noopener noreferrer" title="The PRA building blocks: segments, portals, consoles, credentials and policies">Understanding Privileged Remote Access</a>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-defined-application-segments" target="_blank" rel="noopener noreferrer" title="The Privileged Remote Access access type with RDP or SSH protocol and port">Configuring Defined Application Segments</a>
+          <div class="ref-group-label">Task 4.1 · Isolation profile</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser" target="_blank" rel="noopener noreferrer" title="What isolation is and how it fits Internet &amp; SaaS traffic">What Is Zero Trust Browser?</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas" target="_blank" rel="noopener noreferrer" title="Every tab of the profile wizard, including Security and Original URL">Creating Isolation Profiles for Internet &amp; SaaS</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 4.2 · Privileged portal</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/about-privileged-portals" target="_blank" rel="noopener noreferrer" title="What the PRA portal is and how users reach it">About Privileged Portals</a>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-privileged-portals" target="_blank" rel="noopener noreferrer" title="Adding Privileged_Portal with a managed certificate and portal URL">Configuring Privileged Portals</a>
+          <div class="ref-group-label">Task 4.2 · URL Filtering rule</div>
+          <a class="ref-link" href="https://help.zscaler.com/zia/configuring-url-filtering-policy" target="_blank" rel="noopener noreferrer" title="Rule settings, including the Isolate action and its isolation profile">Configuring the URL Filtering Policy</a>
+          <a class="ref-link" href="https://help.zscaler.com/unified/saving-and-activating-changes-admin-console" target="_blank" rel="noopener noreferrer" title="Why ZIA changes need activation, and how to do it">Saving and Activating Changes in the Zscaler Admin Console</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 4.3 · Consoles</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/about-privileged-consoles" target="_blank" rel="noopener noreferrer" title="How each console represents one server on the portal">About Privileged Consoles</a>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-privileged-consoles" target="_blank" rel="noopener noreferrer" title="Creating the Windows (RDP) and Linux (SSH) consoles">Configuring Privileged Consoles</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Tasks 4.4–4.5 · Credentials &amp; policy</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/about-privileged-managed-credentials" target="_blank" rel="noopener noreferrer" title="Why vaulted credentials let vendors sign in without knowing the password">About Managed Privileged Credentials</a>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-privileged-credentials" target="_blank" rel="noopener noreferrer" title="Adding the UserName-Password credentials for both servers">Configuring Privileged Credentials</a>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-privileged-credentials-policies" target="_blank" rel="noopener noreferrer" title="Mapping each credential to its console with a credentials policy rule">Configuring Privileged Credentials Policies</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Task 4.6 · Consoles policy</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-consoles-policies" target="_blank" rel="noopener noreferrer" title="Clipboard, Record Sessions, Share and Join Sessions settings in PRA_Console_Policy">Configuring Consoles Policies</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Task 4.7 · Test the portal</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/accessing-privileged-remote-access-portal" target="_blank" rel="noopener noreferrer" title="What the end user sees on My Consoles, including the session-recording notice">Accessing a Privileged Remote Access Portal</a>
-        </div>
-        <div class="ref-group">
-          <div class="ref-group-label">Beyond the lab</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access" target="_blank" rel="noopener noreferrer" title="The full PRA rollout order, including approvals not covered in this lab">Step-by-Step PRA Configuration Guide</a>
+          <div class="ref-group-label">Task 4.3 · Cloud App Control</div>
+          <a class="ref-link" href="https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy" target="_blank" rel="noopener noreferrer" title="Adding the LinkedIn rule in the Social Networking category">Adding Rules to the Cloud App Control Policy</a>
+          <a class="ref-link" href="https://help.zscaler.com/zia/understanding-policy-enforcement" target="_blank" rel="noopener noreferrer" title="Why an allowed cloud app skips URL Filtering, and what cascading changes">Understanding Policy Enforcement</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -864,7 +685,9 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
         <div class="qr-item"><div class="qr-term">Privileged Credentials</div><div class="qr-def">Vaulted usernames and passwords that a credentials policy injects into a console, so users never see them.</div></div>
         <div class="qr-item"><div class="qr-term">AppProtection</div><div class="qr-def">Inline web-application firewall in ZPA: OWASP CRS, ThreatLabZ, WebSocket and API controls on private app traffic.</div></div>
         <div class="qr-item"><div class="qr-term">Paranoia level</div><div class="qr-def">How wide a net the OWASP controls cast: higher levels catch more but raise false positives.</div></div>
-        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">Settings for Browser Isolation of private apps, e.g. render-only with View Office Files in Isolation.</div></div>
+        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">What users can do in an isolated session: copy, paste, file transfer, watermark. Internet sites (Lab 4) and private apps (Lab 7) use separate profiles.</div></div>
+        <div class="qr-item"><div class="qr-term">URL Filtering</div><div class="qr-def">ZIA policy that allows, blocks or isolates websites by URL category.</div></div>
+        <div class="qr-item"><div class="qr-term">Cloud App Control</div><div class="qr-def">ZIA policy for named cloud apps such as LinkedIn. Checked before URL Filtering; an explicit allow skips URL Filtering unless cascading is on.</div></div>
         <div class="qr-item"><div class="qr-term">End User Collection</div><div class="qr-def">A ZDX container that sets which users and devices run the probes of the applications inside it.</div></div>
         <div class="qr-item"><div class="qr-term">Web / Cloud Path probe</div><div class="qr-def">A Web probe times page fetches to a URL; a Cloud Path probe traces hop-by-hop latency, loss and jitter to the host.</div></div>
         <div class="qr-item"><div class="qr-term">SDC</div><div class="qr-def">Solutions Demo Center: a shared, read-only tenant with pre-populated data, used for the reporting and Workflow Automation labs.</div></div>
@@ -880,65 +703,85 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 
 <div class="page-nav">
   <a class="page-nav-btn page-nav-prev" href="lab3.html">← Lab 3: Log Streaming</a>
-  <div class="page-nav-message">No VPN. No client. No password. Just a browser and Zero Trust.</div>
-  <a class="page-nav-btn page-nav-next" href="lab5.html">Lab 5: ZPA AppProtection →</a>
+  <div class="page-nav-message">Risky but useful? Isolate it. Users can look, but nothing moves.</div>
+  <a class="page-nav-btn page-nav-next" href="lab5.html">Lab 5: Privileged Remote Access →</a>
 </div>
 
 <script>
-// PAGE_KEY and SECTION_IDS carried over from the Rev 3.4 lab5.html (same lab content) so saved notes survive the renumbering
 const CONFIG_KEY='edu202-expc-lab-config';
 const CONFIG_COLLAPSED_KEY='edu202-config-collapsed';
 const FOOTER_KEY='edu202-footer-collapsed';
-const PAGE_KEY='edu202-lab-lab5';
-function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(CONFIG_COLLAPSED_KEY,collapsed?'1':'0');}catch(e){}updateSidebarOffset();}
-function updateSidebarOffset(){var panel=document.getElementById('config-panel');var h=panel?panel.offsetHeight:52;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
-(function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
-function updateToggleSummary(){var fqdn=document.getElementById('fqdn-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=fqdn?' — '+fqdn:'';}
-function applyConfig(){
-  try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var fqdn=d.fqdn||'';var pass=d.pass||'';var sid=(fqdn.split('.')[0]||'');document.querySelectorAll('.var-sid').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sid){el.textContent=sid;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var sidnum=sid.replace(/\D/g,'');document.querySelectorAll('.var-sidnum').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sidnum){el.textContent=sidnum;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var xyz=sid.replace(/\D/g,'').slice(-3);document.querySelectorAll('.var-xyz').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(xyz){el.textContent=xyz;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});document.querySelectorAll('.var-fqdn').forEach(function(el){if(fqdn){el.textContent=fqdn;el.classList.add('filled');}else{el.textContent='<Student FQDN>';el.classList.remove('filled');}});document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent='<Session Password>';el.classList.remove('filled');}});}catch(e){}
-}
+const PAGE_KEY='edu202-lab-lab4';
+var SECTION_IDS=['t4-1','t4-2','t4-3'];
+
 function loadConfig(){
   try{applyConfig();}catch(e){}
 }
-function saveConfig(){var cfg={fqdn:document.getElementById('fqdn-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
-function clearConfig(){document.getElementById('fqdn-input').value='';document.getElementById('pass-input').value='';try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
-function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
-['fqdn-input','pass-input'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',applyConfig);});
-function toggleFooter(){var f=document.getElementById('site-footer');var btn=document.getElementById('footer-toggle-btn');var collapsed=f.classList.toggle('collapsed');btn.textContent=collapsed?'▼ Show':'▲ Hide';try{localStorage.setItem(FOOTER_KEY,collapsed?'1':'0');}catch(e){}}
-function loadFooterState(){try{if(localStorage.getItem(FOOTER_KEY)==='1'){var f=document.getElementById('site-footer');var btn=document.getElementById('footer-toggle-btn');f.classList.add('collapsed');btn.textContent='▼ Show';}}catch(e){}}
-function copyToClipboard(text,btn){navigator.clipboard.writeText(text).then(function(){btn.classList.add('copied');btn.textContent='✓';setTimeout(function(){btn.classList.remove('copied');btn.textContent='⎘';},1500);}).catch(function(){});}
-function injectCopyButtons(){document.querySelectorAll('.step-list > li code, .sub-steps li code, .task-block code, .config-derived code').forEach(function(code){if(code.closest('.callout'))return;if(code.nextElementSibling&&code.nextElementSibling.classList.contains('copy-inline'))return;var text=code.textContent.trim();if(text.length<2)return;var btn=document.createElement('button');btn.className='copy-inline';btn.title='Copy';btn.textContent='⎘';btn.addEventListener('click',function(e){e.stopPropagation();copyToClipboard(code.textContent.trim(),btn);});code.after(btn);});}
-function saveSocAnswer(btn){var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}var key=PAGE_KEY+'-socans-'+area.dataset.section;try{localStorage.setItem(key,ta.value);}catch(e){}ta.disabled=true;btn.textContent='✓ Answer saved';btn.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}
-function revealSocAnswer(btn){if(btn.disabled)return;var ans=btn.closest('.answer-area').querySelector('.model-answers');var hidden=ans.style.display==='none'||!ans.style.display;ans.style.display=hidden?'block':'none';btn.textContent=hidden?'▲ Hide Model Answer':'💡 See Model Answer';}
+function saveConfig(){try{var fqdn=document.getElementById('fqdn-input').value.trim();var pass=document.getElementById('pass-input').value.trim();localStorage.setItem(CONFIG_KEY,JSON.stringify({fqdn:fqdn,pass:pass}));applyConfig();}catch(e){}}
+function clearConfig(){try{localStorage.removeItem(CONFIG_KEY);document.getElementById('fqdn-input').value='';document.getElementById('pass-input').value='';applyConfig();}catch(e){}}
+function applyConfig(){
+  try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var fqdn=d.fqdn||'';var pass=d.pass||'';var sid=(fqdn.split('.')[0]||'');document.querySelectorAll('.var-sid').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sid){el.textContent=sid;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var sidnum=sid.replace(/\D/g,'');document.querySelectorAll('.var-sidnum').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sidnum){el.textContent=sidnum;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var xyz=sid.replace(/\D/g,'').slice(-3);document.querySelectorAll('.var-xyz').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(xyz){el.textContent=xyz;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});document.querySelectorAll('.var-fqdn').forEach(function(el){if(fqdn){el.textContent=fqdn;el.classList.add('filled');}else{el.textContent='<Student FQDN>';el.classList.remove('filled');}});document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent='<Session Password>';el.classList.remove('filled');}});}catch(e){}
+}
+function copyConfigField(id,btn){try{var v=document.getElementById(id).value;navigator.clipboard.writeText(v);btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}catch(e){}}
+function toggleConfig(){var panel=document.getElementById('config-panel');var body=document.getElementById('config-body');var btn=document.getElementById('config-toggle-btn');if(!panel)return;var collapsed=panel.classList.toggle('collapsed');localStorage.setItem(CONFIG_COLLAPSED_KEY,collapsed?'1':'0');if(btn){var chev=btn.querySelector('.chevron');if(chev)chev.textContent=collapsed?'▼':'▲';btn.innerHTML=(collapsed?'<span class="chevron">▼</span> Expand':'<span class="chevron">▲</span> Collapse');}
+updateSidebarOffset();}
+function updateSidebarOffset(){var panel=document.getElementById('config-panel');var sidebar=document.querySelector('.sidebar');if(!panel||!sidebar)return;sidebar.style.marginTop='';}
+function loadConfigCollapsed(){try{var c=localStorage.getItem(CONFIG_COLLAPSED_KEY);if(c==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');if(panel)panel.classList.add('collapsed');if(btn){var chev=btn.querySelector('.chevron');if(chev)chev.textContent='▼';btn.innerHTML='<span class="chevron">▼</span> Expand';}}}catch(e){}}
+
+function toggleFooter(btn){try{var f=document.getElementById('site-footer');if(!f)return;var collapsed=f.classList.toggle('collapsed');localStorage.setItem(FOOTER_KEY,collapsed?'1':'0');btn.textContent=collapsed?'▼ Show':'▲ Hide';}catch(e){}}
+function loadFooterState(){try{var c=localStorage.getItem(FOOTER_KEY);if(c==='1'){var f=document.getElementById('site-footer');var btn=f?f.querySelector('.footer-toggle'):null;if(f)f.classList.add('collapsed');if(btn)btn.textContent='▼ Show';}}catch(e){}}
+
+function toggleTask(header){var coll=header.closest('.task-collapsible');if(!coll)return;var open=coll.classList.toggle('open');try{var key=PAGE_KEY+'-task-'+coll.id;localStorage.setItem(key,open?'1':'0');}catch(e){}}
+function loadTaskStates(){SECTION_IDS.forEach(function(id){try{var taskNum=id.replace('t','task-').replace('-','-');var els=document.querySelectorAll('.task-collapsible');els.forEach(function(el){var k=PAGE_KEY+'-task-'+el.id;var v=localStorage.getItem(k);if(v==='0')el.classList.remove('open');else if(v==='1')el.classList.add('open');});}catch(e){}});}
+
 function toggleQPanel(btn){var body=document.getElementById('q-body');btn.classList.toggle('open');body.classList.toggle('open');loadQList();}
 function toggleNPanel(btn){var body=document.getElementById('n-body');btn.classList.toggle('open');body.classList.toggle('open');loadNList();}
-function loadQList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');all=all.concat(qs);}catch(e){}});var el=document.getElementById('q-list');if(el)el.innerHTML=all.length?all.map(function(q){return'<p style="font-size:12.5px;font-family:Epilogue,sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+q+'</p>';}).join(''):'<p class="panel-empty">No questions yet — use the task Q&amp;A sections below.</p>';var c=document.getElementById('q-count');if(c){c.textContent=all.length;c.style.display=all.length?'inline-block':'none';}}catch(e){}}
-function loadNList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');all=all.concat(ns);}catch(e){}});var el=document.getElementById('n-list');if(el)el.innerHTML=all.length?all.map(function(n){return'<p style="font-size:12.5px;font-family:Epilogue,sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+n+'</p>';}).join(''):'<p class="panel-empty">No notes yet — use the task Q&amp;A sections below.</p>';}catch(e){}}
-function toggleDone(cb){var item=cb.closest('.progress-item');item.classList.toggle('done',cb.checked);saveChecklist();}
-function saveChecklist(){try{var state={};document.querySelectorAll('.progress-item').forEach(function(item){var cb=item.querySelector('input[type=checkbox]');if(cb)state[item.id]=cb.checked;});localStorage.setItem(PAGE_KEY+'-chk',JSON.stringify(state));}catch(e){}}
-function loadChecklist(){try{var state=JSON.parse(localStorage.getItem(PAGE_KEY+'-chk')||'{}');Object.keys(state).forEach(function(id){var item=document.getElementById(id);if(item){var cb=item.querySelector('input[type=checkbox]');if(cb){cb.checked=state[id];item.classList.toggle('done',state[id]);}}});}catch(e){}}
-var SECTION_IDS=['t5-1','t5-2','t5-3','t5-4','t5-5','t5-6','t5-7'];
-function updateSectionQABadge(id){var h=document.querySelector('.section-qa[data-section="'+id+'"] .section-qa-header');if(!h)return;var b=h.querySelector('.section-qa-badge');if(!b){b=document.createElement('span');b.className='section-qa-badge';h.insertBefore(b,h.querySelector('.section-qa-chevron'));}try{var qc=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]').length;var nc=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]').length;var t=qc+nc;b.textContent=t;b.style.display=t?'inline-flex':'none';}catch(e){}}
-function saveSectionQ(id,btn){var ta=document.getElementById('sq-'+id);if(!ta.value.trim())return;try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');qs.push(ta.value.trim());localStorage.setItem(PAGE_KEY+'-sq-'+id,JSON.stringify(qs));}catch(e){}ta.value='';renderSectionQ(id);btn.textContent='✓';setTimeout(function(){btn.textContent='Save';},1200);}
-function saveSectionN(id,btn){var ta=document.getElementById('sn-'+id);if(!ta.value.trim())return;try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');ns.push(ta.value.trim());localStorage.setItem(PAGE_KEY+'-sn-'+id,JSON.stringify(ns));}catch(e){}ta.value='';renderSectionN(id);btn.textContent='✓';setTimeout(function(){btn.textContent='Save';},1200);}
-function renderSectionQ(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');var el=document.getElementById('sq-list-'+id);if(el)el.innerHTML=qs.length?qs.map(function(q,i){return'<div class="qa-item"><span class="qa-item-text">'+escHtml(q)+'</span><button class="qa-item-del" onclick="delSectionQ(\''+id+'\','+i+')" title="Remove">−</button></div>';}).join(''):'';}catch(e){}updateSectionQABadge(id);loadQList();}
-function renderSectionN(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');var el=document.getElementById('sn-list-'+id);if(el)el.innerHTML=ns.length?ns.map(function(n,i){return'<div class="qa-item"><span class="qa-item-text">'+escHtml(n)+'</span><button class="qa-item-del" onclick="delSectionN(\''+id+'\','+i+')" title="Remove">−</button></div>';}).join(''):'';}catch(e){}updateSectionQABadge(id);loadNList();}
-function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function delSectionQ(id,idx){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');qs.splice(idx,1);localStorage.setItem(PAGE_KEY+'-sq-'+id,JSON.stringify(qs));}catch(e){}renderSectionQ(id);}
-function delSectionN(id,idx){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');ns.splice(idx,1);localStorage.setItem(PAGE_KEY+'-sn-'+id,JSON.stringify(ns));}catch(e){}renderSectionN(id);}
-function toggleSectionQA(btn){var block=btn.closest('.section-qa');block.classList.toggle('open');var id=block.dataset.section;renderSectionQ(id);renderSectionN(id);}
-function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
-(function(){document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='0')tc.classList.remove('open');});document.querySelectorAll('.task-collapsible-header').forEach(function(h){h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTask(h);}});});})();
-document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
-document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}}catch(e){}});
+function loadQList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');all=all.concat(qs);}catch(e){}});var el=document.getElementById('q-list');if(el)el.innerHTML=all.length?all.map(function(q){return'<p style="font-size:12.5px;font-family:\'Epilogue\',sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+q+'</p>';}).join(''):'<p class="panel-empty">No questions yet — use the task Q&amp;A sections below.</p>';var c=document.getElementById('q-count');if(c){c.textContent=all.length;c.style.display=all.length?'inline-block':'none';}}catch(e){}}
+function loadNList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');all=all.concat(ns);}catch(e){}});var el=document.getElementById('n-list');if(el)el.innerHTML=all.length?all.map(function(n){return'<p style="font-size:12.5px;font-family:\'Epilogue\',sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+n+'</p>';}).join(''):'<p class="panel-empty">No notes yet — use the task Q&amp;A sections below.</p>';}catch(e){}}
+
+function toggleSectionQA(btn){var body=btn.nextElementSibling;if(!body)return;body.classList.toggle('open');btn.querySelector('.section-qa-chevron').style.transform=body.classList.contains('open')?'rotate(180deg)':'';}
+function saveSectionQ(id,btn){try{var ta=document.getElementById('sq-'+id);if(!ta||!ta.value.trim())return;var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push(ta.value.trim());localStorage.setItem(key,JSON.stringify(arr));ta.value='';renderSectionQ(id);}catch(e){}}
+function saveSectionN(id,btn){try{var ta=document.getElementById('sn-'+id);if(!ta||!ta.value.trim())return;var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push(ta.value.trim());localStorage.setItem(key,JSON.stringify(arr));ta.value='';renderSectionN(id);}catch(e){}}
+function renderSectionQ(id){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');var el=document.getElementById('sq-list-'+id);if(el)el.innerHTML=arr.map(function(q,i){return'<div class="section-qa-item"><span>'+q+'</span><button onclick="deleteSectionQ(\''+id+'\','+i+')">×</button></div>';}).join('');try{loadQList();}catch(e){}}catch(e){}}
+function renderSectionN(id){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');var el=document.getElementById('sn-list-'+id);if(el)el.innerHTML=arr.map(function(n,i){return'<div class="section-qa-item"><span>'+n+'</span><button onclick="deleteSectionN(\''+id+'\','+i+')">×</button></div>';}).join('');try{loadNList();}catch(e){}}catch(e){}}
+function deleteSectionQ(id,idx){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionQ(id);}catch(e){}}
+function deleteSectionN(id,idx){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionN(id);}catch(e){}}
+
+/* THINK FIRST: the answer is saved per question (PAGE_KEY-socans-<id>), survives a reload, and unlocks the model answer */
+function socKey(area){return PAGE_KEY+'-socans-'+area.dataset.section;}
+function savedAnswer(area){try{var s=localStorage.getItem(socKey(area));return s&&s.trim()?s.trim():'';}catch(e){return '';}}
+function setSocState(area){var saved=savedAnswer(area),see=area.querySelector('.btn-see-answer'),add=area.querySelector('.btn-add-answer');add.textContent=saved?'Update My Answer':'+ Add My Answer';see.disabled=!saved;if(!saved)area.querySelector('.model-answers').style.display='none';see.textContent=!saved?'🔒 See Model Answer':(area.querySelector('.model-answers').style.display==='none'?'💡 See Model Answer':'▲ Hide Model Answer');}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area'),ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}try{localStorage.setItem(socKey(area),ta.value);}catch(e){}setSocState(area);btn.textContent='✓ Saved';setTimeout(function(){setSocState(area);},1200);}
+function revealSocAnswer(btn){if(btn.disabled)return;var area=btn.closest('.answer-area'),ma=area.querySelector('.model-answers');ma.style.display=ma.style.display==='none'?'block':'none';setSocState(area);}
+function toggleSoc(h){var open=h.closest('.socratic-block').classList.toggle('soc-open');h.setAttribute('aria-expanded',open?'true':'false');}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){toggleSoc(h);});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSoc(h);}});});document.querySelectorAll('.answer-area').forEach(function(area){area.querySelector('.answer-textarea').value=savedAnswer(area);setSocState(area);});});
+
+function toggleDone(cb){try{var key=PAGE_KEY+'-check-'+cb.id;localStorage.setItem(key,cb.checked?'1':'0');cb.closest('li').classList.toggle('done',cb.checked);}catch(e){}}
+function loadChecklist(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){try{var v=localStorage.getItem(PAGE_KEY+'-check-'+cb.id);if(v==='1'){cb.checked=true;cb.closest('li').classList.add('done');}}catch(e){}});}
+
+function injectCopyButtons(){document.querySelectorAll('pre code, code.copyable').forEach(function(el){if(el.closest('.copy-wrap'))return;var w=document.createElement('span');w.className='copy-wrap';el.parentNode.insertBefore(w,el);w.appendChild(el);var btn=document.createElement('button');btn.className='copy-code-btn';btn.textContent='⎘';btn.title='Copy';btn.onclick=function(){navigator.clipboard.writeText(el.textContent);btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);};w.appendChild(btn);});}
+
 function openLightbox(src,alt){var lb=document.getElementById('lightbox');var img=document.getElementById('lightbox-img');img.src=src;img.alt=alt||'';lb.classList.add('active');document.body.style.overflow='hidden';}
 function closeLightbox(e){if(e&&e.target===document.getElementById('lightbox-img'))return;document.getElementById('lightbox').classList.remove('active');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
-document.addEventListener('DOMContentLoaded',function(){document.body.style.opacity='1';loadConfig();loadFooterState();loadQList();loadNList();loadChecklist();injectCopyButtons();SECTION_IDS.forEach(function(id){renderSectionQ(id);renderSectionN(id);});document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){openLightbox(img.src,img.alt);});});sessionStorage.setItem('pt','1');document.querySelectorAll('.page-nav-btn:not(.page-nav-disabled)').forEach(function(a){a.addEventListener('click',function(){sessionStorage.setItem('pt','1');});});});
+document.addEventListener('DOMContentLoaded',function(){
+  loadConfig();
+  loadConfigCollapsed();
+  loadFooterState();
+  loadQList();
+  loadNList();
+  loadChecklist();
+  loadTaskStates();
+  injectCopyButtons();
+  SECTION_IDS.forEach(function(id){renderSectionQ(id);renderSectionN(id);});
+  document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){openLightbox(img.src,img.alt);});});
+  document.querySelectorAll('.page-nav-btn[href]').forEach(function(a){a.addEventListener('click',function(){sessionStorage.setItem('pt','1');});});
+  document.body.style.opacity='1';
+});
 function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
 function copySidebarCred(val,btn){try{navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
 function copyPortalCred(type,btn){try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var val='';if(type==='student-user')val=d.fqdn?'student@'+d.fqdn:'';else if(type==='hvac-user')val=d.fqdn?'hvac@'+d.fqdn:'';else if(type==='pass')val=d.pass||'';if(!val){if(btn){btn.textContent='!';setTimeout(function(){btn.textContent='⎘';},1200);}return;}navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
-/* EXPORT MY WORK: .txt = the student's questions and notes from every task; Print / PDF (and Ctrl+P) = the whole lab with them included.
+/* EXPORT MY WORK: .txt = the student's questions and notes from every task plus the Think First answers; Print / PDF (and Ctrl+P) = the whole lab with them included.
    EDU-202 keeps questions and notes per task (PAGE_KEY-sq-<id> / PAGE_KEY-sn-<id>, ids in SECTION_IDS). Renumbered pages keep their old
    PAGE_KEY and task ids, so labels come from the page itself and the file name uses the lab number in the page title. */
 var COURSE_NAME='EDU-202 · Zscaler for Users — Engineer';
@@ -951,14 +794,17 @@ function readTaskList(kind,id){try{var a=JSON.parse(localStorage.getItem(PAGE_KE
 function taskLabel(id){var qa=document.querySelector('.section-qa[data-section="'+id+'"]'),tc=qa&&qa.closest('.task-collapsible');
   if(tc){var b=tc.querySelector('.task-num-badge'),t=tc.querySelector('.task-collapsible-title');if(b)return b.textContent.trim()+(t?' · '+t.textContent.trim():'');}
   var st=qa&&qa.querySelector('.section-qa-title');return st?st.textContent.replace(/^.*—\s*/,'').trim():id;}
-function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});return {groups:groups,nq:nq,nn:nn};}
-function hasMyWork(w){return w.nq+w.nn>0;}
+function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});
+  var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var a=savedAnswer(area);if(a)ans.push({n:i+1,q:socQuestion(area),a:a});});return {groups:groups,nq:nq,nn:nn,ans:ans};}
+function socQuestion(area){var c=area.closest('li').cloneNode(true);c.querySelector('.answer-area').remove();return c.textContent.replace(/\s+/g,' ').trim();}
+function hasMyWork(w){return w.nq+w.nn+w.ans.length>0;}
 function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
 function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
   L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
   function section(title,key,total){L.push(title+' ('+total+')',rule);if(!total){L.push('None saved.','');return;}var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;L.push(g.label);g[key].forEach(function(t){n++;var p='  '+n+'. ';L.push(p+ind(t,new Array(p.length+1).join(' ')));});L.push('');});}
   section('MY QUESTIONS','qs',w.nq);section('MY NOTES','ns',w.nn);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');w.ans.forEach(function(x){L.push('  Q'+x.n+'. '+x.q,'  My answer: '+ind(x.a,'             '),'');});
   return L.join(NL);}
 function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-202_Lab'+labNumber()+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
 function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
@@ -970,6 +816,7 @@ function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenant
   var head=document.createElement('div');head.className='pr-only pr-head';
   head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
   col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.answer-area').forEach(function(area){var a=savedAnswer(area),d=document.createElement('div');d.className='pr-only pr-answer'+(a?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(a?escHTML(a):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
   function section(title,key,total){var h='<h3>'+title+' ('+total+')</h3>';if(!total)return h+'<p class="pr-empty">None saved.</p>';var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;h+='<div class="pr-task">'+escHTML(g.label)+'</div><ol class="pr-list" start="'+(n+1)+'">';g[key].forEach(function(t){n++;h+='<li>'+escHTML(t)+'</li>';});h+='</ol>';});return h;}
   var html=section('My Questions','qs',w.nq)+section('My Notes','ns',w.nn);
@@ -982,18 +829,19 @@ window.addEventListener('afterprint',removePrintBlocks);
 /* the button waits for every screenshot to load first, so none print blank */
 function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
 function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
-/* clear: removes this lab's questions and notes (and any unsaved text in the task Q&A boxes) after a confirm step.
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
    The saved Lab Configuration, Lab Progress ticks, task open/closed state and other labs are not touched. */
 function plural(n,word){return n+' '+word+(n===1?'':'s');}
-function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();});}
-function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();})||[].slice.call(document.querySelectorAll('.answer-area')).some(function(a){return a.querySelector('.answer-textarea').value.trim()!==savedAnswer(a);});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
   if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
-  var what=parts.length?parts.join(' and '):'the text you typed';
+  var what=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1'):'the text you typed';
   document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
   document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
 function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
 function clearMyWork(){exportIds().forEach(function(id){try{localStorage.removeItem(PAGE_KEY+'-sq-'+id);localStorage.removeItem(PAGE_KEY+'-sn-'+id);}catch(e){}renderSectionQ(id);renderSectionN(id);});
   document.querySelectorAll('.section-qa-textarea').forEach(function(t){t.value='';});
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(socKey(area));}catch(e){}area.querySelector('.answer-textarea').value='';setSocState(area);});
   loadQList();loadNList();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
 </script>

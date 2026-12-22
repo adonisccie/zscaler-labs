@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-init')}
+function copyAllQs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');all=all.concat(qs);}catch(e){}});navigator.clipboard.writeText(all.join('\n'));}catch(e){}}
+function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');all=all.concat(ns);}catch(e){}});navigator.clipboard.writeText(all.join('\n'));}catch(e){}}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 12: Manage Incidents with Zscaler Workflow Automation — EDU-202</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html.pt-init body{opacity:0;}
+.task-collapsible{border:1px solid #dde1e7;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:#f7f8fa;border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
+.task-collapsible.open>.task-collapsible-header{border-bottom-color:#dde1e7;background:#eef0f5;}
+.task-collapsible-header:hover{background:#eaecf2;}
+.task-num-badge{font-size:0.7rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;background:#1a1a2e;color:#fff;border-radius:5px;padding:3px 9px;flex-shrink:0;white-space:nowrap;}
+.task-collapsible-title{font-size:0.97rem;font-weight:600;color:#1a1a2e;flex:1;margin:0;}
+.task-collapsible-chevron{font-size:0.9rem;color:#888;transition:transform 0.2s;flex-shrink:0;}
+.task-collapsible.open>.task-collapsible-header .task-collapsible-chevron{transform:rotate(180deg);}
+.task-collapsible-body{display:none;padding:20px 20px 12px;}
+.task-collapsible.open>.task-collapsible-body{display:block;}
+</style>
+<link rel="stylesheet" href="../lab-style.css">
+<style>
+/* Reference links (sidebar section, sits under Lab Progress) */
+.ref-links{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px 10px;}
+.ref-group{padding:8px 0;border-bottom:1px solid var(--border-dim);}
+.ref-group:last-of-type{border-bottom:none;}
+.ref-group-label{font-size:9.5px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.ref-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.4;color:var(--blue);padding:3px 0;}
+.ref-link::after{content:'\2197';margin-left:auto;font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.ref-link:hover{text-decoration:underline;}
+.ref-link:hover::after{color:var(--blue);}
+.ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
+</style>
+<style id="export-css">
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
+.export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
+.export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
+.export-bar-hint{font-size:11px;color:var(--text-muted);}
+.export-bar-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:0.04em;cursor:pointer;font-family:'Epilogue',sans-serif;transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap;}
+.export-btn:hover{background:var(--blue-glow);border-color:var(--blue);}
+.export-btn[disabled]{opacity:0.6;cursor:progress;}
+.export-btn.flash-ok{color:var(--green);border-color:var(--green-border);background:var(--green-light);}
+.export-btn.flash-warn{color:var(--amber);border-color:var(--amber-border);background:var(--amber-light);}
+.export-btn-danger{color:var(--red);}
+.export-btn-danger:hover{background:var(--red-light);border-color:var(--red-border);}
+.export-btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff;}
+.export-btn-danger-solid:hover{background:#991b1b;border-color:#991b1b;}
+.export-confirm{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.export-confirm-text{font-size:11.5px;font-weight:600;color:var(--red);}
+.export-bar-actions[hidden],.export-confirm[hidden],.export-bar.confirming .export-bar-hint{display:none;}
+/* print-only blocks: added just before printing, removed afterwards, never shown on screen */
+.pr-only{display:none;}
+.pr-head{border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px;}
+.pr-course{font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);}
+.pr-meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.pr-meta strong{color:var(--text);}
+.pr-mywork{margin-top:24px;}
+.pr-task{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin:10px 0 2px;}
+.pr-list{padding-left:22px;margin:4px 0 10px;}
+.pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer{margin:8px 0 4px;padding:8px 12px;border-left:3px solid var(--blue);background:#fff;}
+.pr-answer-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.pr-answer-text{font-size:13px;line-height:1.6;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer.empty .pr-answer-text{font-style:italic;color:var(--text-muted);}
+.pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
+.pr-ref-group{margin:8px 0 10px;}
+.pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+.pr-ref{font-size:13px;line-height:1.45;margin:3px 0;}
+.pr-ref a{color:var(--blue);font-weight:600;}
+.pr-ref span{display:block;color:var(--text-muted);font-size:11px;word-break:break-all;}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm;}
+  html,body{background:#fff!important;}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;opacity:1!important;}
+  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
+  .pr-only{display:block;}
+  main{display:block;max-width:none;margin:0;padding:0;}
+  .section-block{margin-bottom:0;}
+  .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge,.pr-task{break-after:avoid;}
+  .task-collapsible,.socratic-block{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
+  .task-collapsible-header{cursor:default;}
+  .task-collapsible-body{display:block!important;}
+  .screenshot-embed,.callout,.mental-note-block,.pr-answer,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed img{max-height:270px!important;cursor:default;}
+  .lab-hero img{max-height:200px;width:auto!important;margin:0 auto;}
+  a{text-decoration:none;}
+}
+</style>
+<link rel="stylesheet" href="../theme-navy.css">
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../index.html">Zscaler Labs</a> › <a href="index.html">EDU-202</a> › Lab 12</div>
+  <div class="header-top">
+    <span class="eyebrow-chip">LAB 12 · SDC</span>
+    <div class="header-dot"></div>
+  </div>
+  <h1>Manage Incidents with <em>Zscaler Workflow Automation</em></h1>
+  <div class="motivation-banner">
+    <p>A data protection violation without a response workflow is just noise. In this lab you explore Zscaler Workflow Automation (ZWA): view incidents, examine their trigger data, update status and priority, notify the end user, escalate to an approver, and examine the workflow templates and mappings that automate consistent incident response.</p>
+  </div>
+</header>
+
+<div class="top-panels">
+  <div class="qpanel">
+    <button class="qpanel-header" onclick="toggleQPanel(this)">
+      <span class="qpanel-title">MY QUESTIONS</span>
+      <span class="qpanel-count" id="q-count">0</span>
+      <span class="qpanel-hint">— click to expand</span>
+      <span class="qpanel-chevron">▾</span>
+    </button>
+    <div class="qpanel-body" id="q-body">
+      <div id="q-list" style="margin-top:10px;"></div>
+    </div>
+    <button class="copy-all-btn" onclick="copyAllQs()" title="Copy all questions">⎘ Copy All</button>
+  </div>
+  <div class="notes-panel">
+    <button class="notes-panel-header" onclick="toggleNPanel(this)">
+      <span class="notes-panel-title">MY NOTES</span>
+      <span class="notes-panel-chevron">▾</span>
+    </button>
+    <div class="notes-panel-body" id="n-body">
+      <div id="n-list" style="margin-top:10px;"></div>
+    </div>
+    <button class="copy-all-btn" onclick="copyAllNs()" title="Copy all notes">⎘ Copy All</button>
+  </div>
+</div>
+<div class="export-bar">
+  <span class="export-bar-label">EXPORT MY WORK</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
+  <div class="export-bar-actions">
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers from this lab as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions, notes and Think First answers. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
+  </div>
+  <div class="export-confirm" id="export-confirm" role="alert" hidden>
+    <span class="export-confirm-text" id="export-confirm-text"></span>
+    <button type="button" class="export-btn export-btn-danger-solid" onclick="clearMyWork()">Yes, clear</button>
+    <button type="button" class="export-btn" id="export-confirm-cancel" onclick="cancelClearMyWork()">Cancel</button>
+  </div>
+</div>
+
+<main>
+  <div class="content-col">
+
+    <div class="section-block" id="section-lab12">
+      <h2>Lab 12: Manage Incidents with Zscaler Workflow Automation</h2>
+
+      <div class="lab-header-card">
+        <div class="lab-badge">LAB 12</div>
+        <p><strong>Scenario:</strong> You explore the tools in the Zscaler Workflow Automation (ZWA) portal to manage data protection incidents and automate related workflows. You become familiar with changing incident statuses, escalating incidents, and notifying end users to improve security posture and response times.</p>
+        <ul style="margin-top:10px;">
+          <li>Change the status and priority of data protection incidents.</li>
+          <li>Escalate incidents to the appropriate stakeholders for review.</li>
+          <li>Notify end users by email to provide coaching or request justification.</li>
+          <li>Identify incident metadata, trigger data and violation content.</li>
+          <li>View and understand automated workflow templates and mappings.</li>
+        </ul>
+        <figure class="lab-hero">
+          <img src="images/lab12-hero.png" alt="Lab 12 — Manage Incidents with Zscaler Workflow Automation" loading="lazy">
+        </figure>
+        <div class="lab-meta">
+          <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
+          <div class="lab-meta-item"><strong>Service:</strong> Zscaler Workflow Automation (ZWA)</div>
+          <div class="lab-meta-item"><strong>Environment:</strong> Solutions Demo Center (SDC)</div>
+          <div class="lab-meta-item"><strong>Client Connector:</strong> Task 12.1 signs out your student and signs in the <strong>SDC IT user</strong></div>
+        </div>
+      </div>
+
+      <div class="socratic-block" id="soc-lab12">
+        <div class="socratic-header" role="button" tabindex="0" aria-expanded="false">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · INCIDENTS &amp; WORKFLOW AUTOMATION</span>
+        </div>
+        <p class="socratic-insight">A data protection incident only says that a policy was triggered. The value is in what happens next. Think about which steps need a person and which can be automated.</p>
+        <ul class="socratic-questions">
+          <li>You set an incident to <em>Investigating</em> and ask the user to explain. What should happen if they never reply?
+            <div class="answer-area" data-section="lab12-q1">
+              <textarea class="answer-textarea" aria-label="My answer to question 1" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">The incident should not wait forever. A good workflow gives a <strong>deadline</strong> and a next step: remind the user, then escalate to the manager or the security team, then record a final decision. Every incident should end with a clear outcome and a reason. Without that, open incidents pile up and the important ones get lost.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Workflow mappings decide which template runs for which incident. Why not use one workflow for everything?
+            <div class="answer-area" data-section="lab12-q2">
+              <textarea class="answer-textarea" aria-label="My answer to question 2" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Because incidents are not equal. A large file of customer card data needs <strong>fast escalation</strong>. A small first mistake may only need a <strong>friendly reminder</strong>. One heavy workflow would flood approvers with minor cases; one light workflow would treat serious cases too softly. Mappings let you match the response to the risk.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>Why does it matter that every change is recorded under <em>State Changes</em>?
+            <div class="answer-area" data-section="lab12-q3">
+              <textarea class="answer-textarea" aria-label="My answer to question 3" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Because someone will ask later. An auditor, a manager or a colleague taking over the case needs to see <strong>who did what, and when</strong>: status, priority, notification, escalation, approval. It makes the decision defensible, and it shows where the process is slow so you can improve it.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="callout callout-sdc">
+        <p><strong>SDC:</strong> This lab runs on the read-only Solutions Demo Center tenant. Sign in at <code>console.zscaler.com</code> with the SDC credentials from the CloudShare <strong>Credentials</strong> tab (see Lab 11).</p>
+      </div>
+
+      <!-- Task 12.1 -->
+      <div class="task-collapsible open" id="task-12-1">
+        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
+          <span class="task-num-badge">Task 12.1</span>
+          <span class="task-collapsible-title">Enroll with Zscaler Client Connector</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </div>
+        <div class="task-collapsible-body">
+          <div class="task-block">
+            <p style="margin-bottom:12px;">In this task, you enroll Corp Client PC 1 as a user in the Solutions Demo Center (SDC) organisation.</p>
+            <ol class="step-list">
+              <li><strong>Log out of Zscaler Client Connector.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>On Corp Client PC 1, open Zscaler Client Connector.</li>
+                  <li>Select <strong>Log Out</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p222-a.png" alt="Zscaler Client Connector with the Logout button highlighted in the top-right corner" loading="lazy">
+                      <div class="screenshot-caption">Client Connector › <strong>Logout</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Log in with the IT department credentials.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Use the SDC credentials provided for the IT department (CloudShare <strong>Credentials</strong> › SDC Credentials › IT Username).</li>
+                  <li>Enter the <code>IT_department_username</code>.</li>
+                  <li>Select <strong>Login</strong>.</li>
+                  <li>At the IdP authentication prompt:
+                    <ul class="sub-steps">
+                      <li>Enter the <code>IT_department_username</code> (if it isn't pre-filled), then select <strong>Next</strong>.</li>
+                      <li>Enter the <code>Session_Password</code>, then select <strong>Sign in</strong>.</li>
+                    </ul>
+                  </li>
+                </ol>
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab12/lab12-p223-a.png" alt="Zscaler Client Connector showing Internet Security Service Status ON and Network Type Off-Trusted Network after SDC enrollment" loading="lazy">
+                  <div class="screenshot-caption">Enrolled: Service Status ON, Network Type Off-Trusted Network.</div>
+                </div>
+                <div class="callout callout-success">
+                  <p><strong>Verify:</strong> Check the connection status. After a few minutes, confirm that the Internet Security Service Status shows <strong>ON</strong> and the Network Type shows <strong>Off-Trusted Network</strong>.</p>
+                </div>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> Zscaler Client Connector may minimise to the taskbar and take a few minutes to initialise and finish enrolling all services.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="section-qa" data-section="t12-1">
+            <button class="section-qa-header" onclick="toggleSectionQA(this)">
+              <span class="section-qa-title">Questions &amp; Notes — Task 12.1</span>
+              <span class="section-qa-chevron">▾</span>
+            </button>
+            <div class="section-qa-body">
+              <div class="section-qa-grid">
+                <div>
+                  <div class="section-qa-label">My Questions</div>
+                  <textarea class="section-qa-textarea" id="sq-t12-1" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t12-1',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t12-1"></div>
+                </div>
+                <div>
+                  <div class="section-qa-label">My Notes</div>
+                  <textarea class="section-qa-textarea" id="sn-t12-1" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t12-1',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t12-1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 12.2 -->
+      <div class="task-collapsible open" id="task-12-2">
+        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
+          <span class="task-num-badge">Task 12.2</span>
+          <span class="task-collapsible-title">View Current DLP Incidents</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </div>
+        <div class="task-collapsible-body">
+          <div class="task-block">
+            <p style="margin-bottom:12px;">In this task, you use the Experience Center to view the incident list and examine specific incident details.</p>
+            <ol class="step-list">
+              <li><strong>Access the Experience Center.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Log in with your SDC credentials.</li>
+                  <li>In the Experience Center home page, type <code>Incidents</code> in the Search menu and select the matching option (Data Security &gt; Workflow Automation).
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p224-a.png" alt="Workflow Automation Incidents page with counters for all, open, unassigned, resolved, waiting and escalated incidents, and the first incident row highlighted" loading="lazy">
+                      <div class="screenshot-caption">Data Security › Workflow Automation › <strong>Incidents</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Review the incident details.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>From the Incidents list, open the first incident by selecting its <strong>Transaction ID</strong>.</li>
+                  <li>Review the metadata in the <strong>Overview</strong> and <strong>Violation Details</strong> sections.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p225-a.png" alt="Incident Details page with the Overview and Violation Details tabs highlighted, showing incident ID, priority, action, source DLP type and current status" loading="lazy">
+                      <div class="screenshot-caption">Incident Details: Overview and Violation Details.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Examine the trigger data.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Scroll to the <strong>Violation Content</strong> card.</li>
+                  <li>Expand <strong>View Trigger Data</strong> to see the content that triggered the DLP violation.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p226-a.png" alt="Violation Content tab with View Trigger Data expanded, showing the matched content with the matching values highlighted" loading="lazy">
+                      <div class="screenshot-caption">Violation Content › <strong>View Trigger Data</strong>: the matches are highlighted in context.</div>
+                    </div>
+                  </li>
+                </ol>
+                <div class="callout callout-success">
+                  <p><strong>Verify:</strong> Confirm that you can view the incident metadata and the trigger data for the selected incident.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="section-qa" data-section="t12-2">
+            <button class="section-qa-header" onclick="toggleSectionQA(this)">
+              <span class="section-qa-title">Questions &amp; Notes — Task 12.2</span>
+              <span class="section-qa-chevron">▾</span>
+            </button>
+            <div class="section-qa-body">
+              <div class="section-qa-grid">
+                <div>
+                  <div class="section-qa-label">My Questions</div>
+                  <textarea class="section-qa-textarea" id="sq-t12-2" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t12-2',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t12-2"></div>
+                </div>
+                <div>
+                  <div class="section-qa-label">My Notes</div>
+                  <textarea class="section-qa-textarea" id="sn-t12-2" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t12-2',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t12-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 12.3 -->
+      <div class="task-collapsible open" id="task-12-3">
+        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
+          <span class="task-num-badge">Task 12.3</span>
+          <span class="task-collapsible-title">Modify Incident Metadata</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </div>
+        <div class="task-collapsible-body">
+          <div class="task-block">
+            <p style="margin-bottom:12px;">In this task, you update an incident to show that it is under investigation and assign it a priority level.</p>
+            <ol class="step-list">
+              <li><strong>Update the incident status.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>On the Incident Details page, open the <strong>Actions</strong> menu.</li>
+                  <li>Set the status to <strong>Investigating</strong>.</li>
+                  <li>In the <strong>Note</strong> field, enter <code>Test</code>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p227-a.png" alt="Incident Details Actions menu open with Assign Priority and Investigating highlighted" loading="lazy">
+                      <div class="screenshot-caption">Actions menu: <strong>Investigating</strong> (and Assign Priority, next).</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Update the priority.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Select <strong>Assign Priority</strong>.</li>
+                  <li>Change the priority to <strong>High</strong> (if it isn't already set).
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p228-a.png" alt="Assign Priority dialog with priority High selected and the Assign button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Assign Priority: <strong>High</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+                <div class="callout callout-success">
+                  <p><strong>Verify:</strong> Refresh your browser. Confirm that the Status and Priority fields reflect your changes, then scroll to <strong>State Changes</strong> to see the history entries.</p>
+                </div>
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab12/lab12-p229-a.png" alt="State Changes tab listing Change Priority from Critical to High, Change Status from New to Investigating, and Incident Created" loading="lazy">
+                  <div class="screenshot-caption">State Changes record each update with who made it and when.</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="section-qa" data-section="t12-3">
+            <button class="section-qa-header" onclick="toggleSectionQA(this)">
+              <span class="section-qa-title">Questions &amp; Notes — Task 12.3</span>
+              <span class="section-qa-chevron">▾</span>
+            </button>
+            <div class="section-qa-body">
+              <div class="section-qa-grid">
+                <div>
+                  <div class="section-qa-label">My Questions</div>
+                  <textarea class="section-qa-textarea" id="sq-t12-3" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t12-3',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t12-3"></div>
+                </div>
+                <div>
+                  <div class="section-qa-label">My Notes</div>
+                  <textarea class="section-qa-textarea" id="sn-t12-3" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t12-3',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t12-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 12.4 -->
+      <div class="task-collapsible open" id="task-12-4">
+        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
+          <span class="task-num-badge">Task 12.4</span>
+          <span class="task-collapsible-title">Test User Notification and Escalation Workflows</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </div>
+        <div class="task-collapsible-body">
+          <div class="task-block">
+            <p style="margin-bottom:12px;">In this task, you notify a user to request justification, then escalate an incident to an approver.</p>
+            <ol class="step-list">
+              <li><strong>Notify the end user.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>On the Incident Details page, open the <strong>Actions</strong> menu, then select <strong>Notify User</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p230-a.png" alt="Incident Details Actions menu with Notify User highlighted" loading="lazy">
+                      <div class="screenshot-caption">Actions › <strong>Notify User</strong>.</div>
+                    </div>
+                  </li>
+                  <li>In the Notify User settings:
+                    <ul class="sub-steps">
+                      <li>Select a <strong>Language</strong> and <strong>Time Zone</strong>.</li>
+                      <li>In the <strong>Note to user</strong> field, enter: <code>Please justify uploading this document for testing purposes of HandsOnLab</code></li>
+                      <li>Select <strong>Submit</strong>.</li>
+                    </ul>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p231-a.png" alt="Notify User dialog with Language, Time Zone and Note to user filled in and the Submit button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Language, time zone and the note to the user, then Submit.</div>
+                    </div>
+                    <div class="callout callout-note">
+                      <p><strong>Note:</strong> In a live environment, the originator receives an email notification similar to the sample below.</p>
+                    </div>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p232-a.png" alt="Sample Data Loss Prevention Violation incident notification email with the Click Here incident link and the note to the user highlighted" loading="lazy">
+                      <div class="screenshot-caption">Sample incident notification email: the user responds through <strong>Click Here</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Verify the incident state.</strong> On the Incident Details page, review <strong>State Changes</strong> to confirm that the notification was sent.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab12/lab12-p233-a.png" alt="State Changes showing Notify User, a status change from Investigating to Validating with User, and the Note to the User" loading="lazy">
+                  <div class="screenshot-caption">The notification moved the incident to <strong>Validating with User</strong>.</div>
+                </div>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> You can proceed to the next step if the originator doesn't provide a justification during your lab session.</p>
+                </div>
+              </li>
+              <li><strong>Configure an approver for escalation.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In the Experience Center home page, type <code>Approvers</code> in the Search menu and select the matching option (Administration &gt; Workflow Automation User Management).</li>
+                  <li>Select <strong>Add more (+)</strong>.</li>
+                  <li>Enter your name and email address.</li>
+                  <li>Select <strong>Save</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p234-a.png" alt="Approvers page under Workflow Automation User Management with a new approver name and email row and the Save button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Add yourself as an approver, then Save.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Escalate the incident.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Return to the Incidents list (Data Security &gt; Workflow Automation), then open the <strong>Actions</strong> menu for the Transaction ID you modified earlier.</li>
+                  <li>Select <strong>Escalate</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p235-a.png" alt="Incident Details Actions menu with Escalate highlighted" loading="lazy">
+                      <div class="screenshot-caption">Actions › <strong>Escalate</strong>.</div>
+                    </div>
+                    <div class="callout callout-note">
+                      <p><strong>Note:</strong> Integration with SAML or SCIM lets the portal populate the approver list from your organisational directory.</p>
+                    </div>
+                  </li>
+                  <li>From the <strong>Select Approver</strong> drop-down list, choose your ID, then select <strong>Submit</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p236-a.png" alt="Escalate dialog with Approver, Language, Time Zone and Note to user filled in and the Submit button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Pick yourself as the approver and add a note.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Approve the escalation from email.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Open your personal email account and find the <strong>DLP Incident Notification</strong> email (check your spam folder if necessary).</li>
+                  <li>Select the <strong>Click here</strong> link in the email.</li>
+                  <li>Select <strong>Approved</strong> in the <strong>Justification Type</strong> field, enter a reason, then select <strong>Submit</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p237-a.png" alt="Justification form with Justification Type Approved, a justification reason, and the Submit button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Justification Type <strong>Approved</strong>, a reason, then Submit.</div>
+                    </div>
+                  </li>
+                </ol>
+                <div class="callout callout-success">
+                  <p><strong>Verify:</strong> Confirm that the notification and escalation actions appear in the incident's State Changes history.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="section-qa" data-section="t12-4">
+            <button class="section-qa-header" onclick="toggleSectionQA(this)">
+              <span class="section-qa-title">Questions &amp; Notes — Task 12.4</span>
+              <span class="section-qa-chevron">▾</span>
+            </button>
+            <div class="section-qa-body">
+              <div class="section-qa-grid">
+                <div>
+                  <div class="section-qa-label">My Questions</div>
+                  <textarea class="section-qa-textarea" id="sq-t12-4" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t12-4',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t12-4"></div>
+                </div>
+                <div>
+                  <div class="section-qa-label">My Notes</div>
+                  <textarea class="section-qa-textarea" id="sn-t12-4" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t12-4',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t12-4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 12.5 -->
+      <div class="task-collapsible open" id="task-12-5">
+        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
+          <span class="task-num-badge">Task 12.5</span>
+          <span class="task-collapsible-title">Configure Automated Workflows</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </div>
+        <div class="task-collapsible-body">
+          <div class="task-block">
+            <p style="margin-bottom:12px;">In this task, you explore how workflow templates and mappings automate incident management actions.</p>
+            <ol class="step-list">
+              <li><strong>View workflow templates.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In the Experience Center, type <code>Workflow Templates</code> in the Search menu and select the matching option (Administration &gt; Workflow Automation &gt; Workflows).</li>
+                  <li>In the <strong>Auto Escalate</strong> row, select the <strong>View Workflow Template</strong> icon in the Action column.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p239-a.png" alt="Workflow Templates list with the view icon in the Auto Escalate row highlighted" loading="lazy">
+                      <div class="screenshot-caption">Workflow Templates › <strong>Auto Escalate</strong> › View.</div>
+                    </div>
+                    <div class="callout callout-note">
+                      <p><strong>Note:</strong> The flow diagram shows the logic, such as automatically notifying a manager when an incident is created.</p>
+                    </div>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p240-a.png" alt="Workflow Settings flow diagram: Get User Manager, Validate Manager, then Escalate To Manager or, if the manager is not found, Escalate To Approver" loading="lazy">
+                      <div class="screenshot-caption">Auto Escalate: find the user's manager, else fall back to an approver.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Explore workflow mappings.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In the left navigation bar, select <strong>Workflow Mappings</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p241-a.png" alt="Workflow Mappings page listing workflow mappings, with the first Workflow Name highlighted" loading="lazy">
+                      <div class="screenshot-caption">Workflow Mappings.</div>
+                    </div>
+                  </li>
+                  <li>Expand the first mapping to see its triggering attributes and conditions.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab12/lab12-p242-a.png" alt="An expanded workflow mapping with Source DLP Type and AND-joined predicates on user attributes highlighted" loading="lazy">
+                      <div class="screenshot-caption">Each mapping is a set of predicates (NOT / OR / AND) on incident attributes.</div>
+                    </div>
+                    <div class="callout callout-note">
+                      <p><strong>Note:</strong> A workflow triggers only if an incident matches the criteria defined in its mapping.</p>
+                    </div>
+                  </li>
+                  <li>Explore the available attributes and logic constructs. Because you have read-only credentials, you cannot save changes.</li>
+                  <li>Select <strong>Reset</strong> when you have finished exploring.</li>
+                </ol>
+                <div class="callout callout-success">
+                  <p><strong>Verify:</strong> Confirm that you can view the workflow template logic and the workflow mapping conditions.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="section-qa" data-section="t12-5">
+            <button class="section-qa-header" onclick="toggleSectionQA(this)">
+              <span class="section-qa-title">Questions &amp; Notes — Task 12.5</span>
+              <span class="section-qa-chevron">▾</span>
+            </button>
+            <div class="section-qa-body">
+              <div class="section-qa-grid">
+                <div>
+                  <div class="section-qa-label">My Questions</div>
+                  <textarea class="section-qa-textarea" id="sq-t12-5" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t12-5',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t12-5"></div>
+                </div>
+                <div>
+                  <div class="section-qa-label">My Notes</div>
+                  <textarea class="section-qa-textarea" id="sn-t12-5" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t12-5',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t12-5"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text"><ul class="mental-note-list">
+            <li><strong>Triage steps:</strong> review the trigger data → set status and priority → notify or escalate → record the outcome.</li>
+            <li><strong>Template versus mapping:</strong> the template says <em>what happens</em>; the mapping says <em>when it runs</em>.</li>
+            <li><strong>State Changes</strong> is your audit trail. Check it after every action.</li>
+            <li><strong>Sign out afterwards:</strong> this lab enrolls Corp Client PC 1 as an SDC user, not as your student.</li>
+          </ul></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /.content-col -->
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="hub-link" href="index.html">← Back to EDU-202 Labs</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB TOPOLOGY</div>
+      <div class="sidebar-topology">
+        <img src="screenshots/lab0/lab0-p8-img1.png" alt="EDU-202 lab topology: Corp Client PC 1 and the Remote Linux Client PC on 192.168.1.0/24 reach the Experience Center through the Zero Trust Exchange, which connects through the Corp ZPA Connector and Corp Log Streaming Connector to the Corporate Data Center 10.0.0.0/24. Click to expand." onclick="openLightbox(this.src,this.alt)" title="Click to expand">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">PORTAL CREDENTIALS</div>
+      <div class="sidebar-cred-list">
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">SDC Admin (CloudShare › Credentials)<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">&lt;SDC Admin Username&gt;</code></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value">&lt;SDC Password&gt;</code></div>
+          </div>
+        </div>
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">SDC IT department user (CloudShare › Credentials)<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">&lt;IT Username&gt;</code></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value">&lt;SDC Password&gt;</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">LAB PROGRESS</div>
+      <ul class="progress-list">
+        <li class="progress-item" id="prog-chk-lab11-1"><input type="checkbox" id="chk-lab11-1" onchange="toggleDone(this)"><label for="chk-lab11-1">Task 12.1: Enrolled as the SDC IT user</label></li>
+        <li class="progress-item" id="prog-chk-lab11-2"><input type="checkbox" id="chk-lab11-2" onchange="toggleDone(this)"><label for="chk-lab11-2">Task 12.2: Incident and trigger data reviewed</label></li>
+        <li class="progress-item" id="prog-chk-lab11-3"><input type="checkbox" id="chk-lab11-3" onchange="toggleDone(this)"><label for="chk-lab11-3">Task 12.3: Investigating + High priority</label></li>
+        <li class="progress-item" id="prog-chk-lab11-4"><input type="checkbox" id="chk-lab11-4" onchange="toggleDone(this)"><label for="chk-lab11-4">Task 12.4: User notified, incident escalated</label></li>
+        <li class="progress-item" id="prog-chk-lab11-5"><input type="checkbox" id="chk-lab11-5" onchange="toggleDone(this)"><label for="chk-lab11-5">Task 12.5: Templates and mappings explored</label></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">REFERENCE LINKS</div>
+      <div class="ref-links">
+        <div class="ref-group">
+          <div class="ref-group-label">Task 12.1 · Enroll as the IT user</div>
+          <a class="ref-link" href="https://help.zscaler.com/zscaler-client-connector/viewing-information-about-internet-security-zscaler-client-connector-classic-ui" target="_blank" rel="noopener noreferrer" title="Checking Service Status ON and the network type after enrolling">Internet Security Status in Client Connector</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Tasks 12.2–12.3 · Incidents</div>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/workflow-automation-data-protection" target="_blank" rel="noopener noreferrer" title="What ZWA does with DLP incidents">Workflow Automation for Data Protection</a>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/managing-incidents" target="_blank" rel="noopener noreferrer" title="The Incidents list, its filters and the Actions menu">Managing Incidents</a>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/viewing-managing-incident-details" target="_blank" rel="noopener noreferrer" title="Overview, Violation Details, Violation Content and State Changes; status and priority">Viewing &amp; Managing Incident Details</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 12.4 · Notify &amp; escalate</div>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/managing-approvers" target="_blank" rel="noopener noreferrer" title="Adding yourself as an approver for escalations">Managing Approvers</a>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/responding-end-user-notification" target="_blank" rel="noopener noreferrer" title="What the originator sees when you select Notify User">Responding to an End User Notification</a>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/responding-escalation-notification" target="_blank" rel="noopener noreferrer" title="The approver&#x27;s Click here link and the Approved justification">Responding to an Escalation Notification</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 12.5 · Templates &amp; mappings</div>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/managing-workflow-templates" target="_blank" rel="noopener noreferrer" title="Reading the Auto Escalate flow diagram">Managing Workflow Templates</a>
+          <a class="ref-link" href="https://help.zscaler.com/workflow-automation/managing-workflow-mappings" target="_blank" rel="noopener noreferrer" title="How mapping predicates decide which incidents trigger a workflow">Managing Workflow Mappings</a>
+        </div>
+        <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
+      </div>
+    </div>
+
+    <div class="quick-ref" id="quick-ref">
+      <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
+      <div class="qr-body">
+        <div class="qr-item"><div class="qr-term">Experience Center</div><div class="qr-def">console.zscaler.com, the unified admin console for ZIA, ZPA, ZDX and the Service Portal. This guide uses the new navigation: open features from the Search menu.</div></div>
+        <div class="qr-item"><div class="qr-term">Search menu</div><div class="qr-def">The search box in the Experience Center top bar. Type a feature name (e.g. App Connector Groups) and pick the result; each result shows its menu path.</div></div>
+        <div class="qr-item"><div class="qr-term">Service Portal</div><div class="qr-def">Formerly ZIdentity. Zscaler's authentication service, reached from the Experience Center menu.</div></div>
+        <div class="qr-item"><div class="qr-term">Student FQDN</div><div class="qr-def">Your pod's unique domain (e.g. zs000834.labtenant.com). Used in every login ID: student@, hvac@.</div></div>
+        <div class="qr-item"><div class="qr-term">CloudShare</div><div class="qr-def">The virtual lab platform that hosts your VMs. Use Actions › Send Text or Send Password to paste into a VM.</div></div>
+        <div class="qr-item"><div class="qr-term">App Connector</div><div class="qr-def">A lightweight VM in the data center that makes outbound-only connections to ZPA, so private apps are reachable without inbound firewall ports.</div></div>
+        <div class="qr-item"><div class="qr-term">App Connector Group</div><div class="qr-def">A set of App Connectors that share a location and settings. Server groups point to it.</div></div>
+        <div class="qr-item"><div class="qr-term">Enrollment token</div><div class="qr-def">The OAuth code shown by cat /etc/issue on a connector. Add it under App Connectors to enroll the connector; it expires after two hours.</div></div>
+        <div class="qr-item"><div class="qr-term">Application Segment</div><div class="qr-def">Defines a private app (domain or IP plus ports) and how it is reached: Client Connector, Browser Access or Privileged Remote Access.</div></div>
+        <div class="qr-item"><div class="qr-term">Segment / Server Group</div><div class="qr-def">A segment group bundles segments for policy; a server group maps segments to App Connector groups.</div></div>
+        <div class="qr-item"><div class="qr-term">Browser Access</div><div class="qr-def">Clientless ZPA access to a web app through its External Domain, with no Client Connector or VPN.</div></div>
+        <div class="qr-item"><div class="qr-term">Access Policy</div><div class="qr-def">ZPA rules, default deny, that allow access to segments when criteria such as Applications and Client Types match.</div></div>
+        <div class="qr-item"><div class="qr-term">Log Streaming Service (LSS)</div><div class="qr-def">Streams ZPA logs (e.g. User Activity) through an App Connector to a syslog receiver such as a SIEM.</div></div>
+        <div class="qr-item"><div class="qr-term">Log Receiver</div><div class="qr-def">The LSS destination: host, TCP port, App Connector group, log type and template (e.g. CSV).</div></div>
+        <div class="qr-item"><div class="qr-term">Privileged Remote Access (PRA)</div><div class="qr-def">Clientless, browser-based RDP and SSH to servers through a privileged portal, with session recording and credential vaulting.</div></div>
+        <div class="qr-item"><div class="qr-term">Privileged Portal / Console</div><div class="qr-def">The portal is the web page users open; each console on it is one server (protocol, host, port).</div></div>
+        <div class="qr-item"><div class="qr-term">Privileged Credentials</div><div class="qr-def">Vaulted usernames and passwords that a credentials policy injects into a console, so users never see them.</div></div>
+        <div class="qr-item"><div class="qr-term">AppProtection</div><div class="qr-def">Inline web-application firewall in ZPA: OWASP CRS, ThreatLabZ, WebSocket and API controls on private app traffic.</div></div>
+        <div class="qr-item"><div class="qr-term">Paranoia level</div><div class="qr-def">How wide a net the OWASP controls cast: higher levels catch more but raise false positives.</div></div>
+        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">What users can do in an isolated session: copy, paste, file transfer, watermark. Internet sites (Lab 4) and private apps (Lab 7) use separate profiles.</div></div>
+        <div class="qr-item"><div class="qr-term">URL Filtering</div><div class="qr-def">ZIA policy that allows, blocks or isolates websites by URL category.</div></div>
+        <div class="qr-item"><div class="qr-term">Cloud App Control</div><div class="qr-def">ZIA policy for named cloud apps such as LinkedIn. Checked before URL Filtering; an explicit allow skips URL Filtering unless cascading is on.</div></div>
+        <div class="qr-item"><div class="qr-term">End User Collection</div><div class="qr-def">A ZDX container that sets which users and devices run the probes of the applications inside it.</div></div>
+        <div class="qr-item"><div class="qr-term">Web / Cloud Path probe</div><div class="qr-def">A Web probe times page fetches to a URL; a Cloud Path probe traces hop-by-hop latency, loss and jitter to the host.</div></div>
+        <div class="qr-item"><div class="qr-term">SDC</div><div class="qr-def">Solutions Demo Center: a shared, read-only tenant with pre-populated data, used for the reporting and Workflow Automation labs.</div></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="page-nav">
+  <a class="page-nav-btn page-nav-prev" href="lab11.html">← Lab 11: Analyze Data &amp; Reports</a>
+  <div class="page-nav-message">You've completed all EDU-202 labs — outstanding work!</div>
+  <a class="page-nav-btn page-nav-next" href="index.html">Back to Lab Hub →</a>
+</div>
+
+<script>
+const CONFIG_KEY='edu202-expc-lab-config';
+const CONFIG_COLLAPSED_KEY='edu202-config-collapsed';
+const FOOTER_KEY='edu202-footer-collapsed';
+const PAGE_KEY='edu202-lab-lab12';
+var SECTION_IDS=['t12-1','t12-2','t12-3','t12-4','t12-5'];
+
+function loadConfig(){
+  try{applyConfig();}catch(e){}
+}
+function saveConfig(){try{var fqdn=document.getElementById('fqdn-input').value.trim();var pass=document.getElementById('pass-input').value.trim();localStorage.setItem(CONFIG_KEY,JSON.stringify({fqdn:fqdn,pass:pass}));applyConfig();}catch(e){}}
+function clearConfig(){try{localStorage.removeItem(CONFIG_KEY);document.getElementById('fqdn-input').value='';document.getElementById('pass-input').value='';applyConfig();}catch(e){}}
+function applyConfig(){
+  try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var fqdn=d.fqdn||'';var pass=d.pass||'';var sid=(fqdn.split('.')[0]||'');document.querySelectorAll('.var-sid').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sid){el.textContent=sid;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var sidnum=sid.replace(/\D/g,'');document.querySelectorAll('.var-sidnum').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sidnum){el.textContent=sidnum;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var xyz=sid.replace(/\D/g,'').slice(-3);document.querySelectorAll('.var-xyz').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(xyz){el.textContent=xyz;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});document.querySelectorAll('.var-fqdn').forEach(function(el){if(fqdn){el.textContent=fqdn;el.classList.add('filled');}else{el.textContent='<Student FQDN>';el.classList.remove('filled');}});document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent='<Session Password>';el.classList.remove('filled');}});}catch(e){}
+}
+function copyConfigField(id,btn){try{var v=document.getElementById(id).value;navigator.clipboard.writeText(v);btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}catch(e){}}
+function toggleConfig(){var panel=document.getElementById('config-panel');var body=document.getElementById('config-body');var btn=document.getElementById('config-toggle-btn');if(!panel)return;var collapsed=panel.classList.toggle('collapsed');localStorage.setItem(CONFIG_COLLAPSED_KEY,collapsed?'1':'0');if(btn){var chev=btn.querySelector('.chevron');if(chev)chev.textContent=collapsed?'▼':'▲';btn.innerHTML=(collapsed?'<span class="chevron">▼</span> Expand':'<span class="chevron">▲</span> Collapse');}
+updateSidebarOffset();}
+function updateSidebarOffset(){var panel=document.getElementById('config-panel');var sidebar=document.querySelector('.sidebar');if(!panel||!sidebar)return;sidebar.style.marginTop='';}
+function loadConfigCollapsed(){try{var c=localStorage.getItem(CONFIG_COLLAPSED_KEY);if(c==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');if(panel)panel.classList.add('collapsed');if(btn){var chev=btn.querySelector('.chevron');if(chev)chev.textContent='▼';btn.innerHTML='<span class="chevron">▼</span> Expand';}}}catch(e){}}
+
+function toggleFooter(btn){try{var f=document.getElementById('site-footer');if(!f)return;var collapsed=f.classList.toggle('collapsed');localStorage.setItem(FOOTER_KEY,collapsed?'1':'0');btn.textContent=collapsed?'▼ Show':'▲ Hide';}catch(e){}}
+function loadFooterState(){try{var c=localStorage.getItem(FOOTER_KEY);if(c==='1'){var f=document.getElementById('site-footer');var btn=f?f.querySelector('.footer-toggle'):null;if(f)f.classList.add('collapsed');if(btn)btn.textContent='▼ Show';}}catch(e){}}
+
+function toggleTask(header){var coll=header.closest('.task-collapsible');if(!coll)return;var open=coll.classList.toggle('open');try{var key=PAGE_KEY+'-task-'+coll.id;localStorage.setItem(key,open?'1':'0');}catch(e){}}
+function loadTaskStates(){document.querySelectorAll('.task-collapsible').forEach(function(el){try{var k=PAGE_KEY+'-task-'+el.id;var v=localStorage.getItem(k);if(v==='0')el.classList.remove('open');else if(v==='1')el.classList.add('open');}catch(e){}});}
+
+function toggleQPanel(btn){var body=document.getElementById('q-body');btn.classList.toggle('open');body.classList.toggle('open');loadQList();}
+function toggleNPanel(btn){var body=document.getElementById('n-body');btn.classList.toggle('open');body.classList.toggle('open');loadNList();}
+function loadQList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');all=all.concat(qs);}catch(e){}});var el=document.getElementById('q-list');if(el)el.innerHTML=all.length?all.map(function(q){return'<p style="font-size:12.5px;font-family:\'Epilogue\',sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+q+'</p>';}).join(''):'<p class="panel-empty">No questions yet — use the task Q&amp;A sections below.</p>';var c=document.getElementById('q-count');if(c){c.textContent=all.length;c.style.display=all.length?'inline-block':'none';}}catch(e){}}
+function loadNList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');all=all.concat(ns);}catch(e){}});var el=document.getElementById('n-list');if(el)el.innerHTML=all.length?all.map(function(n){return'<p style="font-size:12.5px;font-family:\'Epilogue\',sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+n+'</p>';}).join(''):'<p class="panel-empty">No notes yet — use the task Q&amp;A sections below.</p>';}catch(e){}}
+
+function toggleSectionQA(btn){var body=btn.nextElementSibling;if(!body)return;body.classList.toggle('open');btn.querySelector('.section-qa-chevron').style.transform=body.classList.contains('open')?'rotate(180deg)':'';}
+function saveSectionQ(id,btn){try{var ta=document.getElementById('sq-'+id);if(!ta||!ta.value.trim())return;var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push(ta.value.trim());localStorage.setItem(key,JSON.stringify(arr));ta.value='';renderSectionQ(id);}catch(e){}}
+function saveSectionN(id,btn){try{var ta=document.getElementById('sn-'+id);if(!ta||!ta.value.trim())return;var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push(ta.value.trim());localStorage.setItem(key,JSON.stringify(arr));ta.value='';renderSectionN(id);}catch(e){}}
+function renderSectionQ(id){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');var el=document.getElementById('sq-list-'+id);if(el)el.innerHTML=arr.map(function(q,i){return'<div class="section-qa-item"><span>'+q+'</span><button onclick="deleteSectionQ(\''+id+'\','+i+')">×</button></div>';}).join('');try{loadQList();}catch(e){}}catch(e){}}
+function renderSectionN(id){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');var el=document.getElementById('sn-list-'+id);if(el)el.innerHTML=arr.map(function(n,i){return'<div class="section-qa-item"><span>'+n+'</span><button onclick="deleteSectionN(\''+id+'\','+i+')">×</button></div>';}).join('');try{loadNList();}catch(e){}}catch(e){}}
+function deleteSectionQ(id,idx){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionQ(id);}catch(e){}}
+function deleteSectionN(id,idx){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionN(id);}catch(e){}}
+
+/* THINK FIRST: the answer is saved per question (PAGE_KEY-socans-<id>), survives a reload, and unlocks the model answer */
+function socKey(area){return PAGE_KEY+'-socans-'+area.dataset.section;}
+function savedAnswer(area){try{var s=localStorage.getItem(socKey(area));return s&&s.trim()?s.trim():'';}catch(e){return '';}}
+function setSocState(area){var saved=savedAnswer(area),see=area.querySelector('.btn-see-answer'),add=area.querySelector('.btn-add-answer');add.textContent=saved?'Update My Answer':'+ Add My Answer';see.disabled=!saved;if(!saved)area.querySelector('.model-answers').style.display='none';see.textContent=!saved?'🔒 See Model Answer':(area.querySelector('.model-answers').style.display==='none'?'💡 See Model Answer':'▲ Hide Model Answer');}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area'),ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}try{localStorage.setItem(socKey(area),ta.value);}catch(e){}setSocState(area);btn.textContent='✓ Saved';setTimeout(function(){setSocState(area);},1200);}
+function revealSocAnswer(btn){if(btn.disabled)return;var area=btn.closest('.answer-area'),ma=area.querySelector('.model-answers');ma.style.display=ma.style.display==='none'?'block':'none';setSocState(area);}
+function toggleSoc(h){var open=h.closest('.socratic-block').classList.toggle('soc-open');h.setAttribute('aria-expanded',open?'true':'false');}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){toggleSoc(h);});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSoc(h);}});});document.querySelectorAll('.answer-area').forEach(function(area){area.querySelector('.answer-textarea').value=savedAnswer(area);setSocState(area);});});
+
+function toggleDone(cb){try{var key=PAGE_KEY+'-check-'+cb.id;localStorage.setItem(key,cb.checked?'1':'0');cb.closest('li').classList.toggle('done',cb.checked);}catch(e){}}
+function loadChecklist(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){try{var v=localStorage.getItem(PAGE_KEY+'-check-'+cb.id);if(v==='1'){cb.checked=true;cb.closest('li').classList.add('done');}}catch(e){}});}
+
+function injectCopyButtons(){document.querySelectorAll('pre code, code.copyable').forEach(function(el){if(el.closest('.copy-wrap'))return;var w=document.createElement('span');w.className='copy-wrap';el.parentNode.insertBefore(w,el);w.appendChild(el);var btn=document.createElement('button');btn.className='copy-code-btn';btn.textContent='⎘';btn.title='Copy';btn.onclick=function(){navigator.clipboard.writeText(el.textContent);btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);};w.appendChild(btn);});}
+
+function openLightbox(src,alt){var lb=document.getElementById('lightbox');var img=document.getElementById('lightbox-img');img.src=src;img.alt=alt||'';lb.classList.add('active');document.body.style.overflow='hidden';}
+function closeLightbox(e){if(e&&e.target===document.getElementById('lightbox-img'))return;document.getElementById('lightbox').classList.remove('active');document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
+document.addEventListener('DOMContentLoaded',function(){
+  loadConfig();
+  loadConfigCollapsed();
+  loadFooterState();
+  loadQList();
+  loadNList();
+  loadChecklist();
+  loadTaskStates();
+  injectCopyButtons();
+  SECTION_IDS.forEach(function(id){renderSectionQ(id);renderSectionN(id);});
+  document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){openLightbox(img.src,img.alt);});});
+  document.querySelectorAll('.page-nav-btn[href]').forEach(function(a){a.addEventListener('click',function(){sessionStorage.setItem('pt','1');});});
+  document.body.style.opacity='1';
+});
+function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
+function copySidebarCred(val,btn){try{navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
+function copyPortalCred(type,btn){try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var val='';if(type==='student-user')val=d.fqdn?'student@'+d.fqdn:'';else if(type==='hvac-user')val=d.fqdn?'hvac@'+d.fqdn:'';else if(type==='pass')val=d.pass||'';if(!val){if(btn){btn.textContent='!';setTimeout(function(){btn.textContent='⎘';},1200);}return;}navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
+/* EXPORT MY WORK: .txt = the student's questions and notes from every task plus the Think First answers; Print / PDF (and Ctrl+P) = the whole lab with them included.
+   EDU-202 keeps questions and notes per task (PAGE_KEY-sq-<id> / PAGE_KEY-sn-<id>, ids in SECTION_IDS). Renumbered pages keep their old
+   PAGE_KEY and task ids, so labels come from the page itself and the file name uses the lab number in the page title. */
+var COURSE_NAME='EDU-202 · Zscaler for Users — Engineer';
+function labTitle(){return document.title.replace(/\s+—\s+EDU-202\s*$/,'');}
+function labNumber(){var m=document.title.match(/^Lab\s+(\d+)/);return m?m[1]:PAGE_KEY.replace(/^.*-lab/,'');}
+function escHTML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tenantFqdn(){try{var c=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return c&&c.fqdn?String(c.fqdn):'';}catch(e){return '';}}
+function exportIds(){return typeof SECTION_IDS!=='undefined'&&SECTION_IDS?SECTION_IDS:[];}
+function readTaskList(kind,id){try{var a=JSON.parse(localStorage.getItem(PAGE_KEY+'-'+kind+'-'+id)||'[]');return Array.isArray(a)?a.map(String).filter(function(s){return s.trim();}):[];}catch(e){return [];}}
+function taskLabel(id){var qa=document.querySelector('.section-qa[data-section="'+id+'"]'),tc=qa&&qa.closest('.task-collapsible');
+  if(tc){var b=tc.querySelector('.task-num-badge'),t=tc.querySelector('.task-collapsible-title');if(b)return b.textContent.trim()+(t?' · '+t.textContent.trim():'');}
+  var st=qa&&qa.querySelector('.section-qa-title');return st?st.textContent.replace(/^.*—\s*/,'').trim():id;}
+function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});
+  var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var a=savedAnswer(area);if(a)ans.push({n:i+1,q:socQuestion(area),a:a});});return {groups:groups,nq:nq,nn:nn,ans:ans};}
+function socQuestion(area){var c=area.closest('li').cloneNode(true);c.querySelector('.answer-area').remove();return c.textContent.replace(/\s+/g,' ').trim();}
+function hasMyWork(w){return w.nq+w.nn+w.ans.length>0;}
+function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
+function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
+  L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
+  function section(title,key,total){L.push(title+' ('+total+')',rule);if(!total){L.push('None saved.','');return;}var n=0;
+    w.groups.forEach(function(g){if(!g[key].length)return;L.push(g.label);g[key].forEach(function(t){n++;var p='  '+n+'. ';L.push(p+ind(t,new Array(p.length+1).join(' ')));});L.push('');});}
+  section('MY QUESTIONS','qs',w.nq);section('MY NOTES','ns',w.nn);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');w.ans.forEach(function(x){L.push('  Q'+x.n+'. '+x.q,'  My answer: '+ind(x.a,'             '),'');});
+  return L.join(NL);}
+function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-202_Lab'+labNumber()+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
+function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
+/* print: add the student's work into the page just before printing, take it out again afterwards */
+function removePrintBlocks(){document.querySelectorAll('.pr-only').forEach(function(el){el.remove();});document.querySelectorAll('[data-pr-pass]').forEach(function(el){el.textContent=el.getAttribute('data-pr-pass');el.removeAttribute('data-pr-pass');el.classList.add('filled');});}
+function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenantFqdn(),col=document.querySelector('.content-col');if(!col)return;
+  /* never print the student's session password: show the placeholder while printing */
+  col.querySelectorAll('.var-pass.filled').forEach(function(el){el.setAttribute('data-pr-pass',el.textContent);el.textContent='<Session Password>';el.classList.remove('filled');});
+  var head=document.createElement('div');head.className='pr-only pr-head';
+  head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
+  col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.answer-area').forEach(function(area){var a=savedAnswer(area),d=document.createElement('div');d.className='pr-only pr-answer'+(a?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(a?escHTML(a):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
+  function section(title,key,total){var h='<h3>'+title+' ('+total+')</h3>';if(!total)return h+'<p class="pr-empty">None saved.</p>';var n=0;
+    w.groups.forEach(function(g){if(!g[key].length)return;h+='<div class="pr-task">'+escHTML(g.label)+'</div><ol class="pr-list" start="'+(n+1)+'">';g[key].forEach(function(t){n++;h+='<li>'+escHTML(t)+'</li>';});h+='</ol>';});return h;}
+  var html=section('My Questions','qs',w.nq)+section('My Notes','ns',w.nn);
+  var groups=document.querySelectorAll('.sidebar .ref-group');
+  if(groups.length){html+='<h3>Reference Links</h3>';groups.forEach(function(g){var lab=g.querySelector('.ref-group-label');html+='<div class="pr-ref-group">'+(lab?'<div class="pr-ref-label">'+escHTML(lab.textContent)+'</div>':'');g.querySelectorAll('a.ref-link').forEach(function(a){html+='<div class="pr-ref"><a href="'+escHTML(a.href)+'">'+escHTML(a.textContent)+'</a><span>'+escHTML(a.href)+'</span></div>';});html+='</div>';});}
+  var mw=document.createElement('div');mw.className='pr-only pr-mywork';mw.innerHTML=html;col.appendChild(mw);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});}
+window.addEventListener('beforeprint',buildPrintBlocks);
+window.addEventListener('afterprint',removePrintBlocks);
+/* the button waits for every screenshot to load first, so none print blank */
+function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
+function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
+   The saved Lab Configuration, Lab Progress ticks, task open/closed state and other labs are not touched. */
+function plural(n,word){return n+' '+word+(n===1?'':'s');}
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();})||[].slice.call(document.querySelectorAll('.answer-area')).some(function(a){return a.querySelector('.answer-textarea').value.trim()!==savedAnswer(a);});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
+  if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
+  var what=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1'):'the text you typed';
+  document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
+  document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
+function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
+function clearMyWork(){exportIds().forEach(function(id){try{localStorage.removeItem(PAGE_KEY+'-sq-'+id);localStorage.removeItem(PAGE_KEY+'-sn-'+id);}catch(e){}renderSectionQ(id);renderSectionN(id);});
+  document.querySelectorAll('.section-qa-textarea').forEach(function(t){t.value='';});
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(socKey(area));}catch(e){}area.querySelector('.answer-textarea').value='';setSocState(area);});
+  loadQList();loadNList();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
+</script>
+</body>
+</html>

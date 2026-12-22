@@ -7,10 +7,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 6: ZPA Zero Trust Browser — EDU-202</title>
+<title>Lab 6: ZPA AppProtection — EDU-202</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}
 .task-collapsible{border:1px solid #dde1e7;border-radius:10px;margin-bottom:14px;overflow:hidden;}
 .task-collapsible-header{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;background:#f7f8fa;border:none;border-bottom:1px solid transparent;text-align:left;font-family:inherit;transition:background 0.15s;}
@@ -37,7 +37,7 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .ref-foot{font-size:10.5px;color:var(--text-muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--border-dim);line-height:1.5;}
 </style>
 <style id="export-css">
-/* EXPORT MY WORK: download the student's questions and notes, or print the whole lab with them */
+/* EXPORT MY WORK: download the student's questions, notes and Think First answers, or print the whole lab with them */
 .export-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 32px;background:var(--surface);border-bottom:1px solid var(--border);}
 .export-bar-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text);}
 .export-bar-hint{font-size:11px;color:var(--text-muted);}
@@ -64,6 +64,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 .pr-task{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin:10px 0 2px;}
 .pr-list{padding-left:22px;margin:4px 0 10px;}
 .pr-list li{font-size:13.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer{margin:8px 0 4px;padding:8px 12px;border-left:3px solid var(--blue);background:#fff;}
+.pr-answer-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.pr-answer-text{font-size:13px;line-height:1.6;white-space:pre-wrap;color:var(--text-soft);}
+.pr-answer.empty .pr-answer-text{font-style:italic;color:var(--text-muted);}
 .pr-empty{font-size:13px;color:var(--text-muted);font-style:italic;margin:4px 0 14px;}
 .pr-ref-group{margin:8px 0 10px;}
 .pr-ref-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
@@ -74,20 +78,24 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   @page{size:A4;margin:14mm 14mm 16mm;}
   html,body{background:#fff!important;}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact;opacity:1!important;}
-  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
+  header,.top-panels,.export-bar,.sidebar,.page-nav,footer,.lightbox-overlay,.section-qa,.socratic-block .answer-area,.copy-inline,.task-collapsible-chevron,.quick-ref{display:none!important;}
   .pr-only{display:block;}
   main{display:block;max-width:none;margin:0;padding:0;}
   .section-block{margin-bottom:0;}
   .section-block h2,.section-block h3,.task-collapsible-header,.lab-badge,.pr-task{break-after:avoid;}
-  .task-collapsible{overflow:visible;}
+  .task-collapsible,.socratic-block{overflow:visible;}
+  .socratic-header{cursor:default;}
+  .socratic-header::after{content:none;}
+  .socratic-block .socratic-insight,.socratic-block .socratic-questions{display:block!important;}
   .task-collapsible-header{cursor:default;}
   .task-collapsible-body{display:block!important;}
-  .screenshot-embed,.callout,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
+  .screenshot-embed,.callout,.mental-note-block,.pr-answer,.lab-meta,.lab-hero,.pr-list li,.pr-ref-group{break-inside:avoid;}
   .screenshot-embed img{max-height:270px!important;cursor:default;}
   .lab-hero img{max-height:200px;width:auto!important;margin:0 auto;}
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -97,9 +105,9 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
     <span class="eyebrow-chip">LAB 6 · ZPA</span>
     <div class="header-dot"></div>
   </div>
-  <h1>ZPA Zero Trust <em>Browser</em></h1>
+  <h1>ZPA App<em>Protection</em></h1>
   <div class="motivation-banner">
-    <p>Zero Trust Browser brings browser isolation to ZPA: clientless users get a rendered-only view of private applications through a secure cloud browser, and copy, paste, upload, download and print are controlled by the isolation profile. In this lab you create a render-only profile and isolate the DVWA app for clientless users.</p>
+    <p>AppProtection embeds a web application firewall in ZPA's data path, inspecting private application requests against OWASP CRS rules, ThreatLabZ intelligence and protocol-specific controls. In this lab you protect the Damn Vulnerable Web App (DVWA) and watch SQL injection and XSS attacks get through with the controls set to Allow, before switching them to Block.</p>
   </div>
 </header>
 
@@ -129,11 +137,11 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </div>
 <div class="export-bar">
   <span class="export-bar-label">EXPORT MY WORK</span>
-  <span class="export-bar-hint">Download the questions and notes you saved on this lab's tasks, or print the whole lab with them included</span>
+  <span class="export-bar-hint">Download your questions, notes and Think First answers, or print the whole lab with them included</span>
   <div class="export-bar-actions">
-    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions and notes from every task on this lab as a text file">&#10515; Download .txt</button>
-    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions and notes. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
-    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions and notes you saved on this lab">&#128465; Clear my work</button>
+    <button type="button" class="export-btn" onclick="downloadMyWork(this)" title="Download your questions, notes and Think First answers from this lab as a text file">&#10515; Download .txt</button>
+    <button type="button" class="export-btn" onclick="printFullLab(this)" title="Print the whole lab with your questions, notes and Think First answers. Pick Save as PDF in the print dialog to get a PDF.">&#128424; Print lab + my notes / PDF</button>
+    <button type="button" class="export-btn export-btn-danger" id="clear-work-btn" onclick="askClearMyWork(this)" title="Delete the questions, notes and Think First answers you saved on this lab">&#128465; Clear my work</button>
   </div>
   <div class="export-confirm" id="export-confirm" role="alert" hidden>
     <span class="export-confirm-text" id="export-confirm-text"></span>
@@ -146,104 +154,203 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
   <div class="content-col">
 
     <div class="section-block" id="section-lab6">
-      <h2>Lab 6: ZPA Zero Trust Browser</h2>
+      <h2>Lab 6: ZPA AppProtection</h2>
 
       <div class="lab-header-card">
         <div class="lab-badge">LAB 6</div>
-        <p><strong>Scenario:</strong> You are an IT engineer responsible for enabling secure, browser-based access to sensitive internal web applications for users who may not be connected through Zscaler Client Connector. You use browser isolation in Zscaler Private Access (ZPA) to reduce data exposure by limiting user actions such as downloading, uploading, copying and pasting, and printing.</p>
+        <p><strong>Scenario:</strong> You are a security engineer responsible for protecting internal web applications from common vulnerabilities such as SQL injection and cross-site scripting (XSS). You configure Zscaler Private Access (ZPA) AppProtection to inspect traffic and enforce security controls for the Damn Vulnerable Web App (DVWA).</p>
         <ul style="margin-top:10px;">
-          <li>Create an Isolation Profile configured for render-only access.</li>
-          <li>Create an Isolation Policy that applies the profile to a specific application segment.</li>
-          <li>Validate that users can view content in isolation, but cannot perform restricted actions.</li>
+          <li>Configure application segments and access policies for protected resources.</li>
+          <li>Create AppProtection profiles to manage security posture and enforcement levels.</li>
+          <li>Apply AppProtection policies to specific application segments.</li>
+          <li>Validate security enforcement and monitor violations through diagnostics.</li>
         </ul>
         <figure class="lab-hero">
-          <img src="images/lab6-hero.png" alt="Lab 6 — ZPA Zero Trust Browser" loading="lazy">
+          <img src="images/lab6-hero.png" alt="Lab 6 — ZPA AppProtection" loading="lazy">
         </figure>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> ~20 minutes</div>
-          <div class="lab-meta-item"><strong>Service:</strong> Zscaler Private Access (ZPA) — Browser Isolation</div>
-          <div class="lab-meta-item"><strong>Prerequisite:</strong> DVWA application segment from Lab 5</div>
+          <div class="lab-meta-item"><strong>Time:</strong> ~30 minutes</div>
+          <div class="lab-meta-item"><strong>Service:</strong> Zscaler Private Access (ZPA) — AppProtection</div>
+          <div class="lab-meta-item"><strong>Prerequisite:</strong> An App Connector running and connected</div>
+          <div class="lab-meta-item"><strong>Client Connector:</strong> <strong>signed out</strong> for the tests in Task 6.4</div>
         </div>
       </div>
 
-      <div class="callout callout-note">
-        <p><strong>Before you start:</strong> Before applying the isolation policy, open the DVWA application and note how copy and paste work: try pasting anything into a DVWA feature such as <strong>XSS (Stored)</strong> or <strong>SQL Injection</strong>. Also try <strong>File Upload</strong>, where you can upload any file. After you apply the policy, repeat the same actions during final testing and compare the behaviour.</p>
-      </div>
-      <div class="screenshot-embed">
-        <img src="screenshots/lab6/lab6-p126-a.png" alt="DVWA Stored XSS page with a pasted script in the Message field and the SQL Injection and XSS (Stored) menu items highlighted" loading="lazy">
-        <div class="screenshot-caption">Before isolation: pasting into DVWA works normally.</div>
+      <div class="socratic-block" id="soc-lab6">
+        <div class="socratic-header" role="button" tabindex="0" aria-expanded="false">
+          <span class="socratic-icon">💭</span>
+          <span class="socratic-label">THINK FIRST · APPPROTECTION</span>
+        </div>
+        <p class="socratic-insight">AppProtection inspects traffic inside ZPA, between the user and the private application. Think about who it protects against, and why you watch before you block.</p>
+        <ul class="socratic-questions">
+          <li>A traditional web application firewall (WAF) usually protects a public website. AppProtection protects a private app behind ZPA. Which threats does that cover?
+            <div class="answer-area" data-section="lab6-q1">
+              <textarea class="answer-textarea" aria-label="My answer to question 1" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q1 — MODEL ANSWER</div>
+                  <div class="model-answer-text">Threats from people who are <strong>already allowed in</strong>: a stolen employee account, a careless contractor or a malicious insider. Access policy only decides who may open the app; it does not look at what they send to it. AppProtection inspects the requests themselves, so a valid user who sends an SQL injection is still caught. You also know who it was, because every ZPA session has an identity.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>You set the paranoia level to 3. What do you gain, and what do you risk, by going higher?
+            <div class="answer-area" data-section="lab6-q2">
+              <textarea class="answer-textarea" aria-label="My answer to question 2" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q2 — MODEL ANSWER</div>
+                  <div class="model-answer-text">A higher level uses a <strong>wider net</strong>: more checks run, so more attacks are caught, but more normal requests look suspicious too (false positives). A lower level is more precise but can miss clever attacks. In production, start lower, study the logs, tune, then raise it. Blocking real users is also an outage.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>You first set every control to <em>Allow</em>, even though DVWA is known to be vulnerable. Why not block straight away?
+            <div class="answer-area" data-section="lab6-q3">
+              <textarea class="answer-textarea" aria-label="My answer to question 3" placeholder="Write your thoughts before revealing the model answer…" rows="3"></textarea>
+              <div class="answer-buttons">
+                <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
+                <button class="btn-see-answer" onclick="revealSocAnswer(this)" disabled>🔒 See Model Answer</button>
+              </div>
+              <div class="model-answers" style="display:none;">
+                <div class="model-answer-item">
+                  <div class="model-answer-q">Q3 — MODEL ANSWER</div>
+                  <div class="model-answer-text">To see what would be blocked, before you block it. In Allow mode the attack goes through <strong>and is logged</strong>, so you learn which controls fire and whether they also hit normal use. That is the safe path for any WAF: <strong>observe, tune, enforce</strong>. It also gives you a clear before-and-after when you switch to Block and repeat the same attack.</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
 
       <!-- Task 6.1 -->
       <div class="task-collapsible open" id="task-6-1">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 6.1</span>
-          <span class="task-collapsible-title">Creating Isolation Profiles</span>
+          <span class="task-collapsible-title">Creating Application Segment</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create an isolation profile for render-only access.</p>
+            <p style="margin-bottom:12px;">In this task, you create the DVWA application segment, define its access policy, and add the DNS record that points to the DVWA container.</p>
             <ol class="step-list">
-              <li><strong>Create the isolation profile.</strong>
+              <li>On Corp Client PC 1, open the Experience Center portal, type <code>Application Segments</code> in the Search menu and select the matching option.</li>
+              <li>Select <strong>Add Application Segment</strong>.</li>
+              <li><strong>Configure the application segment.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>In the Experience Center home page, type <code>Isolation Profile</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Browser Isolation Private Apps).</li>
-                  <li>Select <strong>+ Add</strong>.
+                  <li>Enter the following values:
+                    <ul class="sub-steps">
+                      <li>Name: <code>DVWA</code>
+                        <div class="screenshot-embed">
+                          <img src="screenshots/lab6/lab6-p097-a.png" alt="Add Application Segment wizard with Name DVWA highlighted and Status Enabled" loading="lazy">
+                          <div class="screenshot-caption">Name the segment <code>DVWA</code>.</div>
+                        </div>
+                      </li>
+                      <li>Applications: <code>dvwa-<span class="var-xyz">&lt;XYZ&gt;</span>.patraining.safemarch.com</code>
+                        <div class="callout callout-note">
+                          <p><strong>Note:</strong> XYZ is the last 3 digits of the tenant assigned to you. For example, if your tenant is ZS000205, the application name is <code>dvwa-205.patraining.safemarch.com</code>. Use the same value for the DNS record in Step 9.</p>
+                        </div>
+                      </li>
+                      <li>Access Type: <strong>Browser Access</strong> and <strong>AppProtection</strong></li>
+                      <li>Certificate Type: <strong>Managed</strong>
+                        <div class="screenshot-embed">
+                          <img src="screenshots/lab6/lab6-p098-a.png" alt="Applications section with the dvwa application domain, Browser Access and AppProtection access types checked and Certificate Type Managed" loading="lazy">
+                          <div class="screenshot-caption">Both <strong>Browser Access</strong> and <strong>AppProtection</strong> are selected, with a Managed certificate.</div>
+                        </div>
+                      </li>
+                      <li>Under <strong>External URL</strong>: Domain Prefix <code>dvwa</code>; Domain Suffix: select any one from the drop-down</li>
+                      <li>Under <strong>Internal URL</strong>: Protocol <code>HTTP</code>; Port <code>80</code></li>
+                      <li>Under <strong>Client Connector Access</strong>: Default Port Ranges <strong>Web Server</strong></li>
+                    </ul>
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p127-a.png" alt="Isolation Profiles page under Browser Isolation Private Apps with the Add button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Isolation Profile page: select <strong>Add</strong>.</div>
-                    </div>
-                  </li>
-                  <li>Configure the isolation profile: Name <code>render_only_profile</code>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p128-a.png" alt="Isolation Profile Create page on General Information with Name render_only_profile highlighted and the Next button" loading="lazy">
-                      <div class="screenshot-caption">General Information: <code>render_only_profile</code>.</div>
-                    </div>
-                    <div class="callout callout-note">
-                      <p><strong>Note:</strong> Isolation profile names in ZPA cannot include special characters and cannot match names used by ZIA isolation profiles.</p>
+                      <img src="screenshots/lab6/lab6-p099-a.png" alt="External URL with prefix dvwa, Internal URL HTTP port 80, and Client Connector Access Default Port Ranges Web Server adding TCP 80, 443 and 8080" loading="lazy">
+                      <div class="screenshot-caption">External URL <code>dvwa</code> + suffix, Internal URL HTTP:80, and the Web Server port preset.</div>
                     </div>
                   </li>
                   <li>Select <strong>Next</strong>.</li>
-                  <li>On the <strong>Company Settings</strong> tab, leave the default settings, then select <strong>Next</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p129-a.png" alt="Company Settings step with default values" loading="lazy">
-                      <div class="screenshot-caption">Company Settings: defaults.</div>
-                    </div>
-                  </li>
-                  <li>Configure the render-only settings: enable <strong>View Office Files in Isolation</strong> only.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p130-a.png" alt="Security step with View Office Files in Isolation enabled and all other settings disabled" loading="lazy">
-                      <div class="screenshot-caption">Security: only View Office Files in Isolation is enabled.</div>
-                    </div>
-                  </li>
+                  <li>Select the segment group: Name <code>CorpApps</code>; Status <strong>Enabled</strong>.</li>
                   <li>Select <strong>Next</strong>.</li>
-                  <li>On the <strong>Regions</strong> page, select all regions, then select <strong>Next</strong>.
+                  <li>Select the server group: Name <code>CorpServers</code>.</li>
+                  <li>Select <strong>Next</strong>.</li>
+                  <li>Review and save the configuration.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p131-a.png" alt="Regions step with all isolation regions selected and the Next button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Regions: select every isolation region.</div>
-                    </div>
-                    <div class="callout callout-note">
-                      <p><strong>Note:</strong> The Regions page controls which regional deployments the profile applies to.</p>
-                    </div>
-                  </li>
-                  <li>On the <strong>Isolation Banner</strong> page, leave the default settings. Optionally add watermarks, then select <strong>Next</strong>.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p132-a.png" alt="Isolation Experience and banner step with default settings" loading="lazy">
-                      <div class="screenshot-caption">Isolation Experience and banner: defaults.</div>
+                      <img src="screenshots/lab6/lab6-p100-a.png" alt="Review step showing the DVWA segment, CorpApps segment group, CorpServers server group and OnPrem connector group" loading="lazy">
+                      <div class="screenshot-caption">Review: DVWA → CorpApps → CorpServers → OnPrem.</div>
                     </div>
                   </li>
                 </ol>
               </li>
-              <li>Review your profile settings, then select <strong>Save</strong>.
+              <li>Verify the settings and select <strong>Save</strong>.</li>
+              <li>After you save, in the Add Application Segment window, select <strong>Edit Policy</strong>.</li>
+              <li><strong>Create the access policy rule.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Select <strong>Add Rule</strong> and configure:
+                    <ul class="sub-steps">
+                      <li>Rule Name: <code>dvwa_allow_policy</code></li>
+                      <li>Rule Action: <strong>Allow Access</strong></li>
+                    </ul>
+                  </li>
+                  <li>Define the criteria: select <strong>Applications</strong> and choose the <strong>DVWA</strong> application segment.</li>
+                  <li>Select <strong>Add Rule</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p101-a.png" alt="Access Policy Add Rule page with the DVWA application segment, Action Allow Access, Rule Name dvwa_allow_policy and the Add Rule button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Rule <code>dvwa_allow_policy</code> allows access to DVWA.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li>On the <strong>Corp Win Svr 2025</strong> VM, open <strong>Server Manager</strong>, select <strong>Tools</strong> in the top-right corner, and select <strong>DNS</strong> to open DNS Manager.
                 <div class="screenshot-embed">
-                  <img src="screenshots/lab6/lab6-p133-a.png" alt="Review step with the Save button highlighted" loading="lazy">
-                  <div class="screenshot-caption">Review, then Save.</div>
+                  <img src="screenshots/lab6/lab6-p102-a.png" alt="Server Manager Tools menu with DNS highlighted" loading="lazy">
+                  <div class="screenshot-caption">Server Manager › Tools › DNS.</div>
                 </div>
               </li>
-              <li>Confirm that the <strong>render_only_profile</strong> isolation profile appears in the profiles list.</li>
+              <li>In the left panel of DNS Manager, expand <strong>Forward Lookup Zones</strong> under the server to find <strong>patraining.safemarch.com</strong>. Right-click the zone and select <strong>New Host (A or AAAA)</strong>.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab6/lab6-p103-a.png" alt="DNS Manager forward lookup zone context menu with New Host highlighted" loading="lazy">
+                  <div class="screenshot-caption">Right-click patraining.safemarch.com › New Host (A or AAAA).</div>
+                </div>
+              </li>
+              <li>In the <strong>New Host</strong> window, enter:
+                <ul class="sub-steps">
+                  <li>Name: <code>dvwa-<span class="var-xyz">XYZ</span></code> (XYZ is the last 3 digits of the tenant assigned to you)</li>
+                  <li>Fully Qualified Domain Name (FQDN): populated automatically from the name</li>
+                  <li>IP address: <code>10.0.0.128</code></li>
+                </ul>
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab6/lab6-p104-a.png" alt="New Host dialog with the dvwa name and IP address 10.0.0.128" loading="lazy">
+                  <div class="screenshot-caption">Point <code>dvwa-XYZ</code> at the DVWA container, <code>10.0.0.128</code>.</div>
+                </div>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> The DVWA application runs in a Docker container (10.0.0.128), so you add a DNS entry that directs the traffic to the container running DVWA.</p>
+                </div>
+              </li>
+              <li>Select <strong>Add Host</strong> to add the entry.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab6/lab6-p105-a.png" alt="DNS confirmation that the host record was successfully created" loading="lazy">
+                  <div class="screenshot-caption">The host record was created.</div>
+                </div>
+              </li>
+              <li>Verify that the entry was added successfully.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab6/lab6-p106-a.png" alt="DNS Manager list showing the new dvwa host record pointing to 10.0.0.128" loading="lazy">
+                  <div class="screenshot-caption">The dvwa record now resolves to 10.0.0.128.</div>
+                </div>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> After you add the DNS entry on Win Svr 2025, it can take 3–5 minutes for the change to take effect.</p>
+                </div>
+              </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t7-1">
+          <div class="section-qa" data-section="t6-1">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 6.1</span>
               <span class="section-qa-chevron">▾</span>
@@ -252,15 +359,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t7-1" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t7-1',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t7-1"></div>
+                  <textarea class="section-qa-textarea" id="sq-t6-1" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t6-1',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t6-1"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t7-1" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t7-1',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t7-1"></div>
+                  <textarea class="section-qa-textarea" id="sn-t6-1" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t6-1',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t6-1"></div>
                 </div>
               </div>
             </div>
@@ -272,45 +379,66 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="task-collapsible open" id="task-6-2">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 6.2</span>
-          <span class="task-collapsible-title">Creating Isolation Policies</span>
+          <span class="task-collapsible-title">Set Up AppProtection Profiles</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">In this task, you create an isolation policy so the DVWA application can be viewed only in the isolated browser. Users cannot upload or download files, copy or paste data, or print.</p>
+            <p style="margin-bottom:12px;">In this task, you create the AppProtection profile that the DVWA policy will use, starting in report-only mode.</p>
             <ol class="step-list">
-              <li>In the console's left navigation bar, go to <strong>Isolation Policy</strong> (Zero Trust Browser &gt; Browser Isolation Private Apps &gt; Isolation Policy).
+              <li><strong>Create the profile.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Select <strong>+ Add Rule</strong> to create a new policy.
+                  <li>In the Experience Center, type <code>Protection Profiles</code> in the Search menu and select the matching option (Private Access &gt; Private App Protection &gt; Policy).</li>
+                  <li>On the <strong>App Protection</strong> tab, select <strong>Add (+)</strong>.</li>
+                  <li>Configure the profile: Name <code>DVWA_Protection_Profile</code>; Description optional.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p134-a.png" alt="Isolation Policy page in the Zero Trust Browser menu with Isolation Policy and the Add Rule button highlighted" loading="lazy">
-                      <div class="screenshot-caption">Isolation Policy: select <strong>Add Rule</strong>.</div>
+                      <img src="screenshots/lab6/lab6-p107-a.png" alt="Add AppProtection Profile form with the name DVWA_Protection_Profile" loading="lazy">
+                      <div class="screenshot-caption">Profile Details: <code>DVWA_Protection_Profile</code>.</div>
                     </div>
                   </li>
-                </ol>
-              </li>
-              <li>Configure the isolation policy:
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Policy name: <code>isolate_policy_render_only</code></li>
-                  <li>Under <strong>Isolation Profile</strong>, select <code>render_only_profile</code>.</li>
-                  <li>Add criteria for the DVWA application segment:
+                  <li>Select <strong>Next</strong>.</li>
+                  <li>On the <strong>Controls</strong> tab, select <strong>OWASP_CRS/4.8.0</strong> from the OWASP Predefined Controls drop-down, then select all the OWASP Predefined Controls.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p108-a.png" alt="Select Controls step on the OWASP Predefined Controls tab with OWASP_CRS/4.8.0 selected and all 288 controls checked" loading="lazy">
+                      <div class="screenshot-caption">OWASP Predefined Controls: OWASP_CRS/4.8.0, all controls selected.</div>
+                    </div>
+                  </li>
+                  <li>In the same way, select all controls on the <strong>ThreatLabZ Controls</strong>, <strong>WebSocket Controls</strong> and <strong>API Controls</strong> tabs.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p109-a.png" alt="ThreatLabZ Controls tab with all 200 controls checked" loading="lazy">
+                      <div class="screenshot-caption">ThreatLabZ Controls: all selected.</div>
+                    </div>
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p110-a.png" alt="WebSocket Controls tab with all 11 controls checked" loading="lazy">
+                      <div class="screenshot-caption">WebSocket Controls: all selected.</div>
+                    </div>
+                  </li>
+                  <li>Select <strong>Next</strong>.</li>
+                  <li>Set the <strong>Predefined Paranoia Level</strong> to <code>3</code>, then select <strong>Next</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p111-a.png" alt="Paranoia Level and Execution Order step with Predefined Paranoia Level 3 and the Next button highlighted" loading="lazy">
+                      <div class="screenshot-caption">Paranoia level 3. ThreatLabZ controls run first, then the OWASP or WebSocket controls.</div>
+                    </div>
+                    <div class="callout callout-note">
+                      <p><strong>Note:</strong> Higher paranoia levels run checks with a wide net of matches, which increases the potential for false positives. Lower paranoia levels run checks with a precise set of matches, resulting in fewer false positives.</p>
+                    </div>
+                  </li>
+                  <li>Configure the <strong>Override Controls</strong>:
                     <ul class="sub-steps">
-                      <li>Select <strong>+ Add Criteria</strong>, then select <strong>Applications</strong>.</li>
-                      <li>Under <strong>Application Segments</strong>, select your <strong>DVWA</strong> segment.</li>
+                      <li>Alternate Action: <strong>Override All Controls</strong></li>
+                      <li>Set Transaction to <strong>Allow</strong> for the OWASP Predefined, WebSocket, ThreatLabZ, API and Active Directory controls.</li>
                     </ul>
-                  </li>
-                  <li>Select <strong>Add Rule</strong>.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p135-a.png" alt="Isolation Policy Add Rule page with Action Allow Isolation, Isolation Profile render_only_profile, Rule Name isolate_policy_render_only, the DVWA segment and the Web Browser client type as criteria" loading="lazy">
-                      <div class="screenshot-caption">Rule <code>isolate_policy_render_only</code>: isolate DVWA with <code>render_only_profile</code>. The screenshot also shows the Web Browser client type.</div>
+                      <img src="screenshots/lab6/lab6-p112-a.png" alt="Override Controls step with Override All Controls selected and Transaction set to Allow for each control group" loading="lazy">
+                      <div class="screenshot-caption">Override All Controls, every group set to <strong>Allow</strong> (report only) for now.</div>
                     </div>
                   </li>
-                  <li>Confirm that the <strong>isolate_policy_render_only</strong> policy is created and includes the DVWA application segment in its criteria.</li>
+                  <li>Select <strong>Next</strong>, then <strong>Save</strong>.</li>
                 </ol>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t7-2">
+          <div class="section-qa" data-section="t6-2">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 6.2</span>
               <span class="section-qa-chevron">▾</span>
@@ -319,15 +447,15 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t7-2" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t7-2',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t7-2"></div>
+                  <textarea class="section-qa-textarea" id="sq-t6-2" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t6-2',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t6-2"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t7-2" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t7-2',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t7-2"></div>
+                  <textarea class="section-qa-textarea" id="sn-t6-2" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t6-2',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t6-2"></div>
                 </div>
               </div>
             </div>
@@ -339,49 +467,37 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="task-collapsible open" id="task-6-3">
         <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
           <span class="task-num-badge">Task 6.3</span>
-          <span class="task-collapsible-title">Testing and Verifying</span>
+          <span class="task-collapsible-title">Set Up AppProtection Policies</span>
           <span class="task-collapsible-chevron">▾</span>
         </div>
         <div class="task-collapsible-body">
           <div class="task-block">
-            <p style="margin-bottom:12px;">Now that you have a policy that isolates DVWA, verify that it works. To simulate a third-party user, disconnect from Zscaler Client Connector, then browse to the protected application.</p>
+            <p style="margin-bottom:12px;">In this task, you apply the protection profile to the DVWA application segment and enable inspection.</p>
             <ol class="step-list">
-              <li><strong>Disconnect from Zscaler Client Connector.</strong>
+              <li>In the Experience Center, type <code>App Protection Policy</code> in the Search menu and select the matching option (Private Access &gt; Private App Protection &gt; Policy).</li>
+              <li><strong>Create the AppProtection policy.</strong>
                 <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Open the DVWA application in a new browser tab using its <strong>External Domain</strong>.</li>
-                  <li>To copy the External Domain from the console:
+                  <li>Select <strong>Add Rule (+)</strong>.</li>
+                  <li>Configure the policy:
                     <ul class="sub-steps">
-                      <li>Type <code>Browser Access</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Web Access).</li>
-                      <li>Copy the External Domain of <code>dvwa-<span class="var-xyz">XYZ</span>.patraining.safemarch.com</code>, then paste it into a browser address bar.</li>
+                      <li>Name: <code>DVWA_AppProtection_policy</code></li>
+                      <li>Description: optional</li>
+                      <li>Rule Action: <strong>Inspect</strong></li>
+                      <li>AppProtection Profile: <code>DVWA_Protection_Profile</code> (created in Task 6.2)</li>
                     </ul>
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p136-a.png" alt="Browser Access list with the dvwa internal domain highlighted and the External Domain copy icon highlighted" loading="lazy">
-                      <div class="screenshot-caption">Copy the DVWA External Domain.</div>
-                    </div>
                   </li>
-                </ol>
-              </li>
-              <li><strong>Authenticate to the application.</strong> If prompted, sign in to your SAML IdP. This may be transparent if you already have an active session.</li>
-              <li><strong>Validate render-only behaviour.</strong>
-                <ol class="sub-steps" style="list-style:lower-alpha;">
-                  <li>Sign in to the DVWA application (<code>admin</code> / <code>password</code>).</li>
-                  <li>Attempt to manipulate files or data.
+                  <li>Select <strong>Add Criteria</strong> › <strong>Applications</strong>, and choose the <strong>DVWA</strong> application segment.</li>
+                  <li>Select <strong>Add Rule</strong>.
                     <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p137-a.png" alt="DVWA opened in an isolated session with the Zscaler isolation banner highlighted" loading="lazy">
-                      <div class="screenshot-caption">DVWA now opens in an isolated session; note the isolation banner.</div>
-                    </div>
-                  </li>
-                  <li>Confirm that you can open and view content in the isolated browser, but you cannot download, upload, copy, paste or print.
-                    <div class="screenshot-embed">
-                      <img src="screenshots/lab6/lab6-p137-b.png" alt="File Upload dialog showing that protected storage is empty so no files can be selected" loading="lazy">
-                      <div class="screenshot-caption">File Upload finds nothing to upload: the endpoint's files are out of reach.</div>
+                      <img src="screenshots/lab6/lab6-p114-a.png" alt="App Protection Policy Add Rule page with Action Inspect, AppProtection Profile DVWA_Protection_Profile, Rule Name DVWA_AppProtection_policy, the DVWA segment as criteria and the Add Rule button highlighted" loading="lazy">
+                      <div class="screenshot-caption"><code>DVWA_AppProtection_policy</code>: Inspect DVWA with <code>DVWA_Protection_Profile</code>.</div>
                     </div>
                   </li>
                 </ol>
               </li>
             </ol>
           </div>
-          <div class="section-qa" data-section="t7-3">
+          <div class="section-qa" data-section="t6-3">
             <button class="section-qa-header" onclick="toggleSectionQA(this)">
               <span class="section-qa-title">Questions &amp; Notes — Task 6.3</span>
               <span class="section-qa-chevron">▾</span>
@@ -390,19 +506,185 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
               <div class="section-qa-grid">
                 <div>
                   <div class="section-qa-label">My Questions</div>
-                  <textarea class="section-qa-textarea" id="sq-t7-3" placeholder="Questions about this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionQ('t7-3',this)">Save</button>
-                  <div class="section-qa-list" id="sq-list-t7-3"></div>
+                  <textarea class="section-qa-textarea" id="sq-t6-3" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t6-3',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t6-3"></div>
                 </div>
                 <div>
                   <div class="section-qa-label">My Notes</div>
-                  <textarea class="section-qa-textarea" id="sn-t7-3" placeholder="Key takeaways from this section…"></textarea>
-                  <button class="section-qa-save" onclick="saveSectionN('t7-3',this)">Save</button>
-                  <div class="section-qa-list" id="sn-list-t7-3"></div>
+                  <textarea class="section-qa-textarea" id="sn-t6-3" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t6-3',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t6-3"></div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Task 6.4 -->
+      <div class="task-collapsible open" id="task-6-4">
+        <div class="task-collapsible-header" onclick="toggleTask(this)" role="button" tabindex="0">
+          <span class="task-num-badge">Task 6.4</span>
+          <span class="task-collapsible-title">Testing &amp; Verification</span>
+          <span class="task-collapsible-chevron">▾</span>
+        </div>
+        <div class="task-collapsible-body">
+          <div class="task-block">
+            <p style="margin-bottom:12px;">In this task, you run sample attacks to verify logging, then update the protection profile to block those attacks.</p>
+            <ol class="step-list">
+              <li><strong>Access DVWA through Browser Access.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Log out of Zscaler Client Connector (ZCC).</li>
+                  <li>On Corp Client PC 1, open a browser and sign in to the Experience Center tenant at <code>console.zscaler.com</code> with the credentials provided to you.</li>
+                  <li>Type <code>Browser Access</code> in the Search menu and select the matching option (Zero Trust Browser &gt; Web Access).</li>
+                  <li>Copy the <strong>External Domain</strong> of the application whose internal domain is <code>dvwa-<span class="var-xyz">XYZ</span>.patraining.safemarch.com</code>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p115-a.png" alt="Browser Access list with the dvwa internal domain highlighted and the External Domain copy icon highlighted" loading="lazy">
+                      <div class="screenshot-caption">Copy the DVWA External Domain.</div>
+                    </div>
+                  </li>
+                  <li>Open a new browser window, paste the External Domain, and authenticate with your lab access credentials.</li>
+                  <li>Sign in to DVWA with Username <code>admin</code> and Password <code>password</code>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p116-a.png" alt="DVWA login page with the username and password fields highlighted" loading="lazy">
+                      <div class="screenshot-caption">DVWA login page.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Initialise the DVWA database.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Scroll down and select <strong>Create / Reset Database</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p117-a.png" alt="DVWA Database Setup page with Create / Reset Database highlighted" loading="lazy">
+                      <div class="screenshot-caption">Create / Reset Database.</div>
+                    </div>
+                  </li>
+                  <li>After the reset completes, sign in to DVWA again.</li>
+                </ol>
+              </li>
+              <li><strong>Perform a SQL injection test</strong> (expected: allowed and logged).
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In DVWA, go to <strong>SQL Injection</strong>.</li>
+                  <li>In the <strong>User ID</strong> field, enter: <code>1' or '1'='1</code></li>
+                  <li>Select <strong>Submit</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p118-a.png" alt="DVWA SQL Injection page with the payload entered in the User ID field" loading="lazy">
+                      <div class="screenshot-caption">The injection returns every user record.</div>
+                    </div>
+                  </li>
+                </ol>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> The attack succeeds because the profile's transactions are set to Allow (report mode).</p>
+                </div>
+              </li>
+              <li><strong>Perform a stored XSS test</strong> (expected: allowed and logged).
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In DVWA, select <strong>XSS (Stored)</strong>.</li>
+                  <li>Enter the following values:
+                    <ul class="sub-steps">
+                      <li>Name: <code>JSAttack</code></li>
+                      <li>Message: <code>&lt;script&gt;alert("You've been HACKED!")&lt;/script&gt;</code></li>
+                    </ul>
+                  </li>
+                  <li>Select <strong>Sign Guestbook</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p119-a.png" alt="DVWA Stored XSS page with the JSAttack name and script message entered" loading="lazy">
+                      <div class="screenshot-caption">The script is stored in the guestbook.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Verify violations in Private Application Diagnostics.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In the Experience Center, type <code>Private Diagnostics</code> in the Search menu and select the matching option (Data Explorer &gt; Private Access).</li>
+                  <li>Set the <strong>Log Type</strong> to <strong>AppProtection</strong>.</li>
+                  <li>Scroll to <strong>Security Profile Violations</strong> to view the logged events.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p120-a.png" alt="Private Diagnostics with Log Type AppProtection and the Security Profile Violations tile selected, listing JavaScript and SQL injection detections against DVWA_Protection_Profile" loading="lazy">
+                      <div class="screenshot-caption">Security Profile Violations: XSS and SQL injection detections.</div>
+                    </div>
+                  </li>
+                  <li>Confirm that the protection profile allowed the attack to reach the application through ZPA.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p121-a.png" alt="An expanded violation record with Control Action Allow highlighted" loading="lazy">
+                      <div class="screenshot-caption">Control Action <strong>Allow</strong>: detected, logged and let through.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li><strong>Update the protection profile to block, then re-test.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>In the Experience Center, type <code>Protection Profiles</code> in the Search menu and select the matching option.</li>
+                  <li>Edit <strong>DVWA_Protection_Profile</strong> and set the control action to <strong>Block</strong>.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p122-a.png" alt="Edit AppProtection Profile with Transaction set to Block for each control group" loading="lazy">
+                      <div class="screenshot-caption">Switch every control group's transaction to <strong>Block</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+              <li>Sign in to DVWA with Username <code>admin</code> and Password <code>password</code>.</li>
+              <li>Perform the SQL injection test again, as in Step 3.</li>
+              <li>Confirm that the request is now blocked.
+                <div class="screenshot-embed">
+                  <img src="screenshots/lab6/lab6-p123-a.png" alt="Browser showing Result = 403 FORBIDDEN" loading="lazy">
+                  <div class="screenshot-caption">AppProtection now returns <strong>403 FORBIDDEN</strong>.</div>
+                </div>
+              </li>
+              <li><strong>Review the logs again.</strong>
+                <ol class="sub-steps" style="list-style:lower-alpha;">
+                  <li>Return to <strong>Private Diagnostics</strong>.</li>
+                  <li>Set the <strong>Log Type</strong> to <strong>AppProtection</strong>.</li>
+                  <li>Scroll to <strong>Security Profile Violations</strong> to view the logged events.
+                    <div class="screenshot-embed">
+                      <img src="screenshots/lab6/lab6-p124-a.png" alt="Private Diagnostics Security Profile Violations with a new SQL injection record whose Control Action is Block" loading="lazy">
+                      <div class="screenshot-caption">The new violation shows Control Action <strong>Block</strong>.</div>
+                    </div>
+                  </li>
+                </ol>
+                <div class="callout callout-note">
+                  <p><strong>Note:</strong> Earlier, the control action was set to Allow, so attack traffic was permitted through ZPA and logged. After you change the control action to Block, the attacks are blocked and the corresponding events appear in diagnostics.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="section-qa" data-section="t6-4">
+            <button class="section-qa-header" onclick="toggleSectionQA(this)">
+              <span class="section-qa-title">Questions &amp; Notes — Task 6.4</span>
+              <span class="section-qa-chevron">▾</span>
+            </button>
+            <div class="section-qa-body">
+              <div class="section-qa-grid">
+                <div>
+                  <div class="section-qa-label">My Questions</div>
+                  <textarea class="section-qa-textarea" id="sq-t6-4" placeholder="Questions about this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionQ('t6-4',this)">Save</button>
+                  <div class="section-qa-list" id="sq-list-t6-4"></div>
+                </div>
+                <div>
+                  <div class="section-qa-label">My Notes</div>
+                  <textarea class="section-qa-textarea" id="sn-t6-4" placeholder="Key takeaways from this section…"></textarea>
+                  <button class="section-qa-save" onclick="saveSectionN('t6-4',this)">Save</button>
+                  <div class="section-qa-list" id="sn-list-t6-4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mental-note-block">
+        <div class="mental-note-block-icon">🧠</div>
+        <div class="mental-note-block-inner">
+          <div class="mental-note-block-label">MENTAL NOTE</div>
+          <div class="mental-note-block-text"><ul class="mental-note-list">
+            <li><strong>Three steps:</strong> segment with Browser Access and AppProtection → protection profile → AppProtection policy with <em>Inspect</em>.</li>
+            <li><strong>Observe, tune, enforce:</strong> start with Allow, read the logs, then switch to Block.</li>
+            <li><strong>Paranoia level:</strong> higher catches more, but raises false positives.</li>
+            <li><strong>Where to look:</strong> Private Diagnostics, with Log Type set to <em>AppProtection</em>.</li>
+          </ul></div>
         </div>
       </div>
 
@@ -440,6 +722,14 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
           </div>
         </div>
         <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Corp Win Svr 2025<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">administrator</code><button class="scr-copy" onclick="copySidebarCred('administrator',this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value">Admin-123!</code><button class="scr-copy" onclick="copySidebarCred('Admin-123!',this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">IP</span><code class="scr-value">10.0.0.1</code><button class="scr-copy" onclick="copySidebarCred('10.0.0.1',this)" title="Copy">⎘</button></div>
+          </div>
+        </div>
+        <div class="sidebar-cred-item">
           <button class="sidebar-cred-header" onclick="toggleSCred(this)">DVWA app login<span class="sidebar-cred-chevron">▾</span></button>
           <div class="sidebar-cred-body">
             <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">admin</code><button class="scr-copy" onclick="copySidebarCred('admin',this)" title="Copy">⎘</button></div>
@@ -452,10 +742,10 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item" id="prog-chk-lab6-0"><input type="checkbox" id="chk-lab6-0" onchange="toggleDone(this)"><label for="chk-lab6-0">Before: DVWA copy/paste &amp; upload tried</label></li>
-        <li class="progress-item" id="prog-chk-lab6-1"><input type="checkbox" id="chk-lab6-1" onchange="toggleDone(this)"><label for="chk-lab6-1">Task 6.1: render_only_profile saved</label></li>
-        <li class="progress-item" id="prog-chk-lab6-2"><input type="checkbox" id="chk-lab6-2" onchange="toggleDone(this)"><label for="chk-lab6-2">Task 6.2: isolate_policy_render_only on DVWA</label></li>
-        <li class="progress-item" id="prog-chk-lab6-3"><input type="checkbox" id="chk-lab6-3" onchange="toggleDone(this)"><label for="chk-lab6-3">Task 6.3: Render-only behaviour confirmed</label></li>
+        <li class="progress-item" id="prog-chk-lab5-1"><input type="checkbox" id="chk-lab5-1" onchange="toggleDone(this)"><label for="chk-lab5-1">Task 6.1: DVWA segment, rule and DNS record</label></li>
+        <li class="progress-item" id="prog-chk-lab5-2"><input type="checkbox" id="chk-lab5-2" onchange="toggleDone(this)"><label for="chk-lab5-2">Task 6.2: DVWA_Protection_Profile saved</label></li>
+        <li class="progress-item" id="prog-chk-lab5-3"><input type="checkbox" id="chk-lab5-3" onchange="toggleDone(this)"><label for="chk-lab5-3">Task 6.3: Inspect policy on DVWA</label></li>
+        <li class="progress-item" id="prog-chk-lab5-4"><input type="checkbox" id="chk-lab5-4" onchange="toggleDone(this)"><label for="chk-lab5-4">Task 6.4: Attacks logged, then blocked</label></li>
       </ul>
     </div>
 
@@ -463,18 +753,24 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Task 6.1 · Isolation profile</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser" target="_blank" rel="noopener noreferrer" title="How isolated rendering keeps app data off the endpoint">What Is Zero Trust Browser?</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access" target="_blank" rel="noopener noreferrer" title="Every step of the profile wizard, including View Office Files in Isolation and Regions">Creating Isolation Profiles for Private Access</a>
+          <div class="ref-group-label">Task 6.1 · DVWA application segment</div>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/appprotection-private-application-traffic" target="_blank" rel="noopener noreferrer" title="Where AppProtection sits in the ZPA data path">AppProtection for Private Application Traffic</a>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-defined-application-segments" target="_blank" rel="noopener noreferrer" title="Selecting Browser Access and AppProtection on the DVWA segment">Configuring Defined Application Segments</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 6.2 · Isolation policy</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/about-isolation-policy" target="_blank" rel="noopener noreferrer" title="How isolation rules decide which private apps open in isolation">About Isolation Policy</a>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-isolation-policies" target="_blank" rel="noopener noreferrer" title="Adding isolate_policy_render_only with the DVWA segment as criteria">Configuring Isolation Policies</a>
+          <div class="ref-group-label">Task 6.2 · AppProtection profile</div>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/about-appprotection-profiles" target="_blank" rel="noopener noreferrer" title="What a profile bundles: controls, paranoia level and actions">About AppProtection Profiles</a>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-appprotection-profiles" target="_blank" rel="noopener noreferrer" title="Selecting OWASP CRS 4.8.0 and other controls, paranoia level, and Override All Controls">Configuring AppProtection Profiles</a>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/about-appprotection-controls" target="_blank" rel="noopener noreferrer" title="How each control&#x27;s paranoia level decides whether level 3 runs it">About AppProtection Controls</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Task 6.3 · Test as a third party</div>
-          <a class="ref-link" href="https://help.zscaler.com/zpa/about-browser-access" target="_blank" rel="noopener noreferrer" title="How a user without Client Connector reaches DVWA through its External Domain">About Browser Access</a>
+          <div class="ref-group-label">Task 6.3 · AppProtection policy</div>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/about-appprotection-policy" target="_blank" rel="noopener noreferrer" title="How Inspect rules attach a profile to application segments">About AppProtection Policy</a>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/configuring-appprotection-policies" target="_blank" rel="noopener noreferrer" title="Adding DVWA_AppProtection_policy with the Inspect action">Configuring AppProtection Policies</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Task 6.4 · Violations in diagnostics</div>
+          <a class="ref-link" href="https://help.zscaler.com/zpa/understanding-appprotection-log-fields" target="_blank" rel="noopener noreferrer" title="Reading the control name, action (Allow or Block) and paranoia level in each violation">Understanding AppProtection Log Fields</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -502,7 +798,9 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
         <div class="qr-item"><div class="qr-term">Privileged Credentials</div><div class="qr-def">Vaulted usernames and passwords that a credentials policy injects into a console, so users never see them.</div></div>
         <div class="qr-item"><div class="qr-term">AppProtection</div><div class="qr-def">Inline web-application firewall in ZPA: OWASP CRS, ThreatLabZ, WebSocket and API controls on private app traffic.</div></div>
         <div class="qr-item"><div class="qr-term">Paranoia level</div><div class="qr-def">How wide a net the OWASP controls cast: higher levels catch more but raise false positives.</div></div>
-        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">Settings for Browser Isolation of private apps, e.g. render-only with View Office Files in Isolation.</div></div>
+        <div class="qr-item"><div class="qr-term">Isolation Profile</div><div class="qr-def">What users can do in an isolated session: copy, paste, file transfer, watermark. Internet sites (Lab 4) and private apps (Lab 7) use separate profiles.</div></div>
+        <div class="qr-item"><div class="qr-term">URL Filtering</div><div class="qr-def">ZIA policy that allows, blocks or isolates websites by URL category.</div></div>
+        <div class="qr-item"><div class="qr-term">Cloud App Control</div><div class="qr-def">ZIA policy for named cloud apps such as LinkedIn. Checked before URL Filtering; an explicit allow skips URL Filtering unless cascading is on.</div></div>
         <div class="qr-item"><div class="qr-term">End User Collection</div><div class="qr-def">A ZDX container that sets which users and devices run the probes of the applications inside it.</div></div>
         <div class="qr-item"><div class="qr-term">Web / Cloud Path probe</div><div class="qr-def">A Web probe times page fetches to a URL; a Cloud Path probe traces hop-by-hop latency, loss and jitter to the host.</div></div>
         <div class="qr-item"><div class="qr-term">SDC</div><div class="qr-def">Solutions Demo Center: a shared, read-only tenant with pre-populated data, used for the reporting and Workflow Automation labs.</div></div>
@@ -517,81 +815,70 @@ function copyAllNs(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=
 </div>
 
 <div class="page-nav">
-  <a class="page-nav-btn page-nav-prev" href="lab5.html">← Lab 5: ZPA AppProtection</a>
-  <div class="page-nav-message">You're getting deep into ZPA — isolation layer complete!</div>
-  <a class="page-nav-btn page-nav-next" href="lab7.html">Lab 7: ZDX Cloud App Monitoring →</a>
+  <a class="page-nav-btn page-nav-prev" href="lab5.html">← Lab 5: Privileged Remote Access</a>
+  <div class="page-nav-message">Know the attack — then block it. DVWA makes the invisible visible.</div>
+  <a class="page-nav-btn page-nav-next" href="lab7.html">Lab 7: Zero Trust Browser →</a>
 </div>
 
 <script>
-// PAGE_KEY and SECTION_IDS carried over from the Rev 3.4 lab7.html (same lab content) so saved notes survive the renumbering
 const CONFIG_KEY='edu202-expc-lab-config';
 const CONFIG_COLLAPSED_KEY='edu202-config-collapsed';
 const FOOTER_KEY='edu202-footer-collapsed';
-const PAGE_KEY='edu202-lab-lab7';
-var SECTION_IDS=['t7-1','t7-2','t7-3'];
-
-function loadConfig(){
-  try{applyConfig();}catch(e){}
-}
-function saveConfig(){try{var fqdn=document.getElementById('fqdn-input').value.trim();var pass=document.getElementById('pass-input').value.trim();localStorage.setItem(CONFIG_KEY,JSON.stringify({fqdn:fqdn,pass:pass}));applyConfig();}catch(e){}}
-function clearConfig(){try{localStorage.removeItem(CONFIG_KEY);document.getElementById('fqdn-input').value='';document.getElementById('pass-input').value='';applyConfig();}catch(e){}}
+const PAGE_KEY='edu202-lab-lab6';
+function toggleConfig(){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');var collapsed=panel.classList.toggle('collapsed');btn.innerHTML=collapsed?'<span class="chevron" style="transform:rotate(180deg);display:inline-block;">▲</span> Expand':'<span class="chevron">▲</span> Collapse';try{localStorage.setItem(CONFIG_COLLAPSED_KEY,collapsed?'1':'0');}catch(e){}updateSidebarOffset();}
+function updateSidebarOffset(){var panel=document.getElementById('config-panel');var h=panel?panel.offsetHeight:52;document.documentElement.style.setProperty('--config-h',(h+16)+'px');}
+(function(){var cb=document.getElementById('config-body');if(cb)cb.addEventListener('transitionend',function(e){if(e.propertyName==='max-height')updateSidebarOffset();});})();
+function updateToggleSummary(){var fqdn=document.getElementById('fqdn-input').value.trim();var s=document.getElementById('config-toggle-summary');s.textContent=fqdn?' — '+fqdn:'';}
 function applyConfig(){
   try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var fqdn=d.fqdn||'';var pass=d.pass||'';var sid=(fqdn.split('.')[0]||'');document.querySelectorAll('.var-sid').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sid){el.textContent=sid;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var sidnum=sid.replace(/\D/g,'');document.querySelectorAll('.var-sidnum').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(sidnum){el.textContent=sidnum;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});var xyz=sid.replace(/\D/g,'').slice(-3);document.querySelectorAll('.var-xyz').forEach(function(el){if(!el.dataset.ph)el.dataset.ph=el.textContent;if(xyz){el.textContent=xyz;el.classList.add('filled');}else{el.textContent=el.dataset.ph;el.classList.remove('filled');}});document.querySelectorAll('.var-fqdn').forEach(function(el){if(fqdn){el.textContent=fqdn;el.classList.add('filled');}else{el.textContent='<Student FQDN>';el.classList.remove('filled');}});document.querySelectorAll('.var-pass').forEach(function(el){if(pass){el.textContent=pass;el.classList.add('filled');}else{el.textContent='<Session Password>';el.classList.remove('filled');}});}catch(e){}
 }
-function copyConfigField(id,btn){try{var v=document.getElementById(id).value;navigator.clipboard.writeText(v);btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}catch(e){}}
-function toggleConfig(){var panel=document.getElementById('config-panel');var body=document.getElementById('config-body');var btn=document.getElementById('config-toggle-btn');if(!panel)return;var collapsed=panel.classList.toggle('collapsed');localStorage.setItem(CONFIG_COLLAPSED_KEY,collapsed?'1':'0');if(btn){var chev=btn.querySelector('.chevron');if(chev)chev.textContent=collapsed?'▼':'▲';btn.innerHTML=(collapsed?'<span class="chevron">▼</span> Expand':'<span class="chevron">▲</span> Collapse');}
-updateSidebarOffset();}
-function updateSidebarOffset(){var panel=document.getElementById('config-panel');var sidebar=document.querySelector('.sidebar');if(!panel||!sidebar)return;sidebar.style.marginTop='';}
-function loadConfigCollapsed(){try{var c=localStorage.getItem(CONFIG_COLLAPSED_KEY);if(c==='1'){var panel=document.getElementById('config-panel');var btn=document.getElementById('config-toggle-btn');if(panel)panel.classList.add('collapsed');if(btn){var chev=btn.querySelector('.chevron');if(chev)chev.textContent='▼';btn.innerHTML='<span class="chevron">▼</span> Expand';}}}catch(e){}}
-
-function toggleFooter(btn){try{var f=document.getElementById('site-footer');if(!f)return;var collapsed=f.classList.toggle('collapsed');localStorage.setItem(FOOTER_KEY,collapsed?'1':'0');btn.textContent=collapsed?'▼ Show':'▲ Hide';}catch(e){}}
-function loadFooterState(){try{var c=localStorage.getItem(FOOTER_KEY);if(c==='1'){var f=document.getElementById('site-footer');var btn=f?f.querySelector('.footer-toggle'):null;if(f)f.classList.add('collapsed');if(btn)btn.textContent='▼ Show';}}catch(e){}}
-
-function toggleTask(header){var coll=header.closest('.task-collapsible');if(!coll)return;var open=coll.classList.toggle('open');try{var key=PAGE_KEY+'-task-'+coll.id;localStorage.setItem(key,open?'1':'0');}catch(e){}}
-function loadTaskStates(){SECTION_IDS.forEach(function(id){try{var taskNum=id.replace('t','task-').replace('-','-');var els=document.querySelectorAll('.task-collapsible');els.forEach(function(el){var k=PAGE_KEY+'-task-'+el.id;var v=localStorage.getItem(k);if(v==='0')el.classList.remove('open');else if(v==='1')el.classList.add('open');});}catch(e){}});}
-
+function loadConfig(){
+  try{applyConfig();}catch(e){}
+}
+function saveConfig(){var cfg={fqdn:document.getElementById('fqdn-input').value.trim(),pass:document.getElementById('pass-input').value.trim()};try{localStorage.setItem(CONFIG_KEY,JSON.stringify(cfg));}catch(e){}applyConfig();updateToggleSummary();var btn=document.querySelector('.config-btn');var orig=btn.textContent;btn.textContent='✓ Saved';btn.style.background='var(--green)';setTimeout(function(){btn.textContent=orig;btn.style.background='';},1200);}
+function clearConfig(){document.getElementById('fqdn-input').value='';document.getElementById('pass-input').value='';try{localStorage.removeItem(CONFIG_KEY);}catch(e){}applyConfig();updateToggleSummary();}
+function copyConfigField(id,btn){var val=document.getElementById(id).value.trim();if(!val)return;navigator.clipboard.writeText(val).then(function(){var orig=btn.textContent;btn.textContent='✓';btn.classList.add('copied');setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied');},1200);}).catch(function(){});}
+['fqdn-input','pass-input'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',applyConfig);});
+function toggleFooter(){var f=document.getElementById('site-footer');var btn=document.getElementById('footer-toggle-btn');var collapsed=f.classList.toggle('collapsed');btn.textContent=collapsed?'▼ Show':'▲ Hide';try{localStorage.setItem(FOOTER_KEY,collapsed?'1':'0');}catch(e){}}
+function loadFooterState(){try{if(localStorage.getItem(FOOTER_KEY)==='1'){var f=document.getElementById('site-footer');var btn=document.getElementById('footer-toggle-btn');f.classList.add('collapsed');btn.textContent='▼ Show';}}catch(e){}}
+function copyToClipboard(text,btn){navigator.clipboard.writeText(text).then(function(){btn.classList.add('copied');btn.textContent='✓';setTimeout(function(){btn.classList.remove('copied');btn.textContent='⎘';},1500);}).catch(function(){});}
+function injectCopyButtons(){document.querySelectorAll('.step-list > li code, .sub-steps li code, .task-block code, .config-derived code').forEach(function(code){if(code.closest('.callout'))return;if(code.nextElementSibling&&code.nextElementSibling.classList.contains('copy-inline'))return;var text=code.textContent.trim();if(text.length<2)return;var btn=document.createElement('button');btn.className='copy-inline';btn.title='Copy';btn.textContent='⎘';btn.addEventListener('click',function(e){e.stopPropagation();copyToClipboard(code.textContent.trim(),btn);});code.after(btn);});}
+/* THINK FIRST: the answer is saved per question (PAGE_KEY-socans-<id>), survives a reload, and unlocks the model answer */
+function socKey(area){return PAGE_KEY+'-socans-'+area.dataset.section;}
+function savedAnswer(area){try{var s=localStorage.getItem(socKey(area));return s&&s.trim()?s.trim():'';}catch(e){return '';}}
+function setSocState(area){var saved=savedAnswer(area),see=area.querySelector('.btn-see-answer'),add=area.querySelector('.btn-add-answer');add.textContent=saved?'Update My Answer':'+ Add My Answer';see.disabled=!saved;if(!saved)area.querySelector('.model-answers').style.display='none';see.textContent=!saved?'🔒 See Model Answer':(area.querySelector('.model-answers').style.display==='none'?'💡 See Model Answer':'▲ Hide Model Answer');}
+function saveSocAnswer(btn){var area=btn.closest('.answer-area'),ta=area.querySelector('.answer-textarea');if(!ta.value.trim()){ta.focus();return;}try{localStorage.setItem(socKey(area),ta.value);}catch(e){}setSocState(area);btn.textContent='✓ Saved';setTimeout(function(){setSocState(area);},1200);}
+function revealSocAnswer(btn){if(btn.disabled)return;var area=btn.closest('.answer-area'),ma=area.querySelector('.model-answers');ma.style.display=ma.style.display==='none'?'block':'none';setSocState(area);}
+function toggleSoc(h){var open=h.closest('.socratic-block').classList.toggle('soc-open');h.setAttribute('aria-expanded',open?'true':'false');}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){toggleSoc(h);});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSoc(h);}});});document.querySelectorAll('.answer-area').forEach(function(area){area.querySelector('.answer-textarea').value=savedAnswer(area);setSocState(area);});});
 function toggleQPanel(btn){var body=document.getElementById('q-body');btn.classList.toggle('open');body.classList.toggle('open');loadQList();}
 function toggleNPanel(btn){var body=document.getElementById('n-body');btn.classList.toggle('open');body.classList.toggle('open');loadNList();}
-function loadQList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');all=all.concat(qs);}catch(e){}});var el=document.getElementById('q-list');if(el)el.innerHTML=all.length?all.map(function(q){return'<p style="font-size:12.5px;font-family:\'Epilogue\',sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+q+'</p>';}).join(''):'<p class="panel-empty">No questions yet — use the task Q&amp;A sections below.</p>';var c=document.getElementById('q-count');if(c){c.textContent=all.length;c.style.display=all.length?'inline-block':'none';}}catch(e){}}
-function loadNList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');all=all.concat(ns);}catch(e){}});var el=document.getElementById('n-list');if(el)el.innerHTML=all.length?all.map(function(n){return'<p style="font-size:12.5px;font-family:\'Epilogue\',sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+n+'</p>';}).join(''):'<p class="panel-empty">No notes yet — use the task Q&amp;A sections below.</p>';}catch(e){}}
-
-function toggleSectionQA(btn){var body=btn.nextElementSibling;if(!body)return;body.classList.toggle('open');btn.querySelector('.section-qa-chevron').style.transform=body.classList.contains('open')?'rotate(180deg)':'';}
-function saveSectionQ(id,btn){try{var ta=document.getElementById('sq-'+id);if(!ta||!ta.value.trim())return;var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push(ta.value.trim());localStorage.setItem(key,JSON.stringify(arr));ta.value='';renderSectionQ(id);}catch(e){}}
-function saveSectionN(id,btn){try{var ta=document.getElementById('sn-'+id);if(!ta||!ta.value.trim())return;var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push(ta.value.trim());localStorage.setItem(key,JSON.stringify(arr));ta.value='';renderSectionN(id);}catch(e){}}
-function renderSectionQ(id){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');var el=document.getElementById('sq-list-'+id);if(el)el.innerHTML=arr.map(function(q,i){return'<div class="section-qa-item"><span>'+q+'</span><button onclick="deleteSectionQ(\''+id+'\','+i+')">×</button></div>';}).join('');try{loadQList();}catch(e){}}catch(e){}}
-function renderSectionN(id){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');var el=document.getElementById('sn-list-'+id);if(el)el.innerHTML=arr.map(function(n,i){return'<div class="section-qa-item"><span>'+n+'</span><button onclick="deleteSectionN(\''+id+'\','+i+')">×</button></div>';}).join('');try{loadNList();}catch(e){}}catch(e){}}
-function deleteSectionQ(id,idx){try{var key=PAGE_KEY+'-sq-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionQ(id);}catch(e){}}
-function deleteSectionN(id,idx){try{var key=PAGE_KEY+'-sn-'+id;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.splice(idx,1);localStorage.setItem(key,JSON.stringify(arr));renderSectionN(id);}catch(e){}}
-
-function saveSocAnswer(btn){try{var area=btn.closest('.answer-area');var ta=area.querySelector('.answer-textarea');if(!ta||!ta.value.trim())return;var seeBtn=area.querySelector('.btn-see-answer');if(seeBtn)seeBtn.disabled=false;btn.textContent='✓ Saved';}catch(e){}}
-function revealSocAnswer(btn){try{var area=btn.closest('.answer-area');var ma=area.querySelector('.model-answers');if(ma)ma.style.display=ma.style.display==='none'?'block':'none';btn.textContent=btn.textContent.includes('Hide')?'🔍 See Model Answer':'🔍 Hide Model Answer';}catch(e){}}
-
-function toggleDone(cb){try{var key=PAGE_KEY+'-check-'+cb.id;localStorage.setItem(key,cb.checked?'1':'0');cb.closest('li').classList.toggle('done',cb.checked);}catch(e){}}
-function loadChecklist(){document.querySelectorAll('.progress-item input[type=checkbox]').forEach(function(cb){try{var v=localStorage.getItem(PAGE_KEY+'-check-'+cb.id);if(v==='1'){cb.checked=true;cb.closest('li').classList.add('done');}}catch(e){}});}
-
-function injectCopyButtons(){document.querySelectorAll('pre code, code.copyable').forEach(function(el){if(el.closest('.copy-wrap'))return;var w=document.createElement('span');w.className='copy-wrap';el.parentNode.insertBefore(w,el);w.appendChild(el);var btn=document.createElement('button');btn.className='copy-code-btn';btn.textContent='⎘';btn.title='Copy';btn.onclick=function(){navigator.clipboard.writeText(el.textContent);btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);};w.appendChild(btn);});}
-
+function loadQList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');all=all.concat(qs);}catch(e){}});var el=document.getElementById('q-list');if(el)el.innerHTML=all.length?all.map(function(q){return'<p style="font-size:12.5px;font-family:Epilogue,sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+q+'</p>';}).join(''):'<p class="panel-empty">No questions yet — use the task Q&amp;A sections below.</p>';var c=document.getElementById('q-count');if(c){c.textContent=all.length;c.style.display=all.length?'inline-block':'none';}}catch(e){}}
+function loadNList(){try{var all=[];SECTION_IDS.forEach(function(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');all=all.concat(ns);}catch(e){}});var el=document.getElementById('n-list');if(el)el.innerHTML=all.length?all.map(function(n){return'<p style="font-size:12.5px;font-family:Epilogue,sans-serif;color:var(--text-soft);padding:4px 0;border-bottom:1px solid var(--border-dim);">'+n+'</p>';}).join(''):'<p class="panel-empty">No notes yet — use the task Q&amp;A sections below.</p>';}catch(e){}}
+function toggleDone(cb){var item=cb.closest('.progress-item');item.classList.toggle('done',cb.checked);saveChecklist();}
+function saveChecklist(){try{var state={};document.querySelectorAll('.progress-item').forEach(function(item){var cb=item.querySelector('input[type=checkbox]');if(cb)state[item.id]=cb.checked;});localStorage.setItem(PAGE_KEY+'-chk',JSON.stringify(state));}catch(e){}}
+function loadChecklist(){try{var state=JSON.parse(localStorage.getItem(PAGE_KEY+'-chk')||'{}');Object.keys(state).forEach(function(id){var item=document.getElementById(id);if(item){var cb=item.querySelector('input[type=checkbox]');if(cb){cb.checked=state[id];item.classList.toggle('done',state[id]);}}});}catch(e){}}
+var SECTION_IDS=['t6-1','t6-2','t6-3','t6-4'];
+function updateSectionQABadge(id){var h=document.querySelector('.section-qa[data-section="'+id+'"] .section-qa-header');if(!h)return;var b=h.querySelector('.section-qa-badge');if(!b){b=document.createElement('span');b.className='section-qa-badge';h.insertBefore(b,h.querySelector('.section-qa-chevron'));}try{var qc=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]').length;var nc=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]').length;var t=qc+nc;b.textContent=t;b.style.display=t?'inline-flex':'none';}catch(e){}}
+function saveSectionQ(id,btn){var ta=document.getElementById('sq-'+id);if(!ta.value.trim())return;try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');qs.push(ta.value.trim());localStorage.setItem(PAGE_KEY+'-sq-'+id,JSON.stringify(qs));}catch(e){}ta.value='';renderSectionQ(id);btn.textContent='✓';setTimeout(function(){btn.textContent='Save';},1200);}
+function saveSectionN(id,btn){var ta=document.getElementById('sn-'+id);if(!ta.value.trim())return;try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');ns.push(ta.value.trim());localStorage.setItem(PAGE_KEY+'-sn-'+id,JSON.stringify(ns));}catch(e){}ta.value='';renderSectionN(id);btn.textContent='✓';setTimeout(function(){btn.textContent='Save';},1200);}
+function renderSectionQ(id){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');var el=document.getElementById('sq-list-'+id);if(el)el.innerHTML=qs.length?qs.map(function(q,i){return'<div class="qa-item"><span class="qa-item-text">'+escHtml(q)+'</span><button class="qa-item-del" onclick="delSectionQ(\''+id+'\','+i+')" title="Remove">−</button></div>';}).join(''):'';}catch(e){}updateSectionQABadge(id);loadQList();}
+function renderSectionN(id){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');var el=document.getElementById('sn-list-'+id);if(el)el.innerHTML=ns.length?ns.map(function(n,i){return'<div class="qa-item"><span class="qa-item-text">'+escHtml(n)+'</span><button class="qa-item-del" onclick="delSectionN(\''+id+'\','+i+')" title="Remove">−</button></div>';}).join(''):'';}catch(e){}updateSectionQABadge(id);loadNList();}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function delSectionQ(id,idx){try{var qs=JSON.parse(localStorage.getItem(PAGE_KEY+'-sq-'+id)||'[]');qs.splice(idx,1);localStorage.setItem(PAGE_KEY+'-sq-'+id,JSON.stringify(qs));}catch(e){}renderSectionQ(id);}
+function delSectionN(id,idx){try{var ns=JSON.parse(localStorage.getItem(PAGE_KEY+'-sn-'+id)||'[]');ns.splice(idx,1);localStorage.setItem(PAGE_KEY+'-sn-'+id,JSON.stringify(ns));}catch(e){}renderSectionN(id);}
+function toggleSectionQA(btn){var block=btn.closest('.section-qa');block.classList.toggle('open');var id=block.dataset.section;renderSectionQ(id);renderSectionN(id);}
+function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
+(function(){document.querySelectorAll('.task-collapsible').forEach(function(tc){var saved=localStorage.getItem(PAGE_KEY+'-tc-'+tc.id);if(saved==='0')tc.classList.remove('open');});document.querySelectorAll('.task-collapsible-header').forEach(function(h){h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTask(h);}});});})();
+document.querySelectorAll('.answer-area').forEach(function(area){var key=PAGE_KEY+'-socans-'+area.dataset.section;try{var saved=localStorage.getItem(key);if(saved){var ta=area.querySelector('.answer-textarea');ta.value=saved;ta.disabled=true;var ab=area.querySelector('.btn-add-answer');ab.textContent='✓ Answer saved';ab.disabled=true;var sb=area.querySelector('.btn-see-answer');sb.disabled=false;sb.textContent='💡 See Model Answer';}}catch(e){}});
 function openLightbox(src,alt){var lb=document.getElementById('lightbox');var img=document.getElementById('lightbox-img');img.src=src;img.alt=alt||'';lb.classList.add('active');document.body.style.overflow='hidden';}
 function closeLightbox(e){if(e&&e.target===document.getElementById('lightbox-img'))return;document.getElementById('lightbox').classList.remove('active');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
-document.addEventListener('DOMContentLoaded',function(){
-  loadConfig();
-  loadConfigCollapsed();
-  loadFooterState();
-  loadQList();
-  loadNList();
-  loadChecklist();
-  loadTaskStates();
-  injectCopyButtons();
-  SECTION_IDS.forEach(function(id){renderSectionQ(id);renderSectionN(id);});
-  document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){openLightbox(img.src,img.alt);});});
-  document.querySelectorAll('.page-nav-btn[href]').forEach(function(a){a.addEventListener('click',function(){sessionStorage.setItem('pt','1');});});
-  document.body.style.opacity='1';
-});
+document.addEventListener('DOMContentLoaded',function(){document.body.style.opacity='1';loadConfig();loadFooterState();loadQList();loadNList();loadChecklist();injectCopyButtons();SECTION_IDS.forEach(function(id){renderSectionQ(id);renderSectionN(id);});document.querySelectorAll('.screenshot-embed img').forEach(function(img){img.addEventListener('click',function(){openLightbox(img.src,img.alt);});});sessionStorage.setItem('pt','1');document.querySelectorAll('.page-nav-btn:not(.page-nav-disabled)').forEach(function(a){a.addEventListener('click',function(){sessionStorage.setItem('pt','1');});});});
 function toggleSCred(btn){var item=btn.closest('.sidebar-cred-item');var list=item.closest('.sidebar-cred-list');var isOpen=item.classList.contains('open');list.querySelectorAll('.sidebar-cred-item').forEach(function(el){el.classList.remove('open');});if(!isOpen)item.classList.add('open');}
 function copySidebarCred(val,btn){try{navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
 function copyPortalCred(type,btn){try{var d=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');var val='';if(type==='student-user')val=d.fqdn?'student@'+d.fqdn:'';else if(type==='hvac-user')val=d.fqdn?'hvac@'+d.fqdn:'';else if(type==='pass')val=d.pass||'';if(!val){if(btn){btn.textContent='!';setTimeout(function(){btn.textContent='⎘';},1200);}return;}navigator.clipboard.writeText(val);if(btn){btn.textContent='✓';setTimeout(function(){btn.textContent='⎘';},1200);}}catch(e){}}
-/* EXPORT MY WORK: .txt = the student's questions and notes from every task; Print / PDF (and Ctrl+P) = the whole lab with them included.
+/* EXPORT MY WORK: .txt = the student's questions and notes from every task plus the Think First answers; Print / PDF (and Ctrl+P) = the whole lab with them included.
    EDU-202 keeps questions and notes per task (PAGE_KEY-sq-<id> / PAGE_KEY-sn-<id>, ids in SECTION_IDS). Renumbered pages keep their old
    PAGE_KEY and task ids, so labels come from the page itself and the file name uses the lab number in the page title. */
 var COURSE_NAME='EDU-202 · Zscaler for Users — Engineer';
@@ -604,14 +891,17 @@ function readTaskList(kind,id){try{var a=JSON.parse(localStorage.getItem(PAGE_KE
 function taskLabel(id){var qa=document.querySelector('.section-qa[data-section="'+id+'"]'),tc=qa&&qa.closest('.task-collapsible');
   if(tc){var b=tc.querySelector('.task-num-badge'),t=tc.querySelector('.task-collapsible-title');if(b)return b.textContent.trim()+(t?' · '+t.textContent.trim():'');}
   var st=qa&&qa.querySelector('.section-qa-title');return st?st.textContent.replace(/^.*—\s*/,'').trim():id;}
-function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});return {groups:groups,nq:nq,nn:nn};}
-function hasMyWork(w){return w.nq+w.nn>0;}
+function collectMyWork(){var groups=[],nq=0,nn=0;exportIds().forEach(function(id){var qs=readTaskList('sq',id),ns=readTaskList('sn',id);nq+=qs.length;nn+=ns.length;if(qs.length||ns.length)groups.push({id:id,label:taskLabel(id),qs:qs,ns:ns});});
+  var ans=[];document.querySelectorAll('.answer-area').forEach(function(area,i){var a=savedAnswer(area);if(a)ans.push({n:i+1,q:socQuestion(area),a:a});});return {groups:groups,nq:nq,nn:nn,ans:ans};}
+function socQuestion(area){var c=area.closest('li').cloneNode(true);c.querySelector('.answer-area').remove();return c.textContent.replace(/\s+/g,' ').trim();}
+function hasMyWork(w){return w.nq+w.nn+w.ans.length>0;}
 function flashExport(btn,msg,ok){if(!btn)return;if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.textContent=msg;btn.classList.remove('flash-ok','flash-warn');btn.classList.add(ok?'flash-ok':'flash-warn');clearTimeout(btn._flashT);btn._flashT=setTimeout(function(){btn.innerHTML=btn.getAttribute('data-label');btn.classList.remove('flash-ok','flash-warn');},1800);}
 function buildMyWorkText(w){var NL='\r\n',rule='----------------------------------------',L=[],who=tenantFqdn();function ind(s,pad){return String(s).replace(/\r?\n/g,NL+pad);}
   L.push(COURSE_NAME,labTitle());if(who)L.push('Tenant: '+who);L.push('Exported: '+new Date().toLocaleString(),'========================================','');
   function section(title,key,total){L.push(title+' ('+total+')',rule);if(!total){L.push('None saved.','');return;}var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;L.push(g.label);g[key].forEach(function(t){n++;var p='  '+n+'. ';L.push(p+ind(t,new Array(p.length+1).join(' ')));});L.push('');});}
   section('MY QUESTIONS','qs',w.nq);section('MY NOTES','ns',w.nn);
+  L.push('THINK FIRST: MY ANSWERS ('+w.ans.length+')',rule);if(!w.ans.length)L.push('None saved.','');w.ans.forEach(function(x){L.push('  Q'+x.n+'. '+x.q,'  My answer: '+ind(x.a,'             '),'');});
   return L.join(NL);}
 function myWorkFileName(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return 'EDU-202_Lab'+labNumber()+'_my-work_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';}
 function downloadMyWork(btn){var w=collectMyWork();if(!hasMyWork(w)){flashExport(btn,'Nothing saved yet',false);return;}try{var blob=new Blob(['﻿'+buildMyWorkText(w)],{type:'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=myWorkFileName();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1000);flashExport(btn,'✓ Downloaded',true);}catch(e){flashExport(btn,'Download failed',false);}}
@@ -623,6 +913,7 @@ function buildPrintBlocks(){removePrintBlocks();var w=collectMyWork(),who=tenant
   var head=document.createElement('div');head.className='pr-only pr-head';
   head.innerHTML='<div class="pr-course">'+escHTML(COURSE_NAME)+'</div><div class="pr-meta">'+(who?'Tenant: <strong>'+escHTML(who)+'</strong> · ':'')+'Printed: '+escHTML(new Date().toLocaleString())+'</div>';
   col.insertBefore(head,col.firstChild);
+  document.querySelectorAll('.answer-area').forEach(function(area){var a=savedAnswer(area),d=document.createElement('div');d.className='pr-only pr-answer'+(a?'':' empty');d.innerHTML='<div class="pr-answer-label">My answer</div><div class="pr-answer-text">'+(a?escHTML(a):'Not answered.')+'</div>';area.parentNode.insertBefore(d,area.nextSibling);});
   function section(title,key,total){var h='<h3>'+title+' ('+total+')</h3>';if(!total)return h+'<p class="pr-empty">None saved.</p>';var n=0;
     w.groups.forEach(function(g){if(!g[key].length)return;h+='<div class="pr-task">'+escHTML(g.label)+'</div><ol class="pr-list" start="'+(n+1)+'">';g[key].forEach(function(t){n++;h+='<li>'+escHTML(t)+'</li>';});h+='</ol>';});return h;}
   var html=section('My Questions','qs',w.nq)+section('My Notes','ns',w.nn);
@@ -635,18 +926,19 @@ window.addEventListener('afterprint',removePrintBlocks);
 /* the button waits for every screenshot to load first, so none print blank */
 function waitForImages(ms){var imgs=[].slice.call(document.querySelectorAll('.content-col img'));imgs.forEach(function(img){img.loading='eager';});return Promise.race([Promise.all(imgs.map(function(img){return img.complete?0:new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});})),new Promise(function(r){setTimeout(r,ms);})]);}
 function printFullLab(btn){if(btn){if(!btn.hasAttribute('data-label'))btn.setAttribute('data-label',btn.innerHTML);btn.disabled=true;btn.textContent='Preparing…';}waitForImages(8000).then(function(){if(btn){btn.disabled=false;btn.innerHTML=btn.getAttribute('data-label');}window.print();});}
-/* clear: removes this lab's questions and notes (and any unsaved text in the task Q&A boxes) after a confirm step.
+/* clear: removes this lab's questions, notes and Think First answers (and any unsaved text in those boxes) after a confirm step.
    The saved Lab Configuration, Lab Progress ticks, task open/closed state and other labs are not touched. */
 function plural(n,word){return n+' '+word+(n===1?'':'s');}
-function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();});}
-function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));
+function unsavedTyped(){return [].slice.call(document.querySelectorAll('.section-qa-textarea')).some(function(t){return t.value.trim();})||[].slice.call(document.querySelectorAll('.answer-area')).some(function(a){return a.querySelector('.answer-textarea').value.trim()!==savedAnswer(a);});}
+function askClearMyWork(btn){var w=collectMyWork(),parts=[];if(w.nq)parts.push(plural(w.nq,'question'));if(w.nn)parts.push(plural(w.nn,'note'));if(w.ans.length)parts.push(plural(w.ans.length,'Think First answer'));
   if(!parts.length&&!unsavedTyped()){flashExport(btn,'Nothing to clear',false);return;}
-  var what=parts.length?parts.join(' and '):'the text you typed';
+  var what=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1'):'the text you typed';
   document.getElementById('export-confirm-text').textContent='Delete '+what+' from this lab? This can\'t be undone.';
   document.querySelector('.export-bar').classList.add('confirming');document.querySelector('.export-bar-actions').hidden=true;document.getElementById('export-confirm').hidden=false;document.getElementById('export-confirm-cancel').focus();}
 function cancelClearMyWork(){document.getElementById('export-confirm').hidden=true;document.querySelector('.export-bar-actions').hidden=false;document.querySelector('.export-bar').classList.remove('confirming');}
 function clearMyWork(){exportIds().forEach(function(id){try{localStorage.removeItem(PAGE_KEY+'-sq-'+id);localStorage.removeItem(PAGE_KEY+'-sn-'+id);}catch(e){}renderSectionQ(id);renderSectionN(id);});
   document.querySelectorAll('.section-qa-textarea').forEach(function(t){t.value='';});
+  document.querySelectorAll('.answer-area').forEach(function(area){try{localStorage.removeItem(socKey(area));}catch(e){}area.querySelector('.answer-textarea').value='';setSocState(area);});
   loadQList();loadNList();cancelClearMyWork();flashExport(document.getElementById('clear-work-btn'),'✓ Cleared',true);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('export-confirm').hidden)cancelClearMyWork();});
 </script>
