@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 10: Test WAN Link Failover — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -243,24 +244,24 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">OPTIONAL LAB</div>
-        <p>When an internet link fails, the branch carries two kinds of traffic that recover in different ways. Traffic that a Routing Policy (PBR) rule sends direct to the internet already knows both WAN next hops, so it simply moves to the remaining link. Traffic that goes to ZIA travels inside a DTLS tunnel, so the gateway must move it to the tunnel on the other link first. In this lab you take the primary link (GE1) down and compare the two.</p>
+        <p>When an internet link fails, the branch carries two kinds of traffic that recover in different ways. Traffic that a Forwarding Policy (PBR) rule sends direct to the internet has two WAN links to choose from, so it moves to the remaining link. Traffic that goes to ZIA travels inside a DTLS tunnel, so the gateway must move it to a tunnel on the other link first. In this lab you take the primary link (GE1) down and compare the two.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> The primary ISP (GE1) is down for maintenance. The business-critical SaaS application (Adobe, Lab 5) must keep working, and general internet traffic through ZIA must recover on its own.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Review the HA settings and find the Active unit.</li>
-          <li>Start test traffic to Adobe (PBR) and to 8.8.8.8 (ZIA) and find the link Adobe uses.</li>
+          <li>Start test traffic to Adobe (PBR) and to 8.8.8.8 (ZIA) and record the NAT baseline.</li>
           <li>Turn GE1 off and compare how both pings behave.</li>
           <li>Prove that Adobe traffic now leaves on GE2, then restore GE1.</li>
         </ul>
-        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ The ping adobe.com window kept replying while GE1 was off.</li><li>☐ tcpdump on ge2 shows the Adobe ICMP packets after the change.</li><li>☐ ge1 Admin Status is on for both gateways at the end of the lab.</li></ul></div>
-        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Adobe ping stops for a long time — check that the Lab 5 rule <span class="var var-podL">pod##</span>-SaaS-Apps-WAN is committed with Traffic Distribution Best and both next hops.</li><li>⚠ No Adobe packets on ge1 before the test — Best already chose ge2; capture on ge2. The test still shows that losing GE1 does not affect Adobe.</li><li>⚠ gw-02 is the Active unit — normal if a failover happened earlier; run the commands on whichever unit is Active.</li></ul></div>
+        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ Both pings recovered by themselves while ge1 was off.</li><li>☐ tcpdump on ge2 shows the Adobe ICMP packets after the change.</li><li>☐ ge1 Admin Status is on for both gateways at the end of the lab.</li></ul></div>
+        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Adobe ping does not come back — check that the rule <span class="var var-podL">pod##</span>-SaaS-Apps-WAN is committed with Traffic Distribution Best and both WAN interfaces (ge1 and ge2).</li><li>⚠ No Adobe packets on ge1 before the test — Best may already be using ge2; capture on ge2 instead. The test still shows that losing ge1 does not affect Adobe.</li><li>⚠ gw-02 is the Active unit — normal if a failover happened earlier; run the commands on whichever unit is Active.</li></ul></div>
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Time:</strong> 30 min</div>
           <div class="lab-meta-item"><strong>Type:</strong> Optional</div>
-          <div class="lab-meta-item"><strong>Before you start:</strong> Labs 3 and 5 (DTLS tunnels, Adobe PBR rule)</div>
+          <div class="lab-meta-item"><strong>Before you start:</strong> Labs 3, 5 and 8 (DTLS tunnels, Adobe PBR rule, WAN VIP)</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, Server, Appliance Admin Console</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -271,7 +272,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </div>
   <p class="socratic-insight">Two kinds of traffic cross the branch, and they recover differently.</p>
   <ul class="socratic-questions">
-    <li>Why does the Adobe ping barely notice GE1 failing?
+    <li>Why does the Adobe ping recover sooner than the ping through ZIA?
       <div class="answer-area" data-section="lab10-q1">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -281,7 +282,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q1 — MODEL ANSWER</div>
-            <div class="model-answer-text">The PBR rule already has both next hops; when ge1 goes down its next hop is removed and Best sends traffic to the remaining link. Nothing has to be rebuilt.</div>
+            <div class="model-answer-text">The PBR rule already has both WAN interfaces, so once the gateway detects the failure, Best sends Adobe to the remaining link. Nothing has to be rebuilt. Expect a gap while the failure is detected, not zero loss.</div>
           </div>
         </div>
       </div>
@@ -301,7 +302,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </div>
       </div>
     </li>
-    <li>What does show appliance-status prove after the failure?
+    <li>What does show system status prove after the failure?
       <div class="answer-area" data-section="lab10-q3">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -327,22 +328,23 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>In your site open <strong>High-Availability</strong>. Enable the <strong>Preempt</strong> and enable the <strong>Track Interface</strong> lists for <strong>ge1, ge2, ge6, ge7, ge8</strong> for both gateways and then click <strong>Save</strong>.</li>
+<li>In your site open <strong>High-Availability</strong>. Turn on <strong>Preempt</strong> and set the <strong>Track Interface</strong> lists to <strong>ge1, ge2, ge6, ge7, ge8</strong> for both gateways, then click <strong>Save</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab10-s01.png" alt="In your site open High-Availability. Enable the Preempt and enable the Track Interface lists for ge1, ge2, ge6, ge7, ge8 for both gateways and then…" loading="lazy"><div class="screenshot-caption">In your site open High-Availability. Enable the Preempt and enable the Track Interface lists for ge1, ge2, ge6, ge7, ge8 for both gateways and then…</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s01.png" alt="In your site open High-Availability. Turn on Preempt and set the Track Interface lists to ge1, ge2, ge6, ge7, ge8 for both gateways, then click Save." loading="lazy"><div class="screenshot-caption">In your site open High-Availability. Turn on Preempt and set the Track Interface lists to ge1, ge2, ge6, ge7, ge8 for both gateways, then click Save.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Each setting controls part of the failover decision. <strong>VRRP Group ID</strong> identifies the pair — both units must use the same ID. <strong>Track Interface</strong> lists the interfaces whose health counts towards a unit’s weight: when a tracked interface fails, that unit’s weight drops and a healthier peer can take the Active role. <strong>Preempt</strong> lets the healthier unit take the Active role automatically instead of waiting for the current Active unit to fail completely. <strong>Advertisement Interval</strong> is how often the Active unit announces itself on the HA link; the Standby takes over after several missed announcements.</p></div>
 <ul class="step-list">
-<li>Open <strong>Troubleshooting</strong> &gt; <strong>Appliance Admin Console</strong>, connect to each gateway tab in turn and run <code>vyos show vrrp</code>.</li>
+<li>Open <strong>Troubleshooting &gt; Appliance Admin Console</strong>, connect to each gateway tab in turn and run <code>vyos show vrrp</code>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab10-s02.png" alt="Open Troubleshooting &gt; Appliance Admin Console, connect to each gateway tab in turn and run vyos show vrrp." loading="lazy"><div class="screenshot-caption">Open Troubleshooting &gt; Appliance Admin Console, connect to each gateway tab in turn and run vyos show vrrp.</div></div>
 <div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — BOTH GATEWAYS</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>vyos show vrrp</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>One unit shows State <strong>MASTER</strong> (Active) and the other <strong>BACKUP</strong> (Standby). The gateway tabs also show (Active) and (Standby).</div><div><strong>Last Transition</strong> shows how long ago the role last changed.</div></div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> In this screenshot gw-02 is Active. When both units are equally healthy, VRRP keeps the current Active unit rather than moving the role back, so either gateway may be Active in your pod.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s02.png" alt="Open Troubleshooting &gt; Appliance Admin Console, connect to each gateway tab in turn and run vyos show vrrp." loading="lazy"><div class="screenshot-caption">Open Troubleshooting &gt; Appliance Admin Console, connect to each gateway tab in turn and run vyos show vrrp.</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> In this screenshot gw-02 is Active. When both units are equally healthy, VRRP keeps the current Active unit rather than moving the role back, so either gateway may be Active in your pod. The VRRP Group ID (VRID) is set per pod, so your number may differ from the screenshot (78).</p></div>
 <div class="callout callout-why"><p><strong>Why:</strong> You need to know which unit carries the traffic before you break anything. Afterwards you can tell a WAN failover (same Active unit, different link) from a gateway failover (different Active unit).</p></div>
 <ul class="step-list">
 <li>On the <strong>Server</strong> VM, open a Command Prompt and run <code>ping adobe.com -t</code>. Note the Adobe IP address and leave the ping running.</li>
+<li>Open a second Command Prompt, run <code>ping 8.8.8.8 -t</code>, and leave it running too.</li>
 </ul>
-<div class="callout callout-why"><p><strong>Why:</strong> The Lab 5 Routing Policy rule sends ICMP to Adobe direct to the internet with Traffic Distribution <strong>Best</strong>, using both next hops (10.120.1.254 on GE1 and 10.130.1.254 on GE2). This ping therefore shows how PBR traffic behaves when one link fails.</p></div>
-<div class="screenshot-embed"><img src="screenshots/lab10-s03.png" alt="On the Server VM, open a Command Prompt and run ping adobe.com -t. Note the Adobe IP address and leave the ping running." loading="lazy"><div class="screenshot-caption">On the Server VM, open a Command Prompt and run ping adobe.com -t. Note the Adobe IP address and leave the ping running.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s03.png" alt="Left: 8.8.8.8 through the ZIA tunnel. Right: Adobe, direct to the WAN" loading="lazy"><div class="screenshot-caption">Left: 8.8.8.8 through the ZIA tunnel. Right: Adobe, direct to the WAN</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> The Lab 5 Forwarding Policy rule sends ICMP to Adobe direct to the internet with Traffic Distribution <strong>Best</strong>, using ge1 or ge2. The ping to 8.8.8.8 uses the ZIA tunnel. Together they show how direct (PBR) traffic and tunneled traffic behave when one link fails.</p></div>
 <ul class="step-list">
 <li>On the Active unit, run <code>ping 10.120.1.254</code> and then <code>ping 10.130.1.254</code>.</li>
 </ul>
@@ -354,17 +356,17 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="task-collapsible" id="tc-10-2">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 10.2</span>
-          <span class="task-collapsible-title">Start the test traffic</span>
+          <span class="task-collapsible-title">Record the NAT baseline</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-<div class="callout callout-caution"><p><strong>Caution:</strong> Turn <strong>ge1</strong> back on for <strong>both</strong> gateways before you leave this lab. While ge1 is off, the branch has no WAN redundancy.</p></div>
 <ul class="step-list">
-<li>In the <strong>Appliance Admin Console</strong> of the Active unit, run <code>tcpdump -i ge1 host &lt;Adobe IP&gt;</code>. Press <strong>Ctrl+C</strong> after a few lines.</li>
+<li>In the <strong>Appliance Admin Console</strong> of the Active unit, run the command below and note both counters.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab10-s05.png" alt="In the Appliance Admin Console of the Active unit, run tcpdump -i ge1 host . Press Ctrl+C after a few lines." loading="lazy"><div class="screenshot-caption">In the Appliance Admin Console of the Active unit, run tcpdump -i ge1 host . Press Ctrl+C after a few lines.</div></div>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>tcpdump -i ge1 host &lt;Adobe IP&gt;</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>ICMP echo requests from 10.1.10.10 to the Adobe IP on the link that Best selected (usually ge1).</div></div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> You need to know which link carries Adobe before you break one. Seeing the Adobe IP in clear text on a WAN interface also confirms the traffic leaves direct and not through the ZIA tunnel.</p></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show iptables -t nat -L PBR-NAT-RULES -n -v --line-numbers</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Two WAN VIP rules from Lab 8: to 10.120.1.10 on ge1 and to 10.130.1.10 on ge2.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s05.png" alt="The two WAN VIP rules. Both counters are still 0 in this screenshot" loading="lazy"><div class="screenshot-caption">The two WAN VIP rules. Both counters are still 0 in this screenshot</div></div>
+<div class="callout callout-note"><p><strong>Note:</strong> These counters rise once per <strong>new</strong> ping, not once per packet (see Task 8.4). If both show 0, stop the Adobe ping, start it again and rerun the command: <strong>pkts</strong> goes up on the rule for the link Adobe uses. In the screenshot the command is typed without <code>-L</code>; both forms list the same rules.</p></div>
+<div class="callout callout-why"><p><strong>Why:</strong> This is the baseline for Task 10.3. When GE1 is down, a new Adobe ping should count on the <strong>ge2</strong> rule, which shows that the source address follows the surviving link.</p></div>
         </div>
       </div>
 
@@ -375,27 +377,32 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
+<div class="callout callout-caution"><p><strong>Caution:</strong> Turn <strong>ge1</strong> back on for <strong>both</strong> gateways before you leave this lab (Task 10.4). While ge1 is off, the branch has no WAN redundancy.</p></div>
 <ul class="step-list">
 <li>In your site open <strong>Interfaces</strong> and select <strong>WAN</strong> in the filter. Switch <strong>Admin Status</strong> of <strong>ge1</strong> off for <strong><span class="var var-podL">pod##</span>-student-lab-gw-01</strong> and for <strong><span class="var var-podL">pod##</span>-student-lab-gw-02</strong>.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab10-s06.png" alt="In your site open Interfaces and select WAN in the filter. Switch Admin Status of ge1 off for pod##-student-lab-gw-01 and for pod##-student-lab-gw-02." loading="lazy"><div class="screenshot-caption">In your site open Interfaces and select WAN in the filter. Switch Admin Status of ge1 off for pod##-student-lab-gw-01 and for pod##-student-lab-gw-02.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> ge1 is a tracked interface (Task 10.1). Turning it off only on the Active unit would lower that unit’s weight, and the Standby — which still has both links — could take over the Active role, moving the LAN gateway as well. Turning ge1 off on both gateways simulates the ISP failing for the whole site and keeps this test about WAN failover only.</p></div>
 <ul class="step-list">
-<li>Watch the <code>ping adobe.com -t</code> window. Replies continue; at most one or two may time out while the gateway detects the failure.</li>
+<li>Watch both ping windows. Each one stops while the gateway detects the failure, then replies again without any change from you. Adobe usually comes back first; the 8.8.8.8 ping takes longer.</li>
 </ul>
-<div class="callout callout-why"><p><strong>Why:</strong> The PBR rule already has both next hops. When ge1 goes down, its next hop is removed and Best sends Adobe traffic to the only remaining link. Nothing has to be rebuilt, so the application barely notices.</p></div>
-<div class="screenshot-embed"><img src="screenshots/lab10-s07.png" alt="Watch the ping adobe.com -t window. Replies continue; at most one or two may time out while the gateway detects the failure." loading="lazy"><div class="screenshot-caption">Watch the ping adobe.com -t window. Replies continue; at most one or two may time out while the gateway detects the failure.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s07.png" alt="Both pings stop when ge1 goes down. Adobe (right) replies again first" loading="lazy"><div class="screenshot-caption">Both pings stop when ge1 goes down. Adobe (right) replies again first</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s08.png" alt="The 8.8.8.8 ping (left) recovers too, once ZIA traffic has moved to a tunnel on ge2" loading="lazy"><div class="screenshot-caption">The 8.8.8.8 ping (left) recovers too, once ZIA traffic has moved to a tunnel on ge2</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> In these screenshots Adobe missed 14 replies in a row and then answered, and had one more short gap. The 8.8.8.8 ping stayed down longer. Your numbers will differ; what matters is that both recover on their own.</p></div>
+<div class="callout callout-why"><p><strong>Why:</strong> The PBR rule already has both WAN interfaces. When ge1 goes down, Best sends Adobe traffic to the only remaining link and nothing has to be rebuilt. ZIA traffic must move from <strong>zia0</strong> (ge1) to <strong>zia2</strong>, the primary tunnel on ge2.</p></div>
 <ul class="step-list">
-<li>In the <strong>Appliance Admin Console</strong> of the Active unit, run <code>tcpdump -i ge2 host &lt;Adobe IP&gt;</code>. Press <strong>Ctrl+C</strong> after a few lines.</li>
+<li>In the <strong>Appliance Admin Console</strong> of the Active unit, capture on ge2. Press <strong>Ctrl+C</strong> after a few lines.</li>
 </ul>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>tcpdump -i ge2 host &lt;Adobe IP&gt;</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>ICMP echo requests from 10.1.10.10 to the Adobe IP now appear on <strong>ge2</strong>.</div></div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> [Screenshot to add: tcpdump on ge2 showing the Adobe ICMP packets]</p></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>tcpdump -i ge2 host &lt;Adobe IP&gt;</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>ICMP echo requests to the Adobe IP now appear on <strong>ge2</strong>. With the Lab 8 NAT rule in place, the source of a new ping is the ge2 WAN VIP, <strong>10.130.1.10</strong>.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s09.png" alt="Adobe ICMP on ge2 after the failure" loading="lazy"><div class="screenshot-caption">Adobe ICMP on ge2 after the failure</div></div>
+<div class="callout callout-note"><p><strong>Note:</strong> This screenshot shows the Server address 10.1.10.10 as source, not the WAN VIP, and only requests. If you see the same, stop the Adobe ping and start it again, so that the gateway sets up a new flow on ge2. Then repeat the capture: you should see 10.130.1.10 with requests and replies.</p></div>
 <div class="callout callout-why"><p><strong>Why:</strong> This is the proof of the failover: the same Adobe traffic that used ge1 now leaves on ge2, still direct and still matched by your PBR rule.</p></div>
 <ul class="step-list">
-<li>Run <code>show appliance-status</code> on the Active unit.</li>
+<li>Restart the Adobe ping if you have not done so, then run the command from Task 10.2 again. The <strong>pkts</strong> value on the <strong>ge2</strong> rule has gone up.</li>
+<li>Run <code>show system status</code> on the Active unit.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab10-s08.png" alt="Run show appliance-status on the Active unit." loading="lazy"><div class="screenshot-caption">Run show appliance-status on the Active unit.</div></div>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show appliance-status</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div><strong>Gateway State: ACTIVE</strong> on the same unit as in Task 10.1.</div><div><strong>Checking Default Gateway</strong> <strong>(10.130.1.254) via ge2 … OK</strong>, and the internet, Management Portal and Analytics checks return <strong>OK</strong>.</div></div></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE — ACTIVE UNIT</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show system status</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div><strong>Gateway State: ACTIVE</strong> on the same unit as in Task 10.1.</div><div><strong>Checking Default Gateway (10.130.1.254) via ge2 … OK</strong>, and the internet, Management Portal and Analytics checks return <strong>OK</strong>.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab10-s10.png" alt="The default gateway check now runs over ge2. (The screenshot uses the older command name, show appliance-status.)" loading="lazy"><div class="screenshot-caption">The default gateway check now runs over ge2. (The screenshot uses the older command name, show appliance-status.)</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The Active unit did not change: the site survived the ISP loss with a WAN failover, not a gateway failover. The gateway also keeps its own connection to the Zscaler cloud over ge2, so the portal can still manage it.</p></div>
         </div>
       </div>
@@ -411,7 +418,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <li>In <strong>Interfaces</strong>, switch <strong>Admin Status</strong> of <strong>ge1</strong> back on for both gateways.</li>
 <li>After about a minute, click <strong>Refresh</strong>. ge1 shows Link Status <strong>Up</strong> and a link score on both gateways.</li>
 </ul>
-<div class="callout callout-see"><p><strong>What you see:</strong> Either ping may drop a reply when traffic moves back to ge1.</p></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> Either ping may drop a few replies when traffic moves back to ge1.</p></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Restoring ge1 shows that the link recovers without manual work and puts the branch back on two WAN links for the remaining labs.</p></div>
 <ul class="step-list">
 <li>Stop both Server pings with <strong>Ctrl+C</strong>.</li>
@@ -424,7 +431,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
           <div class="mental-note-block-label">MENTAL NOTE</div>
-          <div class="mental-note-block-text">PBR traffic = <strong>next hop changes</strong>; ZIA traffic = <strong>move to the tunnel on the other link</strong>. ALWAYS turn <code>ge1</code> back on for both gateways at the end. VRRP priority does not use the WANmon score.</div>
+          <div class="mental-note-block-text">PBR traffic = <strong>moves to the other WAN link</strong>; ZIA traffic = <strong>moves from zia0 (ge1) to zia2 (ge2)</strong>. New flows get the <strong>ge2 WAN VIP</strong> as source. ALWAYS turn <code>ge1</code> back on for both gateways at the end. VRRP priority does not use the WANmon score.</div>
         </div>
       </div>
 
@@ -482,7 +489,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab10a" onchange="toggleDone(this)"><label for="chk-lab10a">The ping adobe.com window kept replying while GE1 was off.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab10a" onchange="toggleDone(this)"><label for="chk-lab10a">Both pings recovered by themselves while ge1 was off.</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab10b" onchange="toggleDone(this)"><label for="chk-lab10b">tcpdump on ge2 shows the Adobe ICMP packets after the change.</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab10c" onchange="toggleDone(this)"><label for="chk-lab10c">ge1 Admin Status is on for both gateways at the end of the lab.</label></li>
         </ul>
@@ -497,9 +504,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/creating-zero-trust-branch-high-availability-cluster" target="_blank" rel="noopener noreferrer" title="How the Active and Standby nodes take over from each other">Creating a ZTB High Availability Cluster</a>
         </div>
         <div class="ref-group">
-          <div class="ref-group-label">Tasks 10.2–10.4 · WAN link failover</div>
+          <div class="ref-group-label">Task 10.2 · NAT baseline</div>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/using-zero-trust-branch-debug-console-for-troubleshooting" target="_blank" rel="noopener noreferrer" title="The gateway commands for reading the iptables rules and their counters">Using the ZTB Debug Console for Troubleshooting</a>
+        </div>
+        <div class="ref-group">
+          <div class="ref-group-label">Tasks 10.3–10.4 · WAN link failover</div>
           <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-forwarding-policies" target="_blank" rel="noopener noreferrer" title="Why your PBR rule's primary and secondary interfaces let Adobe traffic move to ge2">Configuring Forwarding Policies</a>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/interface-monitoring" target="_blank" rel="noopener noreferrer" title="How interface health probes detect a failed link and change routing decisions">Interface Monitoring</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-zero-trust-branch-wan-monitoring-score-behavior" target="_blank" rel="noopener noreferrer" title="How the gateway scores a WAN link, and why a score is not the same as link up or down">Understanding WAN Monitoring Score Behavior</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -510,7 +521,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="qr-body">
       <div class="qr-item"><div class="qr-term">Preempt</div><div class="qr-def">Lets the healthier unit take the Active role back automatically.</div></div>
       <div class="qr-item"><div class="qr-term">Track Interface</div><div class="qr-def">Interfaces whose health counts toward a unit’s weight.</div></div>
-      <div class="qr-item"><div class="qr-term">Fail-close</div><div class="qr-def">If both ZIA tunnels are down, ZIA-bound traffic is dropped.</div></div>
+      <div class="qr-item"><div class="qr-term">Fail-close</div><div class="qr-def">If all ZIA tunnels are down, ZIA-bound traffic is dropped. You don’t trigger it in this lab.</div></div>
       <div class="qr-item"><div class="qr-term">Admin Status</div><div class="qr-def">Per-interface switch used to simulate the ISP failure.</div></div>
       </div>
     </div>
@@ -520,11 +531,11 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <div class="page-nav">
   <a class="page-nav-btn page-nav-prev" href="lab9.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 9: Ransomware Kill Switch</span></a>
   <div class="page-nav-message">You have seen both kinds of failover.</div>
-  <a class="page-nav-btn page-nav-next" href="lab11.html"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">Lab 11: Troubleshoot WAN Failover</span></a>
+  <a class="page-nav-btn page-nav-next" href="lab11.html"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">Lab 11: DTLS Underlay Path</span></a>
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 10: WAN Link Failover</span>
 </footer>
 
@@ -556,7 +567,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab10';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 7: Monitor the Branch — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -243,10 +244,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">OPTIONAL LAB</div>
-        <p>ZTB logs sit next to ZIA and ZPA telemetry in the Experience Center, and the 8.1.2 Health Monitor adds system and WAN health without logging in to the gateway.</p>
+        <p>ZTB logs sit next to ZIA and ZPA telemetry in the Experience Center, and the 8.3.x Health Monitor adds system and WAN health without logging in to the gateway.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> Operations wants proof that policies are enforced and an early warning when the branch degrades.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Filter Packet and Flow logs for your pod.</li>
           <li>Review alarms and Web Insights.</li>
           <li>Read service, system and WAN health, including the WAN score.</li>
@@ -259,7 +260,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div class="lab-meta-item"><strong>Before you start:</strong> Labs 2–3</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -318,11 +319,6 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </ul>
 </div>
 
-<p>If you’re accessing console.zscaler.com in an Incognito/Private browser window, your browser may block third‑party cookies <span class="ann">[1]</span>. This can interfere with required session/authentication behavior and may prevent Packet Logs or Flow Logs from loading.</p>
-<p><strong>What to do</strong></p>
-<p><strong>•</strong> Open the Zscaler Experience Center console in a regular (non‑Incognito) browser window, or</p>
-<p><strong>•</strong> Select the <strong>eye icon [1]</strong> and then temporarily allow third‑party cookies <strong>[2]</strong> for console.zscaler.com, then reload the page and try again.</p>
-<div class="screenshot-embed"><img src="screenshots/lab7-s01.png" alt="• Select the eye icon [1] and then temporarily allow third‑party cookies [2] for console.zscaler.com, then reload the page and try again." loading="lazy"><div class="screenshot-caption">• Select the eye icon [1] and then temporarily allow third‑party cookies [2] for console.zscaler.com, then reload the page and try again.</div></div>
       <div class="task-collapsible open" id="tc-7-1">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 7.1</span>
@@ -331,19 +327,21 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> Packet logs record individual packets that matched ZTB policies — useful for forensic detail.</div>
+<div class="callout callout-caution"><p><strong>Caution:</strong> Packet and Flow logs may not load in an Incognito/Private window, because the browser blocks third-party cookies <span class="ann">[1]</span>. Open the Experience Center in a regular window. If you must stay in Incognito, select the eye icon <span class="ann">[1]</span>, temporarily allow third-party cookies <span class="ann">[2]</span> for console.zscaler.com, and reload the page.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s01.png" alt="Third-party cookies blocked in an Incognito window" loading="lazy"><div class="screenshot-caption">Third-party cookies blocked in an Incognito window</div></div>
 <ul class="step-list">
 <li>Open <strong>Data Explorer</strong> <span class="ann">[1]</span> &gt; <strong>Packet Logs</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s02.png" alt="Open Data Explorer [1] &gt; Packet Logs [2]." loading="lazy"><div class="screenshot-caption">Open Data Explorer [1] &gt; Packet Logs [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s02.png" alt="Open Data Explorer &gt; Packet Logs." loading="lazy"><div class="screenshot-caption">Open Data Explorer &gt; Packet Logs.</div></div>
 <ul class="step-list">
 <li>Click the calendar <span class="ann">[1]</span>, choose <strong>3 hours</strong> and click <strong>Apply</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s03.png" alt="Click the calendar [1], choose 3 hours and click Apply [2]." loading="lazy"><div class="screenshot-caption">Click the calendar [1], choose 3 hours and click Apply [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s03.png" alt="Click the calendar, choose 3 hours and click Apply." loading="lazy"><div class="screenshot-caption">Click the calendar, choose 3 hours and click Apply.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Logs open with a short default time window. Widening it includes the traffic you generated in earlier labs.</p></div>
 <ul class="step-list">
 <li>Click <strong>+</strong> <span class="ann">[1]</span> and add the filter <strong>Policy is <span class="var var-podL">pod##</span></strong> <span class="ann">[2]</span>, then <strong>Add Filter</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s04.png" alt="Click + [1] and add the filter Policy is pod## [2], then Add Filter [3]." loading="lazy"><div class="screenshot-caption">Click + [1] and add the filter Policy is pod## [2], then Add Filter [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s04.png" alt="Click + and add the filter Policy is pod##, then Add Filter." loading="lazy"><div class="screenshot-caption">Click + and add the filter Policy is pod##, then Add Filter.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The tenant is shared by every student in the class. Filtering on your pod number shows only the logs created by your own policies.</p></div>
 <ul class="step-list">
 <li>Open a record with the toggle icon to see all its fields in table or JSON view.</li>
@@ -359,17 +357,19 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <div class="task-purpose"><strong>Purpose:</strong> Flow logs summaries whole connections — source, destination, bytes and the policy that matched.</div>
+          <div class="task-purpose"><strong>Purpose:</strong> Flow logs summarise whole connections — source, destination, bytes and the policy that matched.</div>
 <ul class="step-list">
-<li>Open <strong>Data Explorer</strong> <span class="ann">[1]</span> &gt; <strong>Flow Logs</strong> <span class="ann">[2]</span> and set the time range to <strong>3 hours</strong>.</li>
+<li>Open <strong>Data Explorer</strong> <span class="ann">[1]</span> &gt; <strong>Flow Logs</strong> <span class="ann">[2]</span> and set the time range to 3 hours.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s06.png" alt="Open Data Explorer [1] &gt; Flow Logs [2] and set the time range to 3 hours." loading="lazy"><div class="screenshot-caption">Open Data Explorer [1] &gt; Flow Logs [2] and set the time range to 3 hours.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s06.png" alt="Open Data Explorer &gt; Flow Logs and set the time range to 3 hours." loading="lazy"><div class="screenshot-caption">Open Data Explorer &gt; Flow Logs and set the time range to 3 hours.</div></div>
 <ul class="step-list">
 <li>Add the filter <strong>Policy is <span class="var var-podL">pod##</span></strong> and open a record.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab7-s07.png" alt="Add the filter Policy is pod## and open a record." loading="lazy"><div class="screenshot-caption">Add the filter Policy is pod## and open a record.</div></div>
-<p>In the detailed log pane, you can view all the fields with their values in either tabular or JSON format. Now, let’s proceed to the next sub-task to view the Alerts.</p>
-<div class="screenshot-embed"><img src="screenshots/lab7-s08.png" alt="In the detailed log pane, you can view all the fields with their values in either tabular or JSON format. Now, let’s proceed to the next sub-task to…" loading="lazy"><div class="screenshot-caption">In the detailed log pane, you can view all the fields with their values in either tabular or JSON format. Now, let’s proceed to the next sub-task to…</div></div>
+<ul class="step-list">
+<li>In the detail pane you can view all the fields and their values as a table or as JSON.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab7-s08.png" alt="In the detail pane you can view all the fields and their values as a table or as JSON." loading="lazy"><div class="screenshot-caption">In the detail pane you can view all the fields and their values as a table or as JSON.</div></div>
         </div>
       </div>
 
@@ -384,20 +384,22 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <li>Open <strong>Administration &gt; Alerts &gt; Zero Trust Branch</strong>.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab7-s09.png" alt="Open Administration &gt; Alerts &gt; Zero Trust Branch." loading="lazy"><div class="screenshot-caption">Open Administration &gt; Alerts &gt; Zero Trust Branch.</div></div>
-<p>You can filter the types of alarms based on their nature, such as Emergency, Alert, Critical, Error, Warning, Notice, Informational, or Debug. Here, we have selected <strong>Warning</strong> alarms, which describe all the warning alarms that might be informative to administrators.</p>
-<div class="screenshot-embed"><img src="screenshots/lab7-s10.png" alt="You can filter the types of alarms based on their nature, such as Emergency, Alert, Critical, Error, Warning, Notice, Informational, or Debug. Here,…" loading="lazy"><div class="screenshot-caption">You can filter the types of alarms based on their nature, such as Emergency, Alert, Critical, Error, Warning, Notice, Informational, or Debug. Here,…</div></div>
+<ul class="step-list">
+<li>Filter the alarms by severity: Emergency, Alert, Critical, Error, Warning, Notice, Informational or Debug. The screenshot shows the Warning alarms.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab7-s10.png" alt="Filter the alarms by severity: Emergency, Alert, Critical, Error, Warning, Notice, Informational or Debug. The screenshot shows the Warning alarms." loading="lazy"><div class="screenshot-caption">Filter the alarms by severity: Emergency, Alert, Critical, Error, Warning, Notice, Informational or Debug. The screenshot shows the Warning alarms.</div></div>
 <ul class="step-list">
 <li>Open <strong>Data Explorer</strong> <span class="ann">[1]</span> &gt; <strong>Web Insights</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s11.png" alt="Open Data Explorer [1] &gt; Web Insights [2]." loading="lazy"><div class="screenshot-caption">Open Data Explorer [1] &gt; Web Insights [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s11.png" alt="Open Data Explorer &gt; Web Insights." loading="lazy"><div class="screenshot-caption">Open Data Explorer &gt; Web Insights.</div></div>
 <ul class="step-list">
 <li>On <strong>Logs</strong> <span class="ann">[1]</span>, click <strong>Add Filter</strong> <span class="ann">[2]</span> and choose <strong>Location</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s12.png" alt="On Logs [1], click Add Filter [2] and choose Location [3]." loading="lazy"><div class="screenshot-caption">On Logs [1], click Add Filter [2] and choose Location [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s12.png" alt="On Logs, click Add Filter and choose Location." loading="lazy"><div class="screenshot-caption">On Logs, click Add Filter and choose Location.</div></div>
 <ul class="step-list">
 <li>Select <strong><span class="var var-podL">pod##</span>-student-location</strong> <span class="ann">[1]</span>, click <strong>Done</strong> <span class="ann">[2]</span> and then <strong>Run Query</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s13.png" alt="Select pod##-student-location [1], click Done [2] and then Run Query." loading="lazy"><div class="screenshot-caption">Select pod##-student-location [1], click Done [2] and then Run Query.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s13.png" alt="Select pod##-student-location, click Done and then Run Query." loading="lazy"><div class="screenshot-caption">Select pod##-student-location, click Done and then Run Query.</div></div>
 <ul class="step-list">
 <li>Your pod’s web transactions appear. Scroll sideways for more fields.</li>
 </ul>
@@ -408,28 +410,28 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="task-collapsible" id="tc-7-4">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 7.4</span>
-          <span class="task-collapsible-title">Health Monitor (8.1.x)</span>
+          <span class="task-collapsible-title">Health Monitor (8.3.x)</span>
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> Each gateway sends about 250 metrics every 60 seconds, giving current and historical health per appliance and per interface.</div>
 <ul class="step-list">
-<li>In your site <strong>Overview</strong>, review <strong>Services Status</strong> and <strong>Connectivity health</strong>: green means Up, red Down, white no data.</li>
+<li>In your site open <strong>Monitoring &gt; System Health</strong> and review <strong>Connectivity Health</strong> and <strong>Critical Services Health</strong>: green means Up, red Down, white no data.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s15.png" alt="In your site Overview, review Services Status and Connectivity health: green means Up, red Down, white no data." loading="lazy"><div class="screenshot-caption">In your site Overview, review Services Status and Connectivity health: green means Up, red Down, white no data.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s15.png" alt="In your site open Monitoring &gt; System Health and review Connectivity Health and Critical Services Health: green means Up, red Down, white no data." loading="lazy"><div class="screenshot-caption">In your site open Monitoring &gt; System Health and review Connectivity Health and Critical Services Health: green means Up, red Down, white no data.</div></div>
 <ul class="step-list">
-<li>Open <strong>Monitoring &gt; System Health</strong> and compare CPU, RAM and disk for gw-01 and gw-02 over the last 24 hours.</li>
+<li>On the same <strong>System Health</strong> tab, scroll to CPU, memory and disk, and compare gw-01 and gw-02 over the last 24 hours.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s16.png" alt="Open Monitoring &gt; System Health and compare CPU, RAM and disk for gw-01 and gw-02 over the last 24 hours." loading="lazy"><div class="screenshot-caption">Open Monitoring &gt; System Health and compare CPU, RAM and disk for gw-01 and gw-02 over the last 24 hours.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s16.png" alt="On the same System Health tab, scroll to CPU, memory and disk, and compare gw-01 and gw-02 over the last 24 hours." loading="lazy"><div class="screenshot-caption">On the same System Health tab, scroll to CPU, memory and disk, and compare gw-01 and gw-02 over the last 24 hours.</div></div>
 <ul class="step-list">
 <li>Open <strong>Monitoring &gt; WAN Health</strong> to see link status, usage and throughput for ge1 and ge2.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab7-s17.png" alt="Open Monitoring &gt; WAN Health to see link status, usage and throughput for ge1 and ge2." loading="lazy"><div class="screenshot-caption">Open Monitoring &gt; WAN Health to see link status, usage and throughput for ge1 and ge2.</div></div>
 <ul class="step-list">
-<li>Click a <strong>WAN Score</strong> to see the WANmon score, loss, latency, jitter and interface Up/Down events. Record the values for ge1 and ge2.</li>
+<li>Click a <strong>Link Score</strong> to see the WANmon score, loss, latency, jitter and interface Up/Down events. Record the values for ge1 and ge2.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab7-s18.png" alt="Click a WAN Score to see the WANmon score, loss, latency, jitter and interface Up/Down events. Record the values for ge1 and ge2." loading="lazy"><div class="screenshot-caption">Click a WAN Score to see the WANmon score, loss, latency, jitter and interface Up/Down events. Record the values for ge1 and ge2.</div></div>
-<div class="callout callout-caution"><p><strong>Caution:</strong> The <strong>Speed test</strong> in WAN Health can run only four times a day per interface on a shared lab router. Run it only if your instructor asks.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab7-s18.png" alt="Click a Link Score to see the WANmon score, loss, latency, jitter and interface Up/Down events. Record the values for ge1 and ge2." loading="lazy"><div class="screenshot-caption">Click a Link Score to see the WANmon score, loss, latency, jitter and interface Up/Down events. Record the values for ge1 and ge2.</div></div>
+<div class="callout callout-caution"><p><strong>Caution:</strong> The Speed test in WAN Health can run only four times a day per interface on a shared lab router. Run it only if your instructor asks.</p></div>
         </div>
       </div>
 
@@ -505,11 +507,11 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="ref-group">
           <div class="ref-group-label">Task 7.3 · Alarms and Web Insights</div>
           <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-alarms-and-notifications" target="_blank" rel="noopener noreferrer" title="The alarms Zero Trust Branch raises, which you filter under Alerts">Understanding Alarms and Notifications</a>
-          <a class="ref-link" href="https://help.zscaler.com/zia/web-insights-logs-filters" target="_blank" rel="noopener noreferrer" title="The Location filter you add in Web Insights to see your branch's web traffic">Web Insights Logs: Filters (ZIA)</a>
+          <a class="ref-link" href="https://help.zscaler.com/zia/web-logs-filters" target="_blank" rel="noopener noreferrer" title="The Location filter you add in Web Insights to see your branch's web traffic">Web Insights Logs: Filters (ZIA)</a>
         </div>
         <div class="ref-group">
           <div class="ref-group-label">Task 7.4 · Health monitoring</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/interface-monitoring" target="_blank" rel="noopener noreferrer" title="Health probes and link scores behind the WAN health you review for ge1 and ge2">Interface Monitoring</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-zero-trust-branch-wan-monitoring-score-behavior" target="_blank" rel="noopener noreferrer" title="What the WAN score you record for ge1 and ge2 means">Understanding WAN Monitoring Score Behavior</a>
           <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/viewing-traffic-flow-charts" target="_blank" rel="noopener noreferrer" title="The traffic charts that help you visualize the branch alongside the health views">Viewing Traffic Flow Charts</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
@@ -530,12 +532,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
 <div class="page-nav">
   <a class="page-nav-btn page-nav-prev" href="lab6.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 6: DNS Policies</span></a>
-  <div class="page-nav-message">Evidence in hand. Now learn to troubleshoot it.</div>
-  <a class="page-nav-btn page-nav-next" href="lab8.html"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">Lab 8: Admin Console Diagnostics</span></a>
+  <div class="page-nav-message">Evidence in hand. The next labs change how traffic leaves the branch.</div>
+  <a class="page-nav-btn page-nav-next" href="lab8.html"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">Lab 8: Policy-Based NAT</span></a>
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 7: Monitor the Branch</span>
 </footer>
 
@@ -567,7 +569,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab7';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

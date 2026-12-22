@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 0: Access Your Lab — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -243,10 +244,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">CORE LAB</div>
-        <p>Every task in this guide runs in two places: CloudShare (the lab virtual machines) and the Experience Center (the Zscaler admin portal). Sign in to both now so the later labs flow without interruption.</p>
+        <p>Every task in this guide runs in these two places. Sign in now so the later labs flow without interruption.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> You have just joined the branch rollout team. Before you touch any configuration, you need working access to the lab machines and to the Zscaler admin portal.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Sign in to CloudShare, start the lab VMs and learn the clipboard tools.</li>
           <li>Sign in to the Experience Center and switch to the new navigation.</li>
         </ul>
@@ -258,7 +259,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div class="lab-meta-item"><strong>Before you start:</strong> Your welcome email and the CloudShare URL</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> CloudShare, Experience Center</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -315,9 +316,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab0-s01.png" alt="Open the CloudShare URL shown on the classroom screen." loading="lazy"><div class="screenshot-caption">Open the CloudShare URL shown on the classroom screen.</div></div>
 <ul class="step-list">
-<li>Enter the <strong>email address</strong> and <strong>passphrase</strong> from your invitation email, then your first and last name, and sign in using <strong>Login</strong> button.</li>
+<li>Enter the email address and passphrase from your invitation email, then your first and last name, and click <strong>Login</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab0-s02.png" alt="Enter the email address and passphrase from your invitation email, then your first and last name, and sign in using Login button." loading="lazy"><div class="screenshot-caption">Enter the email address and passphrase from your invitation email, then your first and last name, and sign in using Login button.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab0-s02.png" alt="Enter your own email address and passphrase, then click Login" loading="lazy"><div class="screenshot-caption">Enter your own email address and passphrase, then click Login</div></div>
 <ul class="step-list">
 <li>The lab overview opens. Click <strong>Go to My VM List</strong>.</li>
 </ul>
@@ -326,9 +327,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <li>Click <strong>Run</strong> next to each VM. Starting all of them now saves waiting later.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab0-s04.png" alt="Click Run next to each VM. Starting all of them now saves waiting later." loading="lazy"><div class="screenshot-caption">Click Run next to each VM. Starting all of them now saves waiting later.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> Your VM list contains <strong>ZTB-1</strong> and <strong>ZTB-2</strong> (gateway consoles), Server (Subnet10), IoT (Subnet20), OT1 and OT2 (Subnet30) and the Corp Client PC.</p></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> Your VM list contains ZTB-1 and ZTB-2 (gateway consoles), Server (Subnet10), IoT (Subnet20), OT1 and OT2 (Subnet30) and the Corp Client PC.</p></div>
 <ul class="step-list">
-<li>Click a VM name to open its console in a new tab. Use <strong>Actions</strong> for common operations such as sending a password or <strong>Ctrl+Alt+Del</strong>.</li>
+<li>Click a VM name to open its console in a new tab. Use <strong>Actions</strong> for common operations such as sending a password or Ctrl+Alt+Del.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab0-s05.png" alt="Click a VM name to open its console in a new tab. Use Actions for common operations such as sending a password or Ctrl+Alt+Del." loading="lazy"><div class="screenshot-caption">Click a VM name to open its console in a new tab. Use Actions for common operations such as sending a password or Ctrl+Alt+Del.</div></div>
         </div>
@@ -343,9 +344,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> You will paste many commands from this guide into the VMs. CloudShare has a clipboard for that.</div>
 <ul class="step-list">
-<li>In a VM tab, open <strong>Actions [1]</strong> and select <strong>Send Text [2]</strong>.</li>
+<li>In a VM tab, open <strong>Actions</strong> <span class="ann">[1]</span> and select <strong>Send Text</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab0-s06.png" alt="In a VM tab, open Actions [1] and select Send Text [2]." loading="lazy"><div class="screenshot-caption">In a VM tab, open Actions [1] and select Send Text [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab0-s06.png" alt="In a VM tab, open Actions and select Send Text." loading="lazy"><div class="screenshot-caption">In a VM tab, open Actions and select Send Text.</div></div>
 <ul class="step-list">
 <li>Paste the text into the box and click <strong>Send</strong>. The text is typed into the VM where the cursor is.</li>
 </ul>
@@ -362,22 +363,22 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> The Experience Center at https://console.zscaler.com is where you configure Zero Trust Branch, ZIA and ZPA.</div>
 <ul class="step-list">
-<li>Browse to <strong>https://console.zscaler.com</strong> and enter <strong><span class="var var-podL">pod##</span>-student@<span class="var var-fqdn">&lt;FQDN&gt;</span></strong> <span class="ann">[1]</span>. Click <strong>Next</strong> <span class="ann">[2]</span>.</li>
+<li>Browse to <code>https://console.zscaler.com</code> and enter <strong><span class="var var-podL">pod##</span>-student@<span class="var var-fqdn">&lt;FQDN&gt;</span></strong> <span class="ann">[1]</span>. Click <strong>Next</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab0-s08.png" alt="Browse to https://console.zscaler.com and enter pod##-student@ [1]. Click Next [2]." loading="lazy"><div class="screenshot-caption">Browse to https://console.zscaler.com and enter pod##-student@ [1]. Click Next [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab0-s08.png" alt="Browse to https://console.zscaler.com and enter pod##-student@&lt;FQDN&gt;. Click Next." loading="lazy"><div class="screenshot-caption">Browse to https://console.zscaler.com and enter pod##-student@&lt;FQDN&gt;. Click Next.</div></div>
 <ul class="step-list">
 <li>Enter the password from your email <span class="ann">[1]</span> and click <strong>Sign in</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab0-s09.png" alt="Enter the password from your email [1] and click Sign in [2]." loading="lazy"><div class="screenshot-caption">Enter the password from your email [1] and click Sign in [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab0-s09.png" alt="Enter the password from your email and click Sign in." loading="lazy"><div class="screenshot-caption">Enter the password from your email and click Sign in.</div></div>
 <ul class="step-list">
-<li>The dashboard opens. In the new navigation, <strong>Zero Trust Branch</strong> in the left menu is where you will do most of the lab.</li>
+<li>The dashboard opens. Click the hamburger menu at the top left. <strong>Zero Trust Branch</strong> in the left menu is where you will do most of the lab.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab0-s10.png" alt="The dashboard opens. In the new navigation, Zero Trust Branch in the left menu is where you will do most of the lab." loading="lazy"><div class="screenshot-caption">The dashboard opens. In the new navigation, Zero Trust Branch in the left menu is where you will do most of the lab.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab0-s10.png" alt="The dashboard opens. Click the hamburger menu at the top left. Zero Trust Branch in the left menu is where you will do most of the lab." loading="lazy"><div class="screenshot-caption">The dashboard opens. Click the hamburger menu at the top left. Zero Trust Branch in the left menu is where you will do most of the lab.</div></div>
 <div class="callout callout-see"><p><strong>What you see:</strong> Private Access is used for the App Connector key and Internet Access for web logs.</p></div>
 <ul class="step-list">
-<li>If you see the old navigation, select the <strong>user icon</strong> <span class="ann">[1]</span> &gt; <strong>Account Settings</strong> <span class="ann">[2]</span> &gt; <strong>New</strong>, and click <strong>Save</strong>.</li>
+<li>If you see the old navigation, select the user icon <span class="ann">[1]</span> &gt; <strong>Account Settings</strong> <span class="ann">[2]</span> &gt; <strong>New</strong>, and click <strong>Save</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab0-s11.png" alt="If you see the old navigation, select the user icon [1] &gt; Account Settings [2] &gt; New, and click Save." loading="lazy"><div class="screenshot-caption">If you see the old navigation, select the user icon [1] &gt; Account Settings [2] &gt; New, and click Save.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab0-s11.png" alt="If you see the old navigation, select the user icon &gt; Account Settings &gt; New, and click Save." loading="lazy"><div class="screenshot-caption">If you see the old navigation, select the user icon &gt; Account Settings &gt; New, and click Save.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Menu paths and screenshots in this guide use the new navigation. With the old navigation the menus are named and placed differently, so the steps will not match your screen.</p></div>
         </div>
       </div>
@@ -519,7 +520,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 0: Access Your Lab</span>
 </footer>
 
@@ -551,7 +552,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab0';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

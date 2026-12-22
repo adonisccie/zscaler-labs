@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 6: Redirect and Block Domains with DNS Policies — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -243,10 +244,10 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">CORE LAB</div>
-        <p>ZTB enforces DNS policy at the branch before queries leave the site, so it protects IoT and OT devices that cannot run an agent.</p>
+        <p>ZT Branch enforces DNS policy at the branch before queries leave the site, so it protects IoT and OT devices that cannot run an agent.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> You need two DNS controls: lookups of google.com from the OT segment must be answered with a fixed address, and WhatsApp must be unreachable from the IoT segment.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Record baseline DNS answers from OT1 and IoT.</li>
           <li>Create domain objects for Google and WhatsApp.</li>
           <li>Override google.com for Subnet30 and reject *.whatsapp.com for Subnet20.</li>
@@ -260,7 +261,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div class="lab-meta-item"><strong>Before you start:</strong> Lab 1</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, OT1, IoT</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -351,11 +352,14 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>Go to <strong>Zero Trust Branch &gt; Resources &gt; Objects</strong> <span class="ann">[1]</span> &gt; <strong>User Defined Groups</strong> <span class="ann">[2]</span>, click <strong>Add</strong> <span class="ann">[3]</span> and choose <strong>Domains</strong> <span class="ann">[4]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab6-s04.png" alt="Go to Zero Trust Branch &gt; Resources &gt; Objects [1] &gt; User Defined Groups [2], click Add [3] and choose Domains [4]." loading="lazy"><div class="screenshot-caption">Go to Zero Trust Branch &gt; Resources &gt; Objects [1] &gt; User Defined Groups [2], click Add [3] and choose Domains [4].</div></div>
-<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong><span class="var var-podU">POD##</span>-Google [1]</strong></td><td><strong>google.com [2]</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab6-s05.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab6-s06.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Enter the domain, click <strong>Add</strong> <span class="ann">[3]</span>, then <strong>Add</strong> <span class="ann">[4]</span> to save.</p>
+<div class="screenshot-embed"><img src="screenshots/lab6-s04.png" alt="Go to Zero Trust Branch &gt; Resources &gt; Objects &gt; User Defined Groups, click Add and choose Domains." loading="lazy"><div class="screenshot-caption">Go to Zero Trust Branch &gt; Resources &gt; Objects &gt; User Defined Groups, click Add and choose Domains.</div></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Name</th><th>Domain</th></tr></thead><tbody><tr><td class="values-field"><strong><span class="var var-podU">POD##</span>-Google</strong> <span class="ann">[1]</span></td><td><strong>google.com <span class="ann">[2]</span></strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab6-s05.png" alt="The Google domain object" loading="lazy"><div class="screenshot-caption">The Google domain object</div></div>
+<ul class="step-list">
+<li>Enter the domain, click <strong>Add</strong> <span class="ann">[3]</span>, then <strong>Add</strong> <span class="ann">[4]</span> to save. Create the second object the same way.</li>
+</ul>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Name</th><th>Domain</th></tr></thead><tbody><tr><td class="values-field"><strong><span class="var var-podU">POD##</span>-Whatsapp</strong> <span class="ann">[1]</span></td><td><strong>*.whatsapp.com <span class="ann">[2]</span></strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab6-s06.png" alt="The WhatsApp domain object" loading="lazy"><div class="screenshot-caption">The WhatsApp domain object</div></div>
         </div>
       </div>
 
@@ -367,27 +371,29 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>In your site open <strong>DNS Policies</strong> <span class="ann">[1]</span> and click <strong>Configure</strong> <span class="ann">[2]</span>.</li>
+<li>In your site open <strong>DNS Policy</strong> <span class="ann">[1]</span> and click <strong>Configure</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab6-s07.png" alt="In your site open DNS Policies [1] and click Configure [2]." loading="lazy"><div class="screenshot-caption">In your site open DNS Policies [1] and click Configure [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab6-s07.png" alt="In your site open DNS Policy and click Configure." loading="lazy"><div class="screenshot-caption">In your site open DNS Policy and click Configure.</div></div>
 <ul class="step-list">
-<li>Click <strong>Add Policy</strong>. Create both rules in the table, then <strong>Commit</strong>.</li>
+<li>Click <strong>Add Rule</strong>. Create the first rule from the table below.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab6-s08.png" alt="Click Add Policy. Create both rules in the table, then Commit." loading="lazy"><div class="screenshot-caption">Click Add Policy. Create both rules in the table, then Commit.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab6-s08.png" alt="Click Add Rule. Create the first rule from the table below." loading="lazy"><div class="screenshot-caption">Click Add Rule. Create the first rule from the table below.</div></div>
 <div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Rule Name</strong> <span class="ann">[1]</span></td><td><strong><span class="var var-podU">POD##</span>-Override-Google</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[2–4]</span></td><td><strong>Subnet/Host 10.1.30.0/24</strong></td></tr><tr><td class="values-field"><strong>Destination Domains</strong> <span class="ann">[5]</span></td><td><strong><span class="var var-podU">POD##</span>-Google</strong></td></tr><tr><td class="values-field"><strong>Action</strong> <span class="ann">[6]</span></td><td><strong>Override</strong></td></tr><tr><td class="values-field"><strong>Override IP / Error code</strong> <span class="ann">[7]</span></td><td><strong>8.8.8.8</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab6-s09.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Click <strong>Add</strong> <span class="ann">[8]</span>.</p>
+<div class="screenshot-embed"><img src="screenshots/lab6-s09.png" alt="Values for the Google override rule" loading="lazy"><div class="screenshot-caption">Values for the Google override rule</div></div>
 <ul class="step-list">
-<li>Click <strong>Commit</strong> to activate the rule.</li>
+<li>Click <strong>Add</strong> <span class="ann">[8]</span>, then click <strong>Commit</strong> to activate the rule.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab6-s10.png" alt="Click Commit to activate the rule." loading="lazy"><div class="screenshot-caption">Click Commit to activate the rule.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab6-s10.png" alt="Click Add, then click Commit to activate the rule." loading="lazy"><div class="screenshot-caption">Click Add, then click Commit to activate the rule.</div></div>
 <ul class="step-list">
-<li>Again, click <strong>Add Policy</strong>.</li>
+<li>Click <strong>Add Rule</strong> again.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab6-s11.png" alt="Again, click Add Policy." loading="lazy"><div class="screenshot-caption">Again, click Add Policy.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab6-s11.png" alt="Click Add Rule again." loading="lazy"><div class="screenshot-caption">Click Add Rule again.</div></div>
 <div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Rule Name</strong> <span class="ann">[1]</span></td><td><strong><span class="var var-podU">POD##</span>-Block-Whatsapp</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[2–4]</span></td><td><strong>Subnet/Host 10.1.20.0/24</strong></td></tr><tr><td class="values-field"><strong>Destination Domains</strong> <span class="ann">[5]</span></td><td><strong><span class="var var-podU">POD##</span>-Whatsapp</strong></td></tr><tr><td class="values-field"><strong>Action</strong> <span class="ann">[6]</span></td><td><strong>Reject</strong></td></tr><tr><td class="values-field"><strong>Override IP / Error code</strong> <span class="ann">[7]</span></td><td><strong>5 – Query Refused</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab6-s12.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab6-s13.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab6-s12.png" alt="Values for the WhatsApp block rule" loading="lazy"><div class="screenshot-caption">Values for the WhatsApp block rule</div></div>
+<ul class="step-list">
+<li>Click <strong>Add</strong> <span class="ann">[8]</span>, then click <strong>Commit</strong> to activate the rule.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab6-s13.png" alt="Click Add, then click Commit to activate the rule." loading="lazy"><div class="screenshot-caption">Click Add, then click Commit to activate the rule.</div></div>
         </div>
       </div>
 
@@ -399,17 +405,17 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>On <strong>OT1</strong>, run <code>nslookup google.com</code> again. The answer is <strong>8.8.8.8</strong>.</li>
+<li>On OT1, run <code>nslookup google.com</code> again. The answer is <strong>8.8.8.8</strong>.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab6-s14.png" alt="On OT1, run nslookup google.com again. The answer is 8.8.8.8." loading="lazy"><div class="screenshot-caption">On OT1, run nslookup google.com again. The answer is 8.8.8.8.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The override answers with a fixed address of your choice. In production this is typically used to send a domain to an internal server or a safe-search address; 8.8.8.8 simply makes the change easy to see.</p></div>
 <ul class="step-list">
-<li>On <strong>IoT</strong>, run <code>ping web.whatsapp.com</code>: “Temporary failure in name resolution”.</li>
+<li>On IoT, run <code>ping web.whatsapp.com</code>: “Temporary failure in name resolution”.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab6-s15.png" alt="On IoT, run ping web.whatsapp.com: “Temporary failure in name resolution”." loading="lazy"><div class="screenshot-caption">On IoT, run ping web.whatsapp.com: “Temporary failure in name resolution”.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The gateway refuses the DNS query, so the device never learns an IP address to connect to. The block works without inspecting the traffic itself, which suits IoT devices that cannot run an agent.</p></div>
 <ul class="step-list">
-<li>In the IoT browser, web.whatsapp.com shows “This site can’t be reached”.</li>
+<li>In the IoT browser, <strong>web.whatsapp.com</strong> shows “This site can’t be reached”.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab6-s16.png" alt="In the IoT browser, web.whatsapp.com shows “This site can’t be reached”." loading="lazy"><div class="screenshot-caption">In the IoT browser, web.whatsapp.com shows “This site can’t be reached”.</div></div>
 <div class="callout callout-see"><p><strong>What you see:</strong> Each rule matches only its source subnet, so the same domain can be treated differently in different segments.</p></div>
@@ -512,7 +518,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 6: DNS Policies</span>
 </footer>
 
@@ -544,7 +550,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab6';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

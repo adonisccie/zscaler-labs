@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 1: Deploy the HA Branch Site — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -244,24 +245,24 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="lab-header-card">
         <div class="lab-badge">CORE LAB</div>
         <p>ZTB gateways run as an Active/Standby pair using VRRP: the Active unit carries all branch traffic, and the Standby takes over within seconds if the Active unit fails.</p>
-        <div class="callout callout-note"><p><strong>Scenario:</strong> The branch needs two gateways for high availability, two internet links, three LAN segments with DHCP, and access to private applications through ZPA. A provisioning template, vm-ha-edu280, has already been prepared for you.</p></div>
+        <div class="callout callout-note"><p><strong>Scenario:</strong> The branch needs two gateways for high availability, two internet links, three LAN segments with DHCP, and access to private applications through ZPA. A provisioning template, <strong>vm-ha-edu280</strong>, has already been prepared for you.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Create the site from the vm-ha-edu280 template.</li>
           <li>Activate both gateways from their consoles and verify them with the Appliance Admin Console.</li>
           <li>Apply site settings: debug logs, NAT, HA, DNS and DHCP.</li>
           <li>Connect a ZPA App Connector to the site.</li>
           <li>Add the three LAN VLANs and the second WAN link on both gateways.</li>
         </ul>
-        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ ZTB-1 Active, ZTB-2 Standby; show version reports 8.1.2.</li><li>☐ NAT, HA on ge4, DNS and DHCP Server set.</li><li>☐ App Connector <span class="var var-podL">pod##</span>StudentAppC Connected.</li><li>☐ Subnet10, Subnet20, Subnet30 and both GE2 links enabled.</li></ul></div>
+        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ ZTB-1 Active, ZTB-2 Standby; show version reports 8.3.x.</li><li>☐ NAT, HA on ge4, DNS and Internal DHCP Server set.</li><li>☐ App Connector <span class="var var-podL">pod##</span>StudentAppC Connected.</li><li>☐ Subnet10, Subnet20, Subnet30 and both GE2 links enabled.</li></ul></div>
         <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Activation fails — run show configuration and compare the IP and gateway with the table.</li><li>⚠ Admin Console login fails — use the password you set at first login, not a!rg@p.</li><li>⚠ GE2 address not shown — wait a few minutes, refresh, and check the WAN Zone filter.</li></ul></div>
         <div class="lab-meta">
-          <div class="lab-meta-item"><strong>Time:</strong> 50 min</div>
+          <div class="lab-meta-item"><strong>Time:</strong> 45 min</div>
           <div class="lab-meta-item"><strong>Type:</strong> Core</div>
           <div class="lab-meta-item"><strong>Before you start:</strong> Lab 0</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, ZTB-1, ZTB-2</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -331,10 +332,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>Go to <strong>Zero Trust Branch &gt; Deployments &gt; Sites</strong>, click <strong>Add Site</strong> <span class="ann">[1]</span> and select <strong>New Site</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s01.png" alt="Go to Zero Trust Branch &gt; Deployments &gt; Sites, click Add Site [1] and select New Site [2]." loading="lazy"><div class="screenshot-caption">Go to Zero Trust Branch &gt; Deployments &gt; Sites, click Add Site [1] and select New Site [2].</div></div>
-<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Name</strong> <span class="ann">[1]</span></td><td><strong><span class="var var-podU">POD##</span>-Student-Lab</strong></td></tr><tr><td class="values-field"><strong>Platform</strong> <span class="ann">[2]</span></td><td><strong>vm</strong></td></tr><tr><td class="values-field"><strong>Template</strong> <span class="ann">[3]</span></td><td><strong>vm-ha-edu280</strong></td></tr><tr><td class="values-field"><strong>Location</strong> <span class="ann">[4]</span></td><td><strong>New Location</strong></td></tr><tr><td class="values-field"><strong>Location Name</strong> <span class="ann">[5]</span></td><td><strong><span class="var var-podU">POD##</span>-Student-Location</strong></td></tr><tr><td class="values-field"><strong>Country</strong> <span class="ann">[6]</span></td><td><strong>Your country</strong></td></tr><tr><td class="values-field"><strong>Location Template</strong> <span class="ann">[7]</span></td><td><strong>Default Location Template</strong></td></tr><tr><td class="values-field"><strong>Gateway 1 — WAN interface</strong> <span class="ann">[8]</span></td><td><strong>ge1(wan)</strong></td></tr><tr><td class="values-field"><strong>Gateway 1 — WAN IP / prefix</strong> <span class="ann">[9]</span></td><td><strong>10.120.1.1 / 24</strong></td></tr><tr><td class="values-field"><strong>Gateway 1 — default gateway</strong> <span class="ann">[10]</span></td><td><strong>10.120.1.254</strong></td></tr><tr><td class="values-field"><strong>Gateway 2 — WAN interface</strong> <span class="ann">[11]</span></td><td><strong>ge1(wan)</strong></td></tr><tr><td class="values-field"><strong>Gateway 2 — WAN IP / prefix</strong> <span class="ann">[12]</span></td><td><strong>10.120.1.2 / 24</strong></td></tr><tr><td class="values-field"><strong>Gateway 2 — default gateway</strong> <span class="ann">[13]</span></td><td><strong>10.120.1.254</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab1-s02.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Click <strong>Add [14]</strong>. The site appears in the list with both gateways in Pending Activation.</p>
+<div class="screenshot-embed"><img src="screenshots/lab1-s01.png" alt="Go to Zero Trust Branch &gt; Deployments &gt; Sites, click Add Site and select New Site." loading="lazy"><div class="screenshot-caption">Go to Zero Trust Branch &gt; Deployments &gt; Sites, click Add Site and select New Site.</div></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Name</strong> <span class="ann">[1]</span></td><td><strong><span class="var var-podU">POD##</span>-Student-Lab</strong></td></tr><tr><td class="values-field"><strong>Platform</strong> <span class="ann">[2]</span></td><td><strong>vm</strong></td></tr><tr><td class="values-field"><strong>Template</strong> <span class="ann">[3]</span></td><td><strong>vm-ha-edu280</strong></td></tr><tr><td class="values-field"><strong>Location</strong> <span class="ann">[4]</span></td><td><strong>New Location</strong></td></tr><tr><td class="values-field"><strong>Location Name</strong> <span class="ann">[5]</span></td><td><strong><span class="var var-podU">POD##</span>-Student-Location</strong></td></tr><tr><td class="values-field"><strong>Country</strong> <span class="ann">[6]</span></td><td><strong>Your country</strong></td></tr><tr><td class="values-field"><strong>Location Template</strong> <span class="ann">[7]</span></td><td><strong>Default Location Template</strong></td></tr><tr><td class="values-field"><strong>Gateway 1 — WAN interface</strong> <span class="ann">[8]</span></td><td><strong>ge1(wan)</strong></td></tr><tr><td class="values-field"><strong>Gateway 1 — WAN IP / prefix</strong> <span class="ann">[9]</span></td><td><strong>10.120.1.1/24</strong></td></tr><tr><td class="values-field"><strong>Gateway 1 — default gateway</strong> <span class="ann">[10]</span></td><td><strong>10.120.1.254</strong></td></tr><tr><td class="values-field"><strong>Gateway 2 — WAN interface</strong> <span class="ann">[11]</span></td><td><strong>ge1(wan)</strong></td></tr><tr><td class="values-field"><strong>Gateway 2 — WAN IP / prefix</strong> <span class="ann">[12]</span></td><td><strong>10.120.1.2/24</strong></td></tr><tr><td class="values-field"><strong>Gateway 2 — default gateway</strong> <span class="ann">[13]</span></td><td><strong>10.120.1.254</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s02.png" alt="Enter these values in the Add Site form" loading="lazy"><div class="screenshot-caption">Enter these values in the Add Site form</div></div>
+<ul class="step-list">
+<li>Click <strong>Add</strong> <span class="ann">[14]</span>. The site appears in the list with both gateways in <strong>Pending Activation</strong>.</li>
+</ul>
         </div>
       </div>
 
@@ -347,11 +350,11 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> Each gateway registers with the Zscaler cloud using a one-time activation code. You first give the gateway a WAN address so that it can reach the cloud, then activate it.</div>
 <ul class="step-list">
-<li>In <strong>Sites</strong>, click the <strong>envelope</strong> icon next to <strong><span class="var var-podL">pod##</span>-student-lab-gw-01</strong>.</li>
+<li>In <strong>Sites</strong>, click the envelope icon next to <strong><span class="var var-podL">pod##</span>-student-lab-gw-01</strong>.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab1-s03.png" alt="In Sites, click the envelope icon next to pod##-student-lab-gw-01." loading="lazy"><div class="screenshot-caption">In Sites, click the envelope icon next to pod##-student-lab-gw-01.</div></div>
 <ul class="step-list">
-<li>Copy the <strong>activation code</strong> and paste it into Notepad.</li>
+<li>Copy the activation code and paste it into Notepad.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab1-s04.png" alt="Copy the activation code and paste it into Notepad." loading="lazy"><div class="screenshot-caption">Copy the activation code and paste it into Notepad.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The gateway console cannot read your browser clipboard, so you keep the code in Notepad and send it with Send Text. The code is single-use and belongs to this one gateway, which is why each gateway has its own envelope.</p></div>
@@ -360,44 +363,44 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab1-s05.png" alt="In CloudShare, open the ZTB-1 VM and switch to CON (console) mode." loading="lazy"><div class="screenshot-caption">In CloudShare, open the ZTB-1 VM and switch to CON (console) mode.</div></div>
 <ul class="step-list">
-<li>Log in as <code>admin</code> with password <code>a!rg@p</code></li>
+<li>Log in as <code>admin</code> with password <code>a!rg@p</code>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s06.png" alt="Log in as admin with password a!rg@p" loading="lazy"><div class="screenshot-caption">Log in as admin with password a!rg@p</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s06.png" alt="Log in as admin with password a!rg@p." loading="lazy"><div class="screenshot-caption">Log in as admin with password a!rg@p.</div></div>
 <ul class="step-list">
 <li>You are asked to change the password. Enter <code>a!rg@p</code> as the current password, then a new password twice.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab1-s07.png" alt="You are asked to change the password. Enter a!rg@p as the current password, then a new password twice." loading="lazy"><div class="screenshot-caption">You are asked to change the password. Enter a!rg@p as the current password, then a new password twice.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> Every new gateway ships with the same default password, so ZTB forces a change at first login. The new password is also the one you use later for the Appliance Admin Console.</p></div>
-<div class="callout callout-caution"><p><strong>Caution:</strong> Write the new gateway password down. You need it for the Appliance Admin Console in Task 1.4 and in later labs.</p></div>
+<div class="callout callout-why"><p><strong>Why:</strong> Every new gateway ships with the same default password, so ZT Branch forces a change at first login. The new password is also the one you use later for the Appliance Admin Console.</p></div>
+<div class="callout callout-caution"><p><strong>Caution:</strong> Choose a password of <strong>at least 15 characters</strong> that also passes the dictionary check: mix upper and lower case, numbers and symbols, and avoid plain words. Write it down. You need it for the Appliance Admin Console in Task 1.4 and in later labs.</p></div>
 <ul class="step-list">
 <li>The <code>localhost.localdomain#</code> prompt shows you are logged in to the Appliance Admin Console.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s08.png" alt="The localhost.localdomain# prompt shows you are logged in to the Appliance Admin Console." loading="lazy"><div class="screenshot-caption">The localhost.localdomain# prompt shows you are logged in to the Appliance Admin Console.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s08.png" alt="The console prompt after first login. The version shown here is the factory image; the gateway updates itself after activation" loading="lazy"><div class="screenshot-caption">The console prompt after first login. The version shown here is the factory image; the gateway updates itself after activation</div></div>
 <ul class="step-list">
-<li>Open <strong>Actions &gt; Send Text</strong>, paste the first command below and click <strong>Send</strong>, then press <strong>Enter</strong>.</li>
+<li>Open <strong>Actions &gt; Send Text</strong>, paste the command below and click <strong>Send</strong>, then press Enter.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s09.png" alt="Open Actions &gt; Send Text, paste the first command below and click Send, then press Enter." loading="lazy"><div class="screenshot-caption">Open Actions &gt; Send Text, paste the first command below and click Send, then press Enter.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s09.png" alt="Open Actions &gt; Send Text, paste the command below and click Send, then press Enter." loading="lazy"><div class="screenshot-caption">Open Actions &gt; Send Text, paste the command below and click Send, then press Enter.</div></div>
 <div class="term-card"><div class="term-head">ZTB-1 CONSOLE (CON)</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>config network wan ge1 static -i 10.120.1.1/24 -g 10.120.1.254 -n 1.1.1.1, 8.8.8.8</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>WAN interface ge1 configured successfully.</div></div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> A new gateway has no network settings. It needs a WAN IP address, a default gateway and DNS servers to reach and resolve the Zscaler cloud. Everything else — VLANs, policies, HA — is downloaded from the cloud after activation, so this is the only configuration you type locally.</p></div>
 <ul class="step-list">
 <li>Run <code>show configuration</code> and check the WAN values.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab1-s10.png" alt="Run show configuration and check the WAN values." loading="lazy"><div class="screenshot-caption">Run show configuration and check the WAN values.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> WAN Interface ge1, WAN IP Address 10.120.1.1/24, WAN Default Gateway 10.120.1.254, WAN Nameservers 1.1.1.1.</p></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> WAN Interface ge1, WAN IP Address 10.120.1.1/24, WAN Default Gateway 10.120.1.254, and both WAN Nameservers, 1.1.1.1 and 8.8.8.8.</p></div>
 <ul class="step-list">
-<li>Run <code>ping 8.8.8.8</code>. Replies confirm the gateway can reach the internet. Press <strong>Ctrl+C</strong> to stop.</li>
+<li>Run <code>ping 8.8.8.8</code>. Replies confirm the gateway can reach the internet.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s11.png" alt="Run ping 8.8.8.8. Replies confirm the gateway can reach the internet. Press Ctrl+C to stop." loading="lazy"><div class="screenshot-caption">Run ping 8.8.8.8. Replies confirm the gateway can reach the internet. Press Ctrl+C to stop.</div></div>
-<div class="callout callout-caution"><p><strong>Caution:</strong> Check the IP and gateway before you run <strong>activate &lt;activation-code&gt;</strong> . A wrong value stops the gateway reaching Zscaler, and fixing it needs console access again.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s11.png" alt="Run ping 8.8.8.8. Replies confirm the gateway can reach the internet." loading="lazy"><div class="screenshot-caption">Run ping 8.8.8.8. Replies confirm the gateway can reach the internet.</div></div>
+<div class="callout callout-caution"><p><strong>Caution:</strong> Check the IP and gateway before you run <code>activate &lt;activation-code&gt;</code>. A wrong value stops the gateway reaching Zscaler, and fixing it needs console access again.</p></div>
 <ul class="step-list">
 <li>Run <code>activate &lt;activation-code&gt;</code> with the code you copied.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s12.png" alt="Run activate with the code you copied." loading="lazy"><div class="screenshot-caption">Run activate with the code you copied.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> “<strong>Successfully activated gateway. Configuration will be pulled shortly.</strong>” The gateway now downloads its configuration and software from the cloud.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s12.png" alt="Run activate &lt;activation-code&gt; with the code you copied." loading="lazy"><div class="screenshot-caption">Run activate &lt;activation-code&gt; with the code you copied.</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> “Successfully activated gateway. Configuration will be pulled shortly.” The gateway now downloads its configuration and software from the cloud.</p></div>
 <ul class="step-list">
-<li>In <strong>Sites</strong>, gw-01 shows <strong>Post-update</strong>. Updating takes about 15 minutes, after which the state changes to <strong>Active</strong>. Continue with ZTB-2 meanwhile.</li>
+<li>In <strong>Sites</strong>, gw-01 shows <strong>Initializing</strong> or <strong>Post-update</strong>. Updating takes about 15 minutes, after which the state changes to <strong>Active</strong>. Continue with ZTB-2 meanwhile.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s13.png" alt="In Sites, gw-01 shows Post-update. Updating takes about 15 minutes, after which the state changes to Active. Continue with ZTB-2 meanwhile." loading="lazy"><div class="screenshot-caption">In Sites, gw-01 shows Post-update. Updating takes about 15 minutes, after which the state changes to Active. Continue with ZTB-2 meanwhile.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s13.png" alt="In Sites, gw-01 shows Initializing or Post-update. Updating takes about 15 minutes, after which the state changes to Active. Continue with ZTB-2…" loading="lazy"><div class="screenshot-caption">In Sites, gw-01 shows Initializing or Post-update. Updating takes about 15 minutes, after which the state changes to Active. Continue with ZTB-2…</div></div>
         </div>
       </div>
 
@@ -409,18 +412,19 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> Repeat the same steps on ZTB-2 with its own activation code and the .2 address.</div>
-<div class="callout callout-why"><p><strong>Why:</strong> Both gateways sit on the same WAN subnet so that either one can carry the branch traffic, but each needs its own unique address — hence .1 for ZTB-1 and .2 for ZTB-2. Value ZTB-1 (gw-01) ZTB-2 (gw-02) <strong>Activation code</strong> Envelope next to gw-01 Envelope next to gw-02 <strong>WAN ge1 IP</strong> 10.120.1.1/24 10.120.1.2/24 <strong>Default gateway</strong> 10.120.1.254 10.120.1.254 <strong>DNS</strong> 1.1.1.1, 8.8.8.8 1.1.1.1, 8.8.8.8</p></div>
+<div class="callout callout-why"><p><strong>Why:</strong> Both gateways sit on the same WAN subnet so that either one can carry the branch traffic, but each needs its own unique address — hence .1 for ZTB-1 and .2 for ZTB-2.</p></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Value</th><th>ZTB-1 (gw-01)</th><th>ZTB-2 (gw-02)</th></tr></thead><tbody><tr><td class="values-field"><strong>Activation code</strong></td><td><strong>Envelope next to gw-01</strong></td><td><strong>Envelope next to gw-02</strong></td></tr><tr><td class="values-field"><strong>WAN ge1 IP</strong></td><td><strong>10.120.1.1/24</strong></td><td><strong>10.120.1.2/24</strong></td></tr><tr><td class="values-field"><strong>Default gateway</strong></td><td><strong>10.120.1.254</strong></td><td><strong>10.120.1.254</strong></td></tr><tr><td class="values-field"><strong>DNS</strong></td><td><strong>1.1.1.1, 8.8.8.8</strong></td><td><strong>1.1.1.1, 8.8.8.8</strong></td></tr></tbody></table></div>
 <ul class="step-list">
 <li>Copy the gw-02 activation code from the envelope icon.</li>
-<li>Open the <strong>ZTB-2</strong> VM in <strong>CON</strong> mode, log in as <code>admin / a!rg@p</code> and set a new password.</li>
+<li>Open the <strong>ZTB-2</strong> VM in CON mode, log in as <code>admin</code> / <code>a!rg@p</code> and set a new password.</li>
 <li>Run the commands below.</li>
 </ul>
-<div class="term-card"><div class="term-head">ZTB-2 CONSOLE (CON)</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>config network wan ge1 static -i 10.120.1.2/24 -g 10.120.1.254 -n 1.1.1.1, 8.8.8.8</code></div><div class="term-line"><span class="term-prompt">$</span><code>show configuration</code></div><div class="term-line"><span class="term-prompt">$</span><code>ping 8.8.8.8</code></div><div class="term-line"><span class="term-prompt">$</span><code>activate &lt;gw-02-activation-code&gt;</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>show configuration lists 10.120.1.2/24; ping replies; "Successfully activated gateway."</div></div></div>
+<div class="term-card"><div class="term-head">ZTB-2 CONSOLE (CON)</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>config network wan ge1 static -i 10.120.1.2/24 -g 10.120.1.254 -n 1.1.1.1, 8.8.8.8</code></div><div class="term-line"><span class="term-prompt">$</span><code>show configuration</code></div><div class="term-line"><span class="term-prompt">$</span><code>ping 8.8.8.8</code></div><div class="term-line"><span class="term-prompt">$</span><code>activate &lt;gw-02-activation-code&gt;</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>show configuration lists 10.120.1.2/24; ping replies; “Successfully activated gateway.”</div></div></div>
 <ul class="step-list">
 <li>After a few minutes, refresh <strong>Sites</strong>: gw-01 is <strong>Active</strong> and gw-02 is <strong>Standby</strong>.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab1-s14.png" alt="After a few minutes, refresh Sites: gw-01 is Active and gw-02 is Standby." loading="lazy"><div class="screenshot-caption">After a few minutes, refresh Sites: gw-01 is Active and gw-02 is Standby.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> The two gateways have elected their Active and Standby roles with VRRP. You have not yet assigned the HA interface (ge4, in section 1.5), so by default they exchange VRRP messages over the WAN interface. Your high-availability pair is up.</p></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> The two gateways have elected their Active and Standby roles with VRRP. You have not yet assigned the HA interface (ge4, in Task 1.5), so by default they exchange VRRP messages over the WAN interface. Your high-availability pair is up.</p></div>
         </div>
       </div>
 
@@ -431,17 +435,19 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <div class="task-purpose"><strong>Purpose:</strong> From release 8.1.x the gateway runs the Appliance Admin Console, a sandboxed command-line interface with show, run and config commands and a full audit trail. The Appliance Admin Console opens Appliance Admin Console in your browser, so you no longer need the VM console.</div>
+          <div class="task-purpose"><strong>Purpose:</strong> In release 8.3.x the gateway runs the Appliance Admin Console, a sandboxed command-line interface with show, run and config commands and a full audit trail. It opens in your browser, so you no longer need the VM console.</div>
 <ul class="step-list">
 <li>Select your site, then <strong>Troubleshooting</strong> <span class="ann">[1]</span> &gt; <strong>Appliance Admin Console</strong> <span class="ann">[2]</span>, and click <strong>Connect</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s15.png" alt="Select your site, then Troubleshooting [1] &gt; Appliance Admin Console [2], and click Connect [3]." loading="lazy"><div class="screenshot-caption">Select your site, then Troubleshooting [1] &gt; Appliance Admin Console [2], and click Connect [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s15.png" alt="Select your site, then Troubleshooting &gt; Appliance Admin Console, and click Connect." loading="lazy"><div class="screenshot-caption">Select your site, then Troubleshooting &gt; Appliance Admin Console, and click Connect.</div></div>
 <ul class="step-list">
 <li>Log in as <code>admin</code> with your new password. The banner shows the gateway, site, management portal and WAN details.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab1-s16.png" alt="Log in as admin with your new password. The banner shows the gateway, site, management portal and WAN details." loading="lazy"><div class="screenshot-caption">Log in as admin with your new password. The banner shows the gateway, site, management portal and WAN details.</div></div>
-<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE (GW-01, THEN GW-02)</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show version</code></div><div class="term-line"><span class="term-prompt">$</span><code>show appliance-status</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Version 8.1.x</div><div>Gateway State Active on gw-01 and Standby on gw-02; every WAN connectivity check returns OK.</div></div></div>
-<div class="screenshot-embed"><img src="screenshots/lab1-s17.png" alt="Log in as admin with your new password. The banner shows the gateway, site, management portal and WAN details." loading="lazy"><div class="screenshot-caption">Log in as admin with your new password. The banner shows the gateway, site, management portal and WAN details.</div></div>
+<div class="term-card"><div class="term-head">APPLIANCE ADMIN CONSOLE (GW-01, THEN GW-02)</div><div class="term-body"><div class="term-line"><span class="term-prompt">$</span><code>show version</code></div><div class="term-line"><span class="term-prompt">$</span><code>show system status</code></div></div><div class="term-expected"><span class="term-exp-label">EXPECTED</span><div>Version <strong>8.3.x</strong></div><div>Gateway State <strong>ACTIVE</strong> on gw-01 and <strong>STANDBY</strong> on gw-02; the WAN connectivity checks return <strong>OK</strong>.</div></div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s17.png" alt="show version reports 8.3.x" loading="lazy"><div class="screenshot-caption">show version reports 8.3.x</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s18.png" alt="Gateway state, WAN connectivity checks and service status" loading="lazy"><div class="screenshot-caption">Gateway state, WAN connectivity checks and service status</div></div>
+<div class="callout callout-note"><p><strong>Note:</strong> This screenshot was taken with the older command <code>show appliance-status</code>. It still runs, but the gateway answers that it is deprecated and tells you to use <code>show system status</code>. The first check (Default Gateway) also shows FAILED in the screenshot while the internet and Management Portal checks are OK. If you see that, wait a minute and run the command again.</p></div>
         </div>
       </div>
 
@@ -454,46 +460,46 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> Open your site <span class="var var-podU">POD##</span>-Student-Lab and work through the tabs below. Each tab has its own Save button.</div>
 <ul class="step-list">
-<li>On Overview, confirm that Devices are green. (Kill Switch is always green on a newly created site, so you don't need to check it here.)</li>
+<li>On <strong>Overview</strong>, confirm that Devices are green. (Kill Switch is always green on a newly created site, so you don’t need to check it here.)</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s18.png" alt="On Overview, confirm that Devices are green. (Kill Switch is always green on a newly created site, so you don't need to check it here.)" loading="lazy"><div class="screenshot-caption">On Overview, confirm that Devices are green. (Kill Switch is always green on a newly created site, so you don't need to check it here.)</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s19.png" alt="On Overview, confirm that Devices are green. (Kill Switch is always green on a newly created site, so you don’t need to check it here.)" loading="lazy"><div class="screenshot-caption">On Overview, confirm that Devices are green. (Kill Switch is always green on a newly created site, so you don’t need to check it here.)</div></div>
 <ul class="step-list">
 <li>On <strong>Troubleshooting</strong>, set <strong>Debug Logs</strong> to <strong>High</strong> and confirm that SSH is disabled on the WAN interfaces of both gateways.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s19.png" alt="On Troubleshooting, set Debug Logs to High and confirm that SSH is disabled on the WAN interfaces of both gateways." loading="lazy"><div class="screenshot-caption">On Troubleshooting, set Debug Logs to High and confirm that SSH is disabled on the WAN interfaces of both gateways.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> High debug logging records more detail, which you need for the monitoring and troubleshooting labs (in production you would normally keep it lower). SSH stays disabled on the WAN because it would expose a management service to the internet; the Appliance Admin Console gives you the same CLI through the portal instead.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s20.png" alt="On Troubleshooting, set Debug Logs to High and confirm that SSH is disabled on the WAN interfaces of both gateways." loading="lazy"><div class="screenshot-caption">On Troubleshooting, set Debug Logs to High and confirm that SSH is disabled on the WAN interfaces of both gateways.</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> High debug logging records more detail, which you need for the monitoring and diagnostic tasks later (in production you would normally keep it lower). SSH stays disabled on the WAN because it would expose a management service to the internet; the Appliance Admin Console gives you the same CLI through the portal instead.</p></div>
 <ul class="step-list">
 <li>On <strong>Settings</strong> <span class="ann">[1]</span>, switch <strong>NAT</strong> to <strong>Enable</strong> <span class="ann">[2]</span> and click <strong>Confirm</strong> <span class="ann">[3]</span>. NAT lets branch devices reach the internet directly when a policy sends traffic out the WAN.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s20.png" alt="On Settings [1], switch NAT to Enable [2] and click Confirm [3]. NAT lets branch devices reach the internet directly when a policy sends traffic out…" loading="lazy"><div class="screenshot-caption">On Settings [1], switch NAT to Enable [2] and click Confirm [3]. NAT lets branch devices reach the internet directly when a policy sends traffic out…</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s21.png" alt="On Settings, switch NAT to Enable and click Confirm. NAT lets branch devices reach the internet directly when a policy sends traffic out the WAN." loading="lazy"><div class="screenshot-caption">On Settings, switch NAT to Enable and click Confirm. NAT lets branch devices reach the internet directly when a policy sends traffic out the WAN.</div></div>
 <ul class="step-list">
 <li>On <strong>High Availability</strong>, select the HA interface <strong>ge4</strong> for both gateways. This is the link VRRP uses between the units.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s21.png" alt="On High Availability, select the HA interface ge4 for both gateways. This is the link VRRP uses between the units." loading="lazy"><div class="screenshot-caption">On High Availability, select the HA interface ge4 for both gateways. This is the link VRRP uses between the units.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s22.png" alt="On High Availability, select the HA interface ge4 for both gateways. This is the link VRRP uses between the units." loading="lazy"><div class="screenshot-caption">On High Availability, select the HA interface ge4 for both gateways. This is the link VRRP uses between the units.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The two units exchange VRRP heartbeats over this dedicated link. If the heartbeats stop, each unit assumes the other is dead and both may become Active (split-brain). Keeping HA on its own interface protects it from LAN or WAN problems.</p></div>
 <ul class="step-list">
-<li>On <strong>Interfaces</strong>, confirm that the primary interfaces are Up.</li>
+<li>On <strong>Interfaces</strong>, confirm that the primary interfaces are <strong>Up</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s22.png" alt="On Interfaces, confirm that the primary interfaces are Up." loading="lazy"><div class="screenshot-caption">On Interfaces, confirm that the primary interfaces are Up.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s23.png" alt="On Interfaces, confirm that the primary interfaces are Up." loading="lazy"><div class="screenshot-caption">On Interfaces, confirm that the primary interfaces are Up.</div></div>
 <ul class="step-list">
-<li>On <strong>DNS</strong>, keep WAN DNS <strong>1.1.1.1</strong> and <strong>8.8.8.8</strong>, set Private DNS to <strong>10.73.50.20</strong> and <strong>10.73.50.21</strong>, and click <strong>Save</strong>.</li>
+<li>On <strong>DNS</strong>, keep WAN DNS <code>1.1.1.1</code> and <code>8.8.8.8</code>, set Private DNS to <code>10.73.50.20</code> and <code>10.73.50.21</code>, scroll down to the end and click <strong>Save</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s23.png" alt="On DNS, keep WAN DNS 1.1.1.1 and 8.8.8.8, set Private DNS to 10.73.50.20 and 10.73.50.21, and click Save." loading="lazy"><div class="screenshot-caption">On DNS, keep WAN DNS 1.1.1.1 and 8.8.8.8, set Private DNS to 10.73.50.20 and 10.73.50.21, and click Save.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> Private DNS servers resolve internal names such as <strong><span class="var var-podL">pod##</span>-winserver.ztwan.lab</strong>, which you use in Lab 3.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s24.png" alt="On DNS, keep WAN DNS 1.1.1.1 and 8.8.8.8, set Private DNS to 10.73.50.20 and 10.73.50.21, scroll down to the end and click Save." loading="lazy"><div class="screenshot-caption">On DNS, keep WAN DNS 1.1.1.1 and 8.8.8.8, set Private DNS to 10.73.50.20 and 10.73.50.21, scroll down to the end and click Save.</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> Private DNS servers resolve internal names such as <span class="var var-podL">pod##</span>-winserver.ztwan.lab, which you use in Lab 3. Leave DNSSEC Mode and DoH upstreams as they are; this lab does not need them.</p></div>
 <ul class="step-list">
-<li>Under <strong>DHCP Profile (Default)</strong>, confirm that <strong>DHCP Server</strong> is selected.</li>
+<li>Under <strong>DHCP Profile (Default)</strong>, confirm that <strong>Internal DHCP Server</strong> is selected.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s24.png" alt="Under DHCP Profile (Default), confirm that DHCP Server is selected." loading="lazy"><div class="screenshot-caption">Under DHCP Profile (Default), confirm that DHCP Server is selected.</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> With the gateway as DHCP server, every branch device receives the gateway as its default route and DNS server. That is what puts all branch traffic through ZTB, where segmentation, DNS and forwarding policies apply.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s25.png" alt="Under DHCP Profile (Default), confirm that Internal DHCP Server is selected." loading="lazy"><div class="screenshot-caption">Under DHCP Profile (Default), confirm that Internal DHCP Server is selected.</div></div>
+<div class="callout callout-why"><p><strong>Why:</strong> With the gateway as DHCP server, every branch device receives the gateway as its default route and DNS server. That is what puts all branch traffic through ZT Branch, where segmentation, DNS and forwarding policies apply.</p></div>
 <ul class="step-list">
 <li>On <strong>Advanced</strong>, confirm the location matches the one you created with the site.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s25.png" alt="On Advanced, confirm the location matches the one you created with the site." loading="lazy"><div class="screenshot-caption">On Advanced, confirm the location matches the one you created with the site.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s26.png" alt="On Advanced, confirm the location matches the one you created with the site." loading="lazy"><div class="screenshot-caption">On Advanced, confirm the location matches the one you created with the site.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The location links this site to a ZIA location. ZIA uses it to apply the right internet policy and to label the logs you search in Lab 3 and Lab 7.</p></div>
 <ul class="step-list">
 <li>On <strong>Connectivity &gt; Internet &amp; SaaS</strong>, confirm that the IPSec tunnels to ZIA are <strong>Established/Up</strong>. You switch them to DTLS in Lab 3.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s26.png" alt="On Connectivity &gt; Internet &amp; SaaS, confirm that the IPSec tunnels to ZIA are Established/Up. You switch them to DTLS in Lab 3." loading="lazy"><div class="screenshot-caption">On Connectivity &gt; Internet &amp; SaaS, confirm that the IPSec tunnels to ZIA are Established/Up. You switch them to DTLS in Lab 3.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s27.png" alt="On Connectivity &gt; Internet &amp; SaaS, confirm that the IPSec tunnels to ZIA are Established/Up. You switch them to DTLS in Lab 3." loading="lazy"><div class="screenshot-caption">On Connectivity &gt; Internet &amp; SaaS, confirm that the IPSec tunnels to ZIA are Established/Up. You switch them to DTLS in Lab 3.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> This proves the site already has a working path to ZIA before you change anything. If the tunnels are down now, internet tests in Lab 3 would fail for a reason that has nothing to do with DTLS.</p></div>
         </div>
       </div>
@@ -507,26 +513,26 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
           <div class="task-purpose"><strong>Purpose:</strong> An App Connector gives users zero trust access to private applications behind the branch. Its provisioning key has been created for your pod in ZPA.</div>
 <ul class="step-list">
-<li>Go to <strong>Private Access</strong> <span class="ann">[1]</span> &gt; <strong>Private Infrastructure</strong> <span class="ann">[2]</span> &gt; <strong>App Connector Keys</strong> <span class="ann">[3]</span><strong>.</strong></li>
+<li>Go to <strong>Private Access</strong> <span class="ann">[1]</span> &gt; <strong>Private Infrastructure</strong> <span class="ann">[2]</span> &gt; <strong>App Connector Keys</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s27.png" alt="Go to Private Access [1] &gt; Private Infrastructure [2] &gt; App Connector Keys [3]." loading="lazy"><div class="screenshot-caption">Go to Private Access [1] &gt; Private Infrastructure [2] &gt; App Connector Keys [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s28.png" alt="Go to Private Access &gt; Private Infrastructure &gt; App Connector Keys." loading="lazy"><div class="screenshot-caption">Go to Private Access &gt; Private Infrastructure &gt; App Connector Keys.</div></div>
 <ul class="step-list">
-<li>Type your pod ID <span class="ann">[2]</span> and click <strong>Apply</strong>. Click the <strong>copy</strong> icon <span class="ann">[2]</span> to copy the provisioning key.</li>
+<li>Type your pod ID <span class="ann">[1]</span> and click <strong>Apply</strong>. Click the copy icon <span class="ann">[2]</span> to copy the provisioning key.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s28.png" alt="Type your pod ID [2] and click Apply. Click the copy icon [2] to copy the provisioning key." loading="lazy"><div class="screenshot-caption">Type your pod ID [2] and click Apply. Click the copy icon [2] to copy the provisioning key.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s29.png" alt="Type your pod ID and click Apply. Click the copy icon to copy the provisioning key." loading="lazy"><div class="screenshot-caption">Type your pod ID and click Apply. Click the copy icon to copy the provisioning key.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The provisioning key tells ZPA which App Connector group the new connector joins, and so which private applications it is allowed to serve.</p></div>
 <ul class="step-list">
-<li>In your site, open <strong>Connectivity</strong> <span class="ann">[1]</span> &gt; <strong>App Connector (Private Access)</strong> <span class="ann">[2]</span> and click <strong>Add App Connector</strong> <span class="ann">[3]</span>.</li>
+<li>In your site, open <strong>Connectivity</strong> <span class="ann">[1]</span> &gt; <strong>Private Access</strong> <span class="ann">[2]</span> and click <strong>Add</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s29.png" alt="In your site, open Connectivity [1] &gt; App Connector (Private Access) [2] and click Add App Connector [3]." loading="lazy"><div class="screenshot-caption">In your site, open Connectivity [1] &gt; App Connector (Private Access) [2] and click Add App Connector [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s30.png" alt="In your site, open Connectivity &gt; Private Access and click Add." loading="lazy"><div class="screenshot-caption">In your site, open Connectivity &gt; Private Access and click Add.</div></div>
 <ul class="step-list">
 <li>Name it <strong><span class="var var-podL">pod##</span>StudentAppC</strong> <span class="ann">[1]</span>, paste the key <span class="ann">[2]</span> and click <strong>Save</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s30.png" alt="Name it pod##StudentAppC [1], paste the key [2] and click Save [3]." loading="lazy"><div class="screenshot-caption">Name it pod##StudentAppC [1], paste the key [2] and click Save [3].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s31.png" alt="Name it pod##StudentAppC, paste the key and click Save." loading="lazy"><div class="screenshot-caption">Name it pod##StudentAppC, paste the key and click Save.</div></div>
 <ul class="step-list">
 <li>After a few minutes the status changes to <strong>Connected</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s31.png" alt="After a few minutes the status changes to Connected." loading="lazy"><div class="screenshot-caption">After a few minutes the status changes to Connected.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s32.png" alt="After a few minutes the status changes to Connected." loading="lazy"><div class="screenshot-caption">After a few minutes the status changes to Connected.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> The App Connector runs as a container on the gateway itself, so you do not need a separate VM. It builds outbound-only connections to ZPA, so no inbound firewall ports are opened at the branch.</p></div>
         </div>
       </div>
@@ -542,27 +548,27 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <ul class="step-list">
 <li>In your site, open <strong>VLANs</strong> <span class="ann">[1]</span> and click <strong>Add VLAN</strong> <span class="ann">[2]</span>. Repeat for each column in the table below.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s32.png" alt="In your site, open VLANs [1] and click Add VLAN [2]. Repeat for each column in the table below." loading="lazy"><div class="screenshot-caption">In your site, open VLANs [1] and click Add VLAN [2]. Repeat for each column in the table below.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s33.png" alt="In your site, open VLANs and click Add VLAN. Repeat for each column in the table below." loading="lazy"><div class="screenshot-caption">In your site, open VLANs and click Add VLAN. Repeat for each column in the table below.</div></div>
 <div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Subnet10</th><th>Subnet20</th><th>Subnet30</th></tr></thead><tbody><tr><td class="values-field"><strong>VLAN name</strong> <span class="ann">[1]</span></td><td><strong><span class="var var-podU">POD##</span>-Subnet10</strong></td><td><strong><span class="var var-podU">POD##</span>-Subnet20</strong></td><td><strong><span class="var var-podU">POD##</span>-Subnet30</strong></td></tr><tr><td class="values-field"><strong>VLAN tag</strong> <span class="ann">[2]</span></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td></tr><tr><td class="values-field"><strong>Zone</strong> <span class="ann">[3]</span></td><td><strong>LAN Zone</strong></td><td><strong>LAN Zone</strong></td><td><strong>LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Gateway primary / secondary</strong> <span class="ann">[4–5]</span></td><td><strong>ge6(lan)</strong></td><td><strong>ge7(lan)</strong></td><td><strong>ge8(lan)</strong></td></tr><tr><td class="values-field"><strong>Interface IP</strong> <span class="ann">[6]</span></td><td><strong>10.1.10.1/24</strong></td><td><strong>10.1.20.1/24</strong></td><td><strong>10.1.30.1/24</strong></td></tr><tr><td class="values-field"><strong>Segmentation</strong> <span class="ann">[7]</span></td><td><strong>Network (/24)</strong></td><td><strong>Network (/24)</strong></td><td><strong>Device (/32)</strong></td></tr><tr><td class="values-field"><strong>DHCP range</strong> <span class="ann">[8]</span></td><td><strong>10.1.10.20 – .30</strong></td><td><strong>10.1.20.20 – .30</strong></td><td><strong>10.1.30.20 – .30</strong></td></tr><tr><td class="values-field"><strong>Private DNS</strong> <span class="ann">[9–10]</span></td><td><strong>8.8.8.8 &gt; Add</strong></td><td><strong>8.8.8.8 &gt; Add</strong></td><td><strong>8.8.8.8 &gt; Add</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab1-s33.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s34.png" alt="Enter these values in the Add VLAN form" loading="lazy"><div class="screenshot-caption">Enter these values in the Add VLAN form</div></div>
 <p>Subnet30 uses Device (/32) segmentation, which isolates every OT device in its own micro-subnet — you rely on this in Lab 4.</p>
-<div class="callout callout-note"><p><strong>Note:</strong> ZTB supports both tagged and untagged interfaces. This lab always uses VLAN tag 1 (untagged traffic) because of the way the lab environment is set up.</p></div>
+<div class="callout callout-note"><p><strong>Note:</strong> ZT Branch supports both tagged and untagged interfaces. This lab always uses VLAN tag 1 (untagged traffic) because of the way the lab environment is set up.</p></div>
 <div class="callout callout-note"><p><strong>Note:</strong> Private DNS is the DNS server that the gateway assigns to hosts in this subnet through DHCP.</p></div>
 <ul class="step-list">
 <li>Click <strong>Add</strong>, then <strong>Agree</strong> to confirm the VLAN.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s34.png" alt="Click Add, then Agree to confirm the VLAN." loading="lazy"><div class="screenshot-caption">Click Add, then Agree to confirm the VLAN.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s35.png" alt="Click Add, then Agree to confirm the VLAN." loading="lazy"><div class="screenshot-caption">Click Add, then Agree to confirm the VLAN.</div></div>
 <ul class="step-list">
 <li>Switch the new VLAN to <strong>Enable</strong> <span class="ann">[1]</span> and click <strong>Agree</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s35.png" alt="Switch the new VLAN to Enable [1] and click Agree [2]." loading="lazy"><div class="screenshot-caption">Switch the new VLAN to Enable [1] and click Agree [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s36.png" alt="Switch the new VLAN to Enable and click Agree." loading="lazy"><div class="screenshot-caption">Switch the new VLAN to Enable and click Agree.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> A VLAN is created disabled so that you can review it first. Enabling it pushes the interface, gateway address and DHCP scope to both gateways.</p></div>
 <ul class="step-list">
 <li>After a few minutes the VLAN is operational. Repeat for the next column.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s36.png" alt="After a few minutes the VLAN is operational. Repeat for the next column." loading="lazy"><div class="screenshot-caption">After a few minutes the VLAN is operational. Repeat for the next column.</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab1-s37.png" alt="After a few minutes the VLAN is operational. Repeat for the next column." loading="lazy"><div class="screenshot-caption">After a few minutes the VLAN is operational. Repeat for the next column.</div></div>
-<div class="screenshot-embed"><img src="screenshots/lab1-s38.png" alt="After a few minutes the VLAN is operational. Repeat for the next column." loading="lazy"><div class="screenshot-caption">After a few minutes the VLAN is operational. Repeat for the next column.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s37.png" alt="POD##-Subnet10 enabled on ge6" loading="lazy"><div class="screenshot-caption">POD##-Subnet10 enabled on ge6</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s38.png" alt="POD##-Subnet20 enabled on ge7" loading="lazy"><div class="screenshot-caption">POD##-Subnet20 enabled on ge7</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s39.png" alt="POD##-Subnet30 enabled on ge8" loading="lazy"><div class="screenshot-caption">POD##-Subnet30 enabled on ge8</div></div>
         </div>
       </div>
 
@@ -573,17 +579,30 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <span class="task-collapsible-chevron">▾</span>
         </button>
         <div class="task-collapsible-body">
-          <div class="task-purpose"><strong>Purpose:</strong> A second internet link (GE2) gives the branch path diversity: policies can choose the best link, and the branch stays online if one ISP fails. ENTER THESE VALUES for GE2 – WAN 1 Field Value VLAN name [1] wan2-ZTB-<span class="var var-podN">##</span>-1 VLAN tag [2] / Zone [3] 1 / WAN Zone Gateway [4] <span class="var var-podL">pod##</span>-student-lab-gw-01 Interface [5] ge2(wan) Interface IP [6] 10.130.1.1/24 Default gateway [7] 10.130.1.254 Click Add [8], then Agree, then Enable and Agree — the same pattern as the LAN VLANs. ENTER THESE VALUES for GE2 – WAN 2 Field Value VLAN name [1] wan2-ZTB-<span class="var var-podN">##</span>-2 VLAN tag [2] / Zone [3] 1 / WAN Zone Gateway [4] <span class="var var-podL">pod##</span>-student-lab-gw-02 Interface [5] ge2(wan) Interface IP [6] 10.130.1.2/24 Default gateway [7] 10.130.1.254</div>
-<p>Click <strong>Add</strong> <span class="ann">[8]</span>, then Agree, then Enable and Agree — the same pattern as the LAN VLANs. Do gw-01 first, then gw-02.</p>
+          <div class="task-purpose"><strong>Purpose:</strong> A second internet link (GE2) gives the branch path diversity: policies can choose the best link, and the branch stays online if one ISP fails.</div>
+<ul class="step-list">
+<li>In <strong>VLANs</strong>, click <strong>Add VLAN</strong> and enter the values for GE2 on <strong>gw-01</strong>. Click <strong>Add</strong> <span class="ann">[8]</span>, then <strong>Agree</strong>, then <strong>Enable</strong> and <strong>Agree</strong> — the same pattern as the LAN VLANs.</li>
+</ul>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>GE2 – WAN 1 (gw-01)</th></tr></thead><tbody><tr><td class="values-field"><strong>VLAN name</strong> <span class="ann">[1]</span></td><td><strong>wan2-ZTB-<span class="var var-podN">##</span>-1</strong></td></tr><tr><td class="values-field"><strong>VLAN tag</strong> <span class="ann">[2]</span> / Zone <span class="ann">[3]</span></td><td><strong>1 / WAN Zone</strong></td></tr><tr><td class="values-field"><strong>Gateway</strong> <span class="ann">[4]</span></td><td><strong><span class="var var-podL">pod##</span>-student-lab-gw-01</strong></td></tr><tr><td class="values-field"><strong>Interface</strong> <span class="ann">[5]</span></td><td><strong>ge2(wan)</strong></td></tr><tr><td class="values-field"><strong>Interface IP</strong> <span class="ann">[6]</span></td><td><strong>10.130.1.1/24</strong></td></tr><tr><td class="values-field"><strong>Default gateway</strong> <span class="ann">[7]</span></td><td><strong>10.130.1.254</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s40.png" alt="GE2 values for gw-01" loading="lazy"><div class="screenshot-caption">GE2 values for gw-01</div></div>
+<ul class="step-list">
+<li>When gw-01 is done, add GE2 for <strong>gw-02</strong> the same way.</li>
+</ul>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>GE2 – WAN 2 (gw-02)</th></tr></thead><tbody><tr><td class="values-field"><strong>VLAN name</strong> <span class="ann">[1]</span></td><td><strong>wan2-ZTB-<span class="var var-podN">##</span>-2</strong></td></tr><tr><td class="values-field"><strong>VLAN tag</strong> <span class="ann">[2]</span> / Zone <span class="ann">[3]</span></td><td><strong>1 / WAN Zone</strong></td></tr><tr><td class="values-field"><strong>Gateway</strong> <span class="ann">[4]</span></td><td><strong><span class="var var-podL">pod##</span>-student-lab-gw-02</strong></td></tr><tr><td class="values-field"><strong>Interface</strong> <span class="ann">[5]</span></td><td><strong>ge2(wan)</strong></td></tr><tr><td class="values-field"><strong>Interface IP</strong> <span class="ann">[6]</span></td><td><strong>10.130.1.2/24</strong></td></tr><tr><td class="values-field"><strong>Default gateway</strong> <span class="ann">[7]</span></td><td><strong>10.130.1.254</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s41.png" alt="GE2 values for gw-02" loading="lazy"><div class="screenshot-caption">GE2 values for gw-02</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> WAN interfaces belong to one appliance — each gateway has its own IP address on the ISP link — so you add GE2 once per gateway. LAN VLANs, in contrast, are shared by both units through a virtual IP address.</p></div>
 <ul class="step-list">
 <li>In <strong>VLANs</strong>, choose <strong>WAN Zone</strong> <span class="ann">[2]</span> in the filter to see both GE2 addresses. If one is missing, wait two minutes and refresh.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s39.png" alt="In VLANs, choose WAN Zone [2] in the filter to see both GE2 addresses. If one is missing, wait two minutes and refresh." loading="lazy"><div class="screenshot-caption">In VLANs, choose WAN Zone [2] in the filter to see both GE2 addresses. If one is missing, wait two minutes and refresh.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s42.png" alt="In VLANs, choose WAN Zone in the filter to see both GE2 addresses. If one is missing, wait two minutes and refresh." loading="lazy"><div class="screenshot-caption">In VLANs, choose WAN Zone in the filter to see both GE2 addresses. If one is missing, wait two minutes and refresh.</div></div>
 <ul class="step-list">
-<li>Optional check: in <strong>Troubleshooting</strong> <span class="ann">[1]</span> &gt; <strong>Console</strong> <span class="ann">[2]</span> of the Active gateway, run <code>ip address</code> and find 10.130.1.1 on ge2.</li>
+<li><strong>Optional check:</strong> in <strong>Troubleshooting</strong> <span class="ann">[1]</span> &gt; <strong>Appliance Admin Console</strong> <span class="ann">[2]</span> of the Active gateway, log in with your credentials.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab1-s40.png" alt="Optional check: in Troubleshooting [1] &gt; Console [2] of the Active gateway, run ip address and find 10.130.1.1 on ge2." loading="lazy"><div class="screenshot-caption">Optional check: in Troubleshooting [1] &gt; Console [2] of the Active gateway, run ip address and find 10.130.1.1 on ge2.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab1-s43.png" alt="Optional check: in Troubleshooting &gt; Appliance Admin Console of the Active gateway, log in with your credentials." loading="lazy"><div class="screenshot-caption">Optional check: in Troubleshooting &gt; Appliance Admin Console of the Active gateway, log in with your credentials.</div></div>
+<ul class="step-list">
+<li>Run <code>show ip</code>, then find <code>10.120.1.1</code> on ge1 and <code>10.130.1.1</code> on ge2.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab1-s44.png" alt="Run show ip, then find 10.120.1.1 on ge1 and 10.130.1.1 on ge2." loading="lazy"><div class="screenshot-caption">Run show ip, then find 10.120.1.1 on ge1 and 10.130.1.1 on ge2.</div></div>
         </div>
       </div>
 
@@ -657,8 +676,8 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab1a" onchange="toggleDone(this)"><label for="chk-lab1a">ZTB-1 Active, ZTB-2 Standby; show version reports 8.1.2.</label></li>
-        <li class="progress-item"><input type="checkbox" id="chk-lab1b" onchange="toggleDone(this)"><label for="chk-lab1b">NAT, HA on ge4, DNS and DHCP Server set.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab1a" onchange="toggleDone(this)"><label for="chk-lab1a">ZTB-1 Active, ZTB-2 Standby; show version reports 8.3.x.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab1b" onchange="toggleDone(this)"><label for="chk-lab1b">NAT, HA on ge4, DNS and Internal DHCP Server set.</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab1c" onchange="toggleDone(this)"><label for="chk-lab1c">App Connector <span class="var var-podL">pod##</span>StudentAppC Connected.</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab1d" onchange="toggleDone(this)"><label for="chk-lab1d">Subnet10, Subnet20, Subnet30 and both GE2 links enabled.</label></li>
         </ul>
@@ -718,7 +737,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 1: Deploy the HA Branch Site</span>
 </footer>
 
@@ -750,7 +769,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab1';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

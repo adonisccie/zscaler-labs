@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Wrap-Up — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -71,6 +71,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   .sidebar{top:var(--config-h,16px);max-height:calc(100vh - var(--config-h,16px) - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -174,9 +175,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <p><strong>☐</strong> Internet via DTLS with security policy enforced; ZPA web and RDP access working (Lab 3).</p>
 <p><strong>☐</strong> PBR steering on the best WAN link (Lab 5); DNS redirect and block from the right subnets (Lab 6).</p>
 <h3>Evidence checklist</h3>
-<table class="creds-table"><thead><tr><th>Lab</th><th>Capture</th><th>Done</th></tr></thead><tbody><tr><td>1</td><td>Sites page with gw-01 Active / gw-02 Standby; show version 8.1.2; VLANs and GE2 enabled</td><td>☐</td></tr><tr><td>2</td><td>Subnet10 → Subnet20 timeout + Hit Count; OT → IoT success</td><td>☐</td></tr><tr><td>3</td><td>zia0/zia1 DTLS Up; 888.com block page; dcweb.ztwan.lab; RDP session in Private Diagnostics</td><td>☐</td></tr><tr><td>4</td><td>OT1 → OT2 blocked + Hit Count</td><td>☐</td></tr><tr><td>5</td><td>tcpdump on the best WAN link + PBR-RULES counters</td><td>☐</td></tr><tr><td>6</td><td>nslookup google.com = 8.8.8.8 on OT1; web.whatsapp.com refused on IoT</td><td>☐</td></tr></tbody></table>
+<table class="creds-table"><thead><tr><th>Lab</th><th>Capture</th><th>Done</th></tr></thead><tbody><tr><td>1</td><td>Sites page with gw-01 Active / gw-02 Standby; show version 8.3.x; VLANs and GE2 enabled</td><td>☐</td></tr><tr><td>2</td><td>Subnet10 → Subnet20 timeout + Hit Count; OT → IoT success</td><td>☐</td></tr><tr><td>3</td><td>zia0 to zia3 DTLS Up; 888.com block page; dcweb.ztwan.lab; RDP session in Private Diagnostics</td><td>☐</td></tr><tr><td>4</td><td>OT1 → OT2 blocked + Hit Count</td><td>☐</td></tr><tr><td>5</td><td>tcpdump on the best WAN link + your rule in PBR-RULES</td><td>☐</td></tr><tr><td>6</td><td>nslookup google.com = 8.8.8.8 on OT1; web.whatsapp.com refused on IoT</td><td>☐</td></tr><tr><td>7</td><td>Logs show the branch traffic; WAN score, loss, latency and jitter recorded for ge1 and ge2</td><td>☐</td></tr><tr><td>8</td><td>Adobe ICMP leaves with the WAN VIP as source; PBR-NAT-RULES pkts goes up on a new ping</td><td>☐</td></tr><tr><td>9</td><td>SSH works in Green and is blocked in Orange; Kill Switch back to Green</td><td>☐</td></tr><tr><td>10</td><td>Adobe ping recovers with ge1 off; tcpdump on ge2 shows Adobe ICMP; show system status shows ACTIVE</td><td>☐</td></tr><tr><td>11</td><td>show ip rule and the route table for the chosen mode (Balanced, Best or None)</td><td>☐</td></tr></tbody></table>
 <h3>Terms</h3>
-<table class="creds-table"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>ZTB / ZTE</td><td>Zero Trust Branch — Zscaler’s branch gateway; Zero Trust Exchange — the Zscaler cloud platform</td></tr><tr><td>ZIA / ZPA / ZCC</td><td>Internet Access; Private Access; Client Connector (endpoint agent)</td></tr><tr><td>HA / VRRP / Preempt</td><td>Active/Standby gateways; the protocol that elects them; letting the healthier unit take the Active role back</td></tr><tr><td>Macro / microsegmentation</td><td>Policy between VLANs; policy between devices on the same VLAN</td></tr><tr><td>PBR</td><td>Policy-based routing — send selected traffic out a chosen path</td></tr><tr><td>Z-Tunnel / DTLS</td><td>Auto-provisioned ZIA tunnels over UDP 443 with TLS fallback</td></tr><tr><td>WANmon score</td><td>Health score of a WAN path from loss, latency and jitter</td></tr><tr><td>Appliance Admin Console</td><td>Sandboxed gateway CLI (show / run / config) used in the Appliance Admin Console</td></tr><tr><td>Kill Switch</td><td>Pre-staged emergency policy modes (Green → Red) applied across sites in one action</td></tr></tbody></table>
+<table class="creds-table"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>ZTB / ZTE</td><td>Zero Trust Branch — Zscaler’s branch gateway; Zero Trust Exchange — the Zscaler cloud platform</td></tr><tr><td>ZIA / ZPA / ZCC</td><td>Internet Access; Private Access; Client Connector (endpoint agent)</td></tr><tr><td>HA / VRRP / Preempt</td><td>Active/Standby gateways; the protocol that elects them; letting the healthier unit take the Active role back</td></tr><tr><td>Macro / microsegmentation</td><td>Policy between VLANs; policy between devices on the same VLAN</td></tr><tr><td>PBR</td><td>Policy-based routing — send selected traffic out a chosen path</td></tr><tr><td>Z-Tunnel / DTLS</td><td>Auto-provisioned ZIA tunnels over UDP 443 with TLS fallback</td></tr><tr><td>WANmon score</td><td>Health score of a WAN path from loss, latency and jitter</td></tr><tr><td>Appliance Admin Console</td><td>Sandboxed gateway CLI (show / run / config) used in the Appliance Admin Console</td></tr><tr><td>Kill Switch</td><td>Pre-staged emergency policy modes (Green → Red) applied across sites in one action</td></tr><tr><td>DTLS underlay path selection</td><td>Traffic Distribution (Balanced, Best or None) that chooses which DTLS tunnels carry ZIA traffic on each WAN</td></tr><tr><td>WAN VIP / Override NAT</td><td>A fixed WAN address used as the source for selected traffic; Override NAT sets the source per forwarding rule</td></tr></tbody></table>
       <div class="mental-note-block">
         <div class="mental-note-block-icon">🧠</div>
         <div class="mental-note-block-inner">
@@ -251,13 +252,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </main>
 
 <div class="page-nav">
-  <a class="page-nav-btn page-nav-prev" href="lab11.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 11: Troubleshoot WAN Failover</span></a>
+  <a class="page-nav-btn page-nav-prev" href="lab11.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 11: DTLS Underlay Path</span></a>
   <div class="page-nav-message">Branch built, secured and proven. Well done.</div>
   <span class="page-nav-btn page-nav-next page-nav-disabled"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">—</span></span>
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Wrap-Up</span>
 </footer>
 
@@ -289,7 +290,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-wrapup';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

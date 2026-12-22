@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 9: Contain an Attack with the Ransomware Kill Switch — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -243,15 +244,15 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 
       <div class="lab-header-card">
         <div class="lab-badge">OPTIONAL LAB</div>
-        <p>In an incident, one change of Kill Switch mode enforces pre-staged rules across every branch in seconds.</p>
+        <p>In an incident, one change of Kill Switch mode enforces pre-staged rules at a branch in seconds.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> During a security event, the organization must stop lateral SSH between private subnets immediately — without editing policies under pressure.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
+        <ul style="margin-top:6px;padding-left:20px;">
           <li>Stage an SSH allow rule (Green) and an SSH block rule (Orange).</li>
-          <li>Switch to Orange and watch SSH get refused.</li>
+          <li>Switch to Orange and watch SSH get blocked.</li>
           <li>Switch back to Green.</li>
         </ul>
-        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ SSH works in Green and is refused in Orange.</li><li>☐ Kill Switch back to Green.</li></ul></div>
+        <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ SSH works in Green and is blocked in Orange.</li><li>☐ Kill Switch back to Green.</li></ul></div>
         <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ SSH still works in Orange — check the block rule has Kill Switch Orange and was committed.</li><li>⚠ Host-key prompt — type yes on the first SSH connection.</li></ul></div>
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Time:</strong> 25 min</div>
@@ -259,7 +260,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
           <div class="lab-meta-item"><strong>Before you start:</strong> Lab 1</div>
           <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, Server</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -318,10 +319,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   </ul>
 </div>
 
-<ul class="step-list">
-<li>Kill Switch modes run from Green (normal) to Red (most restrictive). Rules tagged with a mode apply when the site is in that mode.</li>
-</ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s01.png" alt="Kill Switch modes run from Green (normal) to Red (most restrictive). Rules tagged with a mode apply when the site is in that mode." loading="lazy"><div class="screenshot-caption">Kill Switch modes run from Green (normal) to Red (most restrictive). Rules tagged with a mode apply when the site is in that mode.</div></div>
+<p>Kill Switch modes run from <strong>Green</strong> (normal) to <strong>Red</strong> (most restrictive). Rules tagged with a mode apply when the site is in that mode.</p>
+<div class="screenshot-embed"><img src="screenshots/lab9-s01.png" alt="The four Kill Switch levels" loading="lazy"><div class="screenshot-caption">The four Kill Switch levels</div></div>
+
       <div class="task-collapsible open" id="tc-9-1">
         <button class="task-collapsible-header" onclick="toggleTask(this)">
           <span class="task-num-badge">TASK 9.1</span>
@@ -330,22 +330,25 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>In your site open <strong>Security Policy</strong> <span class="ann">[1]</span> and click <strong>Configure</strong> <span class="ann">[2]</span>, then <strong>Add Policy</strong>.</li>
+<li>In your site open <strong>Security Policy</strong> <span class="ann">[1]</span> &gt; <strong>Active Rules</strong> <span class="ann">[2]</span> and click <strong>Configure</strong> <span class="ann">[3]</span>, then <strong>Add Rule</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s02.png" alt="In your site open Security Policy [1] and click Configure [2], then Add Policy." loading="lazy"><div class="screenshot-caption">In your site open Security Policy [1] and click Configure [2], then Add Policy.</div></div>
-<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Action</strong> <span class="ann">[1]</span></td><td><strong>Accept</strong></td></tr><tr><td class="values-field"><strong>Name</strong> <span class="ann">[2]</span></td><td><strong><span class="var var-podU">POD##</span>-Allow-ssh</strong></td></tr><tr><td class="values-field"><strong>Source / Destination Zone</strong> <span class="ann">[3-4]</span></td><td><strong>LAN Zone / LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Source / Destination</strong> <span class="ann">[5-6]</span></td><td><strong>Private Subnets / Private Subnets</strong></td></tr><tr><td class="values-field"><strong>Ports</strong> <span class="ann">[7-8]</span></td><td><strong>Custom tcp:22 (select ssh)</strong></td></tr><tr><td class="values-field"><strong>Ransomware Kill Switch</strong> <span class="ann">[9]</span></td><td><strong>Green</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab9-s03.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Create the allow rule now (<strong>Add</strong> <span class="ann">[10]</span><strong>,</strong> then <strong>Commit</strong>). You create the block rule in Task 9.2.</p>
+<div class="screenshot-embed"><img src="screenshots/lab9-s02.png" alt="In your site open Security Policy &gt; Active Rules and click Configure, then Add Rule." loading="lazy"><div class="screenshot-caption">In your site open Security Policy &gt; Active Rules and click Configure, then Add Rule.</div></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Action</strong> <span class="ann">[1]</span></td><td><strong>Accept</strong></td></tr><tr><td class="values-field"><strong>Name</strong> <span class="ann">[2]</span></td><td><strong><span class="var var-podU">POD##</span>-Allow-ssh</strong></td></tr><tr><td class="values-field"><strong>Source / Destination Zone</strong> <span class="ann">[3–4]</span></td><td><strong>LAN Zone / LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Source / Destination</strong> <span class="ann">[5–6]</span></td><td><strong>Private Subnets / Private Subnets</strong></td></tr><tr><td class="values-field"><strong>Ports</strong> <span class="ann">[7–8]</span></td><td><strong>Custom tcp:22 (select ssh)</strong></td></tr><tr><td class="values-field"><strong>Ransomware Kill Switch</strong> <span class="ann">[9]</span></td><td><strong>Green</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s03.png" alt="Enter these values in the Add Rule form" loading="lazy"><div class="screenshot-caption">Enter these values in the Add Rule form</div></div>
+<ul class="step-list">
+<li>Create the allow rule now: click <strong>Add</strong> <span class="ann">[10]</span>, then <strong>Commit</strong>. You create the block rule in Task 9.2.</li>
+</ul>
+<div class="screenshot-embed"><img src="screenshots/lab9-s04.png" alt="Create the allow rule now: click Add, then Commit. You create the block rule in Task 9.2." loading="lazy"><div class="screenshot-caption">Create the allow rule now: click Add, then Commit. You create the block rule in Task 9.2.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> With the Kill Switch you stage rules for each mode in advance. During an incident you only change the mode — nobody has to write or edit rules under pressure.</p></div>
 <ul class="step-list">
 <li>On the <strong>Server</strong>, run <code>ssh student@10.1.30.10</code> and log in with <code>Zscaler123!</code> (type <strong>yes</strong> at the host-key prompt).</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s04.png" alt="On the Server, run ssh student@10.1.30.10 and log in with Zscaler123! (type yes at the host-key prompt)." loading="lazy"><div class="screenshot-caption">On the Server, run ssh student@10.1.30.10 and log in with Zscaler123! (type yes at the host-key prompt).</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s05.png" alt="On the Server, run ssh student@10.1.30.10 and log in with Zscaler123! (type yes at the host-key prompt)." loading="lazy"><div class="screenshot-caption">On the Server, run ssh student@10.1.30.10 and log in with Zscaler123! (type yes at the host-key prompt).</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Proving that SSH works in Green mode first means that, when it fails in Orange mode, you know the Kill Switch rule caused it.</p></div>
 <ul class="step-list">
-<li>The allow rule’s Hit Count is now 1 or more.</li>
+<li>The allow rule’s <strong>Hit Count</strong> is now 1 or more.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s05.png" alt="The allow rule’s Hit Count is now 1 or more." loading="lazy"><div class="screenshot-caption">The allow rule’s Hit Count is now 1 or more.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s06.png" alt="The allow rule’s Hit Count is now 1 or more." loading="lazy"><div class="screenshot-caption">The allow rule’s Hit Count is now 1 or more.</div></div>
         </div>
       </div>
 
@@ -358,21 +361,21 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="task-collapsible-body">
 <div class="callout callout-caution"><p><strong>Caution:</strong> In production, committing a block rule can end active SSH sessions. In this lab your sessions are unaffected.</p></div>
 <ul class="step-list">
-<li>Click the allow rule’s gear icon <span class="ann">[1]</span> and select <strong>Clone</strong> <span class="ann">[2]</span>.</li>
+<li>Click <strong>Configure</strong>, then the allow rule’s gear icon <span class="ann">[1]</span> and select <strong>Clone</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s06.png" alt="Click the allow rule’s gear icon [1] and select Clone [2]." loading="lazy"><div class="screenshot-caption">Click the allow rule’s gear icon [1] and select Clone [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s07.png" alt="Click Configure, then the allow rule’s gear icon and select Clone." loading="lazy"><div class="screenshot-caption">Click Configure, then the allow rule’s gear icon and select Clone.</div></div>
 <ul class="step-list">
-<li>Set the block values from the table — <strong>Reject</strong> <span class="ann">[1]</span>, <strong><span class="var var-podU">POD##</span>-Block-ssh</strong> <span class="ann">[2]</span>, Kill Switch <strong>Orange</strong> <span class="ann">[3]</span> — and click <strong>Clone</strong> <span class="ann">[4]</span>. Then <strong>Commit</strong>.</li>
+<li>Set the block values — <strong>Reject</strong> <span class="ann">[1]</span>, <strong><span class="var var-podU">POD##</span>-Block-ssh</strong> <span class="ann">[2]</span>, Kill Switch <strong>Orange</strong> <span class="ann">[3]</span> — and click <strong>Clone</strong> <span class="ann">[4]</span>. Then <strong>Commit</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s07.png" alt="Set the block values from the table — Reject [1], POD##-Block-ssh [2], Kill Switch Orange [3] — and click Clone [4]. Then Commit." loading="lazy"><div class="screenshot-caption">Set the block values from the table — Reject [1], POD##-Block-ssh [2], Kill Switch Orange [3] — and click Clone [4]. Then Commit.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s08.png" alt="Set the block values — Reject, POD##-Block-ssh, Kill Switch Orange — and click Clone. Then Commit." loading="lazy"><div class="screenshot-caption">Set the block values — Reject, POD##-Block-ssh, Kill Switch Orange — and click Clone. Then Commit.</div></div>
 <ul class="step-list">
 <li>Click <strong>Reorder</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s08.png" alt="Click Reorder." loading="lazy"><div class="screenshot-caption">Click Reorder.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s09.png" alt="Click Reorder." loading="lazy"><div class="screenshot-caption">Click Reorder.</div></div>
 <ul class="step-list">
-<li>Drag <strong><span class="var var-podU">POD##</span>-Block-ssh</strong> to position <strong>2</strong> <span class="ann">[1]</span> and click <strong>Save Policy Order</strong> <span class="ann">[2]</span>.</li>
+<li>Drag <strong><span class="var var-podU">POD##</span>-Block-ssh</strong> to position 2 <span class="ann">[1]</span> and click <strong>Save Policy Order</strong> <span class="ann">[2]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s09.png" alt="Drag POD##-Block-ssh to position 2 [1] and click Save Policy Order [2]." loading="lazy"><div class="screenshot-caption">Drag POD##-Block-ssh to position 2 [1] and click Save Policy Order [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s10.png" alt="Drag POD##-Block-ssh to position 2 and click Save Policy Order." loading="lazy"><div class="screenshot-caption">Drag POD##-Block-ssh to position 2 and click Save Policy Order.</div></div>
 <div class="callout callout-why"><p><strong>Why:</strong> Rules are evaluated from the top. Placing the block rule directly under the allow rule keeps the Green/Orange pair together and above broader rules that would otherwise match SSH first.</p></div>
         </div>
       </div>
@@ -385,22 +388,25 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>Open <strong>Zero Trust Branch &gt; Security &gt; Ransomware Kill Switch</strong> <span class="ann">[1]</span>, select your pod <span class="ann">[2]</span>, click <strong>Switch</strong> <span class="ann">[3]</span>, type <strong>orange</strong> <span class="ann">[4]</span> and <strong>Confirm</strong> <span class="ann">[5]</span>.</li>
+<li>Open <strong>Zero Trust Branch &gt; Security &gt; Ransomware Kill Switch</strong> <span class="ann">[1]</span>, select your pod <span class="ann">[2]</span>, click <strong>Switch</strong> <span class="ann">[3]</span>, type <code>orange</code> <span class="ann">[4]</span> and <strong>Confirm</strong> <span class="ann">[5]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s10.png" alt="Open Zero Trust Branch &gt; Security &gt; Ransomware Kill Switch [1], select your pod [2], click Switch [3], type orange [4] and Confirm [5]." loading="lazy"><div class="screenshot-caption">Open Zero Trust Branch &gt; Security &gt; Ransomware Kill Switch [1], select your pod [2], click Switch [3], type orange [4] and Confirm [5].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s11.png" alt="Open Zero Trust Branch &gt; Security &gt; Ransomware Kill Switch, select your pod, click Switch, type orange and Confirm." loading="lazy"><div class="screenshot-caption">Open Zero Trust Branch &gt; Security &gt; Ransomware Kill Switch, select your pod, click Switch, type orange and Confirm.</div></div>
 <ul class="step-list">
-<li>Your site Overview shows the new Kill Switch mode.</li>
+<li>Your site <strong>Overview</strong> shows the new Kill Switch mode.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s11.png" alt="Your site Overview shows the new Kill Switch mode." loading="lazy"><div class="screenshot-caption">Your site Overview shows the new Kill Switch mode.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s12.png" alt="Your site Overview shows the new Kill Switch mode." loading="lazy"><div class="screenshot-caption">Your site Overview shows the new Kill Switch mode.</div></div>
 <ul class="step-list">
-<li>Run <code>ssh student@10.1.30.10</code> again: the connection is <strong>refused</strong>.</li>
+<li>Run <code>ssh student@10.1.30.10</code> again: the connection times out.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s12.png" alt="Run ssh student@10.1.30.10 again: the connection is refused." loading="lazy"><div class="screenshot-caption">Run ssh student@10.1.30.10 again: the connection is refused.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> In Orange mode the Orange rule applies even though it sits below the Green rule.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s13.png" alt="Run ssh student@10.1.30.10 again: the connection times out." loading="lazy"><div class="screenshot-caption">Run ssh student@10.1.30.10 again: the connection times out.</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> In Orange mode the Orange rule applies even though it sits below the Green rule. The rule’s action is Reject, but the client in this lab sees no answer and times out, as in Lab 4.</p></div>
 <ul class="step-list">
-<li>The block rule’s Hit Count rises. Now switch the Kill Switch back to <strong>Green</strong>.</li>
+<li>The block rule’s <strong>Hit Count</strong> rises.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab9-s13.png" alt="The block rule’s Hit Count rises. Now switch the Kill Switch back to Green." loading="lazy"><div class="screenshot-caption">The block rule’s Hit Count rises. Now switch the Kill Switch back to Green.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab9-s14.png" alt="The block rule’s Hit Count rises." loading="lazy"><div class="screenshot-caption">The block rule’s Hit Count rises.</div></div>
+<ul class="step-list">
+<li>Switch the Kill Switch back to <strong>Green</strong>.</li>
+</ul>
 <div class="callout callout-why"><p><strong>Why:</strong> The Kill Switch mode applies to the whole site until you change it. Leaving the site in Orange would keep blocking traffic in the later labs.</p></div>
         </div>
       </div>
@@ -468,7 +474,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
     <div class="sidebar-section">
       <div class="sidebar-label">LAB PROGRESS</div>
       <ul class="progress-list">
-        <li class="progress-item"><input type="checkbox" id="chk-lab9a" onchange="toggleDone(this)"><label for="chk-lab9a">SSH works in Green and is refused in Orange.</label></li>
+        <li class="progress-item"><input type="checkbox" id="chk-lab9a" onchange="toggleDone(this)"><label for="chk-lab9a">SSH works in Green and is blocked in Orange.</label></li>
         <li class="progress-item"><input type="checkbox" id="chk-lab9b" onchange="toggleDone(this)"><label for="chk-lab9b">Kill Switch back to Green.</label></li>
         </ul>
     </div>
@@ -501,13 +507,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </main>
 
 <div class="page-nav">
-  <a class="page-nav-btn page-nav-prev" href="lab8.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 8: Admin Console Diagnostics</span></a>
+  <a class="page-nav-btn page-nav-prev" href="lab8.html"><span class="page-nav-label">← PREVIOUS</span><span class="page-nav-title">Lab 8: Policy-Based NAT</span></a>
   <div class="page-nav-message">One switch to contain an incident.</div>
   <a class="page-nav-btn page-nav-next" href="lab10.html"><span class="page-nav-label">NEXT →</span><span class="page-nav-title">Lab 10: WAN Link Failover</span></a>
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 9: Ransomware Kill Switch</span>
 </footer>
 
@@ -539,7 +545,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab9';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});

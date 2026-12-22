@@ -10,7 +10,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 <title>Lab 4: Microsegment OT Devices — EDU-280</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html.pt-init body{opacity:0;}</style>
 <link rel="stylesheet" href="../lab-style.css">
 <style>
@@ -130,6 +130,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
   a{text-decoration:none;}
 }
 </style>
+<link rel="stylesheet" href="../theme-navy.css">
 </head>
 <body>
 
@@ -246,20 +247,20 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <p>Legacy OT devices cannot run agents. ZTB isolates them from each other on the same VLAN, using its built-in firewall, without re-addressing the network.</p>
         <div class="callout callout-note"><p><strong>Scenario:</strong> Two OT controllers share Subnet30. If one is compromised, it must not be able to reach the other.</p></div>
         <p style="margin-top:10px;"><strong>In this lab you will:</strong></p>
-        <ul style="margin-top:6px;">
-          <li>Find the OT2 address with Asset Intelligence.</li>
+        <ul style="margin-top:6px;padding-left:20px;">
+          <li>Find the OT2 address from the gateway.</li>
           <li>Prove that OT1 can reach OT2 by default.</li>
           <li>Block traffic inside Subnet30 and verify it with hit counts.</li>
         </ul>
         <div class="callout callout-success"><p><strong>Success criteria — tick when done</strong></p><ul class="criteria-list"><li>☐ OT1 → OT2 replies before the rule.</li><li>☐ <span class="var var-podU">POD##</span>-Block-IntraOT committed; OT1 → OT2 fails; Hit Count &gt; 0.</li></ul></div>
-        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Ping still works — ICMP ID reuse — stop the ping, wait up to 5 minutes, retry.</li><li>⚠ OT2 not in Asset Intelligence — run arp -a in the site Console tab.</li></ul></div>
+        <div class="callout callout-warning"><p><strong>Watch out for</strong></p><ul class="criteria-list"><li>⚠ Ping still works — ICMP ID reuse: stop the ping, wait up to 5 minutes, retry.</li><li>⚠ OT2 not in the list — send some traffic from OT2 (for example ping 10.1.30.1), then run arp again.</li></ul></div>
         <div class="lab-meta">
           <div class="lab-meta-item"><strong>Time:</strong> 20 min</div>
           <div class="lab-meta-item"><strong>Type:</strong> Core</div>
           <div class="lab-meta-item"><strong>Before you start:</strong> Lab 1 (Subnet30 with Device /32 segmentation)</div>
-          <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, OT1</div>
+          <div class="lab-meta-item"><strong>You’ll use:</strong> Experience Center, OT1, OT2</div>
           <div class="lab-meta-item"><strong>Course:</strong> EDU-280</div>
-          <div class="lab-meta-item"><strong>Rev:</strong> 6.0 · Oct 2026</div>
+          <div class="lab-meta-item"><strong>Rev:</strong> 8.2 · Dec 2026</div>
         </div>
       </div>
 
@@ -285,7 +286,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </div>
       </div>
     </li>
-    <li>Why look up the OT2 address in Asset Intelligence instead of guessing?
+    <li>Why look up the OT2 address on the gateway instead of guessing?
       <div class="answer-area" data-section="lab4-q2">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
@@ -295,13 +296,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q2 — MODEL ANSWER</div>
-            <div class="model-answer-text">OT devices get DHCP addresses that can change. Asset Intelligence discovers devices passively from their traffic so you always test against the current address.</div>
+            <div class="model-answer-text">OT2 gets its address from DHCP, so it can change. Every OT device talks through the gateway, so the gateway’s ARP table on ge8 lists the current address of each one.</div>
           </div>
         </div>
       </div>
     </li>
-    <li>Why use Reject here instead of Drop?
-      <div class="answer-area" data-section="lab4-q3">
+    <li>After the rule, the ping from OT1 just hangs. How do you know your rule did it and not a network fault?
+      <div class="answer-area" data-section="lab4-q3b">
         <textarea class="answer-textarea" placeholder="Write your thoughts before revealing the model answer..." rows="3"></textarea>
         <div class="answer-buttons">
           <button class="btn-add-answer" onclick="saveSocAnswer(this)">+ Add My Answer</button>
@@ -310,7 +311,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         <div class="model-answers" style="display:none;">
           <div class="model-answer-item">
             <div class="model-answer-q">Q3 — MODEL ANSWER</div>
-            <div class="model-answer-text">Reject answers the sender immediately, so OT1 learns quickly that the path is closed instead of waiting for a timeout.</div>
+            <div class="model-answer-text">The ping worked before the commit, and the rule’s Hit Count rises while the ping runs. A silent failure alone proves nothing: in this lab the client sees no answer even though the action is Reject, so the Hit Count is your evidence.</div>
           </div>
         </div>
       </div>
@@ -326,17 +327,16 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>Open <strong>Zero Trust Branch &gt; Dashboard &gt; Asset Intelligence</strong> <span class="ann">[1]</span> and note the DHCP-assigned <strong>10.1.30.x</strong> address of OT2 <span class="ann">[2]</span>.</li>
+<li>In the <strong>Appliance Admin Console</strong> of the Active gateway, run <code>arp</code>. Look for the entries on the <strong>ge8</strong> interface — OT1 is at 10.1.30.10 and OT2 is at 10.1.30.x.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab4-s01.png" alt="Open Zero Trust Branch &gt; Dashboard &gt; Asset Intelligence [1] and note the DHCP-assigned 10.1.30.x address of OT2 [2]." loading="lazy"><div class="screenshot-caption">Open Zero Trust Branch &gt; Dashboard &gt; Asset Intelligence [1] and note the DHCP-assigned 10.1.30.x address of OT2 [2].</div></div>
-<div class="callout callout-why"><p><strong>Why:</strong> OT devices get their addresses from DHCP, so the address can change. Asset Intelligence discovers devices passively from their traffic, so you can look up the current address instead of guessing.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab4-s01.png" alt="arp lists OT1 and OT2 on ge8" loading="lazy"><div class="screenshot-caption">arp lists OT1 and OT2 on ge8</div></div>
 <ul class="step-list">
-<li><strong>Optional:</strong> On OT2 run <code>ifconfig</code> to see its /32 netmask — the effect of Device segmentation.</li>
+<li><strong>Optional:</strong> on OT2 run <code>ifconfig</code> to see its /32 netmask — the effect of Device segmentation.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab4-s02.png" alt="Optional: On OT2 run ifconfig to see its /32 netmask — the effect of Device segmentation." loading="lazy"><div class="screenshot-caption">Optional: On OT2 run ifconfig to see its /32 netmask — the effect of Device segmentation.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> OT2 device gets a 255.255.255.255 mask, so all its traffic passes through the gateway where policy applies.</p></div>
+<div class="screenshot-embed"><img src="screenshots/lab4-s02.png" alt="Optional: on OT2 run ifconfig to see its /32 netmask — the effect of Device segmentation." loading="lazy"><div class="screenshot-caption">Optional: on OT2 run ifconfig to see its /32 netmask — the effect of Device segmentation.</div></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> The OT2 device gets a 255.255.255.255 mask, so all its traffic passes through the gateway where policy applies.</p></div>
 <ul class="step-list">
-<li>On <strong>OT1</strong>, run <code>ping 10.1.30.x</code> (OT2’s address). It replies.</li>
+<li>On OT1, run <code>ping 10.1.30.x</code> (OT2’s address). It replies.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab4-s03.png" alt="On OT1, run ping 10.1.30.x (OT2’s address). It replies." loading="lazy"><div class="screenshot-caption">On OT1, run ping 10.1.30.x (OT2’s address). It replies.</div></div>
         </div>
@@ -350,27 +350,26 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
         </button>
         <div class="task-collapsible-body">
 <ul class="step-list">
-<li>In your site open <strong>Security Policy</strong> <span class="ann">[1]</span> and click <strong>Configure</strong> <span class="ann">[2]</span>.</li>
+<li>In your site open <strong>Security Policy</strong> <span class="ann">[1]</span> &gt; <strong>Active Rules</strong> <span class="ann">[2]</span> and click <strong>Configure</strong> <span class="ann">[3]</span>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab4-s04.png" alt="In your site open Security Policy [1] and click Configure [2]." loading="lazy"><div class="screenshot-caption">In your site open Security Policy [1] and click Configure [2].</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab4-s04.png" alt="In your site open Security Policy &gt; Active Rules and click Configure." loading="lazy"><div class="screenshot-caption">In your site open Security Policy &gt; Active Rules and click Configure.</div></div>
 <ul class="step-list">
-<li>Click <strong>Add Policy</strong>.</li>
+<li>Click <strong>Add Rule</strong>.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab4-s05.png" alt="Click Add Policy." loading="lazy"><div class="screenshot-caption">Click Add Policy.</div></div>
-<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Action</strong> <span class="ann">[1]</span></td><td><strong>Reject</strong></td></tr><tr><td class="values-field"><strong>Name</strong> <span class="ann">[2]</span></td><td><strong><span class="var var-podU">POD##</span>-Block-IntraOT</strong></td></tr><tr><td class="values-field"><strong>Source Zone</strong> <span class="ann">[3]</span></td><td><strong>LAN_ZONE | LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Destination Zone</strong> <span class="ann">[4]</span></td><td><strong>LAN_ZONE | LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[5–7]</span></td><td><strong>Subnet/Host 10.1.30.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Destination</strong> <span class="ann">[8–10]</span></td><td><strong>Subnet/Host 10.1.30.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Ports</strong> <span class="ann">[11]</span></td><td><strong>All</strong></td></tr></tbody></table></div>
-<div class="screenshot-embed"><img src="screenshots/lab4-s06.png" alt="Enter these values in the form" loading="lazy"><div class="screenshot-caption">Enter these values in the form</div></div>
-<p>Click <strong>Add</strong> <span class="ann">[12]</span>.</p>
+<div class="screenshot-embed"><img src="screenshots/lab4-s05.png" alt="Click Add Rule." loading="lazy"><div class="screenshot-caption">Click Add Rule.</div></div>
+<div class="values-card"><div class="values-head">ENTER THESE VALUES</div><table class="creds-table values-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="values-field"><strong>Action</strong> <span class="ann">[1]</span></td><td><strong>Reject</strong></td></tr><tr><td class="values-field"><strong>Name</strong> <span class="ann">[2]</span></td><td><strong><span class="var var-podU">POD##</span>-Block-IntraOT</strong></td></tr><tr><td class="values-field"><strong>Source Zone</strong> <span class="ann">[3]</span></td><td><strong>LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Destination Zone</strong> <span class="ann">[4]</span></td><td><strong>LAN Zone</strong></td></tr><tr><td class="values-field"><strong>Source</strong> <span class="ann">[5–7]</span></td><td><strong>Subnet/Host &gt; 10.1.30.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Destination</strong> <span class="ann">[8–10]</span></td><td><strong>Subnet/Host &gt; 10.1.30.0/24 &gt; Add</strong></td></tr><tr><td class="values-field"><strong>Ports</strong> <span class="ann">[11]</span></td><td><strong>All</strong></td></tr></tbody></table></div>
+<div class="screenshot-embed"><img src="screenshots/lab4-s06.png" alt="Enter these values in the Add Rule form" loading="lazy"><div class="screenshot-caption">Enter these values in the Add Rule form</div></div>
 <ul class="step-list">
-<li>Click <strong>Commit</strong>. The Hit Count starts at 0.</li>
+<li>Click <strong>Add</strong> <span class="ann">[12]</span>, then click <strong>Commit</strong>. The Hit Count starts at 0.</li>
 </ul>
-<div class="screenshot-embed"><img src="screenshots/lab4-s07.png" alt="Click Commit. The Hit Count starts at 0." loading="lazy"><div class="screenshot-caption">Click Commit. The Hit Count starts at 0.</div></div>
+<div class="screenshot-embed"><img src="screenshots/lab4-s07.png" alt="Click Add, then click Commit. The Hit Count starts at 0." loading="lazy"><div class="screenshot-caption">Click Add, then click Commit. The Hit Count starts at 0.</div></div>
 <ul class="step-list">
 <li>From OT1, ping OT2 again: packets are lost.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab4-s08.png" alt="From OT1, ping OT2 again: packets are lost." loading="lazy"><div class="screenshot-caption">From OT1, ping OT2 again: packets are lost.</div></div>
-<div class="callout callout-see"><p><strong>What you see:</strong> Reject answers the sender immediately, so OT1 learns quickly that the path is closed.</p></div>
+<div class="callout callout-see"><p><strong>What you see:</strong> The rule matches and OT1’s packets are discarded: the ping gets no replies and the rule’s Hit Count rises. Although the action is called Reject, the client in this lab sees no answer, so pings hang and TCP connections time out. You see the same with SSH in Lab 9.</p></div>
 <ul class="step-list">
-<li>The rule’s Hit Count is now 1 or more.</li>
+<li>The rule’s <strong>Hit Count</strong> is now 1 or more.</li>
 </ul>
 <div class="screenshot-embed"><img src="screenshots/lab4-s09.png" alt="The rule’s Hit Count is now 1 or more." loading="lazy"><div class="screenshot-caption">The rule’s Hit Count is now 1 or more.</div></div>
         </div>
@@ -425,6 +424,13 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
             <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value" data-sb-input="pass-input">&lt;Portal Password&gt;</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
           </div>
         </div>
+        <div class="sidebar-cred-item">
+          <button class="sidebar-cred-header" onclick="toggleSCred(this)">Appliance Admin Console<span class="sidebar-cred-chevron">▾</span></button>
+          <div class="sidebar-cred-body">
+            <div class="sidebar-cred-row"><span class="scr-label">User</span><code class="scr-value">admin</code><button class="scr-copy" onclick="copySCred(this)" title="Copy">⎘</button></div>
+            <div class="sidebar-cred-row"><span class="scr-label">Pass</span><code class="scr-value">&lt;the password you set in Lab 1&gt;</code></div>
+          </div>
+        </div>
       </div>
     </div>
     <!-- sidebar:end top -->
@@ -440,13 +446,12 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="sidebar-label">REFERENCE LINKS</div>
       <div class="ref-links">
         <div class="ref-group">
-          <div class="ref-group-label">Task 4.1 · Assets and /32 segmentation</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/managing-your-assets" target="_blank" rel="noopener noreferrer" title="Dashboard > Asset Intelligence, where you find OT2's DHCP address">Managing Your Assets</a>
+          <div class="ref-group-label">Task 4.1 · Device (/32) segmentation</div>
           <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/understanding-micro-subnets" target="_blank" rel="noopener noreferrer" title="Why /32 device segmentation sends every OT flow through the gateway and limits lateral movement">Understanding Micro-Subnets</a>
         </div>
         <div class="ref-group">
           <div class="ref-group-label">Task 4.2 · Blocking traffic between OT devices</div>
-          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-security-policies" target="_blank" rel="noopener noreferrer" title="The Add Policy form you use for the Reject rule between OT devices">Configuring Security Policies</a>
+          <a class="ref-link" href="https://help.zscaler.com/zero-trust-branch/configuring-security-policies" target="_blank" rel="noopener noreferrer" title="The security rule form you use for the Reject rule between OT devices">Configuring Security Policies</a>
         </div>
         <div class="ref-foot">Zscaler Help Portal · opens in a new tab</div>
       </div>
@@ -456,9 +461,9 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
       <div class="quick-ref-title" onclick="document.getElementById('quick-ref').classList.toggle('open')">QUICK REFERENCE <span class="qr-chevron">▲</span></div>
       <div class="qr-body">
       <div class="qr-item"><div class="qr-term">Microsegmentation</div><div class="qr-def">Policy between devices on the same VLAN.</div></div>
-      <div class="qr-item"><div class="qr-term">Asset Intelligence</div><div class="qr-def">Passive device discovery from observed traffic.</div></div>
+      <div class="qr-item"><div class="qr-term">arp</div><div class="qr-def">Lists the devices the gateway has seen on each interface; OT devices are on ge8.</div></div>
       <div class="qr-item"><div class="qr-term">Device (/32)</div><div class="qr-def">Segmentation mode giving each host a single-address mask.</div></div>
-      <div class="qr-item"><div class="qr-term">Reject</div><div class="qr-def">Block that returns an immediate response to the sender.</div></div>
+      <div class="qr-item"><div class="qr-term">Reject</div><div class="qr-def">Block action used here. In this lab the client sees no answer, so check the Hit Count.</div></div>
       </div>
     </div>
   </aside>
@@ -471,7 +476,7 @@ function copyAllNs(){try{var ns=getNotesArr();navigator.clipboard.writeText(ns.m
 </div>
 
 <footer>
-  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 6.0</span>
+  <span>EDU-280 · Zscaler Zero Trust Branch · Hands-On Lab Guide · Rev 8.2</span>
   <span>Lab 4: Microsegment OT Devices</span>
 </footer>
 
@@ -503,7 +508,7 @@ function copyConfigField(id,btn){var val=document.getElementById(id).value.trim(
 ['pod-input','fqdn-input','pass-input','cs-input'].forEach(function(id){document.getElementById(id).addEventListener('input',applyConfig);});
 
 const PAGE_KEY='edu-280-lab-lab4';
-const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Admin Console Diagnostics', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: Troubleshoot WAN Failover', 'wrapup': 'Wrap-Up'};
+const SECTIONS={'lab0': 'Lab 0: Access Your Lab', 'lab1': 'Lab 1: Deploy the HA Branch Site', 'lab2': 'Lab 2: Segment East-West Traffic', 'lab3': 'Lab 3: Internet & Private Access', 'lab4': 'Lab 4: Microsegment OT Devices', 'lab5': 'Lab 5: SaaS Traffic with PBR', 'lab6': 'Lab 6: DNS Policies', 'lab7': 'Lab 7: Monitor the Branch', 'lab8': 'Lab 8: Policy-Based NAT', 'lab9': 'Lab 9: Ransomware Kill Switch', 'lab10': 'Lab 10: WAN Link Failover', 'lab11': 'Lab 11: DTLS Underlay Path', 'wrapup': 'Wrap-Up'};
 
 function toggleTask(header){var tc=header.closest('.task-collapsible');tc.classList.toggle('open');try{localStorage.setItem(PAGE_KEY+'-tc-'+tc.id,tc.classList.contains('open')?'1':'0');}catch(e){}}
 document.querySelectorAll('.socratic-header').forEach(function(h){h.addEventListener('click',function(){h.closest('.socratic-block').classList.toggle('soc-open');});});
